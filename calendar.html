@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numerology Calendar · The Almanac | Numbers World</title>
+<meta name="description" content="A numerology calendar showing every day's energy number, with your personal day number laid over it. See where the day's current meets yours.">
+<link rel="canonical" href="https://numbersworld.org/calendar">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1d1f;--body:#424245;--muted:#86868b;--faint:#aeaeb2;
+  --line:#e0e0e4;--line-f:#f0f0f2;--surface:#f5f5f7;
+  --teal:#0e7490;--teal-dark:#155e75;--teal-bg:#ecfeff;
+  --phys:#0e7490;--phys-bg:#ecfeff;--phys-tx:#155e75;
+  --soul:#1D9E75;--soul-bg:#e6f7ef;--soul-tx:#0F6E56;
+  --mind:#534AB7;--mind-bg:#EEEDFE;--mind-tx:#3C3489;
+  --amber:#c07818;--amber-bg:#fdf6ec;--amber-tx:#9a6014;
+  --pink:#D4537E;--pink-bg:#fbeaf0;--pink-tx:#993556;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 14px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 28px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
+  --ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:72px}
+a{color:var(--teal);text-decoration:none}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow-sm);z-index:20}
+nav .inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:900px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;color:var(--ink)}
+.logo-mark{width:28px;height:28px;border-radius:var(--r-sm);background:var(--teal);color:#fff;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:400;font-size:15px}
+.atabs{display:flex;gap:4px}
+.atab{font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:99px;transition:all .2s var(--ease)}
+.atab.on{background:var(--surface);color:var(--ink);font-weight:600}
+.shell{max-width:900px;margin:0 auto;padding:0 20px 40px}
+/* month bar */
+.month-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px;gap:12px;flex-wrap:wrap}
+.mb-left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mb-month{font-family:'Fraunces',serif;font-size:clamp(22px,4vw,30px);font-weight:400}
+.mb-year{font-family:'Fraunces',serif;font-size:clamp(16px,3vw,20px);font-weight:400;color:var(--faint)}
+.mb-energy{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-left:4px}
+.mb-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:12px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--muted);transition:all .14s}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.btn-nav{width:30px;height:30px;display:grid;place-items:center;font-size:15px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--muted);transition:all .14s}
+.btn-nav:hover{border-color:var(--teal);color:var(--teal)}
+.energy-btn{display:flex;align-items:center;gap:6px;font-family:inherit;font-size:12px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--muted);transition:all .14s}
+.energy-btn:hover{border-color:var(--teal);color:var(--teal)}
+.energy-btn.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.energy-btn .edot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .14s}
+.energy-btn.on .edot{background:rgba(255,255,255,.6)}
+/* personal */
+.pform{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+.pform.show{display:block}
+.pform-row{display:flex;gap:8px;align-items:flex-end}
+.pform .field{display:flex;flex-direction:column;gap:4px;flex:1}
+.pform label{font-size:11px;color:var(--muted);font-weight:500}
+.pform select,.pform input{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+.pform-apply{font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;background:var(--teal);color:#fff;border:none;border-radius:6px;cursor:pointer;white-space:nowrap}
+.pbanner{display:none;align-items:center;gap:10px;background:var(--soul-bg);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13px;color:var(--soul-tx);flex-wrap:wrap}
+.pbanner.show{display:flex}
+.pbanner .clear{margin-left:auto;font-size:12px;font-weight:600;color:var(--soul-tx);background:none;border:none;cursor:pointer;text-decoration:underline}
+.pb-year{font-weight:600}
+/* contextual hint above grid */
+.hint-bar{font-size:12px;color:var(--muted);text-align:center;padding:10px 0 6px;font-style:italic;min-height:28px;transition:opacity .2s}
+/* calendar grid */
+.cal{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface);border-bottom:1px solid var(--line)}
+.dow span{text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);padding:10px 0}
+.dow span:first-child,.dow span:last-child{color:#b8b0a8}
+.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cell{min-height:88px;padding:9px 8px 6px;cursor:default;position:relative;border-right:1px solid var(--line-f);border-bottom:1px solid var(--line-f);display:flex;flex-direction:column;transition:background .12s;background:#fff}
+.cell:nth-child(7n){border-right:none}
+.cell.empty{background:var(--surface)!important}
+.cell.tappable{cursor:pointer}
+.cell.tappable:hover{background:#f7f8fa;z-index:2}
+@media(max-width:600px){.cell{min-height:64px;padding:5px 4px 4px}}
+.cell-date{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(18px,3.5vw,26px);line-height:1;color:var(--ink)}
+.cell.today{box-shadow:inset 0 0 0 2px var(--teal)}
+.cell.today .cell-date{color:var(--teal)}
+.cell.wknd .cell-date{color:var(--faint)}
+.cell-body{flex:1;display:flex;align-items:flex-end}
+/* chips */
+.chip-row{display:flex;align-items:center;gap:2px;width:100%;display:none;margin-top:3px}
+.energy-on .chip-row{display:flex}
+.chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0 2px;border-radius:5px;flex:1;min-width:0}
+.chip-num{font-family:'Fraunces',serif;font-size:clamp(12px,2.5vw,15px);font-weight:400;line-height:1}
+.chip-word{font-size:clamp(6px,1.2vw,7.5px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chip-conn{font-size:clamp(10px,2vw,13px);font-weight:700;flex-shrink:0;line-height:1;padding:0 1px}
+/* chip plane colors (default, always used for energy-only and neutral-personal) */
+.chip.pl-phys{background:var(--phys-bg)}.chip.pl-phys .chip-num{color:var(--phys-tx)}.chip.pl-phys .chip-word{color:var(--phys-tx)}
+.chip.pl-soul{background:var(--soul-bg)}.chip.pl-soul .chip-num{color:var(--soul-tx)}.chip.pl-soul .chip-word{color:var(--soul-tx)}
+.chip.pl-mind{background:var(--mind-bg)}.chip.pl-mind .chip-num{color:var(--mind-tx)}.chip.pl-mind .chip-word{color:var(--mind-tx)}
+/* aligned: chips stay in plane colors, connector is green */
+.conn-al{color:var(--soul)}
+/* neutral: chips stay in plane colors, connector is quiet grey */
+.conn-ne{color:var(--faint)}
+/* friction: chips tint pink, connector is pink */
+.chip.rel-fr{background:var(--pink-bg)!important}.chip.rel-fr .chip-num{color:var(--pink-tx)!important}.chip.rel-fr .chip-word{color:var(--pink-tx)!important}
+.conn-fr{color:var(--pink)}
+/* convergence: chips stay in plane colors, connector is amber star */
+.conn-cv{color:var(--amber)}
+/* legend */
+.legend{display:flex;gap:14px;justify-content:center;margin:12px 0 0;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend .sw{width:12px;height:12px;border-radius:3px}
+/* overlay */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.overlay.show{display:flex}
+@media(min-width:600px){.overlay.show{align-items:center}}
+.sheet{background:#fff;border-radius:var(--r-lg) var(--r-lg) 0 0;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:var(--shadow-lg);animation:slideup .3s var(--ease)}
+@media(min-width:600px){.sheet{border-radius:var(--r-lg)}}
+@keyframes slideup{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.sheet-close{float:right;width:30px;height:30px;border-radius:50%;border:none;background:var(--surface);color:var(--muted);font-size:16px;cursor:pointer}
+.sheet-date{font-size:13px;color:var(--muted);margin-bottom:4px}
+.sheet-hero{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.sheet-num{font-family:'Fraunces',serif;font-weight:400;font-size:56px;line-height:1}
+.sheet-meta{font-size:13px;color:var(--muted)}
+.sheet-meta b{display:block;font-size:16px;color:var(--ink);font-weight:600;font-family:'Fraunces',serif}
+.sheet-core{font-size:15.5px;line-height:1.65;color:var(--body);margin-bottom:20px}
+.sheet-card{border-radius:var(--r-md);padding:16px;margin-bottom:12px}
+.sheet-card.you{background:var(--surface)}
+.sheet-card.tension{background:var(--pink-bg)}
+.sheet-card.flow{background:var(--soul-bg)}
+.sheet-card.converge{background:var(--amber-bg)}
+.sheet-lab{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.sheet-card.you .sheet-lab{color:var(--muted)}
+.sheet-card.tension .sheet-lab{color:var(--pink-tx)}
+.sheet-card.flow .sheet-lab{color:var(--soul-tx)}
+.sheet-card.converge .sheet-lab{color:var(--amber-tx)}
+.sheet-card p{font-size:14px;line-height:1.55;color:var(--body);margin-bottom:8px}
+.sheet-card p:last-child{margin-bottom:0}
+.sheet-nav{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--amber-tx);margin:14px 0 4px}
+.honesty{font-size:12.5px;color:var(--body);font-style:italic;line-height:1.6;background:var(--surface);border-radius:var(--r-md);padding:14px 16px;margin:28px 0 0;box-shadow:var(--shadow-sm)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;background:none;border:none;cursor:pointer;color:var(--faint);font-family:inherit;text-decoration:none;transition:color .2s var(--ease)}
+.tab.on{color:var(--teal)}
+.tab-ic{font-size:18px;line-height:1}
+.tab-lb{font-size:10px;font-weight:500}
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <a class="logo" href="/"><span class="logo-mark">9</span> Numbers World</a>
+  <div class="atabs">
+    <a class="atab" href="/today">Today</a>
+    <a class="atab on" href="/calendar">Calendar</a>
+    
+  </div>
+</div></nav>
+<div class="shell">
+  <div class="month-bar">
+    <div class="mb-left">
+      <span class="mb-month" id="monthName"></span>
+      <span class="mb-year" id="yearNum"></span>
+      <span class="mb-energy" id="monthEnergy"></span>
+    </div>
+    <div class="mb-right">
+      <button class="btn-nav" id="prevM" aria-label="Previous month">‹</button>
+      <button class="btn" id="todayBtn">Today</button>
+      <button class="btn-nav" id="nextM" aria-label="Next month">›</button>
+      <span style="width:1px;height:18px;background:var(--line);margin:0 2px"></span>
+      <button class="energy-btn on" id="energyBtn"><span class="edot"></span>Energy</button>
+      <button class="btn" id="addBday">+ Your day</button>
+    </div>
+  </div>
+  <div class="pform" id="pform">
+    <div class="pform-row">
+      <div class="field"><label>Month</label><select id="bm"><option value="">—</option><option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select></div>
+      <div class="field"><label>Day</label><input id="bd" type="number" min="1" max="31" placeholder="DD" inputmode="numeric"></div>
+      <div class="field"><label>Year</label><input id="by" type="number" placeholder="YYYY" inputmode="numeric"></div>
+      <button class="pform-apply" id="applyB">Apply</button>
+    </div>
+  </div>
+  <div class="pbanner" id="pbanner">
+    <span id="pbannerText"></span>
+    <button class="clear" id="clearB">Remove</button>
+  </div>
+  <div class="hint-bar" id="hintBar"></div>
+  <div class="cal" id="calWrap">
+    <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="honesty">No numerology system is proven, and this calendar is a lens, not a forecast. Use it the way you'd use a weather report for the mood of a day. Take what's useful, leave the rest.</div>
+</div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="tabbar">
+  <a class="tab" href="/index.html#blueprint"><span class="tab-ic">◇</span><span class="tab-lb">Blueprint</span></a>
+  <a class="tab" href="/index.html#numbers"><span class="tab-ic">▦</span><span class="tab-lb">Numbers</span></a>
+  <a class="tab" href="/index.html#cycle"><span class="tab-ic">◷</span><span class="tab-lb">Cycle</span></a>
+  <a class="tab" href="/compatibility"><span class="tab-ic">♡</span><span class="tab-lb">Compat</span></a>
+  <a class="tab" href="/index.html#decoder"><span class="tab-ic">⊹</span><span class="tab-lb">Decoder</span></a>
+</div>
+<script>
+const CORE={"1":"A 1 day belongs to whoever decides to begin. The energy is singular and self-reliant, the kind that clears a path just by walking it.","2":"A 2 day runs on a quieter current. It favours the patient and the perceptive, the one who listens before speaking.","3":"A 3 day is alive with expression. Words travel further, ideas connect faster, and what you make tends to find its audience.","4":"A 4 day asks for the actual work. Not the idea of the work, the doing of it. Structure, steadiness, showing up.","5":"A 5 day is motion. Plans shift, doors open sideways, and the most interesting thing that happens is usually the one nobody scheduled.","6":"A 6 day is about the people who matter. Care given today lands differently than on other days, more felt, more remembered.","7":"A 7 day asks you to go inward. The outer world can wait. What can't wait is the quiet question you've been avoiding.","8":"An 8 day is about real results. The energy rewards whoever shows up with something built, and asks for what they've earned.","9":"A 9 day is about completion. Something is finished, even if you haven't fully accepted it yet. The work now is releasing, not holding."};
+const DAILY={"1":{"aligned":"Start the thing you've been circling. The timing is right.","neutral":"A pull toward independence today. Use it selectively.","friction":"You may want to push forward while everything feels slow. Work with what you can control."},"2":{"aligned":"A conversation you've been avoiding is worth having today.","neutral":"Patience is doing more work than action right now.","friction":"You may feel pulled toward connection while the energy presses for output."},"3":{"aligned":"Say the thing you've been holding back. Today it lands.","neutral":"Creative energy is moving, but it wants direction. Pick one thing.","friction":"Expression wants to flow but the outer current asks for discipline."},"4":{"aligned":"Do the work. Not a version of it, the real thing.","neutral":"Steadiness is available if you choose it.","friction":"Your current pulls toward reflection while the day asks for output."},"5":{"aligned":"Stay loose. The best thing today is probably unplanned.","neutral":"Change is in the air. Stay curious rather than certain.","friction":"You may want structure while the day moves unpredictably."},"6":{"aligned":"Tend to the people who matter today.","neutral":"Care is the theme, but it includes you.","friction":"The pull toward others' needs may clash with what you're carrying."},"7":{"aligned":"Go inward today and trust it.","neutral":"A reflective current runs underneath. Make room for it.","friction":"The reflective pull can tip into rumination. Name one thing, don't solve it."},"8":{"aligned":"Show up with what you've built and ask for what you've earned.","neutral":"Results are in the air. Pick the one that matters.","friction":"The drive for results may run against your rhythm."},"9":{"aligned":"Let something finish today. It'll feel lighter than you expect.","neutral":"Completion is the quiet theme. Let what's done be done.","friction":"The push to release lands against what you're holding."}};
+const GUIDE={"1":{"title":"Action without alignment","body":"A Universal 1 day calls everyone toward initiative. When your number runs counter, the pressure to act can feel forced.","nav":"Name what you actually want to begin. A small, self-chosen action satisfies the 1 energy."},"2":{"title":"Stillness at the wrong moment","body":"A Universal 2 day slows toward patience. When your number needs something else, the quiet can feel like stagnation.","nav":"Choose one feeling to attend to, and leave the rest."},"3":{"title":"Expression under pressure","body":"A Universal 3 day radiates outward. When your current isn't ready, the pressure to be 'on' feels hollow.","nav":"Make something for yourself today. Private creativity counts."},"4":{"title":"Structure meeting resistance","body":"A Universal 4 day asks for practical output. When your energy runs against it, tasks feel heavier.","nav":"Narrow to one concrete task. Finishing one real thing is enough."},"5":{"title":"Restlessness doubled","body":"A Universal 5 day accelerates. When your energy is in tension, the instability amplifies.","nav":"Move your body, change rooms, break a routine on purpose."},"6":{"title":"Care without capacity","body":"A Universal 6 day tilts toward others' needs. When your current isn't there, the pull feels like obligation.","nav":"Tend to yourself first, even briefly."},"7":{"title":"Reflection amplifying noise","body":"A Universal 7 day asks for depth. When your current resists, the pull can become rumination.","nav":"Write one unresolved thing down. Name it and set it aside."},"8":{"title":"Results in the wrong currency","body":"A Universal 8 day focuses on achievement. When your number runs counter, the pressure feels misaligned.","nav":"Name what matters by your own measure. Let the rest go."},"9":{"title":"Release and resistance","body":"A Universal 9 day calls for letting go. When your energy holds on, unnamed friction builds.","nav":"Release one small thing. An expectation, a worry, a task carried too long."}};
+const ARCH={"1":"Pioneer","2":"Harmonizer","3":"Storyteller","4":"Builder","5":"Adventurer","6":"Nurturer","7":"Seeker","8":"Powerhouse","9":"Visionary"};
+const PY_WORD={"1":"independence and new beginnings","2":"patience and partnership","3":"expression and creativity","4":"foundation and discipline","5":"freedom and change","6":"responsibility and love","7":"reflection and inner work","8":"power and achievement","9":"completion and release"};
+const PLANE_OF={1:'phys',2:'soul',3:'mind',4:'phys',5:'soul',6:'mind',7:'phys',8:'soul',9:'mind'};
+const PLANE_WORD={"phys":"Physical","soul":"Soul","mind":"Mind"};
+const PLANE_HEX={phys:'#0e7490',soul:'#1D9E75',mind:'#534AB7'};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SUPPORTIVE={1:[5,7],2:[4,6,8],3:[6,9,5],4:[2,8],5:[1,3,7],6:[2,3,9],7:[1,5],8:[2,4],9:[3,6]};
+const OPPOSED={1:[2,6],2:[1,5],3:[4,8],4:[3,5],5:[2,4],6:[1,8],7:[8],8:[3,6,7],9:[]};
+
+function reduceFull(n){while(n>9){n=String(n).split('').map(Number).reduce((a,b)=>a+b,0);}return n;}
+function universalDay(d){return reduceFull((''+( d.getMonth()+1)+d.getDate()+d.getFullYear()).split('').map(Number).reduce((a,b)=>a+b,0));}
+function personalDay(bm,bd,d){return reduceFull((''+bm+bd+(d.getMonth()+1)+d.getDate()+d.getFullYear()).split('').map(Number).reduce((a,b)=>a+b,0));}
+function universalMonth(m,y){return reduceFull((''+m+y).split('').map(Number).reduce((a,b)=>a+b,0));}
+function personalYear(bm,bd,y){return reduceFull((''+bm+bd+y).split('').map(Number).reduce((a,b)=>a+b,0));}
+function pv(n){return PLANE_OF[n]||'phys';}
+function relState(p,u){
+  if(!p) return 'neutral';
+  if(p===u) return 'convergence';
+  if(PLANE_OF[p]===PLANE_OF[u]) return 'aligned';
+  if((SUPPORTIVE[u]||[]).includes(p)) return 'aligned';
+  if((OPPOSED[u]||[]).includes(p)) return 'friction';
+  return 'neutral';
+}
+
+let viewDate=new Date(); viewDate.setDate(1);
+let birth=null;
+let energyOn=true;
+const grid=document.getElementById('grid');
+const calWrap=document.getElementById('calWrap');
+
+function render(){
+  const mo=viewDate.getMonth(), yr=viewDate.getFullYear();
+  document.getElementById('monthName').textContent=MONTHS[mo];
+  document.getElementById('yearNum').textContent=yr;
+  // Universal Month energy
+  const um=universalMonth(mo+1,yr);
+  const umPl=pv(um);
+  const meEl=document.getElementById('monthEnergy');
+  if(energyOn){
+    meEl.textContent='a '+um+' month';
+    meEl.style.background='var(--'+umPl+'-bg)';
+    meEl.style.color='var(--'+umPl+'-tx)';
+    meEl.style.display='inline-block';
+  } else { meEl.style.display='none'; }
+  // Personal year in banner
+  if(birth){
+    const py=personalYear(birth.m,birth.d,yr);
+    document.getElementById('pbannerText').innerHTML='Personal Year <strong>'+py+'</strong> · your year of '+PY_WORD[py]+'. Personal day numbers showing.';
+  }
+  calWrap.classList.toggle('energy-on',energyOn);
+  // Contextual hint
+  const hint=document.getElementById('hintBar');
+  if(!energyOn){
+    hint.textContent='Turn on Energy to see each day’s number.';
+  } else if(birth){
+    hint.textContent='Left chip is the day’s energy. Right chip is yours. The symbol between them shows how they meet.';
+  } else {
+    hint.textContent='Each day carries an energy number. Tap any day to read it.';
+  }
+  // Legend
+  const leg=document.getElementById('legend');
+  if(!energyOn){ leg.innerHTML=''; }
+  else if(birth){
+    leg.innerHTML='<span><span style="font-weight:700;color:var(--soul)">=</span> Flows</span><span><span style="font-weight:700;color:var(--faint)">·</span> Steady</span><span><span style="font-weight:700;color:var(--pink)">≠</span> Friction</span><span><span style="font-weight:700;color:var(--amber)">✦</span> Convergence</span>';
+  } else {
+    leg.innerHTML='<span><span class="sw" style="background:var(--phys-bg);border:1px solid var(--phys)"></span>Physical</span><span><span class="sw" style="background:var(--soul-bg);border:1px solid var(--soul)"></span>Soul</span><span><span class="sw" style="background:var(--mind-bg);border:1px solid var(--mind)"></span>Mind</span>';
+  }
+  // Grid
+  grid.innerHTML='';
+  const first=new Date(yr,mo,1);
+  const startDow=first.getDay();
+  const daysIn=new Date(yr,mo+1,0).getDate();
+  const now=new Date(); now.setHours(0,0,0,0);
+  for(let i=0;i<startDow;i++){const e=document.createElement('div');e.className='cell empty';grid.appendChild(e);}
+  for(let day=1;day<=daysIn;day++){
+    const d=new Date(yr,mo,day);
+    const u=universalDay(d);
+    const upl=pv(u);
+    const dow=d.getDay();
+    const isToday=d.getTime()===now.getTime();
+    const isWknd=dow===0||dow===6;
+    let personal=null, rel='neutral';
+    if(birth){ personal=personalDay(birth.m,birth.d,d); rel=relState(personal,u); }
+    const cell=document.createElement('div');
+    cell.className='cell';
+    if(isToday) cell.classList.add('today');
+    if(isWknd) cell.classList.add('wknd');
+    if(energyOn) cell.classList.add('tappable');
+
+    let chipHTML='';
+    if(personal){
+      const ppl=pv(personal);
+      if(rel==='convergence'){
+        // same number: plane-colored chips, amber ✦ connector
+        chipHTML=`<div class="chip-row"><div class="chip pl-${upl}"><div class="chip-num">${u}</div><div class="chip-word">Day</div></div><div class="chip-conn conn-cv">✦</div><div class="chip pl-${ppl}"><div class="chip-num">${personal}</div><div class="chip-word">You</div></div></div>`;
+      } else if(rel==='friction'){
+        // pink-tinted chips, pink connector
+        chipHTML=`<div class="chip-row"><div class="chip rel-fr"><div class="chip-num">${u}</div><div class="chip-word">Day</div></div><div class="chip-conn conn-fr">≠</div><div class="chip rel-fr"><div class="chip-num">${personal}</div><div class="chip-word">You</div></div></div>`;
+      } else if(rel==='aligned'){
+        // plane-colored chips, green connector
+        chipHTML=`<div class="chip-row"><div class="chip pl-${upl}"><div class="chip-num">${u}</div><div class="chip-word">Day</div></div><div class="chip-conn conn-al">=</div><div class="chip pl-${ppl}"><div class="chip-num">${personal}</div><div class="chip-word">You</div></div></div>`;
+      } else {
+        // neutral: plane-colored chips, quiet connector
+        chipHTML=`<div class="chip-row"><div class="chip pl-${upl}"><div class="chip-num">${u}</div><div class="chip-word">Day</div></div><div class="chip-conn conn-ne">·</div><div class="chip pl-${ppl}"><div class="chip-num">${personal}</div><div class="chip-word">You</div></div></div>`;
+      }
+    } else {
+      chipHTML=`<div class="chip-row"><div class="chip pl-${upl}"><div class="chip-num">${u}</div><div class="chip-word">${PLANE_WORD[upl]}</div></div></div>`;
+    }
+    cell.innerHTML='<div class="cell-date">'+day+'</div><div class="cell-body">'+chipHTML+'</div>';
+    cell.addEventListener('click',()=>{if(energyOn)openDay(d,u,personal,rel);});
+    grid.appendChild(cell);
+  }
+  const rem=7-(grid.children.length%7);
+  if(rem<7) for(let i=0;i<rem;i++){const e=document.createElement('div');e.className='cell empty';grid.appendChild(e);}
+}
+
+function openDay(d,u,personal,rel){
+  const upl=pv(u);
+  const dateStr=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  let h='<button class="sheet-close" id="sheetClose">×</button>'+
+    '<div class="sheet-date">'+dateStr+'</div>'+
+    '<div class="sheet-hero"><div class="sheet-num" style="color:'+PLANE_HEX[upl]+'">'+u+'</div><div class="sheet-meta">The day\'s energy<b>'+PLANE_WORD[upl]+' '+u+' · The '+(ARCH[u]||'')+'</b></div></div>'+
+    '<p class="sheet-core">'+(CORE[u]||'')+'</p>';
+  if(personal){
+    if(rel==='convergence'){
+      h+='<div class="sheet-card converge"><div class="sheet-lab" style="color:var(--amber-tx)">Convergence ✦ your '+personal+' matches the day\'s '+u+'</div><p>Your personal number and the day\'s energy are the same. This is the rarest alignment. Whatever the number asks for, you\'re already tuned to it. Trust what comes naturally today.</p></div>';
+    } else if(rel==='friction'){
+      const g=GUIDE[u]||{};
+      h+='<div class="sheet-card tension"><div class="sheet-lab" style="color:var(--pink-tx)">Your '+personal+' meets the day\'s '+u+' ≠</div><p><strong>'+(g.title||'')+'.</strong> '+(g.body||'')+'</p><div class="sheet-nav">How to move with it</div><p>'+(g.nav||'')+'</p></div>';
+    } else if(rel==='aligned'){
+      h+='<div class="sheet-card flow"><div class="sheet-lab" style="color:var(--soul-tx)">Your '+personal+' flows with the day\'s '+u+' =</div><p>'+((DAILY[u]||{}).aligned||'')+'</p></div>';
+    } else {
+      h+='<div class="sheet-card you"><div class="sheet-lab">Your '+personal+' alongside the day\'s '+u+'</div><p>'+((DAILY[u]||{}).neutral||'')+'</p></div>';
+    }
+  } else {
+    h+='<div class="sheet-card you"><div class="sheet-lab">Working with it</div><p>'+((DAILY[u]||{}).neutral||'')+'</p></div>';
+  }
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('sheetClose').addEventListener('click',closeSheet);
+}
+function closeSheet(){document.getElementById('overlay').classList.remove('show');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet();});
+document.getElementById('prevM').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()-1);render();});
+document.getElementById('nextM').addEventListener('click',()=>{viewDate.setMonth(viewDate.getMonth()+1);render();});
+document.getElementById('todayBtn').addEventListener('click',()=>{viewDate=new Date();viewDate.setDate(1);render();});
+document.getElementById('energyBtn').addEventListener('click',()=>{
+  energyOn=!energyOn;
+  document.getElementById('energyBtn').classList.toggle('on',energyOn);
+  render();
+});
+document.getElementById('addBday').addEventListener('click',()=>{document.getElementById('pform').classList.toggle('show');});
+document.getElementById('applyB').addEventListener('click',()=>{
+  const m=+document.getElementById('bm').value,d=+document.getElementById('bd').value,y=+document.getElementById('by').value;
+  if(!m||!d){alert('Enter your birth month and day.');return;}
+  birth={m,d,y:y||2000};
+  document.getElementById('pform').classList.remove('show');
+  document.getElementById('addBday').classList.add('active');
+  document.getElementById('pbanner').classList.add('show');
+  if(!energyOn){energyOn=true;document.getElementById('energyBtn').classList.add('on');}
+  render();
+});
+document.getElementById('clearB').addEventListener('click',()=>{
+  birth=null;
+  document.getElementById('addBday').classList.remove('active');
+  document.getElementById('pbanner').classList.remove('show');
+  render();
+});
+render();
+</script>
+</body>
+</html>

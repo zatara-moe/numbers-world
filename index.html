@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<title>Numbers World</title>
+<meta name="description" content="The free Pythagorean numerology encyclopedia. Build your chart, explore the numbers, decode any date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;height:100%;height:100dvh}
+:root{
+  --ink:#1d1d1f;--body:#424245;--muted:#86868b;--faint:#aeaeb2;
+  --line:#e8e8ed;--line2:#d2d2d7;--surface:#f5f5f7;
+  --teal:#0e7490;--teal-dark:#155e75;--cyan:#06b6d4;--cyan-bright:#0891b2;
+  --cyan-50:#ecfeff;--cyan-100:#cffafe;--cyan-300:#67e8f9;
+  --phys:#0e7490;--phys-bg:#ecfeff;--phys-tx:#155e75;
+  --soul:#1D9E75;--soul-bg:#e6f7ef;--soul-tx:#0F6E56;
+  --mind:#534AB7;--mind-bg:#EEEDFE;--mind-tx:#3C3489;
+  --bar-h:68px;--safe-b:env(safe-area-inset-bottom,0px);
+  --r-sm:10px;--r-md:14px;--r-lg:20px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 14px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 28px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
+  --ease:cubic-bezier(.2,.8,.2,1)
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--surface);
+  -webkit-font-smoothing:antialiased;line-height:1.6;
+  height:100%;overflow:hidden;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+/* hero numerals — Fraunces gives numbers personality */
+.num-hero{font-family:'Fraunces','Georgia',serif;font-weight:600}
+/* micro-animations */
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cellIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* tap choreography */
+@keyframes tapPop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes lineRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cell-digits.tapped,.cell-ghost.tapped{animation:tapPop .45s var(--ease);transform-origin:center;transform-box:fill-box}
+.arrow-line{stroke:var(--cyan-bright);stroke-width:3.5;stroke-linecap:round;fill:none;opacity:.55;transition:opacity .3s,stroke-width .3s}
+.arrow-line.lit{opacity:1;stroke-width:5.5}
+.m-stagger{opacity:0;animation:lineRise .4s var(--ease) forwards}
+@media(prefers-reduced-motion:reduce){.m-stagger{opacity:1;animation:none}.cell-digits.tapped,.cell-ghost.tapped{animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
+
+/* ── App shell ─────────────────────────────────────────────────────── */
+.app{display:flex;flex-direction:column;flex:1;min-height:0}
+.app-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;min-height:0;
+  padding-bottom:calc(var(--bar-h) + var(--safe-b) + 12px)}
+.view{display:none}
+.view.active{display:block}
+.col{max-width:600px;margin:0 auto;padding:0 20px}
+
+/* ── Tablet (768px+) ──────────────────────────────────────────── */
+@media(min-width:768px){
+  body{background:var(--surface)}
+  .app-scroll{padding-bottom:80px}
+  .col{max-width:800px;padding:0 36px}
+  .topbar{padding:14px 36px}
+  .bp-layout{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start}
+  .bp-left{position:sticky;top:24px}
+  .chart-grid{max-width:100%;margin:0}
+  .ladder{max-width:100%}
+  .reading-col{margin-top:0;padding-top:0;border-top:none}
+  .facts{grid-template-columns:1fr 1fr}
+}
+
+/* ── Desktop (1200px+) ────────────────────────────────────────── */
+@media(min-width:1200px){
+  html{height:100%}
+  body{display:flex;flex-direction:row;overflow:hidden;height:100%}
+  .bottom-bar{
+    position:relative;bottom:auto;left:auto;right:auto;
+    flex-direction:column;justify-content:flex-start;align-items:stretch;
+    width:220px;height:100vh;flex-shrink:0;
+    border-right:1px solid var(--line);border-top:none;
+    box-shadow:var(--shadow-sm);padding:0 0 32px;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(20px)
+  }
+  .sidebar-brand{
+    display:flex;align-items:center;gap:10px;padding:22px 20px 18px;
+    font-size:15px;font-weight:600;color:var(--ink);
+    border-bottom:1px solid var(--line);margin-bottom:10px;flex-shrink:0
+  }
+  .sidebar-mark{
+    width:30px;height:30px;border-radius:var(--r-sm);background:var(--teal);
+    color:#fff;display:grid;place-items:center;
+    font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:18px;flex-shrink:0
+  }
+  .tab{
+    flex-direction:row;justify-content:flex-start;
+    padding:10px 16px;margin:2px 10px;border-radius:var(--r-sm);
+    gap:11px;font-size:13px;font-weight:500;color:var(--muted);height:auto
+  }
+  .tab svg{width:20px;height:20px}
+  .tab span{font-size:13px;letter-spacing:0}
+  .tab.active{background:var(--surface);color:var(--teal);font-weight:600}
+  .app{flex:1;min-width:0;height:100vh;overflow:hidden}
+  .topbar{display:none}
+  .app-scroll{padding-bottom:40px}
+  .col{max-width:960px;padding:0 52px}
+  .bp-layout{grid-template-columns:340px 1fr;gap:52px}
+  .desktop-topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 52px 4px;flex-shrink:0
+  }
+  .desktop-topbar .dt-title{font-family:'Fraunces',Georgia,serif;font-size:28px;font-weight:400;color:var(--ink)}
+  .desktop-topbar .dt-right{display:flex;gap:10px;align-items:center}
+}
+.sidebar-brand{display:none}
+.desktop-topbar{display:none}
+
+/* ── Top bar ───────────────────────────────────────────────────────── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--shadow-sm);flex-shrink:0;position:relative;z-index:10}
+.topbar-brand{display:flex;align-items:center;gap:9px}
+.topbar-brand svg{flex-shrink:0}
+.topbar-brand span{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.topbar-right{display:flex;gap:6px}
+.topbar-btn{padding:7px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--muted);
+  display:flex;align-items:center;gap:5px;transition:.25s var(--ease)}
+.topbar-btn:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+.topbar-btn svg{width:16px;height:16px}
+
+/* ── Bottom tabs ───────────────────────────────────────────────────── */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 -1px 0 rgba(0,0,0,.06),0 -4px 16px rgba(0,0,0,.04);
+  padding-bottom:var(--safe-b);
+  display:flex;justify-content:space-around;height:calc(var(--bar-h) + var(--safe-b))}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  flex:1;padding:8px 4px;color:var(--faint);transition:color .25s var(--ease),transform .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.tab:active{transform:scale(.92)}
+.tab svg{width:22px;height:22px;stroke-width:1.8;transition:stroke-width .25s}
+.tab span{font-size:10px;font-weight:600;letter-spacing:.02em}
+.tab.active{color:var(--teal)}
+.tab.active svg{stroke-width:2.4}
+
+/* ── Shared components ─────────────────────────────────────────────── */
+.page-head{padding:28px 0 6px}
+.page-label{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:10px}
+.page-head h1{font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.15;margin-bottom:10px}
+.page-head h1 span{color:var(--teal);font-family:'Fraunces','Georgia',serif;font-style:italic}
+.page-desc{font-size:16px;color:var(--body);line-height:1.65;max-width:520px}
+.sec{padding:28px 0}
+.sec.tint{background:#fff;margin:0 -20px;padding:28px 20px;border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.sec h2{font-size:21px;font-weight:700;letter-spacing:-.2px;margin-bottom:6px}
+.sec .intro{font-size:15px;color:var(--body);margin-bottom:22px;line-height:1.6}
+.sec-lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:10px}
+.hint{color:var(--faint);font-style:italic;font-size:14px}
+.divider{height:1px;background:var(--line);margin:24px 0}
+
+/* form */
+.entry{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:90px}
+.field label{font-size:12px;font-weight:500;color:var(--muted)}
+.field select,.field input{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);
+  font-family:inherit;font-size:15px;padding:10px 12px;outline:none;transition:.25s var(--ease);width:100%;box-shadow:var(--shadow-sm)}
+.field select:focus,.field input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,116,144,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:var(--r-sm);
+  font-size:15px;font-weight:600;transition:.25s var(--ease);width:100%}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(14,116,144,.25)}
+.btn-primary:hover{background:var(--teal-dark);box-shadow:0 4px 14px rgba(14,116,144,.3)}
+.btn-primary:active{transform:scale(.97)}
+.btn-share{background:#fff;color:var(--teal);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn-share:hover{background:var(--cyan-50)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{padding:7px 14px;border-radius:18px;font-size:12px;font-weight:500;color:var(--body);background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.25s var(--ease)}
+.chip:hover{border-color:var(--cyan-300);color:var(--teal);transform:translateY(-1px)}
+
+/* pills */
+.disp{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.disp-group{display:flex;align-items:center;gap:5px}
+.disp-group .gl{font-size:11px;color:var(--faint)}
+.pillrow{display:flex;gap:2px}
+.pill{font-size:11px;font-weight:500;color:var(--muted);padding:4px 9px;border-radius:12px;transition:.12s}
+.pill:hover{color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--cyan-50);color:var(--teal)}
+
+/* chart */
+.chart-grid{max-width:260px;margin:24px auto 0}
+svg.grid{width:100%;height:auto}
+.cell-rect{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:fill .4s,stroke .4s}
+.cell-rect.present{stroke-width:2}
+.cell-ghost{font-family:'Fraunces','Georgia',serif;font-weight:400;fill:var(--faint)}
+.cell-digits{font-family:'Fraunces','Georgia',serif;font-weight:400;fill:var(--teal);opacity:0;
+  transform:translateY(-10px);transition:opacity .45s,transform .45s}
+.cell-digits.in{opacity:1;transform:translateY(0)}
+.cell-hit{fill:transparent;cursor:pointer}
+.ladder{margin:18px auto 0;max-width:380px;text-align:center;font-size:14px;color:var(--muted)}
+.ladder .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+.ladder .row{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px}
+.step{opacity:0;transform:translateY(3px);transition:.35s}.step.in{opacity:1;transform:none}
+.step.final{color:var(--teal);font-weight:700;font-size:17px}
+.arrowchar{color:var(--cyan)}
+
+/* reading */
+.reading-col{display:flex;flex-direction:column;gap:24px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.ruling{background:#fff;border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;gap:16px;transition:all .4s var(--ease)}
+.ruling.empty{background:var(--surface);box-shadow:none;border:1.5px dashed var(--line)}
+.ruling .rn{font-family:'Fraunces','Georgia',serif;font-size:50px;font-weight:400;line-height:.9;
+  color:var(--teal);display:inline-block;min-width:44px;text-align:center}
+.ruling.empty .rn{font-size:28px;color:var(--faint)}
+.ruling .rn.settle{animation:tapPop .5s var(--ease)}
+.ruling .meta{min-width:0}
+.ruling .meta .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.ruling .meta .v{font-size:20px;font-weight:600;margin:3px 0 4px}
+.ruling.empty .meta .v{font-size:16px;color:var(--muted);font-weight:500}
+.ruling .meta p{font-size:14px;color:var(--body);max-width:40ch;line-height:1.5}
+.ruling.empty .meta p{font-size:13px;color:var(--muted)}
+.empty-state{border:1.5px dashed var(--line);border-radius:var(--r-md);padding:16px 18px;
+  color:var(--muted);font-size:13px;line-height:1.55;background:var(--surface)}
+.planes{display:flex;flex-direction:column;gap:10px}
+.plane .top{display:flex;justify-content:space-between;font-size:13px;color:var(--body);margin-bottom:4px}
+.plane .top b{color:var(--ink);font-weight:600}
+.bar{height:8px;background:#f3f4f6;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:5px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.arrows-list{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:12px;padding:6px 11px;border-radius:var(--r-sm);border:none;background:#fff;box-shadow:var(--shadow-sm);opacity:0;transform:scale(.94);transition:.3s var(--ease)}
+.tag.in{opacity:1;transform:none}
+.tag.strength{background:var(--cyan-50);color:var(--teal-dark)}
+.tag.empty{color:var(--muted);background:var(--surface)}
+.meaning{background:#fff;border-radius:var(--r-md);padding:18px 20px;box-shadow:var(--shadow-sm)}
+.meaning .m-count{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--body)}
+.meaning .m-count b{color:var(--ink);font-weight:600}
+.meaning .m-dot{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:var(--r-sm);display:grid;place-items:center;
+  font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:16px;color:#fff;letter-spacing:-.02em}
+.meaning .m-absent .m-dot{box-shadow:inset 0 0 0 1px var(--line)}
+.meaning .m-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--body)}
+.meaning .m-row:last-of-type{border-bottom:none}
+.meaning .m-lab{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+.meaning .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);font-weight:600}
+.meaning .t{font-size:17px;font-weight:600;margin:3px 0 5px;font-family:'Fraunces',Georgia,serif}
+.meaning p{font-size:13px;color:var(--muted);line-height:1.55;padding-top:10px}
+/* light empty-state (no chart yet) */
+.meaning .m-empty{display:flex;align-items:center;gap:14px}
+.meaning .m-empty-badge{width:52px;height:52px;border-radius:var(--r-md);display:grid;place-items:center;font-size:26px;color:#fff;flex:none}
+.meaning .m-empty-name{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:600;line-height:1.1}
+.meaning .m-empty-plane{font-size:12px;font-weight:500;margin-top:3px}
+.meaning .m-empty-desc{font-size:15px;color:var(--body);line-height:1.65;margin-top:14px;padding-top:0}
+.meaning .m-cta{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* number cards */
+/* number picker grid (mirrors birth chart layout) */
+.pick-wrap{margin-bottom:16px}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-md);background:var(--line)}
+.pick-row{display:contents}
+.pick-cell{padding:18px 8px;text-align:center;cursor:pointer;transition:all .3s var(--ease);background:#fff;position:relative;
+  animation:cellIn .4s var(--ease) both}
+.pick-cell:active{transform:scale(.93)}
+@media(hover:hover){.pick-cell:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}}
+.pick-cell.active{background:#fff;box-shadow:0 0 0 2px var(--ac),var(--shadow-md);transform:translateY(-2px);z-index:1}
+.pick-cell .pc-num{font-family:'Fraunces','Georgia',serif;font-weight:400;font-size:32px;line-height:1;transition:color .25s var(--ease)}
+.pick-cell .pc-name{font-size:10.5px;font-weight:500;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);transition:all .25s var(--ease)}
+.pick-cell.active .pc-name{color:var(--ink);font-weight:600}
+.pick-labels{display:flex;justify-content:space-between;padding:8px 4px 0;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+/* full-width detail panel */
+.num-detail{border-radius:var(--r-lg);padding:22px;margin-top:16px;display:none;background:#fff;box-shadow:var(--shadow-md)}
+.num-detail.show{display:block;animation:panelIn .4s var(--ease)}
+.nd-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.nd-badge{width:52px;height:52px;border-radius:var(--r-md);display:grid;place-items:center;
+  font-family:'Fraunces','Georgia',serif;font-weight:400;font-size:26px;color:#fff;flex:none}
+.nd-title{font-family:'Fraunces','Georgia',serif;font-size:22px;font-weight:600;line-height:1.1}
+.nd-plane{font-size:12px;font-weight:500;margin-top:3px;display:flex;align-items:center;gap:6px}
+.nd-plane .pdot{width:8px;height:8px;border-radius:3px;display:inline-block}
+.nd-desc{font-size:15px;color:var(--body);line-height:1.65;margin:14px 0 4px}
+.nd-line{padding:11px 0;border-bottom:1px solid var(--line)}
+.nd-line:last-of-type{border-bottom:none}
+.nd-line .k{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:3px}
+.nd-line .v{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.deep{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.deep-essence{font-size:14.5px;color:var(--ink);line-height:1.65;margin-bottom:16px;font-style:italic}
+.deep-grid{display:flex;flex-direction:column;gap:0}
+.deep-cell{font-size:13.5px;line-height:1.55;color:var(--body);padding:11px 0 11px 14px;border-left:2px solid;border-radius:0}
+.deep-cell+.deep-cell{margin-top:2px}
+.deep-lab{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.deep-gift{border-left-color:var(--soul)}.deep-gift .deep-lab{color:var(--soul-tx)}
+.deep-shadow{border-left-color:var(--mind)}.deep-shadow .deep-lab{color:var(--mind-tx)}
+.deep-burn{border-left-color:#c07818}.deep-burn .deep-lab{color:#9a6014}
+.deep-rarity{font-size:12px;color:var(--muted);margin-top:14px;font-weight:600;padding-top:12px;border-top:1px solid var(--line)}
+.deep-ask{margin-top:14px;padding:12px 14px;background:var(--surface);border-radius:var(--r-sm);font-size:13.5px;line-height:1.55;color:var(--ink);font-style:italic}
+.deep-ask-lab{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:3px;font-style:normal}
+.deep-src{font-size:11.5px;color:var(--faint);margin-top:6px;font-style:italic}
+.kv{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
+.kv b{color:var(--ink);font-weight:600}
+.pl-phys{--card-c:var(--phys);--card-bg:var(--phys-bg);--plane-c:var(--phys-tx);--hover-c:#7fcad9}
+.pl-soul{--card-c:var(--soul);--card-bg:var(--soul-bg);--plane-c:var(--soul-tx);--hover-c:#86d9bb}
+.pl-mind{--card-c:var(--mind);--card-bg:var(--mind-bg);--plane-c:var(--mind-tx);--hover-c:#b3afe6}
+
+/* plane cards */
+.plane-cards{display:flex;flex-direction:column;gap:12px}
+.plane-card{border-radius:var(--r-md);padding:18px;border-left:4px solid var(--pc);background:var(--pbg);box-shadow:var(--shadow-sm)}
+.plane-card .pn{font-weight:700;font-size:16px;margin-bottom:6px;color:var(--ptx)}
+.plane-card .pd{font-size:14px;color:var(--body);line-height:1.55}
+.plane-card .pnums{font-size:12px;color:var(--ptx);margin-top:8px;font-weight:600}
+
+/* decoder */
+.decoder-input{display:flex;gap:10px;align-items:stretch}
+.decoder-field{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);
+  font-family:inherit;font-size:18px;font-weight:600;padding:12px;outline:none;text-align:center;
+  letter-spacing:.04em;transition:.25s var(--ease);box-shadow:var(--shadow-sm)}
+.decoder-field:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,116,144,.1)}
+.decode-result{margin-top:24px}
+.decode-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+  font-size:18px;font-weight:500;color:var(--muted);margin-bottom:20px}
+.decode-chain .dc-final{color:var(--teal);font-weight:800;font-size:24px}
+
+/* multi-lens decoder */
+.lens-dominant{border-radius:var(--r-lg);padding:22px;margin-bottom:18px;border:none;background:var(--card-bg,var(--cyan-50));box-shadow:var(--shadow-md)}
+.lens-dom-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--card-tx,var(--teal-dark));margin-bottom:10px}
+.lens-dom-tag .src{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+.lens-dom-title{font-size:24px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px;line-height:1.15}
+.lens-dom-body{font-size:16px;color:var(--body);line-height:1.6}
+.lens-strip-lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+.lens-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.lens-row:last-child{border-bottom:none}
+.lens-icon{width:38px;height:38px;border-radius:var(--r-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;box-shadow:var(--shadow-sm)}
+.lens-meta{flex:1;min-width:0}
+.lens-name{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.lens-name .lens-src{font-size:11px;font-weight:400;color:var(--faint)}
+.lens-read{font-size:13px;color:var(--body);line-height:1.5;margin-top:2px}
+.honesty{margin-top:18px;padding:14px 16px;border-radius:var(--r-md);background:#fff;box-shadow:var(--shadow-sm);font-size:13px;color:var(--body);line-height:1.55;font-style:italic}
+
+/* blueprint spectrum strip */
+.spectrum{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.spectrum-item{flex:1;min-width:120px;border:none;border-radius:var(--r-md);padding:14px 14px;background:#fff;box-shadow:var(--shadow-sm)}
+.spectrum-item .si-sys{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.spectrum-item .si-num{font-size:28px;font-weight:800;line-height:1;margin:4px 0 2px}
+.spectrum-item .si-src{font-size:11px;color:var(--faint)}
+.spectrum-note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic;line-height:1.5}
+.karmic{margin-top:18px;border:none;background:#fff;border-radius:var(--r-md);padding:16px 18px;box-shadow:var(--shadow-md);border-left:4px solid #c07818}
+.karmic .kd-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#9a6a18;margin-bottom:6px}
+.karmic .kd-body{font-size:15px;color:var(--ink);line-height:1.55}
+.karmic .kd-src{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;font-style:italic}
+/* pinnacles — vertical timeline (checkmarks for past, raised card for now) */
+#bp-pinnacles{margin-top:4px}
+.pin-tl{position:relative;margin-left:18px}
+.pin-tl .spine{position:absolute;left:0;top:0;bottom:40px;width:2px;background:var(--line)}
+.pin-tl .spine-fill{position:absolute;left:0;top:0;width:2px;background:var(--teal);opacity:.5;transition:height .4s var(--ease)}
+.pin-stop{position:relative;padding-left:40px;padding-bottom:20px}
+.pin-stop:last-child{padding-bottom:0}
+/* nodes */
+.pin-stop .ps-dot{position:absolute;left:-14px;top:2px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;
+  display:grid;place-items:center;z-index:1;transition:all .3s var(--ease)}
+.pin-stop .ps-dot svg{width:14px;height:14px;display:none}
+/* past: teal checkmark */
+.pin-stop.past .ps-dot{background:var(--teal);border-color:var(--teal)}
+.pin-stop.past .ps-dot svg{display:block}
+.pin-stop.past .ps-content{opacity:.65;transition:opacity .2s}
+.pin-stop.past .ps-content:hover{opacity:1}
+/* now: large ring, raised card */
+.pin-stop.now .ps-dot{width:40px;height:40px;left:-20px;top:0;background:var(--teal);border-color:var(--teal);
+  box-shadow:0 0 0 4px rgba(14,116,144,.2);color:#fff;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:17px}
+.pin-stop.now .ps-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--r-md);padding:16px;
+  box-shadow:0 10px 26px -14px rgba(31,37,48,.35)}
+.pin-stop.now .ps-here{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--teal);margin-bottom:6px}
+.pin-stop.now .ps-here::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal)}
+/* future: faded */
+.pin-stop.future{opacity:.45}
+.pin-stop.future .ps-dot{border-color:var(--line);background:var(--surface)}
+/* shared content */
+.pin-stop .ps-meta{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pin-stop .ps-phase{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.pin-stop .ps-ages{font-size:11px;font-weight:600;color:var(--muted)}
+.pin-stop .ps-dur{font-size:10px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.pin-stop .ps-master{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);
+  background:rgba(14,116,144,.1);border-radius:4px;padding:2px 6px}
+.pin-stop .ps-name{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px}
+/* toggle for past/future */
+.pin-stop .ps-toggle{display:flex;align-items:center;width:100%;text-align:left;cursor:pointer}
+.pin-stop .ps-toggle .ps-chev{margin-left:auto;color:var(--muted);font-size:14px;transition:transform .2s var(--ease)}
+.pin-stop .ps-toggle[aria-expanded="true"] .ps-chev{transform:rotate(90deg)}
+.pin-stop .ps-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease);overflow:hidden}
+.pin-stop .ps-detail.open{grid-template-rows:1fr}
+.pin-stop .ps-detail>div{overflow:hidden}
+.pin-stop .ps-read{font-size:13px;line-height:1.6;color:var(--body);padding-top:8px}
+.ps-readwrap{padding-top:8px}
+.ps-lead{font-size:13.5px;line-height:1.55;color:var(--ink);margin-bottom:10px}
+.ps-gs{font-size:12.5px;line-height:1.5;color:var(--body);padding-left:12px;border-left:2px solid var(--line);margin-bottom:7px}
+.ps-gs-lab{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.ps-ask{margin-top:11px;padding:11px 13px;background:var(--surface);border-radius:var(--r-sm);font-size:13px;line-height:1.5;color:var(--ink);font-style:italic}
+.ps-ask-lab{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:3px;font-style:normal}
+
+/* clock / today */
+.clock-card{border-radius:var(--r-lg);padding:28px;border:none;text-align:center;box-shadow:var(--shadow-md);background:#fff}
+.clock-num{font-family:'Fraunces','Georgia',serif;font-size:72px;font-weight:400;line-height:.9;margin-bottom:12px}
+.clock-date{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.clock-name{font-size:22px;font-weight:600;margin-bottom:8px}
+.clock-desc{font-size:15px;color:var(--body);line-height:1.6;max-width:400px;margin:0 auto}
+.clock-work{font-size:12px;color:var(--faint);margin-top:14px;font-style:italic}
+
+/* what it is */
+.duo{display:flex;flex-direction:column;gap:14px}
+.idea{border-radius:var(--r-md);padding:20px;border:none;background:#fff;box-shadow:var(--shadow-sm)}
+.idea h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.idea.is-not{background:#fff}.idea.is-not h3{color:var(--muted)}
+.idea.is{background:var(--cyan-50);border-color:var(--cyan-100)}.idea.is h3{color:var(--teal-dark)}
+.idea p{font-size:14px;color:var(--body);line-height:1.6}
+
+/* share toast */
+.toast{position:fixed;bottom:calc(var(--bar-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;
+  opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body.calm *{transition:none!important;animation:none!important}
+body.calm .m-stagger,body.calm .pick-cell{opacity:1;transform:none}
+body.calm .step,body.calm .tag{opacity:1;transform:none}
+.cell-digits.in,.step.in,.tag.in{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+
+<!-- ── Top bar ──────────────────────────────────────────────────────── -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <svg width="28" height="28" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="7" fill="var(--teal)"/><text x="15" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="19" fill="#fff">9</text></svg>
+    <span>Numbers World</span>
+  </div>
+  <div class="topbar-right">
+    <button class="topbar-btn" onclick="shareView()" aria-label="Share">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      Share
+    </button>
+  </div>
+</div>
+
+<!-- ── App content ─────────────────────────────────────────────────── -->
+<div class="app">
+<div class="app-scroll" id="scroll">
+
+<!-- ═══ VIEW: Blueprint ════════════════════════════════════════════ -->
+<div class="view active" id="v-blueprint">
+<div class="col">
+  <div class="page-head">
+    <p class="page-label">Personal reading</p>
+    <h1>Build your <span>Blueprint</span></h1>
+    <p class="page-desc">Enter your birth date. The digits fall into place, lines of strength draw themselves, and your ruling number resolves step by step.</p>
+  </div>
+  <div class="sec">
+    <div class="entry">
+      <div class="field"><label for="bp-m">Month</label>
+        <select id="bp-m"><option value="">Month</option>
+          <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+        </select></div>
+      <div class="field"><label for="bp-d">Day</label><input id="bp-d" type="number" min="1" max="31" placeholder="DD" inputmode="numeric"></div>
+      <div class="field"><label for="bp-y">Year</label><input id="bp-y" type="number" min="1" max="9999" placeholder="YYYY" inputmode="numeric"></div>
+      <div class="field" style="min-width:100%"><button class="btn btn-primary" id="bp-go">Build my chart →</button></div>
+    </div>
+    <div class="chips" id="bp-chips"></div>
+    <div class="disp" role="group" aria-label="Display settings">
+      <div class="disp-group"><span class="gl">Style</span>
+        <div class="pillrow" id="vocab"><button class="pill" data-v="plain" aria-pressed="true">Plain</button><button class="pill" data-v="analytical" aria-pressed="false">Analytical</button><button class="pill" data-v="reflective" aria-pressed="false">Reflective</button></div></div>
+      <div class="disp-group"><span class="gl">Motion</span>
+        <div class="pillrow" id="motion"><button class="pill" data-m="on" aria-pressed="true">On</button><button class="pill" data-m="off" aria-pressed="false">Off</button></div></div>
+    </div>
+  </div>
+  <div class="bp-layout">
+  <div class="bp-left">
+  <div class="chart-grid"><svg class="grid" viewBox="0 0 300 300" id="svg" role="img" aria-label="Pythagorean birth chart grid"></svg></div>
+  <div class="meaning" id="meaning" style="margin-top:14px"><div class="k">Tap any number</div><div class="t" style="font-family:'Fraunces',Georgia,serif">Select a cell</div><p>Tap a number in the grid above to read what it carries in your chart.</p></div>
+  <div class="ladder"><div class="lab">Ruling number, the working</div><div class="row" id="ladder"><span class="hint">Enter a date to see the reduction.</span></div></div>
+  </div>
+  <div class="reading-col">
+    <div class="ruling empty" id="rulingCard"><div class="rn" id="rnum">?</div><div class="meta"><div class="k">Ruling number</div><div class="v" id="rname">Enter a date above</div><p id="rdesc">Your ruling number, archetype, and life-season reading will appear here.</p></div></div>
+    <div id="bp-deep" style="display:none"></div>
+    <div id="bp-spectrum" style="display:none"><p class="sec-lab">Your number across the lenses</p><div class="spectrum" id="spectrumRow"></div><p class="spectrum-note" id="spectrumNote"></p></div>
+    <div id="bp-karmic" class="karmic" style="display:none"></div>
+    <div id="bp-pinnacles" style="display:none"><p class="sec-lab">Your four seasons, the Pinnacles</p><div id="pinTimeline"></div></div>
+    <div><p class="sec-lab">Plane balance</p><div class="planes" id="planes"><div class="empty-state">Your Physical, Soul, and Mind balance. How your energy distributes across doing, feeling, and thinking.</div></div></div>
+    <div><p class="sec-lab">Arrows</p><div class="arrows-list" id="arrows"><div class="empty-state" style="width:100%">The lines of three that form on your chart. Each one a strength, or an edge to develop.</div></div></div>
+    <div id="bp-share-wrap" style="display:none;margin-top:8px"><button class="btn btn-share" onclick="shareView()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+      Share my chart</button></div>
+  </div><!-- /reading-col -->
+  </div><!-- /bp-layout -->
+</div><!-- /col -->
+</div><!-- /v-blueprint -->
+
+<!-- ═══ VIEW: Numbers ══════════════════════════════════════════════ -->
+<div class="view" id="v-numbers">
+<div class="desktop-topbar"><div class="dt-title">The nine numbers</div><div class="dt-right"><button class="topbar-btn" onclick="shareView()">Share</button></div></div>
+<div class="col">
+  <div class="page-head">
+    <p class="page-label">Encyclopedia</p>
+    <h1>The nine <span>numbers</span></h1>
+    <p class="page-desc">Every person carries a mix of these nine energies. Tap any card to read its full profile. Colors show which Plane each number belongs to.</p>
+  </div>
+  <div class="sec">
+    <div class="pick-wrap">
+      <div class="pick-grid" id="numPicker"></div>
+      <div class="pick-labels"><span style="color:var(--muted)">← columns: 1st · 2nd · 3rd</span><span style="color:var(--muted)">rows: Mind · Soul · Physical →</span></div>
+    </div>
+    <div class="num-detail" id="numDetail"></div>
+  </div>
+  <div class="sec">
+    <h2>The three planes</h2>
+    <p class="intro" style="font-size:15px;color:var(--body);margin-bottom:18px">Every number belongs to one of three layers. Most people lead from one.</p>
+    <div class="plane-cards">
+      <div class="plane-card" style="--pc:var(--phys);--pbg:var(--phys-bg);--ptx:var(--phys-tx)"><div class="pn">Physical</div><p class="pd">You lead through <b>doing</b>. Ideas feel real once they're in motion.</p><p class="pnums">1 · 4 · 7</p></div>
+      <div class="plane-card" style="--pc:var(--soul);--pbg:var(--soul-bg);--ptx:var(--soul-tx)"><div class="pn">Soul</div><p class="pd">You lead through <b>feeling</b>. You read a room before anyone speaks.</p><p class="pnums">2 · 5 · 8</p></div>
+      <div class="plane-card" style="--pc:var(--mind);--pbg:var(--mind-bg);--ptx:var(--mind-tx)"><div class="pn">Mind</div><p class="pd">You lead through <b>thinking</b>. You make sense through reflection.</p><p class="pnums">3 · 6 · 9</p></div>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>What numerology is, and what it isn't</h2>
+    <div class="duo" style="margin-top:16px">
+      <div class="idea is-not"><h3>What it is not</h3><p>It does not predict the future, assign destinies, or rank one person above another. Every number is a description, not a sentence.</p></div>
+      <div class="idea is"><h3>What it does</h3><p>It gives you a map of how you're wired to move, feel, and think. Most people recognise something they already knew but had never seen written down.</p></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ VIEW: Cycle ════════════════════════════════════════════════ -->
+<div class="view" id="v-cycle">
+<div class="desktop-topbar"><div class="dt-title">Personal Year</div></div>
+<div class="col">
+  <div class="page-head">
+    <p class="page-label">Personal reading · Time</p>
+    <h1>Your nine-year <span>cycle</span></h1>
+    <p class="page-desc">Life moves in nine-year chapters. Find out which chapter you're in right now, what its theme is, and where it fits in the larger shape of your life.</p>
+  </div>
+  <div class="sec">
+    <div class="entry">
+      <div class="field"><label for="cy-m">Birth month</label>
+        <select id="cy-m"><option value="">Month</option>
+          <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+        </select></div>
+      <div class="field"><label for="cy-d">Day</label><input id="cy-d" type="number" min="1" max="31" placeholder="DD" inputmode="numeric"></div>
+      <div class="field" style="min-width:100%"><button class="btn btn-primary" id="cy-go">Find my year →</button></div>
+    </div>
+    <div id="cy-result" style="margin-top:24px"></div>
+    <div id="cy-timeline" style="margin-top:20px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ VIEW: Decoder ═════════════════════════════════════════════ -->
+<div class="view" id="v-decoder">
+<div class="desktop-topbar"><div class="dt-title">Number Decoder</div></div>
+<div class="col">
+  <div class="page-head">
+    <p class="page-label">Saw a number? Read it across the lenses</p>
+    <h1>Number <span>Decoder</span></h1>
+    <p class="page-desc">A time on the clock, a year, a number that keeps showing up. Enter it and see what each tradition makes of it: pattern, Pythagorean, Chaldean, calendar, side by side, sourced honestly.</p>
+  </div>
+  <div class="sec">
+    <div class="decoder-input">
+      <input class="decoder-field" id="dec-input" type="text" placeholder="911" inputmode="numeric" maxlength="12">
+      <button class="btn btn-primary" id="dec-go" style="width:auto;padding:12px 20px">Read →</button>
+    </div>
+    <div class="chips" style="margin-top:14px">
+      <button class="chip" onclick="decodeNum('911')">9:11</button>
+      <button class="chip" onclick="decodeNum('1111')">11:11</button>
+      <button class="chip" onclick="decodeNum('222')">222</button>
+      <button class="chip" onclick="decodeNum('888')">888</button>
+      <button class="chip" onclick="decodeNum('1234')">1234</button>
+      <button class="chip" onclick="decodeNum('2026')">2026</button>
+    </div>
+    <div id="dec-result" style="margin-top:28px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ VIEW: Today ═══════════════════════════════════════════════ -->
+<div class="view" id="v-today">
+<div class="desktop-topbar"><div class="dt-title">Today</div></div>
+<div class="col">
+  <div class="page-head">
+    <p class="page-label">Live · Universal energy</p>
+    <h1>World <span>Clock</span></h1>
+    <p class="page-desc">The number active in the world right now. No birth date needed. Just a way to see the system in motion.</p>
+  </div>
+  <div class="sec"><div class="clock-card" id="clockCard"></div></div>
+  <div class="sec">
+    <h2>How to hold all this</h2>
+    <p style="font-size:14px;color:var(--body);line-height:1.65;margin-top:10px">Numbers World shows the spectrum: Pythagorean, Chaldean, pattern, calendar, rather than claiming one is the truth. No numerological system has formal proof. The value isn't certainty; it's that seeing the same number through several traditions sharpens your own sense of pattern. Take what resonates, leave the rest.</p>
+    <p style="font-size:13px;color:var(--faint);margin-top:12px">Pythagorean grounding follows David Phillips, <i>The Complete Book of Numerology</i>. Chaldean and pattern meanings come from older and modern traditions respectively, and are labeled as such throughout.</p>
+    <p style="font-size:13px;color:var(--faint);font-style:italic;margin-top:12px">"All is number." Pythagoras</p>
+  </div>
+</div>
+</div>
+
+</div><!-- /app-scroll -->
+</div><!-- /app -->
+
+<!-- ── Bottom tabs ──────────────────────────────────────────────────── -->
+<nav class="bottom-bar" role="tablist">
+  <div class="sidebar-brand"><span class="sidebar-mark">9</span>Numbers World</div>
+  <button class="tab active" data-view="blueprint" role="tab" aria-selected="true" onclick="switchTab(this)">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Blueprint</span>
+  </button>
+  <button class="tab" data-view="numbers" role="tab" aria-selected="false" onclick="switchTab(this)">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+    <span>Numbers</span>
+  </button>
+  <button class="tab" data-view="cycle" role="tab" aria-selected="false" onclick="switchTab(this)">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+    <span>Cycle</span>
+  </button>
+  <button class="tab" data-view="decoder" role="tab" aria-selected="false" onclick="switchTab(this)">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.636 18.364a9 9 0 1112.728 0M12 9v4m0 4h.01"/></svg>
+    <span>Decoder</span>
+  </button>
+  <button class="tab" data-view="today" role="tab" aria-selected="false" onclick="switchTab(this)">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.07-7.07l-1.41 1.41M8.34 15.66l-1.41 1.41m0-12.02l1.41 1.41m7.32 7.32l1.41 1.41"/></svg>
+    <span>Today</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Tab switching ─────────────────────────────────────────────────── */
+function switchTab(btn){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+btn.dataset.view).classList.add('active');
+  document.getElementById('scroll').scrollTop=0;
+}
+
+/* Hash routing: /index.html#numbers opens the Numbers tab. Lets content pages deep-link in. */
+function routeFromHash(){
+  const v=(location.hash||'').replace('#','');
+  if(!v) return;
+  const btn=document.querySelector('.tab[data-view="'+v+'"]');
+  if(btn) switchTab(btn);
+}
+window.addEventListener('hashchange',routeFromHash);
+window.addEventListener('DOMContentLoaded',routeFromHash);
+
+/* ── Toast ──────────────────────────────────────────────────────────── */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* ── Share ──────────────────────────────────────────────────────────── */
+function shareView(){
+  const active=document.querySelector('.view.active').id;
+  let title='Numbers World',text='';
+  if(active==='v-blueprint'&&lastRuling){text=`My ruling number is ${lastRuling}, ${MEAN[base(lastRuling)].t}. Read yours across the lenses, free:`;}
+  else if(active==='v-today'){const n=document.querySelector('.clock-num');text=`Today's Universal Day number is ${n?n.textContent:'?'}. See what it means:`;}
+  else{text='Explore your numbers. Free Pythagorean numerology encyclopedia:';}
+  const url='https://numbersworld.org';
+  if(navigator.share){navigator.share({title,text,url}).catch(()=>{});}
+  else{navigator.clipboard.writeText(text+' '+url).then(()=>showToast('Copied to clipboard')).catch(()=>showToast('Could not copy'));}
+}
+
+/* ── Data ──────────────────────────────────────────────────────────── */
+const POS={3:[0,0],6:[0,1],9:[0,2],2:[1,0],5:[1,1],8:[1,2],1:[2,0],4:[2,1],7:[2,2]};
+const CX=c=>60+c*90, CY=r=>60+r*90;
+const PLANEOF={1:'phys',4:'phys',7:'phys',2:'soul',5:'soul',8:'soul',3:'mind',6:'mind',9:'mind'};
+const PLANELABEL={phys:'Physical · doing',soul:'Soul · feeling',mind:'Mind · thinking'};
+const MEAN={
+  1:{t:"The Pioneer",plain:"You arrive first and you don't wait to be chosen. You begin.",analytical:"Initiating and independent. The kind of courage other people borrow.",reflective:"Initiation and courage. You go first, and you lead in service of something larger than yourself.",teaches:"Leading without ego",watch:"Self-centredness, going it alone"},
+  2:{t:"The Harmonizer",plain:"You feel everything. You know something's wrong before anyone says it.",analytical:"High emotional intelligence. Deep listening, and the rare ability to hold two opposing truths at once.",reflective:"Cooperation and sensitivity. The work is trusting that feeling deeply is a gift, not a defect.",teaches:"Trusting your sensitivity",watch:"Disappearing into others' needs"},
+  3:{t:"The Storyteller",plain:"You make meaning by expressing it. Words, art, play, all of it.",analytical:"Expressive and creative. Communication and imagination are where your strength lives.",reflective:"Expression and joy. You render the world in colour, and you need to share it to feel real.",teaches:"Expressing without fear",watch:"Scattering, performing over feeling"},
+  4:{t:"The Builder",plain:"You build things that last. You're still there when everyone else has left.",analytical:"Foundation-oriented and absolutely reliable. You turn effort into structure that holds.",reflective:"Foundation and discipline. The work is building a life that serves your own growth too, not only everyone else's.",teaches:"Building a door for yourself too",watch:"Rigidity, holding it all alone"},
+  5:{t:"The Adventurer",plain:"You need variety the way lungs need air. Change isn't a preference. It's a requirement.",analytical:"Adaptable and versatile. You find possibility in the exact moment things fall apart.",reflective:"Freedom and change. The discovery waiting for you is that freedom is the presence of choice, not the absence of commitment.",teaches:"Freedom through choice",watch:"Never finishing, restlessness"},
+  6:{t:"The Nurturer",plain:"You feel most yourself when you're needed. You see what people need before they do.",analytical:"Responsibility-driven. Your love is practical, and it creates safety wherever it goes.",reflective:"Responsibility and love. The hardest lesson is the simplest one: love does not require sacrifice.",teaches:"Care without depletion",watch:"Martyrdom, over-giving"},
+  7:{t:"The Seeker",plain:"You live in your mind. Not disconnected, processing. Everything goes through a filter first.",analytical:"Analytical and pattern-seeing. A depth others feel even when they can't explain it.",reflective:"Wisdom and analysis. The work is trusting that what you know intuitively counts as much as what you can prove.",teaches:"Trusting inner knowing",watch:"Isolation, losing the thread back"},
+  8:{t:"The Powerhouse",plain:"You came here to operate at scale. Power is the thing you're always working out how to hold.",analytical:"Executive vision. A natural grasp of how systems, money, and authority actually work.",reflective:"Authority and mastery. The lifelong lesson is that real authority serves something beyond itself.",teaches:"Power with heart",watch:"Dominance, proving your worth"},
+  9:{t:"The Visionary",plain:"You see the whole picture, and you carry a care that reaches wide.",analytical:"Broad perspective. People-oriented and mission-oriented, always taking the long humane view.",reflective:"Compassion and breadth. You hold the wide view, and you're learning the slow art of letting go.",teaches:"Releasing, compassion",watch:"Idealism, burnout"},
+  10:{t:"The Reinventor",plain:"You begin again carrying everything you've learned. An ending that turns into a fresh start.",analytical:"A closer of cycles. You bring the full count of 1 through 9 into a renewed beginning.",reflective:"Completion before reinvention. You're the 1 that has already been everywhere, and chooses to start again.",teaches:"Beginning again, wisely",watch:"Restarting before finishing"},
+  11:{t:"The Illuminator",plain:"You sense and channel more than you can always explain. Intuition runs high.",analytical:"A high-sensitivity signal carrier. Your intuition works like an instrument, not a guess.",reflective:"The highest spiritual number, a doubled 1. You're meant to be more than the sum of your parts.",teaches:"Trusting the inner signal",watch:"Nervous tension, overwhelm"},
+  22:{t:"The Architect",plain:"You turn big visions into real, lasting structures.",analytical:"A master builder. Large ideas, made operational and made to last.",reflective:"The double 11 grounded by the practical 4. Vision, made material.",teaches:"Building at scale",watch:"Pressure of the vision"},
+  33:{t:"The Serpent Bearer",plain:"You bring care and creativity together to teach and to heal. It's the rarest mix there is.",analytical:"Care at scale. A strong imagination meeting real devotion, which makes it a powerful Mind number.",reflective:"Imagination and creativity turned outward toward others, though Phillips holds it is not a true master number. We show both views.",teaches:"Devotion turned outward",watch:"Self-sacrifice, idealism"}
+};
+/* Count-specific interpretations (Phillips: a number's meaning shifts with how many times it appears). */
+const COUNT={
+  1:{1:"a single 1: capable but with some difficulty putting inner feelings into words",2:"a double 1: clear, balanced self-expression and strong determination",3:"three 1's: powerful self-expression that can tip into talkativeness or verbal sharpness",x:"four or more 1's: an intense, dominating expression that needs conscious balancing"},
+  2:{1:"a single 2: a sound basic level of intuition and sensitivity to develop",2:"a double 2: the ideal balanced sensitivity; above-average insight into people",3:"three 2's: a hypersensitivity that can become an emotional load; deeply attuned to others",x:"four 2's: extreme impressionability that needs careful, continuous grounding"},
+  3:{1:"a single 3: a natural feel for imagination, expression, and the life of the mind",2:"a double 3: heightened imaginative and intellectual power",3:"three 3's: a vivid imagination that can run to over-thinking; best channelled into 'doing'",x:"four 3's: an intense inner world that needs grounding in practical, hands-on activity"},
+  4:{1:"a single 4: practical, organised, and at home with the concrete and material",2:"a double 4: strongly utilitarian; benefits from balancing the physical with the mental and spiritual",3:"three 4's: an intense practicality that can over-relate everything to the material",x:"four or more 4's: a heavily physical emphasis that needs widening toward feeling and thought"},
+  5:{1:"a single 5: a balanced love of freedom, change, and direct experience",2:"a double 5: a strong drive for freedom and emotional intensity; a centred, compassionate motive",3:"three 5's: a powerful restlessness that can scatter; freedom needs a steadying focus",x:"four or more 5's: an intense need for change that must learn the freedom found in commitment"},
+  6:{1:"a single 6: a natural sense of responsibility, care, and balance",2:"a double 6: a strong, sometimes self-sacrificing devotion to home and others",3:"three 6's: care that can become anxiety or over-responsibility for everyone around them",x:"four or more 6's: an intense caretaking load that needs to learn care without depletion"},
+  7:{1:"a single 7: a reflective, learning-through-experience depth",2:"a double 7: a marked philosophical, analytical bent; learns most by living it",3:"three 7's: a deep inner life that can isolate; needs the thread back to others",x:"four or more 7's: an intense solitude and sacrifice that asks for conscious connection"},
+  8:{1:"a single 8: a natural capacity for organisation, drive, and material mastery",2:"a double 8: strong executive energy; comfortable with responsibility and scale",3:"three 8's: powerful drive that can over-identify with achievement and control",x:"four or more 8's: an intense will that must learn power in service of something beyond itself"},
+  9:{1:"a single 9: usually the sign of ambition seeking its outlet",2:"a double 9: a strong idealism that can run ahead of the practical",3:"three 9's: a powerful idealism prone to exaggerating small things out of proportion",x:"four or more 9's: an intense idealism that needs grounding to avoid living in unreality"}
+};
+/* Archetype deep-dive — verbatim from life_path_building_block.docx (Gift / Shadow / Burnout). */
+const DEEP={
+  1:{rarity:"Common",essence:"Initiation, independence, courage. You arrive first, and you don't wait to be chosen. The work of your life is learning to lead without needing the credit.",gift:"Courage other people borrow from you. The ability to begin. The willingness to stand alone when standing alone is what's needed.",shadow:"Self-centredness. A hard time collaborating. Underneath it, the old wound of believing you have to do it all alone.",burnout:"It's when you can't rest, can't receive, and can't let anyone else be the one who's right."},
+  2:{rarity:"Rare. Only totals of 20 produce a pure 2.",essence:"Cooperation, sensitivity, peace. You feel everything, and you know when something's wrong before a word is spoken. The work is trusting that sensitivity as a gift, not a flaw to fix.",gift:"Emotional intelligence that borders on psychic. The ability to hold two opposing truths at once. Listening that goes all the way down.",shadow:"Invisibility. Giving so much you disappear. The wound of never feeling seen, because you're always the one doing the seeing.",burnout:"It's when you carry everyone's emotional weight, unasked and unnoticed, until there's nothing left of you in the room."},
+  3:{rarity:"Common",essence:"Expression, creativity, joy. You have to get your inner world out to feel real. When you can't express, you implode. The work is trusting that what you have to say matters.",gift:"The ability to make anything meaningful with the right words. Joy that's genuinely contagious. A creative instinct that skips right past logic.",shadow:"Scattered energy. The old wound of being told to be quiet, be still, be serious. Expression that curdles into performing for approval.",burnout:"It's when you edit yourself so completely that you lose track of what you actually feel."},
+  4:{rarity:"Common",essence:"Foundation, discipline, loyalty. You build things that last. You're the one still standing there when everyone else has drifted off. The work is building a life that serves your own growth, not only other people's needs.",gift:"Reliability that's absolute. The ability to make anything real through plain sustained effort. Loyalty that doesn't waver.",shadow:"Rigidity. Martyrdom. The wound of being the one who holds it all together while nobody holds you.",burnout:"It's when you've given everything to the structure and forgotten to leave a door in it for yourself."},
+  5:{rarity:"Common",essence:"Freedom, change, versatility. You can't be contained, and you need variety the way lungs need air. The discovery waiting for you is that freedom isn't the absence of commitment. It's the presence of choice.",gift:"Adaptability that survives almost anything. The knack for finding possibility inside disruption. A charisma that comes straight from being so alive.",shadow:"A hard time finishing. The old wound of being told to settle down, pick one thing, stop starting over.",burnout:"It's when you've been trapped long enough that you start to believe you're the problem."},
+  6:{rarity:"Common",essence:"Responsibility, love, family. You feel most like yourself when you're needed. Your hardest lesson is also the simplest: love does not require sacrifice. Care given from an empty tank isn't love. It's a pattern.",gift:"Love that's practical. The ability to see what someone needs before they know it themselves. A warmth that makes people feel safe the moment they're near you.",shadow:"Martyrdom. The belief that love has to be earned by giving. The wound of never having been cared for in return.",burnout:"It's when you've given everything away and can't ask for any of it back, because asking feels like failing."},
+  7:{rarity:"Common",essence:"Wisdom, analysis, solitude. You live in your mind, not cut off, just always processing. The work is trusting that what you know in your gut is as valid as what you can prove on paper.",gift:"The ability to see straight through the surface to the pattern underneath. A depth of understanding others sense even when they can't name it. Real wisdom.",shadow:"Isolation. The old wound of feeling fundamentally alien, like the world runs on rules nobody ever handed you.",burnout:"It's when you've gone so far into your inner world that you've lost the thread back to other people."},
+  8:{rarity:"Common",essence:"Authority, ambition, the material world. You came to operate at scale. The lesson is hard and lifelong: real authority serves something beyond itself. Power without heart isn't your destiny. It's the shadow you came to outgrow.",gift:"Executive vision. The ability to build things that genuinely land. A natural read on how systems, money, and authority actually move.",shadow:"Dominance. The wound of having power taken from you so early that you spend years trying to win it back through control.",burnout:"It's the moment achievement and worth become the same thing in your mind, and you can't stop proving yourself to anyone, least of all you."},
+  9:{rarity:"Common",essence:"Compassion, completion, humanity. You're the last single digit, the one that has absorbed everything that came before. The work is loving the world without being swallowed by it.",gift:"A compassion that's genuinely universal. The ability to see the whole arc of a story, including what comes after the ending. Wisdom you earned through loss.",shadow:"Grief worn as identity. The wound of giving everything and finding nothing left for yourself.",burnout:"It's when you can no longer tell the difference between your own pain and everyone else's."},
+  10:{rarity:"Uncommon",essence:"Completion turning into a new beginning. You're the wheel, carrying the full cycle behind you. Every ending is also a start. The work is trusting the gap in between.",gift:"The ability to begin again without throwing away what you learned. Resilience that looks a lot like reinvention.",shadow:"Clinging to what's already finished. The wound of not trusting the empty space between an ending and a beginning.",burnout:"It's when you keep restarting just to avoid sitting still in the emptiness between cycles."},
+  11:{rarity:"Master Number. Uncommon.",essence:"Illumination and intuition. You sense what others miss, and you're meant to be a channel for it. The work is living with heightened perception without drowning in it.",gift:"Intuition that arrives as knowing, not as reasoning. The ability to feel what a room is holding before anyone speaks.",shadow:"An idealism that floats free of the practical, more dreamer than doer, plus a nervous tension from everything you're picking up.",burnout:"It's when you've been told you're wrong so many times that you've stopped trusting your own perception.",note:"As a Life Path, the 11 is always written as 11, never reduced to 2."},
+  22:{rarity:"Master Number. Rare.",essence:"Vision plus the power to manifest it. You can see the whole structure before a single stone is laid. You build at a scale most people only describe. The work is using that capacity without being crushed under its weight.",gift:"The rarest pairing there is: an enormous vision, and the practical ability to actually make it real.",shadow:"Self-doubt that freezes the vision before it can get out. The wound of being told your ideas were too big.",burnout:"It's when you've run at full capacity so long that the vision itself starts to feel like a burden.",note:"As a Life Path, the 22 is always written as 22, never reduced to 4."},
+  33:{rarity:"Master Number. Extremely rare, the hidden thirteenth archetype.",essence:"Collective healing, sacred medicine. You absorb other people's pain as naturally as breathing. You've probably been told you're too sensitive, too much, too deep. You're not. You're the missing piece.",gift:"The capacity to take on collective pain and turn it into healing. Care extended to the whole, not just the people near you.",shadow:"Absorbing suffering until there's no self left. The wound of being handed what was never yours to carry.",burnout:"It's when you've taken on so much of the world's pain that you can't find your own footing anymore.",note:"Phillips holds that 33 is not a true master number, only a powerful 6. We show both positions and pick neither."}
+};
+/* Karmic Debt numbers — the two-digit total 'behind' a reduced core (Phillips + Numerology-You) */
+const KARMIC={13:{root:4,name:'13/4',body:'The debt of work avoided. Order and effort must be rebuilt patiently; shortcuts backfire.'},14:{root:5,name:'14/5',body:'The debt of freedom misused. Asks for moderation: freedom with discipline, not excess.'},16:{root:7,name:'16/7',body:'The debt of love misapplied. A tearing-down of the false self so something truer can stand.'},19:{root:1,name:'19/1',body:'The debt of power misused. Learning to stand and act without leaning on, or over-running, others.'}}
+const LINES=[{n:[1,4,7],s:"Practicality",g:"Frustration"},{n:[2,5,8],s:"Emotional balance",g:"Hypersensitivity"},{n:[3,6,9],s:"Intellect",g:"Poor memory"},{n:[1,2,3],s:"The planner",g:"Scattered focus"},{n:[4,5,6],s:"Will",g:"Frustrated will"},{n:[7,8,9],s:"Action",g:"Inactivity"},{n:[1,5,9],s:"Determination",g:"Hesitancy"},{n:[3,5,7],s:"Spirituality",g:"Scepticism"}];
+const PL=[{key:"Physical",nums:[1,4,7],note:"doing",c:"--phys"},{key:"Soul",nums:[2,5,8],note:"feeling",c:"--soul"},{key:"Mind",nums:[3,6,9],note:"thinking",c:"--mind"}];
+
+let VOCAB='plain',lastNum=null,lastRuling=null,lastCounts=null,lastArrows=[],lastPins=null,lastPinAge=0;
+const motionOff=()=>document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,motionOff()?0:ms));
+function mk(t,a){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+/* Generic digit reducer — keeps master numbers 11/22 (and 33 by flag), returns the step ladder. */
+function reduceNum(n,keep33){let s=[n];while(n>9){if(n===11||n===22||(keep33&&n===33))break;n=String(n).split('').map(Number).reduce((a,b)=>a+b,0);s.push(n);}return s;}
+/* base() always lands on a single digit 1–9 for MEAN/PLANEOF lookups. */
+function base(n){while(n>9)n=String(n).split('').map(Number).reduce((a,b)=>a+b,0);return n;}
+/* Pythagorean Ruling Number: there is NO Ruling 1 — a total reaching 10 stays 10 (the only compound 1). */
+function rulingFrom(total){
+  let lad=[total],n=total;
+  while(n>9){
+    if(n===11||n===22){break;}
+    const next=String(n).split('').map(Number).reduce((a,b)=>a+b,0);
+    if(next===1){if(n!==10)lad.push(10);n=10;break;}
+    lad.push(next);n=next;
+  }
+  return{ladder:lad,ruling:n};
+}
+/* Detect a Karmic Debt sitting 'behind' a reduced total (the 2-digit step was 13/14/16/19). */
+function karmicBehind(ladder){for(const v of ladder){if(KARMIC[v])return KARMIC[v];}return null;}
+/* Reduce-each method (your building-block doc): reduce M, D, Y separately, then add — preserves master numbers. */
+function reduceEach(mm,dd,yy){const rm=reduceNum(mm).pop(),rd=reduceNum(dd).pop(),ry=reduceNum(yy).pop();const sum=rm+rd+ry;return{parts:[rm,rd,ry],sum,result:reduceNum(sum).pop()};}
+function digitsOf(mm,dd,yy){return`${mm}${dd}${yy}`.split('').map(Number).filter(n=>n>=1&&n<=9);}
+function counts(ds){const c={};for(let i=1;i<=9;i++)c[i]=0;ds.forEach(n=>c[n]++);return c;}
+/* MEAN has 1–9 plus 10/11/22/33. Use the number directly if it's an archetype, else reduce. */
+function meanKey(n){return MEAN[n]?n:base(n);}
+/* Pinnacles (Phillips' Pyramids): four peak numbers + the ages they govern.
+   Peaks: P1=month+day, P2=day+year, P3=P1+P2, P4=month+year (10/11 kept on P3/P4).
+   First peak age = 36 − Ruling Number, then +9 each. Always lands on a Personal Year 9. */
+function pinnacles(mm,dd,yy,ruling){
+  const m=reduceNum(mm).pop(),d=reduceNum(dd).pop(),y=reduceNum(yy).pop();
+  const keep=n=>{let s=n;while(s>9){if(s===10||s===11)break;s=String(s).split('').map(Number).reduce((a,b)=>a+b,0);}return s;};
+  const p1=base(m+d),p2=base(d+y),p3=keep(p1+p2),p4=keep(m+y);
+  const firstAge=36-(ruling>9?base(ruling):ruling);
+  return[
+    {peak:p1,from:0,to:firstAge,label:'First Pinnacle',phase:'Formation'},
+    {peak:p2,from:firstAge+1,to:firstAge+9,label:'Second Pinnacle',phase:'Productivity'},
+    {peak:p3,from:firstAge+10,to:firstAge+18,label:'Third Pinnacle',phase:'Maturity'},
+    {peak:p4,from:firstAge+19,to:null,label:'Fourth Pinnacle',phase:'Wisdom'}
+  ];
+}
+/* Count-up: tick an element from 1 up to its final value over ~500ms, easing out. Respects reduced-motion. */
+function countUp(el,target,color){
+  if(motionOff()||target<=1){el.textContent=target;if(color)el.style.color=color;return;}
+  const dur=520,start=performance.now(),from=Math.max(1,Math.min(target-1,Math.floor(target*0.4)));
+  el.style.color=color||el.style.color;
+  function frame(t){
+    const p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(from+(target-from)*e);
+    if(p<1)requestAnimationFrame(frame);else el.textContent=target;
+  }
+  requestAnimationFrame(frame);
+}
+
+const svg=document.getElementById('svg');
+const bm=document.getElementById('bp-m'),bd=document.getElementById('bp-d'),by=document.getElementById('bp-y');
+
+function buildGrid(){svg.innerHTML='';
+  /* plane row labels — rotated along left edge */
+  [{row:0,p:'mind',lab:'Mind'},{row:1,p:'soul',lab:'Soul'},{row:2,p:'phys',lab:'Physical'}].forEach(({row,p,lab})=>{
+    const yy=CY(row);
+    const t=mk('text',{'text-anchor':'middle','dominant-baseline':'central',
+      'font-size':8,'font-family':'Inter,system-ui,sans-serif','font-weight':'700',
+      'transform':`translate(14,${yy}) rotate(-90)`});
+    t.textContent=lab.toUpperCase();t.style.fill=`var(--${p}-tx)`;t.style.opacity='.45';
+    t.style.letterSpacing='1px';
+    svg.appendChild(t);
+  });
+  for(let num=1;num<=9;num++){const[r,c]=POS[num],x=CX(c),yy=CY(r),p=PLANEOF[num];const g=mk('g',{});
+    const rect=mk('rect',{x:x-40,y:yy-40,width:80,height:80,rx:10,class:'cell-rect',id:'rect-'+num});
+    rect.style.fill=`var(--${p}-bg)`;rect.style.stroke=`var(--${p})`;rect.style.strokeWidth='1';rect.style.opacity='.45';
+    g.append(rect,Object.assign(mk('text',{x,y:yy,'text-anchor':'middle','dominant-baseline':'central','font-size':26,class:'cell-ghost'}),{textContent:num,style:`fill:var(--${p}-tx);opacity:.4`}),mk('text',{x,y:yy,'text-anchor':'middle','dominant-baseline':'central',class:'cell-digits',id:'dig-'+num}));
+    const hit=mk('rect',{x:x-40,y:yy-40,width:80,height:80,rx:10,class:'cell-hit'});hit.addEventListener('click',()=>showMeaning(num));g.append(hit);svg.appendChild(g);}}
+
+function showMeaning(num){lastNum=num;
+  document.querySelectorAll('.cell-rect').forEach(r=>r.style.strokeWidth=r.classList.contains('present')?'2':'1.5');
+  const rect=document.getElementById('rect-'+num);if(rect)rect.style.strokeWidth='3.5';
+  /* 1 — pop the tapped numeral */
+  const dig=document.getElementById('dig-'+num);
+  document.querySelectorAll('.cell-digits,.cell-ghost').forEach(d=>d.classList.remove('tapped'));
+  if(dig&&dig.textContent){dig.getBBox();dig.classList.add('tapped');}
+  else{const gh=[...document.querySelectorAll('.cell-ghost')].find(g=>g.textContent==String(num));if(gh){gh.getBBox();gh.classList.add('tapped');}}
+  /* 2 — illuminate this number's arrows on the chart */
+  const reduced0=num;
+  document.querySelectorAll('.arrow-line').forEach(l=>{
+    const nums=(l.getAttribute('data-nums')||'').split(',').map(Number);
+    l.classList.toggle('lit',nums.includes(reduced0));
+  });
+  const info=MEAN[num],p=PLANEOF[num],el=document.getElementById('meaning');
+  const cnt=lastCounts?lastCounts[num]:0;
+  /* 3 — assemble the reading */
+  const rows=[];let step=0;const D=()=>`style="animation-delay:${(step++)*0.06}s"`;
+  if(!lastCounts){
+    /* light empty-state: just the number, its name, and an invitation */
+    rows.push(`<div class="m-empty"><div class="m-empty-badge num-hero" style="background:var(--${p})">${num}</div><div class="m-empty-meta"><div class="m-empty-name">The ${info.t.replace('The ','')}</div><div class="m-empty-plane" style="color:var(--${p}-tx)">${PLANELABEL[p]}</div></div></div>`);
+    rows.push(`<p class="m-empty-desc">${info[VOCAB]}</p>`);
+    rows.push(`<div class="m-cta">Build your chart above to see how your ${num} reads in context: its count, and the arrows it joinsns, what it means for you.</div>`);
+    el.innerHTML=rows.join('');el.style.animation='none';el.offsetHeight;el.style.animation='panelIn .35s var(--ease)';el.scrollIntoView({behavior:'smooth',block:'nearest'});return;
+  }
+  rows.push(`<div class="k m-stagger" style="color:var(--${p}-tx);animation-delay:0s">Number ${num} · ${info.t} · ${PLANELABEL[p]}</div>`);step++;
+  if(cnt>0){
+    const ck=COUNT[num]?(COUNT[num][cnt]||COUNT[num].x):null;
+    rows.push(`<div class="m-count m-stagger" ${D()}><span class="m-dot" style="background:var(--${p})">${String(num).repeat(Math.min(cnt,4))}</span><div><b>You have ${cnt===1?'one':cnt===2?'two':cnt===3?'three':cnt} ${num}${cnt>1?"'s":''}.</b>${ck?' '+ck.slice(ck.indexOf(':')>=0?ck.indexOf(':')+1:0).trim():''}</div></div>`);
+  } else {
+    rows.push(`<div class="m-count m-absent m-stagger" ${D()}><span class="m-dot" style="background:var(--surface);color:var(--muted)">·</span><div><b>The ${num} is absent from your chart.</b> Phillips treats an empty cell as a quality to develop, not a flaw. Its lesson is one you grow into.</div></div>`);
+  }
+  const inArrows=lastArrows.filter(l=>l.n.includes(num));
+  if(inArrows.length){rows.push(`<div class="m-row m-stagger" ${D()}><span class="m-lab">In your arrows</span>${inArrows.map(l=>`Arrow of ${l.s}`).join(' · ')}, lit on your chart above</div>`);}
+  else if(cnt>0){rows.push(`<div class="m-row m-stagger" ${D()}><span class="m-lab">In your arrows</span>your ${num} stands on its own here. It isn't completing a line of three</div>`);}
+  rows.push(`<div class="m-row m-stagger" ${D()}><span class="m-lab">On the ${PLANELABEL[p].split(' ')[0]} plane</span>${info[VOCAB]}</div>`);
+  rows.push(`<div class="m-row m-stagger" ${D()}><span class="m-lab">Teaches · watch for</span>${info.teaches} · ${info.watch}</div>`);
+  el.innerHTML=rows.join('');
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+function refreshVocab(){if(lastRuling)document.getElementById('rdesc').textContent=MEAN[meanKey(lastRuling)][VOCAB];if(lastNum)showMeaning(lastNum);document.querySelectorAll('.nd-desc[data-n]').forEach(el=>el.textContent=MEAN[+el.dataset.n][VOCAB]);}
+
+/* Pinnacle meanings — each season's gift, shadow, and a reflective question.
+   Sourced from Phillips' Peak Number descriptions + Numerology-You. */
+const PINMEAN={
+  1:{lead:"A season of independence and initiative.",gift:"You step into your own authority. Starting things, standing on your own, leading where you used to follow.",shadow:"Isolation, or forcing your will. Independence curdles into 'I'll just do it all myself.'",ask:"Where are you being asked to begin right now, and what's stopping you from going first?"},
+  2:{lead:"A season of cooperation and quiet building.",gift:"Intuition and patience grow. Relationships deepen, and you learn the real power of working with people instead of against them.",shadow:"Emotion running ahead of intuition. Reactivity, and keeping the peace at your own expense. Progress feels slow here, and that's correct.",ask:"What relationship or partnership is quietly asking for your patience right now?"},
+  3:{lead:"A season of expression and expansion.",gift:"Creativity, learning, travel, voice. A real period for reviewing your life, expressing it, and being seen.",shadow:"Scattering. Or turning critical and exacting when all that mental energy has no positive outlet.",ask:"What do you have to express or create right now that you've been holding back?"},
+  4:{lead:"A season of work and foundation.",gift:"Material power through effort. What you build now can genuinely last: careers, structures, security.",shadow:"Over-ambition, or working from mercenary motives, can turn this into a period of loss instead of gain. Strain follows when ego drives the work.",ask:"What are you building right now, and is it serving your growth, or just your ambition?"},
+  5:{lead:"A season of change and freedom.",gift:"Emotional growth and more personal liberty. Old anxieties about security loosen, and a more balanced view of what you actually need takes their place.",shadow:"Restlessness mistaken for freedom. Change for its own sake, leaving before anything takes root.",ask:"Where are you confusing real freedom with simply running from commitment?"},
+  6:{lead:"A season of responsibility and love.",gift:"A strong creative and nurturing drive. Home, family, and community come into focus, and your role in a larger plan starts to show itself.",shadow:"Worry about home, or rushing into commitment when emotion takes the wheel. Care tips over into control.",ask:"Who are you caring for right now, and are you caring for yourself with the same devotion?"},
+  7:{lead:"A season of reflection and depth.",gift:"Inner growth, study, and sharing what you've learned. Surprising changes arrive, and you're called to teach, often well outside the usual settings.",shadow:"Withdrawing into analysis, or isolation. Tests that feel like setbacks when the growth simply isn't ripe yet.",ask:"What is this quieter season inviting you to understand, that the noise was drowning out?"},
+  8:{lead:"A season of power and mastery.",gift:"Independence and achievement become the prevailing current. Real authority and real reward are available to you, if you use the power well.",shadow:"Aloofness, or letting limiting people and situations hold you back. Power without heart isolates you.",ask:"Where is real power available to you right now, and what would it look like to use it for something beyond yourself?"},
+  9:{lead:"A season of compassion and completion.",gift:"A pronounced chance to serve. A time to sense what others truly need, and to re-examine paths you've walked a long time. Change always follows this one.",shadow:"Depletion. Giving to everyone who makes a demand, unable to tell genuine need from a contrived appeal.",ask:"What is completing in your life right now, and what are you being asked to release so the next thing can begin?"},
+  10:{lead:"A season of reinvention.",gift:"You're the 1 that has been everywhere and come back. Beginning again on your own terms, carrying everything you learned the first time.",shadow:"Restarting to dodge the emptiness between chapters, instead of building on hard-won wisdom.",ask:"If you began again right now, wiser, what would you do differently, and what would you keep?"},
+  11:{lead:"A season lived at a higher voltage.",gift:"Intuition and inspiration run high. You perceive and channel more than usual. A spiritually charged stretch of road.",shadow:"Nervous overwhelm, or idealism with no ground under it. The signal comes in strong, and it's hard to hold.",ask:"What is your intuition telling you right now that your rational mind keeps overriding?"}
+};
+function pinText(p,key){return PINMEAN[p]||PINMEAN[key]||{lead:'',gift:'',shadow:'',ask:''};}
+/* Reflective questions — a life-coach prompt per archetype, turning description into inquiry. */
+const ASK={
+  1:"Where are you waiting to be chosen, when you could simply begin?",
+  2:"Whose feelings are you carrying right now that were never yours to hold?",
+  3:"What are you not saying because you're afraid it won't land?",
+  4:"You've built so much for everyone else. Where's the door you forgot to leave for yourself?",
+  5:"Where is your need for freedom actually a way of avoiding something?",
+  6:"Who looks after you the way you look after everyone else?",
+  7:"What do you know to be true that you keep talking yourself out of?",
+  8:"Where are you still proving you deserve the power you already hold?",
+  9:"What are you still carrying that was never yours to fix?",
+  10:"If you began again tomorrow, what would you refuse to repeat?",
+  11:"What is your intuition certain of that you keep asking others to confirm?",
+  22:"What vision feels too big to say out loud, and what would saying it cost you?",
+  33:"Whose pain have you taken on as your own, and what would it mean to set it down?"
+};
+function renderPinnacles(pins,age){
+  const T=document.getElementById('pinTimeline');T.innerHTML='';
+  const tl=document.createElement('div');tl.className='pin-tl';
+  let curIdx=pins.findIndex(p=>age>=p.from&&(p.to===null||age<=p.to));
+  if(curIdx<0)curIdx=pins.length-1;
+  const checkSvg='<svg viewBox="0 0 20 20" fill="currentColor" style="color:#fff"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>';
+  const phaseColors={Formation:'var(--soul-tx)',Productivity:'var(--mind-tx)',Maturity:'var(--soul-tx)',Wisdom:'var(--teal-dark)'};
+  tl.innerHTML='<div class="spine"></div><div class="spine-fill" id="spineFill"></div>';
+  pins.forEach((p,i)=>{
+    const pk=base(p.peak),name=MEAN[meanKey(p.peak)].t.replace('The ','');
+    const state=i<curIdx?'past':i===curIdx?'now':'future';
+    const whenTxt=p.to===null?`Age ${p.from} onward`:`Ages ${p.from}–${p.to}`;
+    const durTxt=p.to===null?'ongoing':`~${p.to-p.from+1} yrs`;
+    const isMaster=p.peak>=10;
+    const m=pinText(p.peak,pk);
+    const readBody=`<p class="ps-lead">${m.lead}</p>
+      <div class="ps-gs"><span class="ps-gs-lab" style="color:var(--soul-tx)">Gift</span>${m.gift}</div>
+      <div class="ps-gs"><span class="ps-gs-lab" style="color:var(--mind-tx)">Shadow</span>${m.shadow}</div>
+      <div class="ps-ask"><span class="ps-ask-lab">Sit with this</span>${m.ask}</div>`;
+    const stop=document.createElement('div');stop.className='pin-stop '+state;
+    if(state==='now'){
+      stop.innerHTML=`<div class="ps-dot">${p.peak}</div><div class="ps-card"><div class="ps-here">You are here</div><div class="ps-meta"><span class="ps-phase" style="color:${phaseColors[p.phase]||'var(--teal)'}">${p.phase}</span><span class="ps-ages">${whenTxt}</span><span class="ps-dur">${durTxt}</span>${isMaster?'<span class="ps-master">Master</span>':''}</div><div class="ps-name">${name}</div><div class="ps-readwrap">${readBody}</div></div>`;
+    } else {
+      stop.innerHTML=`<div class="ps-dot">${state==='past'?checkSvg:''}</div><div class="ps-content"><button class="ps-toggle" aria-expanded="false"><div><div class="ps-meta"><span class="ps-phase" style="color:${phaseColors[p.phase]||'var(--muted)'}">${p.phase}</span><span class="ps-ages">${whenTxt}</span><span class="ps-dur">${durTxt}</span>${isMaster?'<span class="ps-master">Master</span>':''}</div><div class="ps-name">${name}</div></div><span class="ps-chev">›</span></button><div class="ps-detail"><div><div class="ps-readwrap">${readBody}</div></div></div></div>`;
+      stop.querySelector('.ps-toggle').addEventListener('click',function(){
+        const det=this.nextElementSibling,open=det.classList.contains('open');
+        det.classList.toggle('open');this.setAttribute('aria-expanded',!open);
+      });
+    }
+    tl.appendChild(stop);
+  });
+  T.appendChild(tl);
+  T.insertAdjacentHTML('beforeend','<p style="font-size:12px;font-style:italic;color:var(--faint);line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">Phillips builds these as "Pyramids": your first peak arrives at 36 minus your Ruling Number, then every nine years, always landing on a Personal Year 9.</p>');
+  requestAnimationFrame(()=>{
+    const stops=[...tl.querySelectorAll('.pin-stop')];const nowStop=stops[curIdx];
+    if(nowStop){const fill=document.getElementById('spineFill');fill.style.height=nowStop.offsetTop+'px';}
+  });
+}
+/* pinnacle selection handled inline in renderPinnacles */
+
+async function runBlueprint(){
+  const mv=+bm.value,dv=+bd.value,yv=+by.value;if(!mv||!dv||!yv||mv>12||dv>31)return;
+  const ds=digitsOf(mv,dv,yv),c=counts(ds);lastCounts=c;buildGrid();
+  for(let num=1;num<=9;num++){const dig=document.getElementById('dig-'+num),rect=document.getElementById('rect-'+num);if(c[num]>0){const rep=String(num).repeat(c[num]),p=PLANEOF[num];dig.textContent=rep;dig.setAttribute('font-size',rep.length>2?20:28);rect.classList.add('present');rect.style.fill=`var(--${p}-bg)`;rect.style.stroke=`var(--${p})`;rect.style.strokeWidth='2';rect.style.opacity='1';dig.style.fill=`var(--${p}-tx)`;await wait(110);dig.classList.add('in');}}
+  const total=`${bm.value}${bd.value}${by.value}`.split('').map(Number).filter(n=>!isNaN(n)).reduce((a,b)=>a+b,0);
+  const {ladder:lad,ruling:rl}=rulingFrom(total);
+  const L=document.getElementById('ladder');L.innerHTML='';
+  for(let i=0;i<lad.length;i++){if(i>0){const a=document.createElement('span');a.className='arrowchar';a.textContent='→';L.appendChild(a);}const s=document.createElement('span');s.className='step'+(i===lad.length-1?' final':'');s.textContent=lad[i];L.appendChild(s);await wait(260);s.classList.add('in');}
+  lastRuling=rl;
+  const mkey=meanKey(rl),pkey=base(rl);
+  const rnEl=document.getElementById('rnum');await wait(120);rnEl.classList.remove('settle');countUp(rnEl,rl,`var(--${PLANEOF[pkey]})`);setTimeout(()=>{void rnEl.offsetWidth;rnEl.classList.add('settle');},motionOff()?0:480);
+  const label=({10:'Ruling 10 · ',11:'Master 11 · ',22:'Ruling 22/4 · ',33:'Ruling 33/6 · '})[rl]||'';
+  document.getElementById('rname').textContent=label+MEAN[mkey].t;document.getElementById('rdesc').textContent=MEAN[mkey][VOCAB];
+  document.getElementById('rulingCard').classList.remove('empty');
+  const dd=DEEP[mkey],dEl=document.getElementById('bp-deep');
+  if(dd){dEl.style.display='block';dEl.innerHTML=`<p class="sec-lab" style="margin-top:18px">${MEAN[mkey].t} in depth</p>${deepHTML(dd,PLANEOF[pkey],mkey)}`;}
+  else dEl.style.display='none';
+
+  /* Karmic Debt sitting behind the reduction (13/14/16/19) */
+  const kd=karmicBehind(lad);
+  const kdEl=document.getElementById('bp-karmic');
+  if(kd){kdEl.style.display='block';kdEl.innerHTML=`<div class="kd-tag">Karmic Debt · ${kd.name}</div><div class="kd-body">${kd.body}</div><div class="kd-src">A "debt" number sits behind your total. The energy is carried at a deeper setting before it can balance. (Phillips; Numerology-You)</div>`;}
+  else kdEl.style.display='none';
+
+  /* Pinnacles — four life seasons, with the current one highlighted */
+  const pins=pinnacles(mv,dv,yv,rl);
+  const birthYear=parseInt(by.value,10);
+  const age=(new Date().getFullYear())-birthYear;
+  lastPins=pins;lastPinAge=age;
+  renderPinnacles(pins,age);
+  document.getElementById('bp-pinnacles').style.display='block';
+
+  /* spectrum: the methods that genuinely diverge */
+  const allAtOnce=rulingFrom(total).ruling;
+  const re=reduceEach(mv,dv,yv);
+  const reMasterNote=(re.parts.some(p=>p===11||p===22))?' (a master number survives this way)':'';
+  const spec=[
+    {sys:'All-at-once',num:allAtOnce,col:PLANEOF[base(allAtOnce)],src:'sum every digit, then reduce'},
+    {sys:'Reduce-each',num:re.result,col:PLANEOF[base(re.result)],src:'M·D·Y reduced first'+reMasterNote}
+  ];
+  const SR=document.getElementById('spectrumRow');SR.innerHTML='';
+  spec.forEach(s=>{SR.insertAdjacentHTML('beforeend',`<div class="spectrum-item"><div class="si-sys">${s.sys}</div><div class="si-num" style="color:var(--${s.col})">${s.num}</div><div class="si-src">${s.src}</div></div>`);});
+  const agree=spec[0].num===spec[1].num;
+  document.getElementById('spectrumNote').innerHTML=agree
+    ?'Both methods land on the same number for your date. They don\'t always, though. The reduce-each method preserves master numbers the all-at-once sum can erase.'
+    :'The two accepted methods <b>diverge on your date</b>. Phillips and many classical sources reduce all at once; your building-block method reduces month, day, and year separately first, which preserves master numbers. Neither is "wrong"; this is a real fork in the tradition.';
+  document.getElementById('bp-spectrum').style.display='block';
+  const present=LINES.filter(l=>l.n.every(n=>c[n]>0));lastArrows=present;
+  for(const line of present){const a=POS[line.n[0]],b=POS[line.n[2]];const ln=mk('line',{x1:CX(a[1]),y1:CY(a[0]),x2:CX(b[1]),y2:CY(b[0]),class:'arrow-line','data-arrow':line.s,'data-nums':line.n.join(',')});svg.appendChild(ln);if(!motionOff()){const len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset .55s ease';ln.style.strokeDashoffset=0;}await wait(300);}
+  const tot=ds.length||1,P=document.getElementById('planes');P.innerHTML='';
+  PL.forEach(pl=>{const ct=pl.nums.reduce((a,n)=>a+c[n],0),pct=Math.round((ct/tot)*100);const div=document.createElement('div');div.className='plane';div.innerHTML=`<div class="top"><span><b>${pl.key}</b> · ${pl.note}</span><span>${ct}</span></div><div class="bar"><i></i></div>`;P.appendChild(div);const bi=div.querySelector('i');bi.style.background=`var(${pl.c})`;requestAnimationFrame(()=>bi.style.width=Math.max(pct,5)+'%');});
+  const A=document.getElementById('arrows');A.innerHTML='';const tags=[];present.forEach(l=>tags.push({t:'Arrow of '+l.s,cls:'strength'}));LINES.filter(l=>l.n.every(n=>c[n]===0)).forEach(l=>tags.push({t:'Absent: '+l.g,cls:'empty'}));if(!tags.length)tags.push({t:'Balanced, flexible chart',cls:'growth'});for(const tg of tags){const el=document.createElement('span');el.className='tag '+tg.cls;el.textContent=tg.t;A.appendChild(el);await wait(90);el.classList.add('in');}
+  document.getElementById('bp-share-wrap').style.display='block';
+}
+
+/* ── Number cards ──────────────────────────────────────────────────── */
+function buildNumPicker(){
+  const grid=document.getElementById('numPicker');
+  const rows=[[3,6,9,'mind'],[2,5,8,'soul'],[1,4,7,'phys']];
+  const colors={phys:'var(--phys)',soul:'var(--soul)',mind:'var(--mind)'};
+  const bgs={phys:'var(--phys-bg)',soul:'var(--soul-bg)',mind:'var(--mind-bg)'};
+  rows.forEach(([a,b,c,plane])=>{
+    [a,b,c].forEach((n,i)=>{
+      const ri=rows.indexOf(rows.find(r=>r.includes(n)));
+      const cell=document.createElement('div');
+      cell.className='pick-cell';cell.dataset.n=n;
+      cell.style.cssText=`background:${bgs[plane]};--ac:${colors[plane]};--abg:${bgs[plane]};animation-delay:${(ri*3+i)*0.04}s`;
+      cell.innerHTML=`<div class="pc-num" style="color:${colors[plane]}">${n}</div><div class="pc-name">${MEAN[n].t.replace('The ','')}</div>`;
+      cell.addEventListener('click',()=>selectNum(n));
+      grid.appendChild(cell);
+    });
+  });
+}
+function selectNum(n){
+  document.querySelectorAll('.pick-cell').forEach(c=>{c.classList.toggle('active',+c.dataset.n===n);});
+  const p=PLANEOF[n],info=MEAN[n],d=DEEP[n];
+  const bg={phys:'var(--phys)',soul:'var(--soul)',mind:'var(--mind)'}[p];
+  const det=document.getElementById('numDetail');
+  det.className='num-detail show';det.style.borderTop=`3px solid ${bg}`;
+  det.innerHTML=`<div class="nd-head"><div class="nd-badge" style="background:${bg}">${n}</div><div><div class="nd-title">The ${info.t.replace('The ','')}</div><div class="nd-plane"><span class="pdot" style="background:${bg}"></span>${PLANELABEL[p]}</div></div></div>
+    <div class="nd-desc" data-n="${n}">${info[VOCAB]}</div>
+    <div class="nd-line"><span class="k">Teaches</span><span class="v">${info.teaches}</span></div>
+    <div class="nd-line"><span class="k">Watch for</span><span class="v">${info.watch}</span></div>
+    ${deepHTML(d,p,n)}`;
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+/* Render the verbatim deep-dive block for a number */
+function deepHTML(d,p,num){if(!d)return'';const q=ASK[num];return`<div class="deep"><div class="deep-essence">${d.essence}</div><div class="deep-grid"><div class="deep-cell deep-gift"><span class="deep-lab">◆ Gift</span>${d.gift}</div><div class="deep-cell deep-shadow"><span class="deep-lab">◑ Shadow</span>${d.shadow}</div><div class="deep-cell deep-burn"><span class="deep-lab">▲ Burnout</span>${d.burnout}</div></div>${q?`<div class="deep-ask"><span class="deep-ask-lab">Sit with this</span>${q}</div>`:''}${d.rarity?`<div class="deep-rarity">Rarity · ${d.rarity}</div>`:''}<div class="deep-src">Archetype depth from the Numbers World Life Path library.</div></div>`;}
+
+/* ── Cycle ─────────────────────────────────────────────────────────── */
+function runCycle(){
+  const cm=+document.getElementById('cy-m').value,cd=+document.getElementById('cy-d').value;
+  if(!cm||!cd)return;
+  const now=new Date(),yr=now.getFullYear();
+  const sum=String(cm).split('').concat(String(cd).split(''),String(yr).split('')).map(Number).reduce((a,b)=>a+b,0);
+  const lad=reduceNum(sum),py=lad[lad.length-1];
+  const p=PLANEOF[base(py)],info=MEAN[base(py)];
+  const res=document.getElementById('cy-result');
+  res.innerHTML=`<div style="text-align:center"><div style="font-family:'Fraunces',Georgia,serif;font-size:60px;font-weight:400;color:var(--${p});line-height:1">${py}</div><div style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 4px">Personal year ${yr}</div><div style="font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:600;margin-bottom:8px">${info.t}</div><p style="font-size:15px;color:var(--body);max-width:400px;margin:0 auto;line-height:1.6">${info.reflective}</p></div>`;
+  const tl=document.getElementById('cy-timeline');tl.innerHTML='';
+  for(let i=1;i<=9;i++){
+    const row=document.createElement('div');
+    const isActive=i===py;
+    row.style.cssText=`display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;margin-bottom:4px;${isActive?'background:var(--cyan-50);border:1px solid var(--cyan-100)':'border:1px solid transparent'}`;
+    const rp=PLANEOF[i];
+    row.innerHTML=`<div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;background:var(--${rp});flex-shrink:0;${isActive?'':'opacity:.5'}">${i}</div><div><div style="font-size:14px;font-weight:${isActive?'600':'400'};color:${isActive?'var(--ink)':'var(--muted)'}">${MEAN[i].t}</div></div>`;
+    tl.appendChild(row);
+  }
+}
+
+/* ── Decoder · multi-lens ──────────────────────────────────────────── */
+/* Editable pattern library — angel/pattern meanings (modern numerology, not classical). */
+const PATTERNS={
+  '111':{name:'Alignment',body:'Thoughts lining up with reality. A nudge that what you are focused on is taking form, so mind what you dwell on.'},
+  '222':{name:'Balance & trust',body:'A signal to keep steady. Things are being arranged behind the scenes; hold your course rather than forcing.'},
+  '333':{name:'Support',body:'A sense of being backed, creatively, by others, by your own resources. Encouragement to express, not shrink.'},
+  '444':{name:'Foundation',body:'Stability and protection. The ground under a decision feels solid; a reminder that the work you have laid down is holding.'},
+  '555':{name:'Change incoming',body:'Movement, a shift, a door opening. Often read as "buckle up, something is about to move."'},
+  '666':{name:'Recalibrate',body:'Less ominous than its reputation, usually read as a pull back toward balance when life has tilted too far into work, worry, or the material.'},
+  '777':{name:'On the path',body:'A quiet "yes." Read as confirmation that reflection, study, or an inner turn is pointed the right way.'},
+  '888':{name:'Momentum & return',body:'Cycles completing and paying back: effort, abundance, the sense that what was invested is coming around.'},
+  '999':{name:'Completion',body:'An ending that clears space. A chapter closing so the next can begin. Read it as "let the old thing finish."'},
+  '1111':{name:'The awakening',body:'The famous one. A wake-up tap. A moment to make a wish, set an intention, or simply notice you noticed.'},
+  '1212':{name:'Step forward',body:'Read as forward motion on a path you have chosen. Progress with a touch of reassurance.'},
+  '1234':{name:'Sequence',body:'Things in order, one step after another. A read of steady, sequential progress. You are moving through it as designed.'},
+  '911':{name:'A pivot',body:'Completion tipping into a new start. The 9, an ending, meets the 1 (a beginning). Often felt at turning points, the close of one thing and the open of another.'},
+  '1010':{name:'Threshold',body:'A doorway moment. The 1, a beginning, framing the 0, potential). Read as standing at the start of something with the slate open.'}
+};
+const MASTER={11:{name:'Master 11 · the illuminator',body:'A "master number" in modern numerology: heightened intuition, sensitivity, a channel. Held un-reduced because the doubled 1 is read as more than its parts.'},22:{name:'Master 22 · the builder',body:'The "master builder." Big vision made structural. Read as the power to turn a large idea into something real.'},33:{name:'Master 33 · the teacher',body:'The "master teacher." Care at scale. The rarest of the masters, read as devotion turned outward.'}};
+
+function isRepeat(s){return s.length>=2&&[...s].every(c=>c===s[0]);}
+function isSequential(s){if(s.length<3)return false;for(let i=1;i<s.length;i++){if(+s[i]!==+s[i-1]+1)return false;}return true;}
+function isMirror(s){return s.length>=3&&s===[...s].reverse().join('');}
+
+function decodeNum(v){document.getElementById('dec-input').value=v;runDecoder();}
+function runDecoder(){
+  const raw=document.getElementById('dec-input').value.replace(/\D/g,'');if(!raw)return;
+  const sum=raw.split('').map(Number).reduce((a,b)=>a+b,0);
+  const lad=reduceNum(sum,true),root=lad[lad.length-1];
+  const compound=lad.length>1?lad[lad.length-2]:null;
+
+  /* ---- build each lens ---- */
+  const lenses=[];
+
+  // Pattern lens (only if recognized)
+  let patternHit=null;
+  if(PATTERNS[raw])patternHit={name:PATTERNS[raw].name,body:PATTERNS[raw].body};
+  else if(isRepeat(raw)&&+raw[0]>=1&&+raw[0]<=9)patternHit={name:'A repeating signal',body:`The digit ${raw[0]} repeated. Repetition amplifies whatever ${raw[0]} carries (${MEAN[+raw[0]].t.toLowerCase().replace('the ','')}), read it as turned up loud.`};
+  else if(isSequential(raw))patternHit={name:'A sequence',body:'Digits climbing in order. Read it as steady and forward, one-step-after-another motion.'};
+  else if(isMirror(raw))patternHit={name:'A mirror',body:'The number reads the same forwards and back. Read it as reflection and symmetry, a moment turning back on itself.'};
+  if(patternHit)lenses.push({key:'pattern',icon:'✦',color:'var(--mind)',name:'Pattern',src:'modern numerology',read:patternHit.body,title:patternHit.name});
+
+  // Pythagorean lens
+  lenses.push({key:'pyth',icon:String(root),color:'var(--phys)',name:'Pythagorean',src:'classical · Phillips',
+    read:`Digit-sums to ${root}. ${MEAN[base(root)].t}. ${MEAN[base(root)][VOCAB]}`,root});
+
+  // Chaldean lens (numbers: same arithmetic; difference is the compound read + how a 9 is interpreted)
+  let chRead;
+  if(raw==='9'||(/^9+$/).test(raw))chRead=`9 stays in the sum like any digit. Chaldean's difference is interpretive: a standalone 9 is read as complete or sacred, the "finished" number, rather than a step toward something else.`;
+  else if(compound&&compound>9)chRead=`Chaldean reads the two-digit compound (${compound}) as its own number before reducing. The outer ${root} carries an inner texture of ${compound}. (Compound meanings are a real Chaldean layer; full table coming.)`;
+  else chRead=`Sums to ${root}, same arithmetic as Pythagorean. The systems truly part ways on letters and on compound-number meanings, not on reducing a bare number.`;
+  lenses.push({key:'chald',icon:'☾',color:'var(--soul)',name:'Chaldean',src:'ancient Babylonian · external source',read:chRead});
+
+  // Calendar / time lens (only if it reads as a time or year)
+  let calRead=null;
+  if(raw.length===3||raw.length===4){
+    const hh=raw.length===3?raw.slice(0,1):raw.slice(0,2), mm=raw.length===3?raw.slice(1):raw.slice(2);
+    if(+hh<=23&&+mm<=59)calRead=`Reads as a clock time, ${(+hh)}:${mm.padStart(2,'0')}. If you saw it on a clock, that is the context: a specific moment, not a verdict.`;
+  }
+  if(!calRead&&raw.length===4&&+raw>=1900&&+raw<=2100)calRead=`Reads as the year ${raw}. Its "personal year" flavour is ${root} (${MEAN[base(root)].t}).`;
+  if(calRead)lenses.push({key:'cal',icon:'◷',color:'var(--teal)',name:'Calendar',src:'observational, not predictive',read:calRead});
+
+  /* ---- choose dominant: most specific wins ---- */
+  const order=['pattern','cal','chald','pyth'];
+  let dom;
+  if(MASTER[root]&&!patternHit){dom={key:'master',color:'var(--mind)',name:MASTER[root].name,body:MASTER[root].body,src:'modern numerology'};}
+  else{const domLens=lenses.find(l=>order.includes(l.key)&&(l.key==='pattern'||l.key==='cal'))||lenses.find(l=>l.key==='pyth');
+    dom={key:domLens.key,color:domLens.color,name:domLens.title||domLens.name,body:domLens.read,src:domLens.src};}
+
+  /* ---- render ---- */
+  const res=document.getElementById('dec-result');res.innerHTML='';
+  const domTx={'var(--mind)':'var(--mind-tx)','var(--phys)':'var(--phys-tx)','var(--soul)':'var(--soul-tx)','var(--teal)':'var(--teal-dark)'}[dom.color]||'var(--teal-dark)';
+  const domBg={'var(--mind)':'var(--mind-bg)','var(--phys)':'var(--phys-bg)','var(--soul)':'var(--soul-bg)','var(--teal)':'var(--cyan-50)'}[dom.color]||'var(--cyan-50)';
+  res.insertAdjacentHTML('beforeend',
+    `<div class="lens-dominant" style="--card-c:${dom.color};--card-bg:${domBg};--card-tx:${domTx}">
+       <div class="lens-dom-tag">Dominant read · ${raw} <span class="src">${dom.src}</span></div>
+       <div class="lens-dom-title">${dom.name}</div>
+       <div class="lens-dom-body">${dom.body}</div>
+     </div>`);
+
+  let rows='<p class="lens-strip-lab">The same number, four lenses</p>';
+  lenses.forEach(l=>{
+    rows+=`<div class="lens-row"><div class="lens-icon" style="background:${l.color}">${l.icon}</div><div class="lens-meta"><div class="lens-name">${l.name} <span class="lens-src">${l.src}</span></div><div class="lens-read">${l.read}</div></div></div>`;
+  });
+  res.insertAdjacentHTML('beforeend',`<div style="margin-top:6px">${rows}</div>`);
+
+  /* Karmic Debt flag — if the number itself is 13/14/16/19, or reduces through one */
+  const kdHit=KARMIC[+raw]||karmicBehind(lad);
+  if(kdHit){
+    res.insertAdjacentHTML('beforeend',`<div class="karmic" style="margin-top:14px"><div class="kd-tag">Karmic Debt · ${kdHit.name}</div><div class="kd-body">${kdHit.body}</div><div class="kd-src">In numerology a number reaching ${kdHit.name.split('/')[0]} carries this "debt" before it settles to ${kdHit.root}. (Phillips; Numerology-You)</div></div>`);
+  }
+  /* 33 honesty note — a live spectrum disagreement */
+  if(root===33||+raw===33){
+    res.insertAdjacentHTML('beforeend',`<div class="honesty" style="border-left-color:var(--mind)">On 33 the traditions split: many modern systems (and your own building-block reference) treat 33 as a master number, "the teacher." Phillips argues it is <b>not</b> a true master number, only a powerful 6. We show both rather than pick.</div>`);
+  }
+
+  res.insertAdjacentHTML('beforeend',
+    `<div class="honesty">These are four lenses on the same number. None is proven, and they don't always agree. That's the point. Notice which one your attention went to first; your own pattern-sense is part of the reading.</div>`);
+}
+
+/* ── World clock ───────────────────────────────────────────────────── */
+function buildClock(){
+  const now=new Date();const str=`${now.getMonth()+1}${now.getDate()}${now.getFullYear()}`;
+  const sum=str.split('').map(Number).reduce((a,b)=>a+b,0);const lad=reduceNum(sum),num=lad[lad.length-1],p=PLANEOF[base(num)];
+  const el=document.getElementById('clockCard');
+  el.style.borderTop=`3px solid var(--${p})`;
+  const dateStr=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const workStr=str.split('').join(' + ')+' = '+lad.join(' → ');
+  el.innerHTML=`<div class="clock-date">${dateStr}</div><div class="clock-num" style="color:var(--${p})">${num}</div><div class="clock-name">${MEAN[base(num)].t}</div><div class="clock-desc">${MEAN[base(num)].reflective}</div><div class="clock-work">${workStr}</div>`;
+}
+
+/* ── Wiring ────────────────────────────────────────────────────────── */
+function segWire(id,fn){const box=document.getElementById(id);box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...box.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');fn(b);});}
+segWire('vocab',b=>{VOCAB=b.dataset.v;refreshVocab();});
+segWire('motion',b=>document.body.classList.toggle('calm',b.dataset.m==='off'));
+
+const EX=[["Einstein · Mar 14 1879",3,14,1879],["Oct 31 2000",10,31,2000],["Jul 7 1990",7,7,1990]];
+const chips=document.getElementById('bp-chips');
+EX.forEach(([lab,mm,dd,yy])=>{const b=document.createElement('button');b.className='chip';b.textContent=lab;b.onclick=()=>{bm.value=mm;bd.value=dd;by.value=yy;runBlueprint();};chips.appendChild(b);});
+document.getElementById('bp-go').addEventListener('click',runBlueprint);
+[bd,by].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')runBlueprint();}));
+bm.addEventListener('change',()=>{if(bd.value&&by.value)runBlueprint();});
+document.getElementById('cy-go').addEventListener('click',runCycle);
+document.getElementById('dec-go').addEventListener('click',runDecoder);
+document.getElementById('dec-input').addEventListener('keydown',e=>{if(e.key==='Enter')runDecoder();});
+
+buildGrid();buildNumPicker();buildClock();
+</script>
+</body>
+</html>
