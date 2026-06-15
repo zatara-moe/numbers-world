@@ -29,7 +29,6 @@ html{-webkit-text-size-adjust:100%;height:100%;height:100dvh}
   --shadow-lg:0 8px 28px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04);
   --ease:cubic-bezier(.2,.8,.2,1)
 }
-html{height:100%}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--surface);
   -webkit-font-smoothing:antialiased;line-height:1.6;
   height:100%;overflow:hidden;display:flex;flex-direction:column}
@@ -75,6 +74,7 @@ ul{list-style:none}
 }
 
 /* ── Desktop (1200px+) ────────────────────────────────────────── */
+/* desktop rules moved after base — see end of stylesheet */
 .sidebar-brand{display:none}
 .desktop-topbar{display:none}
 
@@ -124,7 +124,7 @@ ul{list-style:none}
 .field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:90px}
 .field label{font-size:12px;font-weight:500;color:var(--muted)}
 .field select,.field input{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);
-  font-family:inherit;font-size:15px;padding:10px 12px;outline:none;transition:.25s var(--ease);width:100%;box-shadow:var(--shadow-sm)}
+  font-family:inherit;font-size:15px;padding:10px 12px;outline:none;transition:.25s var(--ease);width:100%;box-shadow:var(--shadow-sm);height:44px;box-sizing:border-box}
 .field select:focus,.field input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,116,144,.1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:var(--r-sm);
   font-size:15px;font-weight:600;transition:.25s var(--ease);width:100%}
@@ -293,6 +293,32 @@ svg.grid{width:100%;height:auto}
 .lens-read{font-size:13px;color:var(--body);line-height:1.5;margin-top:2px}
 .honesty{margin-top:18px;padding:14px 16px;border-radius:var(--r-md);background:#fff;box-shadow:var(--shadow-sm);font-size:13px;color:var(--body);line-height:1.55;font-style:italic}
 
+/* ── editorial reading document ── */
+.reading-doc{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 34px;box-shadow:var(--shadow-md)}
+.rd-head{display:flex;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.rd-numeral{font-family:'Fraunces',Georgia,serif;font-size:76px;line-height:.85;font-weight:400}
+.rd-head-meta{padding-top:6px}
+.rd-arch{font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:500;color:var(--ink);line-height:1.1}
+.rd-line{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.5}
+.rd-sec{margin-bottom:26px}
+.rd-sec:last-child{margin-bottom:0}
+.rd-lab{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.rd-p{font-size:16px;line-height:1.72;color:var(--ink);margin:0 0 18px}
+.rd-p:last-child{margin-bottom:0}
+.rd-quote{border-left:2px solid var(--q-col,var(--teal));padding:2px 0 2px 18px;margin:0 0 18px}
+.rd-quote p{font-family:'Fraunces',Georgia,serif;font-size:19px;font-style:italic;line-height:1.5;color:var(--ink);margin:0}
+.rd-chips{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.rd-chip{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:600;font-size:14px}
+.rd-chip-lab{font-size:12px;color:var(--muted)}
+.rd-chip-x{color:var(--faint);font-size:16px}
+.rd-thread{background:#FAEEDA;border-radius:var(--r-md);padding:16px 18px;margin-top:6px}
+.rd-thread-lab{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#854F0B;font-weight:600}
+.rd-thread p{font-size:15px;line-height:1.65;color:#633806;margin:0}
+.fullchart-toggle{cursor:pointer;font-size:13px;font-weight:600;color:var(--teal);padding:12px 0;list-style:none;user-select:none}
+.fullchart-toggle::-webkit-details-marker{display:none}
+.fullchart-toggle::before{content:'▸ ';color:var(--faint)}
+details[open] .fullchart-toggle::before{content:'▾ '}
+.reading-doc + details{margin-top:18px;border-top:1px solid var(--line)}
 /* blueprint spectrum strip */
 .spectrum{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .spectrum-item{flex:1;min-width:120px;border:none;border-radius:var(--r-md);padding:14px 14px;background:#fff;box-shadow:var(--shadow-sm)}
@@ -381,18 +407,19 @@ body.calm *{transition:none!important;animation:none!important}
 body.calm .m-stagger,body.calm .pick-cell{opacity:1;transform:none}
 body.calm .step,body.calm .tag{opacity:1;transform:none}
 .cell-digits.in,.step.in,.tag.in{opacity:1!important;transform:none!important}
-
-/* Desktop layout (moved to end so it overrides base rules) */
+/* ── Desktop (1200px+) — must come AFTER all base rules ─────────── */
 @media(min-width:1200px){
   html{height:100%}
   body{display:flex;flex-direction:row;overflow:hidden;height:100%}
   .bottom-bar{
-    position:relative;bottom:auto;left:auto;right:auto;order:-1;
+    order:-1;
+    position:relative;bottom:auto;left:auto;right:auto;
     flex-direction:column;justify-content:flex-start;align-items:stretch;
-    width:220px;height:100vh;flex-shrink:0;
+    width:220px;min-width:220px;height:100vh;flex-shrink:0;
     border-right:1px solid var(--line);border-top:none;
-    box-shadow:var(--shadow-sm);padding:0 0 32px;
-    background:rgba(255,255,255,.95);backdrop-filter:blur(20px)
+    box-shadow:none;padding:0 0 32px;
+    background:#fff;backdrop-filter:none;
+    justify-content:flex-start
   }
   .sidebar-brand{
     display:flex;align-items:center;gap:10px;padding:22px 20px 18px;
@@ -405,14 +432,16 @@ body.calm .step,body.calm .tag{opacity:1;transform:none}
     font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:18px;flex-shrink:0
   }
   .tab{
+    flex:none;
     flex-direction:row;justify-content:flex-start;
     padding:10px 16px;margin:2px 10px;border-radius:var(--r-sm);
     gap:11px;font-size:13px;font-weight:500;color:var(--muted);height:auto
   }
+  .tab:active{transform:none}
   .tab svg{width:20px;height:20px}
   .tab span{font-size:13px;letter-spacing:0}
   .tab.active{background:var(--surface);color:var(--teal);font-weight:600}
-  .app{flex:1;min-width:0;height:100vh;overflow:hidden}
+  .app{flex:1;min-width:0;height:100vh;overflow:hidden;order:0}
   .topbar{display:none}
   .app-scroll{padding-bottom:40px}
   .col{max-width:960px;padding:0 52px}
@@ -479,13 +508,16 @@ body.calm .step,body.calm .tag{opacity:1;transform:none}
   <div class="ladder"><div class="lab">Ruling number, the working</div><div class="row" id="ladder"><span class="hint">Enter a date to see the reduction.</span></div></div>
   </div>
   <div class="reading-col">
-    <div class="ruling empty" id="rulingCard"><div class="rn" id="rnum">?</div><div class="meta"><div class="k">Ruling number</div><div class="v" id="rname">Enter a date above</div><p id="rdesc">Your ruling number, archetype, and life-season reading will appear here.</p></div></div>
+    <div id="bp-reading" class="reading-doc" style="display:none"></div>
+    <details id="bp-fullchart" style="display:none"><summary class="fullchart-toggle">Open the full chart breakdown</summary>
+    <div class="ruling empty" id="rulingCard" style="margin-top:14px"><div class="rn" id="rnum">?</div><div class="meta"><div class="k">Ruling number</div><div class="v" id="rname">Enter a date above</div><p id="rdesc">Your ruling number, archetype, and life-season reading will appear here.</p></div></div>
     <div id="bp-deep" style="display:none"></div>
     <div id="bp-spectrum" style="display:none"><p class="sec-lab">Your number across the lenses</p><div class="spectrum" id="spectrumRow"></div><p class="spectrum-note" id="spectrumNote"></p></div>
     <div id="bp-karmic" class="karmic" style="display:none"></div>
     <div id="bp-pinnacles" style="display:none"><p class="sec-lab">Your four seasons, the Pinnacles</p><div id="pinTimeline"></div></div>
     <div><p class="sec-lab">Plane balance</p><div class="planes" id="planes"><div class="empty-state">Your Physical, Soul, and Mind balance. How your energy distributes across doing, feeling, and thinking.</div></div></div>
     <div><p class="sec-lab">Arrows</p><div class="arrows-list" id="arrows"><div class="empty-state" style="width:100%">The lines of three that form on your chart. Each one a strength, or an edge to develop.</div></div></div>
+    </details><!-- /bp-fullchart -->
     <div id="bp-share-wrap" style="display:none;margin-top:8px"><button class="btn btn-share" onclick="shareView()">
       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
       Share my chart</button></div>
@@ -850,6 +882,90 @@ const PINMEAN={
   11:{lead:"A season lived at a higher voltage.",gift:"Intuition and inspiration run high. You perceive and channel more than usual. A spiritually charged stretch of road.",shadow:"Nervous overwhelm, or idealism with no ground under it. The signal comes in strong, and it's hard to hold.",ask:"What is your intuition telling you right now that your rational mind keeps overriding?"}
 };
 function pinText(p,key){return PINMEAN[p]||PINMEAN[key]||{lead:'',gift:'',shadow:'',ask:''};}
+
+/* ── Narrative reading engine ─────────────────────────────────────── */
+const PLANE_NAME={phys:'Physical',soul:'Soul',mind:'Mind'};
+const PLANE_VERB={phys:'doing',soul:'feeling',mind:'thinking'};
+const WANT={1:'go first and begin',2:'tend the bond and keep the peace',3:'say it out loud and be seen',4:'lay bricks and make it last',5:'move, change, and stay free',6:'take care of everyone in the room',7:'go quiet and understand',8:'read the room and run it',9:'serve the whole and let go',10:'begin again, wiser',11:'trust the signal coming through',22:'build the vision at full scale',33:'turn care outward and heal'};
+const SEASON_ASK={1:'start something on your own',2:'slow down and cooperate',3:'express what you have been holding',4:'do the patient, unglamorous work',5:'loosen your grip and let things change',6:'show up for home and the people in it',7:'step back and go inward',8:'step into real authority',9:'finish, release, and clear the ground',10:'start fresh on your own terms',11:'live at a higher voltage'};
+function planeRelation(lpP,yrP){
+  if(lpP===yrP)return{kind:'reinforce',line:`Both of these live on the ${PLANE_NAME[lpP]} plane. The same kind of energy, ${PLANE_VERB[lpP]} rather than its opposite. So this year does not fight your nature. It sharpens it.`};
+  return{kind:'tension',line:`Your nature runs on the ${PLANE_NAME[lpP]} plane, all ${PLANE_VERB[lpP]}. This year pulls toward the ${PLANE_NAME[yrP]} plane, toward ${PLANE_VERB[yrP]}. That is the stretch of the season: it asks you to lead with a muscle that is not your default.`};
+}
+const QUOTE_OVERRIDE={
+  '8-4':'Your 8 reads what a room needs and moves to run it. Your Year 4 asks you to lay bricks instead. That tension is the point.',
+  '8-7':'Your 8 is built to push. This year sits you down in the quiet and asks what you are actually pushing toward.',
+  '1-2':'Your 1 wants to go first. This year asks you to wait, to partner, to move at someone else\u2019s pace. Both are right.',
+  '5-4':'Your 5 needs the door open. Your Year 4 hands you a foundation to pour. Freedom meets the thing that outlasts it.',
+  '4-5':'You build to last. This year unsettles the ground on purpose. What you keep through the change is what was real.',
+  '7-3':'Your 7 lives inward. This year wants you out loud. The season is asking your private understanding to find a voice.',
+  '3-7':'You make meaning by expressing it. This year goes quiet and asks what is true underneath the performance.',
+  '6-5':'Your 6 holds everyone close. This year loosens the grip and calls it freedom. Care has to learn to let go.',
+  '2-1':'You move by feeling the room. This year asks you to move first, before the room agrees. Lead anyway.',
+  '9-1':'Your 9 is finishing a long arc. This year is already a beginning. You are closing and opening at once.',
+  '11-4':'Your 11 runs on signal and intuition. This year asks for plain, grounded work. Bring the vision down to the brick.',
+  '8-8':'Power doubles this year. Your 8 meets a season of the same. The only question left is what you point it at.'
+};
+function pullQuote(lp,yr){return QUOTE_OVERRIDE[`${lp}-${yr}`]||`Your ${lp} wants to ${WANT[lp]||WANT[base(lp)]}. This year asks you to ${SEASON_ASK[yr]||SEASON_ASK[base(yr)]}. The work is holding both at once.`;}
+function todaySentence(uD,pD){
+  const uP=PLANEOF[base(uD)],pP=PLANEOF[base(pD)];
+  if(base(uD)===base(pD))return`The world and your own day are both carrying a ${uD} today. When the universal and personal day line up, the energy doubles down. Whatever a ${uD} wants, today wants it twice.`;
+  if(uP===pP)return`The world is carrying a ${uD} today, and your personal day is a ${pD}. Different numbers, same plane, so they pull in roughly the same direction. The day flows rather than fights.`;
+  return`The world is carrying a ${uD} today, the urge to ${WANT[base(uD)]}. Your personal day is a ${pD}, the urge to ${WANT[base(pD)]}. You may feel the day asking one thing while something in you wants another. Pick the one that serves the day, and let the other wait.`;
+}
+function threadToWatch(lpP,yrP,pinP){
+  const c={};[lpP,yrP,pinP].forEach(p=>c[p]=(c[p]||0)+1);
+  const dom=Object.keys(c).find(p=>c[p]>=2);if(!dom)return null;
+  const all3=c[dom]===3,v=PLANE_VERB[dom],n=PLANE_NAME[dom];
+  if(all3)return`Three things point the same way right now: your Life Path, your Year, and your current Pinnacle all sit on the ${n} plane. The whole map is asking you toward ${v}. That is rare alignment. Less inner conflict, more momentum. The only risk is forgetting there is more to you than this one channel.`;
+  return`Two of your three core numbers sit on the ${n} plane right now. The pull toward ${v} is stronger than usual this year. Worth noticing where that serves you, and where it crowds the rest out.`;
+}
+function personalYearOf(mm,dd){const y=new Date().getFullYear();return base(`${mm}${dd}${y}`.split('').map(Number).reduce((a,b)=>a+b,0));}
+function universalDayOf(){const d=new Date();return base(`${d.getMonth()+1}${d.getDate()}${d.getFullYear()}`.split('').map(Number).reduce((a,b)=>a+b,0));}
+function personalDayOf(mm,dd){const d=new Date();return base(`${mm}${dd}${d.getMonth()+1}${d.getDate()}${d.getFullYear()}`.split('').map(Number).reduce((a,b)=>a+b,0));}
+function renderReading(lp,mv,dv){
+  const lpKey=meanKey(lp),lpP=PLANEOF[base(lp)];
+  const year=personalYearOf(mv,dv),yrP=PLANEOF[base(year)];
+  const uD=universalDayOf(),pD=personalDayOf(mv,dv);
+  const pinNum=(lastPins&&lastPins.length)?(lastPins.find(p=>lastPinAge>=p.from&&(p.to===null||lastPinAge<=p.to))||lastPins[lastPins.length-1]).peak:base(lp);
+  const pinP=PLANEOF[base(pinNum)];
+  const deep=DEEP[lpKey]||DEEP[base(lp)],pin=pinText(year,base(year)),rel=planeRelation(lpP,yrP);
+  const planeHex={phys:'var(--phys)',soul:'var(--soul)',mind:'var(--mind)'}[lpP];
+  const planeTx={phys:'var(--phys-tx)',soul:'var(--soul-tx)',mind:'var(--mind-tx)'};
+  const planeBg={phys:'var(--phys-bg)',soul:'var(--soul-bg)',mind:'var(--mind-bg)'};
+  const uP=PLANEOF[base(uD)],pP=PLANEOF[base(pD)];
+  const thread=threadToWatch(lpP,yrP,pinP);
+  const who=deep?deep.essence:MEAN[lpKey].reflective;
+  const el=document.getElementById('bp-reading');
+  el.style.setProperty('--q-col',planeHex);
+  el.innerHTML=`
+    <div class="rd-head">
+      <div class="rd-numeral" style="color:${planeHex}">${lp}</div>
+      <div class="rd-head-meta">
+        <div class="rd-arch">${MEAN[lpKey].t}</div>
+        <div class="rd-line">Life Path ${lp} · <span style="color:${planeHex}">${PLANE_NAME[lpP]} energy</span> · Year ${year} of your current cycle</div>
+      </div>
+    </div>
+    <div class="rd-sec"><div class="rd-lab">Who you are</div><p class="rd-p">${who}</p></div>
+    <div class="rd-sec"><div class="rd-lab">Where you are</div>
+      <p class="rd-p">${pin.lead} ${pin.gift} ${pin.shadow}</p>
+      <div class="rd-quote"><p>${pullQuote(lp,year)}</p></div>
+      <p class="rd-p">${rel.line}${pin.ask?` The question the season puts to you: ${pin.ask.charAt(0).toLowerCase()+pin.ask.slice(1)}`:''}</p>
+    </div>
+    <div class="rd-sec"><div class="rd-lab">Today</div>
+      <div class="rd-chips">
+        <span class="rd-chip-lab">Day energy</span>
+        <span class="rd-chip" style="background:${planeBg[uP]};color:${planeTx[uP]}">${uD}</span>
+        <span class="rd-chip-x">×</span>
+        <span class="rd-chip-lab">your day</span>
+        <span class="rd-chip" style="background:${planeBg[pP]};color:${planeTx[pP]}">${pD}</span>
+      </div>
+      <p class="rd-p">${todaySentence(uD,pD)}</p>
+    </div>
+    ${thread?`<div class="rd-sec"><div class="rd-thread"><div class="rd-thread-lab"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>The thread to watch</div><p>${thread}</p></div></div>`:''}
+  `;
+  el.style.display='block';
+}
 /* Reflective questions — a life-coach prompt per archetype, turning description into inquiry. */
 const ASK={
   1:"Where are you waiting to be chosen, when you could simply begin?",
@@ -937,6 +1053,8 @@ async function runBlueprint(){
   lastPins=pins;lastPinAge=age;
   renderPinnacles(pins,age);
   document.getElementById('bp-pinnacles').style.display='block';
+  renderReading(rl,mv,dv);
+  document.getElementById('bp-fullchart').style.display='block';
 
   /* spectrum: the methods that genuinely diverge */
   const allAtOnce=rulingFrom(total).ruling;
