@@ -1,8 +1,8 @@
 ---
 /**
  * Base.astro — the shell every page uses.
- * Handles: fonts, dual-theme (system default + toggle, no flash), nav, footer,
- * per-page SEO meta and JSON-LD. No dark patterns: nav links are all free content.
+ * Handles: fonts, dual-theme (no flash), sticky nav with mobile drawer,
+ * active-page indicator, per-page SEO meta and JSON-LD.
  */
 import '@fontsource/fraunces/400.css';
 import '@fontsource/fraunces/500.css';
@@ -14,11 +14,8 @@ import '../styles/tokens.css';
 export interface Props {
   title: string;
   description: string;
-  /** Canonical path, e.g. "/life-path/7/". */
   path?: string;
-  /** OG image path under /og/. */
   ogImage?: string;
-  /** Any JSON-LD objects to embed. */
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -27,6 +24,24 @@ const site = 'https://numbersworld.org';
 const canonical = site + path;
 const ogUrl = ogImage ? site + ogImage : `${site}/og/default.png`;
 const fullTitle = path === '/' ? title : `${title} · Numbers World`;
+
+// Normalise the current path for active-state comparison.
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+
+const navLinks = [
+  { href: '/',                label: 'Calculator'    },
+  { href: '/today/',          label: 'Today'         },
+  { href: '/blueprint/',      label: 'Blueprint'     },
+  { href: '/life-path/',      label: 'Life Path'     },
+  { href: '/numbers/',        label: 'Numbers'       },
+  { href: '/angel-numbers/',  label: 'Angel numbers' },
+  { href: '/methodology/',    label: 'Methodology'   },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
 ---
 
 <!doctype html>
@@ -49,7 +64,7 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
 
-    {/* No-flash theme: set data-theme before paint from saved choice, else system. */}
+    {/* No-flash theme: set data-theme before paint from saved choice. */}
     <script is:inline>
       (function () {
         try {
@@ -64,29 +79,74 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav">
+    <header class="nav" id="site-nav">
       <div class="nav-inner wrap">
+
+        <!-- Brand -->
         <a href="/" class="brand" aria-label="Numbers World home">
           <span class="brand-mark num-hero">7</span>
           <span class="brand-name">Numbers World</span>
         </a>
+
+        <!-- Desktop nav links -->
         <nav class="nav-links" aria-label="Primary">
-          <a href="/">Calculator</a>
-          <a href="/life-path/">Life Path</a>
-          <a href="/numbers/">Numbers</a>
-          <a href="/angel-numbers/">Angel numbers</a>
-          <a href="/methodology/">Methodology</a>
+          {navLinks.map(({ href, label }) => (
+            <a
+              href={href}
+              class:list={['nav-link', { 'nav-link--active': isActive(href) }]}
+              aria-current={isActive(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
         </nav>
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          type="button"
-          aria-label="Toggle light or dark theme"
-        >
-          <span class="theme-dot"></span>
-        </button>
+
+        <!-- Right controls: theme toggle + hamburger -->
+        <div class="nav-controls">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle light or dark theme"
+            title="Toggle light or dark theme"
+          >
+            <span class="theme-dot"></span>
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span class="burger" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
+
+    <!-- Mobile drawer (portal — sits outside the sticky header) -->
+    <div id="mobile-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+      <nav class="drawer-nav" aria-label="Mobile primary">
+        {navLinks.map(({ href, label }) => (
+          <a
+            href={href}
+            class:list={['drawer-link', { 'drawer-link--active': isActive(href) }]}
+            aria-current={isActive(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <!-- Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
     <main id="main">
       <slot />
@@ -113,42 +173,108 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
       </div>
     </footer>
 
+    <!-- ─── Scripts ─────────────────────────────────────────────────── -->
     <script is:inline>
       (function () {
+        /* ── Theme toggle ── */
         var btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        btn.addEventListener('click', function () {
-          // Light is the default; an unset attribute means light.
-          var cur = document.documentElement.getAttribute('data-theme') || 'light';
-          var next = cur === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('nw-theme', next);
-          } catch (e) {}
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var cur = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('nw-theme', next); } catch (e) {}
+          });
+        }
+
+        /* ── Mobile drawer ── */
+        var menuBtn  = document.getElementById('menu-toggle');
+        var drawer   = document.getElementById('mobile-drawer');
+        var backdrop = document.getElementById('drawer-backdrop');
+        var isOpen   = false;
+
+        function openDrawer() {
+          isOpen = true;
+          drawer.setAttribute('aria-hidden', 'false');
+          backdrop.classList.add('is-visible');
+          document.body.classList.add('drawer-open');
+          menuBtn.setAttribute('aria-expanded', 'true');
+          menuBtn.setAttribute('aria-label', 'Close navigation menu');
+          // Trap focus: move focus to first drawer link
+          var firstLink = drawer.querySelector('a');
+          if (firstLink) firstLink.focus();
+        }
+
+        function closeDrawer() {
+          isOpen = false;
+          drawer.setAttribute('aria-hidden', 'true');
+          backdrop.classList.remove('is-visible');
+          document.body.classList.remove('drawer-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.setAttribute('aria-label', 'Open navigation menu');
+          menuBtn.focus();
+        }
+
+        if (menuBtn) {
+          menuBtn.addEventListener('click', function () {
+            isOpen ? closeDrawer() : openDrawer();
+          });
+        }
+        if (backdrop) {
+          backdrop.addEventListener('click', closeDrawer);
+        }
+
+        // Close on Escape
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isOpen) closeDrawer();
         });
+
+        // Close drawer when a link inside it is tapped (navigation)
+        if (drawer) {
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeDrawer);
+          });
+        }
       })();
     </script>
 
+    <!-- ─── Styles ───────────────────────────────────────────────────── -->
     <style>
+      /* ── Skip link ── */
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: var(--surface);
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        z-index: 200;
+      }
+      .skip:focus { left: 12px; top: 12px; }
+
+      /* ── Nav shell ── */
       .nav {
         border-bottom: 1px solid var(--border);
         background: var(--bg);
         position: sticky;
         top: 0;
-        z-index: 50;
+        z-index: 100;
       }
       .nav-inner {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 16px;
         height: 60px;
       }
+
+      /* ── Brand ── */
       .brand {
         display: flex;
         align-items: center;
         gap: 9px;
         text-decoration: none;
         margin-right: auto;
+        flex-shrink: 0;
       }
       .brand-mark {
         font-size: 22px;
@@ -159,19 +285,49 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
         letter-spacing: -0.01em;
         font-size: 16px;
       }
+
+      /* ── Desktop nav links ── */
       .nav-links {
         display: flex;
-        gap: 20px;
-        font-size: 14.5px;
+        align-items: center;
+        gap: 4px;
       }
-      .nav-links a {
+      .nav-link {
+        font-size: 14px;
         color: var(--text-muted);
         text-decoration: none;
-        transition: color 0.15s var(--ease);
+        padding: 5px 10px;
+        border-radius: var(--radius-sm);
+        transition: color 0.15s var(--ease), background 0.15s var(--ease);
+        white-space: nowrap;
       }
-      .nav-links a:hover {
+      .nav-link:hover {
         color: var(--text);
+        background: var(--border);
       }
+      .nav-link--active {
+        color: var(--text);
+        font-weight: 500;
+        background: var(--border);
+      }
+      .nav-link--active::after {
+        content: '';
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+        margin-top: 2px;
+      }
+
+      /* ── Right controls cluster ── */
+      .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      /* ── Theme toggle ── */
       .theme-toggle {
         width: 34px;
         height: 34px;
@@ -180,18 +336,157 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
         display: grid;
         place-items: center;
         flex-shrink: 0;
+        cursor: pointer;
+        background: none;
+        transition: border-color 0.15s var(--ease);
+      }
+      .theme-toggle:hover { border-color: var(--text-muted); }
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       .theme-dot {
         width: 15px;
         height: 15px;
         border-radius: 50%;
-        background: linear-gradient(
-          135deg,
-          var(--text) 0 50%,
-          transparent 50% 100%
-        );
+        background: linear-gradient(135deg, var(--text) 0 50%, transparent 50% 100%);
         border: 1.5px solid var(--text);
       }
+
+      /* ── Hamburger button ── */
+      .menu-toggle {
+        display: none;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: none;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.15s var(--ease);
+      }
+      .menu-toggle:hover { border-color: var(--text-muted); }
+      .menu-toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .burger {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 16px;
+      }
+      .burger span {
+        display: block;
+        height: 1.5px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+      }
+      /* Animate burger → X when drawer is open */
+      [aria-expanded="true"] .burger span:nth-child(1) {
+        transform: translateY(5.5px) rotate(45deg);
+      }
+      [aria-expanded="true"] .burger span:nth-child(2) {
+        opacity: 0;
+      }
+      [aria-expanded="true"] .burger span:nth-child(3) {
+        transform: translateY(-5.5px) rotate(-45deg);
+      }
+
+      /* ── Mobile drawer ── */
+      .drawer {
+        position: fixed;
+        top: 60px;       /* flush under the sticky nav */
+        left: 0;
+        right: 0;
+        z-index: 99;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 0 24px;
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.2s var(--ease),
+          opacity 0.2s var(--ease);
+      }
+      .drawer[aria-hidden="false"] {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .drawer-nav {
+        display: flex;
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 2px;
+      }
+      .drawer-link {
+        font-size: 16px;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        transition: color 0.15s var(--ease), background 0.15s var(--ease);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .drawer-link:hover {
+        color: var(--text);
+        background: var(--border);
+      }
+      .drawer-link--active {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .drawer-link--active::after {
+        content: '';
+        display: block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /* ── Backdrop ── */
+      .drawer-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 98;
+        background: rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transition: opacity 0.2s var(--ease);
+      }
+      .drawer-backdrop.is-visible {
+        display: block;
+        opacity: 1;
+      }
+
+      /* Prevent body scroll when drawer is open */
+      body.drawer-open { overflow: hidden; }
+
+      /* ── Responsive: show/hide ── */
+      @media (max-width: 780px) {
+        .nav-links  { display: none; }
+        .menu-toggle { display: flex; }
+      }
+      @media (min-width: 781px) {
+        .drawer          { display: none !important; }
+        .drawer-backdrop { display: none !important; }
+      }
+
+      /* ── Global focus ring (covers chips, cards, path-links) ── */
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* ── Footer ── */
       .footer {
         border-top: 1px solid var(--border);
         margin-top: 80px;
@@ -226,11 +521,6 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
         font-size: 13px;
         color: var(--text-muted);
         font-style: italic;
-      }
-      @media (max-width: 720px) {
-        .nav-links {
-          display: none;
-        }
       }
     </style>
   </body>
