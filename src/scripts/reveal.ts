@@ -469,8 +469,8 @@ class NumberReveal extends HTMLElement {
     const next = el('div', 'reveal-next');
     next.innerHTML = `
       <a class="next-link" href="/life-path/${lp}/">Read Life Path ${lp} in full &rarr;</a>
-      <a class="next-link" href="/passport/?m=${m}&d=${d}&y=${y}">See your full chart &rarr;</a>
-      <a class="next-link" href="/calculator/">Add your name for more numbers &rarr;</a>`;
+      <a class="next-link" href="/#your-chart">See your full chart &rarr;</a>
+      <a class="next-link" href="/name-numerology/">Add your name for more numbers &rarr;</a>`;
     depth.appendChild(next);
 
     this.stage.appendChild(depth);

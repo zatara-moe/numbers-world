@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { meaningFor } from '../../data/meanings';
+import { PLANE_OF, PLANE_NAME } from '../../lib/numerology/planes';
+const numbers = [1,2,3,4,5,6,7,8,9];
+const jsonLd = [{ '@context':'https://schema.org','@type':'CollectionPage', name:'The Numbers 1 to 9', description:'The core meaning of each single-digit number in numerology.' }];
+---
+<Base title="The Numbers 1 to 9 — meanings in numerology" description="The core meaning of every single-digit number, from 1 through 9, read through the plane system. Free and sourced." path="/numbers/" jsonLd={jsonLd}>
+  <section class="hub-head wrap">
+    <h1>The numbers</h1>
+    <p class="hub-lede prose">Every number carries a core energy before it ever lands in a chart. These are the nine single digits, each read on its own terms, through the plane it belongs to. This is the vocabulary the rest of the site is built from.</p>
+  </section>
+  <section class="hub-grid-wrap wrap">
+    <div class="hub-grid">
+      {numbers.map((n)=>{ const m=meaningFor(n); const p=PLANE_OF[n]; return (
+        <a href={`/numbers/${n}/`} class="hub-card">
+          <span class={`hub-num num-hero hub-${p}`}>{n}</span>
+          <span class="hub-card-title">{m.title}</span>
+          <span class="hub-card-essence">{m.keyword} · {PLANE_NAME[p]} plane</span>
+        </a>); })}
+    </div>
+  </section>
+  <style>
+    .hub-head { padding: 48px 20px 24px; }
+    .hub-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin-bottom: 18px; }
+    .hub-lede { font-size: 18px; line-height: 1.65; max-width: var(--measure); }
+    .hub-grid-wrap { padding: 8px 20px 24px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .hub-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease), transform 0.15s var(--ease); }
+    .hub-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .hub-num { font-size: 44px; line-height: 1; margin-bottom: 10px; }
+    .hub-phys { color: var(--plane-physical); }
+    .hub-soul { color: var(--plane-soul); }
+    .hub-mind { color: var(--plane-mind); }
+    .hub-card-title { font-family: var(--font-display); font-size: 18px; margin-bottom: 4px; }
+    .hub-card-essence { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    @media (max-width: 640px) { .hub-grid { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</Base>

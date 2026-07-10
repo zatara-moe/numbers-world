@@ -1,0 +1,231 @@
+---
+/**
+ * /methodology — the credibility page.
+ *
+ * The site's honest core: what we use, where it comes from, where the traditions
+ * disagree, and the honest limits. Sectioned with stable #ids for deep-linking
+ * and AI citation. The Pythagorean attribution problem is surfaced as an asset.
+ */
+import Base from '../layouts/Base.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Our Methodology: Sources, Systems, and Honest Limits',
+    description:
+      'How Numbers World reads numbers: the sources we use, where the traditions disagree, and the honest limits of numerology as a practice.',
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: 'https://numbersworld.org/methodology/',
+  },
+];
+---
+
+<Base
+  title="Our Methodology — Sources, Systems, and Honest Limits"
+  description="How Numbers World reads numbers: the sources behind every reading, where the traditions genuinely disagree, and the honest limits of numerology."
+  path="/methodology/"
+  jsonLd={jsonLd}
+>
+  <article class="me">
+    <header class="me-head wrap">
+      <p class="me-eyebrow">Methodology</p>
+      <h1>How we read numbers, and what we won't pretend</h1>
+      <p class="me-lede prose">
+        Most numerology sites ask you to take their readings on faith and never
+        show their sources. This page is the opposite. Here is exactly what we
+        use, where it comes from, where the traditions disagree with each other,
+        and the honest limits of the whole practice. If a claim on this site
+        cannot be traced, it should not be here.
+      </p>
+    </header>
+
+    <section id="the-core-stance" class="me-section wrap">
+      <h2>The core stance: mirror, not oracle</h2>
+      <p class="prose">
+        Numbers World does not predict your future or tell you what to do. We read
+        numbers as a mirror, a way of describing patterns you can hold up against
+        your own life and decide for yourself whether they fit. A number that
+        keeps finding you is not a message being sent. It is a prompt that returns
+        your attention to something you may already know. Every reading on the
+        site is written to stay a description, never a forecast and never a
+        command.
+      </p>
+    </section>
+
+    <section id="not-proven" class="me-section wrap">
+      <h2>Numerology is not proven, and we say so</h2>
+      <p class="prose">
+        No system of numerology has been shown, under controlled conditions, to
+        predict or describe people better than chance. We are not going to tell
+        you otherwise. What numerology offers is a structured language for
+        reflection, closer to a well-made set of prompts than to a science. Held
+        that way, it can be genuinely useful. Sold as fact, it is not honest. We
+        would rather keep your trust than inflate the claim.
+      </p>
+    </section>
+
+    <section id="the-two-systems" class="me-section wrap">
+      <h2>The two systems, shown side by side</h2>
+      <p class="prose">
+        There are two main traditions, and they disagree. The Pythagorean system
+        assigns letters to numbers in plain alphabetical order and is the modern
+        Western standard. The Chaldean system uses an older, sound-based letter
+        table tied to planets. Rather than pick one and hide the other, we show
+        both where they differ, because the disagreement is real and you deserve
+        to see it. There is a fuller comparison on the
+        <a href="/chaldean-vs-pythagorean/">two systems page</a>.
+      </p>
+    </section>
+
+    <section id="the-attribution-problem" class="me-section wrap">
+      <h2>The Pythagorean attribution problem</h2>
+      <p class="prose">
+        Here is something most sites will never tell you. There is no historical
+        evidence that Pythagoras, the mathematician the most popular system is
+        named after, practiced letter numerology at all. The name is later and
+        largely symbolic. We treat this as a feature of an honest methodology, not
+        a threat to it. A tradition can be a useful lens without being ancient or
+        correctly attributed. What matters is that we tell you the truth about
+        where it comes from, so you can weigh it yourself.
+      </p>
+    </section>
+
+    <section id="master-numbers" class="me-section wrap">
+      <h2>Master numbers, and why calculators disagree</h2>
+      <p class="prose">
+        The clearest place the traditions split is the master numbers, 11, 22,
+        and 33. Some practitioners preserve them; others reduce them to 2, 4, and
+        6. This is the single most common reason two calculators give you
+        different results from the same birth date. We preserve 11 and 22 by
+        default, treat 33 as contested (David Phillips reads it as a powerful 6,
+        not a true master number), and we show you both readings rather than
+        hiding the fork. There is more on the
+        <a href="/master-numbers/">master numbers page</a>.
+      </p>
+    </section>
+
+    <section id="the-sources" class="me-section wrap">
+      <h2>The sources behind the readings</h2>
+      <p class="prose">
+        Every substantive claim on this site is drawn from a named source, and we
+        verify quotes against the actual text before publishing rather than
+        working from memory. The main sources are:
+      </p>
+      <ul class="me-sources">
+        <li>
+          <strong>David A. Phillips, The Complete Book of Numerology.</strong>
+          Our Pythagorean base: the plane grid, the single-number meanings, and
+          the position that 33 is a powerful 6 rather than a master number.
+        </li>
+        <li>
+          <strong>Cheiro, Book of Numbers.</strong>
+          The classical Chaldean source for the compound-number meanings and the
+          planetary symbolism. Cheiro's readings are fatalistic in the original;
+          we reframe them from prophecy into descriptive pattern before using
+          them, and we say when we have.
+        </li>
+        <li>
+          <strong>Heather Alicia Lagan, Chaldean Numerology for Beginners.</strong>
+          The modern Chaldean voice: the letter table and the accessible
+          single-number energies.
+        </li>
+        <li>
+          <strong>Michelle Buchanan, Numerology Guidance Cards.</strong>
+          The framing for present-moment readings, the "what season am I in"
+          register we use for angel numbers. We use the thematic framework and
+          write our own readings rather than reproducing the text.
+        </li>
+        <li>
+          <strong>Carl Jung, Man and His Symbols.</strong>
+          Not a numerology source. The account of synchronicity that explains why
+          a noticed number can feel meaningful: the mind primes attention toward
+          patterns tied to a question already being held.
+        </li>
+      </ul>
+    </section>
+
+    <section id="how-we-write" class="me-section wrap">
+      <h2>How the readings are written</h2>
+      <p class="prose">
+        Readings are descriptive, never predictive. We avoid "you will" and "you
+        are," and we attribute claims to the tradition rather than asserting them
+        as fact. Where a source is fatalistic, we reframe it as a pattern. Where
+        the traditions genuinely conflict, we surface the conflict instead of
+        smoothing it. And we show the math on every calculation, because a
+        practice that hides its arithmetic is asking for a trust it has not
+        earned.
+      </p>
+    </section>
+
+    <section id="what-we-dont-do" class="me-section wrap">
+      <h2>What we don't do</h2>
+      <p class="prose">
+        We do not sell readings, gate anything behind an email, or run ads. We do
+        not produce compatibility percentages, because there is no honest way to
+        score a relationship with numbers. We do not build an on-site oracle you
+        can ask endless questions of, because that tends toward dependence rather
+        than reflection. The site is free, and it is built to be a place you visit
+        and leave, having seen something worth seeing.
+      </p>
+    </section>
+
+    <section class="me-section wrap me-next">
+      <h2>Explore the method</h2>
+      <div class="me-next-grid">
+        <a href="/planes/" class="me-door">
+          <strong>The planes</strong>
+          <span>The 3×3 grid the whole system is built on.</span>
+        </a>
+        <a href="/master-numbers/" class="me-door">
+          <strong>Master numbers</strong>
+          <span>Why 11, 22, and 33 are read differently.</span>
+        </a>
+        <a href="/chaldean-vs-pythagorean/" class="me-door">
+          <strong>The two systems</strong>
+          <span>Where Chaldean and Pythagorean disagree.</span>
+        </a>
+        <a href="/glossary/" class="me-door">
+          <strong>Glossary</strong>
+          <span>Every term, defined plainly.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .me-head { padding: 48px 20px 8px; }
+    .me-eyebrow {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .me-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 1.1; margin-bottom: 18px; }
+    .me-lede { font-size: 18px; line-height: 1.65; }
+    .me-section { padding: 30px 20px 0; }
+    .me-section h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin-bottom: 14px; }
+    .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
+    .prose a { color: var(--accent); font-weight: 500; }
+    .me-sources { display: flex; flex-direction: column; gap: 14px; max-width: var(--measure); margin-top: 4px; }
+    .me-sources li { padding-left: 18px; position: relative; line-height: 1.65; }
+    .me-sources li::before {
+      content: ''; position: absolute; left: 0; top: 0.62em;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--plane-mind);
+    }
+    .me-sources strong { font-weight: 500; }
+    .me-next { padding-top: 34px; padding-bottom: 24px; }
+    .me-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .me-door {
+      display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease);
+    }
+    .me-door:hover { border-color: var(--border-strong); }
+    .me-door strong { font-weight: 500; font-size: 15px; }
+    .me-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    @media (max-width: 640px) {
+      .me-next-grid { grid-template-columns: 1fr; }
+      .me-head h1 { font-size: 29px; }
+    }
+  </style>
+</Base>

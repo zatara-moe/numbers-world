@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+const terms=[
+  ['angel-number','Angel number','A repeating or patterned number sequence someone notices and looks up, like 111 or 1234. We read these as present-moment prompts, not messages.'],
+  ['birthday-number','Birthday number','The number of the day of the month you were born, reduced. A secondary influence on top of the Life Path.'],
+  ['chaldean','Chaldean numerology','The older of the two main systems, using a sound-based letter table running 1 to 8 and tying numbers to planets.'],
+  ['compound-number','Compound number','A two-digit number read for its own meaning before reduction, such as 11 or 21. Strongest in the Chaldean tradition.'],
+  ['expression-number','Expression number','Also called the Destiny number. Comes from every letter of your full name, read as your overall range of talents.'],
+  ['life-path','Life Path number','The main number in numerology, from your full birth date reduced to a single digit or master number. Read as your core nature.'],
+  ['master-number','Master number','11, 22, and 33, held unreduced as intense higher octaves of 2, 4, and 6. The main reason calculators disagree.'],
+  ['personal-year','Personal Year','Your own yearly cycle, from your birth month and day plus the current year. The season you are in, turning over each January.'],
+  ['personality-number','Personality number','From the consonants of your name. The version of you people meet first.'],
+  ['plane','Plane','One of the three rows of the numerology grid: Physical (doing), Soul (feeling), Mind (thinking). Every number sits on one.'],
+  ['pythagorean','Pythagorean numerology','The modern Western system, assigning letters to numbers 1 to 9 in alphabetical order. The site\u2019s default.'],
+  ['reduction','Reduction','Adding the digits of a number and repeating until one digit remains, the basic operation of numerology. Master numbers are the exception.'],
+  ['soul-urge','Soul Urge number','Also called Heart\u2019s Desire. From the vowels of your name, read as what you want underneath the doing.'],
+  ['synchronicity','Synchronicity','Carl Jung\u2019s term for a meaningful coincidence. Our explanation for why a noticed number can feel significant.'],
+  ['universal-day','Universal Day','Today\u2019s date reduced to one number, the same for everyone. The shared background tone of the day.'],
+];
+const jsonLd=[{'@context':'https://schema.org','@type':'DefinedTermSet',name:'Numbers World Glossary',hasDefinedTerm:terms.map(([id,name,def])=>({'@type':'DefinedTerm',name,description:def}))}];
+---
+<Base title="Numerology Glossary — every term, defined plainly" description="Plain definitions of every numerology term used on Numbers World: Life Path, master numbers, planes, angel numbers, and more." path="/glossary/" jsonLd={jsonLd}>
+  <section class="doc-head wrap"><p class="doc-eyebrow">Reference</p><h1>Glossary</h1><p class="doc-lede prose">Every term this site uses, defined plainly and in one place. Each has its own anchor, so you can link straight to a definition.</p></section>
+  <section class="gl-wrap wrap"><dl class="gl">
+    {terms.map(([id,name,def])=>(<div class="gl-item" id={id}><dt class="gl-term">{name}</dt><dd class="gl-def">{def}</dd></div>))}
+  </dl></section>
+  <style>
+    .doc-head{padding:48px 20px 20px}.doc-eyebrow{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+    .doc-head h1{font-family:var(--font-display);font-weight:400;font-size:40px;margin-bottom:16px}.doc-lede{font-size:18px;line-height:1.65;max-width:var(--measure)}
+    .gl-wrap{padding:8px 20px 40px}.gl{display:flex;flex-direction:column;gap:20px;max-width:var(--measure)}
+    .gl-item{scroll-margin-top:80px}.gl-term{font-family:var(--font-display);font-size:19px;margin-bottom:4px}.gl-def{line-height:1.65;color:var(--text)}
+  </style>
+</Base>
