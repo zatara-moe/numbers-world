@@ -1,0 +1,446 @@
+---
+/**
+ * /life-path/[n] — Direction 2: the lens-driven essay.
+ *
+ * Quiet opener (number + essence), then a flowing essay whose emphasis shifts
+ * by lens (interactive island), then supporting sections. All prose is present
+ * in the HTML for crawlers; the lens only re-emphasises, never hides.
+ */
+import Base from '../../layouts/Base.astro';
+import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
+import { LIFE_PATH_ESSAY } from '../../data/life-path-essay';
+import { meaningFor } from '../../data/meanings';
+import { LENS_META } from '../../data/facets';
+
+export function getStaticPaths() {
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33].map((n) => ({
+    params: { n: String(n) },
+    props: { n },
+  }));
+}
+
+const { n } = Astro.props as { n: number };
+const content = LIFE_PATH_CONTENT[n];
+const essay = LIFE_PATH_ESSAY[n];
+const meaning = meaningFor(n);
+const isMaster = n === 11 || n === 22 || n === 33;
+
+/** Pre-split each paragraph around its per-lens emphasis so the client can
+ *  wrap the right span without re-parsing. We emit data-attributes. */
+const paras = essay.paragraphs.map((p) => ({
+  text: p.text,
+  mind: p.emphasis.mind,
+  phys: p.emphasis.phys,
+  soul: p.emphasis.soul,
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: content.seoTitle,
+    description: content.seoDescription,
+    about: { '@type': 'Thing', name: `Life Path ${n}` },
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: `https://numbersworld.org/life-path/${n}/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `How is Life Path ${n} calculated?`,
+        acceptedAnswer: { '@type': 'Answer', text: content.howCalculated },
+      },
+      {
+        '@type': 'Question',
+        name: `What does Life Path ${n} mean?`,
+        acceptedAnswer: { '@type': 'Answer', text: content.portrait },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title={content.seoTitle}
+  description={content.seoDescription}
+  path={`/life-path/${n}/`}
+  jsonLd={jsonLd}
+>
+  <article class="lp">
+    <header class="lp-open wrap">
+      <p class="lp-eyebrow">Life Path {n}{isMaster ? ' · Master number' : ''}</p>
+      <div class="lp-open-row">
+        <span class="lp-numeral num-hero" data-lp-numeral>{n}</span>
+        <div>
+          <h1 class="lp-title">{meaning.title}</h1>
+          <p class="lp-essence">{content.essence}</p>
+        </div>
+      </div>
+      <p class="lp-opener">{essay.opener}</p>
+    </header>
+
+    <div
+      class="lp-essay-island wrap"
+      data-lp={n}
+      data-paras={JSON.stringify(paras)}
+    >
+      <div class="lp-lens-bar">
+        <span class="lp-lens-bar-lab">Read this through</span>
+        <div class="lp-lens-toggle" role="tablist">
+          <button class="lp-lb active" data-lens="mind" role="tab">{LENS_META.mind.label}</button>
+          <button class="lp-lb" data-lens="phys" role="tab">{LENS_META.phys.label}</button>
+          <button class="lp-lb" data-lens="soul" role="tab">{LENS_META.soul.label}</button>
+        </div>
+      </div>
+      <div class="lp-essay" data-lp-essay>
+        {paras.map((p) => <p class="lp-para">{p.text}</p>)}
+      </div>
+      <p class="lp-lens-note" data-lp-note></p>
+    </div>
+
+    <section id="how-calculated" class="lp-section wrap">
+      <h2>How Life Path {n} is calculated</h2>
+      <p class="prose">{content.howCalculated}</p>
+      {isMaster && (
+        <p class="lp-note prose">
+          This is a master number. The traditions disagree on whether to keep it
+          or reduce it further, which is why calculators sometimes give different
+          results. <a href="/master-numbers/">Read why &rarr;</a>
+        </p>
+      )}
+    </section>
+
+    <section id="strengths" class="lp-section wrap">
+      <h2>What tends to come naturally</h2>
+      <ul class="lp-list">
+        {content.strengths.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    <section id="growth" class="lp-section wrap">
+      <h2>Where it tends to get hard</h2>
+      <p class="prose lp-muted">Patterns, not flaws. Every strength casts a shadow.</p>
+      <ul class="lp-list">
+        {content.growthEdges.map((g) => <li>{g}</li>)}
+      </ul>
+    </section>
+
+    <section id="work-relationships" class="lp-section wrap">
+      <h2>In work and relationships</h2>
+      <div class="lp-two-col">
+        <div id="at-work">
+          <h3>At work</h3>
+          <p class="prose">{content.atWork}</p>
+        </div>
+        <div id="in-relationships">
+          <h3>In relationships</h3>
+          <p class="prose">{content.inRelationships}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section wrap lp-next">
+      <h2>Keep going</h2>
+      <div class="lp-next-grid">
+        <a href="/" class="lp-door">
+          <strong>Calculate your full chart</strong>
+          <span>Your grid, planes, and every number.</span>
+        </a>
+        <a href="/master-numbers/" class="lp-door">
+          <strong>Master numbers</strong>
+          <span>Why 11, 22, and 33 read differently.</span>
+        </a>
+        <a href="/methodology/" class="lp-door">
+          <strong>Where this comes from</strong>
+          <span>The sources behind every reading.</span>
+        </a>
+        <a href="/life-path/" class="lp-door">
+          <strong>All twelve Life Paths</strong>
+          <span>Browse the rest.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .lp-open {
+      padding: 52px 20px 4px;
+    }
+    .lp-eyebrow {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .lp-open-row {
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+      margin-bottom: 20px;
+    }
+    .lp-numeral {
+      font-size: 96px;
+      line-height: 0.8;
+      color: var(--plane-mind);
+      transition: color 0.35s var(--ease);
+    }
+    .lp-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.05;
+    }
+    .lp-essence {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .lp-opener {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.5;
+      max-width: 32rem;
+      color: var(--text);
+    }
+
+    /* Essay island */
+    .lp-essay-island {
+      padding: 28px 20px 8px;
+    }
+    .lp-lens-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .lp-lens-bar-lab {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .lp-lens-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lp-lb {
+      padding: 9px 18px;
+      font-size: 14px;
+      background: var(--surface);
+      border: none;
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .lp-lb:last-child {
+      border-right: none;
+    }
+    .lp-essay {
+      max-width: 35rem;
+    }
+    .lp-para {
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      transition: opacity 0.3s var(--ease);
+    }
+    .lp-hl {
+      font-weight: 500;
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background 0.3s var(--ease);
+    }
+    .lp-lens-note {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 35rem;
+      margin-top: 6px;
+      min-height: 1.5em;
+    }
+
+    /* Supporting sections */
+    .lp-section {
+      padding: 30px 20px 0;
+    }
+    .lp-section h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    .lp-section h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .prose {
+      max-width: var(--measure);
+      line-height: 1.65;
+    }
+    .lp-muted {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .lp-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-bg);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 15px;
+    }
+    .lp-note a {
+      color: var(--accent-tx);
+      font-weight: 500;
+    }
+    .lp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: var(--measure);
+    }
+    .lp-list li {
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .lp-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--plane-mind);
+    }
+    .lp-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .lp-next {
+      padding-bottom: 24px;
+    }
+    .lp-next-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .lp-door {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      background: var(--surface);
+      transition: border-color 0.15s var(--ease);
+    }
+    .lp-door:hover {
+      border-color: var(--border-strong);
+    }
+    .lp-door strong {
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .lp-door span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      .lp-two-col,
+      .lp-next-grid {
+        grid-template-columns: 1fr;
+      }
+      .lp-numeral {
+        font-size: 72px;
+      }
+      .lp-title {
+        font-size: 27px;
+      }
+      .lp-opener {
+        font-size: 20px;
+      }
+    }
+  </style>
+
+  <script>
+    // Lens essay: re-emphasise the right phrase per lens, recolour the numeral,
+    // and swap the note. No content is hidden; only emphasis changes.
+    const PLANE_HEX: Record<string, string> = {
+      mind: 'var(--plane-mind)',
+      phys: 'var(--plane-physical)',
+      soul: 'var(--plane-soul)',
+    };
+    const PLANE_BG: Record<string, string> = {
+      mind: 'var(--mind-bg)',
+      phys: 'var(--phys-bg)',
+      soul: 'var(--soul-bg)',
+    };
+    const LENS_NOTE: Record<string, string> = {
+      mind: 'The Structure lens draws out why the number works the way it does.',
+      phys: 'The Practical lens draws out how it tends to show up in a life.',
+      soul: 'The Feeling lens draws out how it is experienced from the inside.',
+    };
+
+    function initEssay(island: HTMLElement) {
+      const paras = JSON.parse(island.dataset.paras || '[]') as {
+        text: string; mind: string; phys: string; soul: string;
+      }[];
+      const essayEl = island.querySelector('[data-lp-essay]') as HTMLElement;
+      const paraEls = Array.from(essayEl.querySelectorAll('.lp-para')) as HTMLElement[];
+      const noteEl = island.querySelector('[data-lp-note]') as HTMLElement;
+      const numeral = document.querySelector('[data-lp-numeral]') as HTMLElement | null;
+      const buttons = Array.from(island.querySelectorAll('.lp-lb')) as HTMLElement[];
+
+      function esc(s: string) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function apply(lens: 'mind' | 'phys' | 'soul') {
+        paraEls.forEach((el, i) => {
+          const p = paras[i];
+          const phrase = p[lens];
+          const idx = p.text.indexOf(phrase);
+          if (idx >= 0) {
+            const before = p.text.slice(0, idx);
+            const after = p.text.slice(idx + phrase.length);
+            el.innerHTML = `${before}<span class="lp-hl" style="background:${PLANE_BG[lens]}">${phrase}</span>${after}`;
+          } else {
+            el.textContent = p.text;
+          }
+          el.style.opacity = '0.45';
+          setTimeout(() => (el.style.opacity = '1'), 160);
+        });
+        if (numeral) numeral.style.color = PLANE_HEX[lens];
+        if (noteEl) noteEl.textContent = LENS_NOTE[lens];
+        buttons.forEach((b) => {
+          const on = b.dataset.lens === lens;
+          b.classList.toggle('active', on);
+          b.style.background = on ? PLANE_HEX[lens] : 'var(--surface)';
+          b.style.color = on ? '#fff' : 'var(--text)';
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => apply(b.dataset.lens as 'mind' | 'phys' | 'soul'))
+      );
+      apply('mind');
+    }
+
+    document.querySelectorAll('.lp-essay-island').forEach((el) => initEssay(el as HTMLElement));
+  </script>
+</Base>

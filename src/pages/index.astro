@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import Reveal from '../components/Reveal.astro';
+import ThreeLens from '../components/ThreeLens.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Numbers World',
+    applicationCategory: 'ReferenceApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      'A free numerology calculator and reference that shows the full reduction from your birth date, surfaces where traditions disagree, and describes patterns rather than predicting outcomes.',
+    url: 'https://numbersworld.org/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to calculate your Life Path number',
+    step: [
+      { '@type': 'HowToStep', text: 'Write out every digit of your birth date.' },
+      { '@type': 'HowToStep', text: 'Add all the digits together.' },
+      { '@type': 'HowToStep', text: 'Reduce the total to a single digit, keeping master numbers 11 and 22.' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Numbers World — free numerology calculator that shows the math"
+  description="Enter your birth date and watch it reduce, step by step, to your Life Path number. Free, ad-free, no sign-up. Shows where traditions disagree instead of hiding it."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero wrap">
+    <p class="eyebrow">Free numerology, with the math shown</p>
+    <h1>
+      Start with the one number<br />
+      everyone comes here for.
+    </h1>
+    <p class="lede">
+      Enter your birth date. Watch it reduce, digit by digit, to your Life Path
+      number — nothing hidden, nothing added. The depth comes after, and all of
+      it is free.
+    </p>
+  </section>
+
+  <section class="wrap reveal-wrap">
+    <Reveal />
+  </section>
+
+  <section class="wrap lens-demo">
+    <ThreeLens number={5} dominant="soul" />
+    <p class="lens-demo-note">
+      That is the engagement idea behind the whole site: a number is not a
+      verdict, it is a pattern you can turn in the light. When you enter your own
+      date above, the lens that fits you is chosen from your real chart, not from
+      what you tap.
+    </p>
+  </section>
+
+  <section class="wrap thesis">
+    <h2>Why this one is different</h2>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <span class="thesis-mark num-hero">1</span>
+        <h3>It shows the work</h3>
+        <p>
+          Every number is traceable from your date on screen. No result arrives
+          as an unexplained verdict.
+        </p>
+      </div>
+      <div class="thesis-card">
+        <span class="thesis-mark num-hero">2</span>
+        <h3>It describes, never prescribes</h3>
+        <p>
+          Findings are stated as patterns and sourced tradition. What they mean
+          is left with you. No “you will,” no “you must.”
+        </p>
+      </div>
+      <div class="thesis-card">
+        <span class="thesis-mark num-hero">3</span>
+        <h3>It admits the disagreements</h3>
+        <p>
+          Where the Pythagorean and Chaldean traditions genuinely differ, both
+          are shown. Neither is asserted as the truth.
+        </p>
+      </div>
+    </div>
+    <p class="thesis-note">
+      No numerology system is scientifically proven. Numbers World treats them as
+      a mirror — a way of noticing what you already hold — not as prediction.
+    </p>
+  </section>
+
+  <section class="wrap paths">
+    <h2>Go deeper, whenever you like</h2>
+    <div class="paths-grid">
+      <a href="/calculator/" class="path-link">
+        <strong>The full calculator</strong>
+        <span>Add your name for Expression, Soul Urge, and Personality.</span>
+      </a>
+      <a href="/passport/" class="path-link">
+        <strong>Your chart</strong>
+        <span>Planes, arrows, and every master number, on one page.</span>
+      </a>
+      <a href="/personal-year/" class="path-link">
+        <strong>Personal Year</strong>
+        <span>Where you sit in the nine-year cycle right now.</span>
+      </a>
+      <a href="/master-numbers/" class="path-link">
+        <strong>Am I 4 or 22?</strong>
+        <span>Why calculators disagree, and how to read your own date.</span>
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .hero {
+      padding: 56px 20px 28px;
+    }
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(32px, 5.5vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .lede {
+      margin-top: 20px;
+      max-width: 36rem;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .reveal-wrap {
+      padding: 8px 20px 12px;
+    }
+    .lens-demo {
+      padding: 40px 20px 12px;
+    }
+    .lens-demo-note {
+      margin-top: 20px;
+      max-width: 38rem;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .thesis {
+      padding: 60px 20px 20px;
+    }
+    .thesis h2,
+    .paths h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 28px;
+      margin-bottom: 26px;
+    }
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .thesis-card {
+      border-top: 2px solid var(--border-strong);
+      padding-top: 16px;
+    }
+    .thesis-mark {
+      font-size: 30px;
+      color: var(--text-muted);
+    }
+    .thesis-card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin: 8px 0 8px;
+    }
+    .thesis-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .thesis-note {
+      margin-top: 30px;
+      max-width: 40rem;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .paths {
+      padding: 50px 20px 20px;
+    }
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .path-link {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      background: var(--surface);
+      transition: border-color 0.15s var(--ease);
+    }
+    .path-link:hover {
+      border-color: var(--border-strong);
+    }
+    .path-link strong {
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .path-link span {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    @media (max-width: 720px) {
+      .thesis-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .paths-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</Base>

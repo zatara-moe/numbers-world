@@ -1,0 +1,237 @@
+---
+/**
+ * Base.astro — the shell every page uses.
+ * Handles: fonts, dual-theme (system default + toggle, no flash), nav, footer,
+ * per-page SEO meta and JSON-LD. No dark patterns: nav links are all free content.
+ */
+import '@fontsource/fraunces/400.css';
+import '@fontsource/fraunces/500.css';
+import '@fontsource-variable/inter';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '../styles/tokens.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Canonical path, e.g. "/life-path/7/". */
+  path?: string;
+  /** OG image path under /og/. */
+  ogImage?: string;
+  /** Any JSON-LD objects to embed. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, path = '/', ogImage, jsonLd = [] } = Astro.props;
+const site = 'https://numbersworld.org';
+const canonical = site + path;
+const ogUrl = ogImage ? site + ogImage : `${site}/og/default.png`;
+const fullTitle = path === '/' ? title : `${title} · Numbers World`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
+
+    {/* No-flash theme: set data-theme before paint from saved choice, else system. */}
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nw-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="nav-inner wrap">
+        <a href="/" class="brand" aria-label="Numbers World home">
+          <span class="brand-mark num-hero">7</span>
+          <span class="brand-name">Numbers World</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/calculator/">Calculator</a>
+          <a href="/life-path/">Life Path</a>
+          <a href="/numbers/">Numbers</a>
+          <a href="/angel-numbers/">Angel numbers</a>
+          <a href="/methodology/">Methodology</a>
+        </nav>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+        >
+          <span class="theme-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p class="footer-thesis">
+          A free, ad-free numerology reference. It shows the math, surfaces where
+          traditions disagree, and describes patterns rather than predicting outcomes.
+          A mirror, not an oracle.
+        </p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/methodology/">Methodology &amp; sources</a>
+          <a href="/master-numbers/">Master numbers</a>
+          <a href="/planes/">Planes</a>
+          <a href="/arrows/">Arrows</a>
+          <a href="/glossary/">Glossary</a>
+        </nav>
+        <p class="footer-fine">
+          No numerology system is scientifically proven. Nothing here is a
+          prediction or prescription.
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          // Light is the default; an unset attribute means light.
+          var cur = document.documentElement.getAttribute('data-theme') || 'light';
+          var next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('nw-theme', next);
+          } catch (e) {}
+        });
+      })();
+    </script>
+
+    <style>
+      .nav {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 60px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand-mark {
+        font-size: 22px;
+        color: var(--accent);
+      }
+      .brand-name {
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        font-size: 16px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        font-size: 14.5px;
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.15s var(--ease);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .theme-toggle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .theme-dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--text) 0 50%,
+          transparent 50% 100%
+        );
+        border: 1.5px solid var(--text);
+      }
+      .footer {
+        border-top: 1px solid var(--border);
+        margin-top: 80px;
+        padding: 40px 0 60px;
+      }
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .footer-thesis {
+        max-width: var(--measure);
+        color: var(--text-muted);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 14px;
+      }
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: var(--text);
+        text-decoration: underline;
+      }
+      .footer-fine {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+---
+/**
+ * /today — today's numerology. Universal Day + optional Personal Day.
+ */
+import Base from '../layouts/Base.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: "Today's Numerology",
+    applicationCategory: 'LifestyleApplication',
+    description: "Today's Universal Day number and your own Personal Day, calculated live.",
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+
+<Base
+  title="Today's Numerology — the Universal Day and your Personal Day"
+  description="Today's Universal Day number, the same for everyone, plus your own Personal Day if you add your birth date. Calculated live, with the math shown."
+  path="/today/"
+  jsonLd={jsonLd}
+>
+  <section class="td-head wrap">
+    <h1>Today's numerology</h1>
+    <p class="td-lede prose">
+      Every day carries a number, the same one for everyone: the Universal Day.
+      It is just today's date reduced to a single digit. It sets a background
+      tone. If you add your birth date, you also get your Personal Day, your own
+      thread inside the shared one. Neither predicts anything. Both are a texture
+      you can notice or ignore.
+    </p>
+  </section>
+
+  <section class="td-tool-wrap wrap">
+    <today-tool></today-tool>
+  </section>
+
+  <script>
+    import '../scripts/today.ts';
+  </script>
+
+  <style>
+    .td-head { padding: 48px 20px 20px; }
+    .td-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin-bottom: 16px; }
+    .td-lede { font-size: 18px; line-height: 1.65; max-width: var(--measure); }
+    .td-tool-wrap { padding: 8px 20px 40px; }
+
+    :global(.td-universal) {
+      padding: 26px 28px; border: 1px solid var(--border);
+      border-radius: var(--radius-lg); background: var(--surface); margin-bottom: 28px;
+    }
+    :global(.td-lab) {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; display: block;
+    }
+    :global(.td-big) { display: flex; align-items: center; gap: 22px; margin-bottom: 16px; }
+    :global(.td-num) { font-size: 76px; line-height: 0.85; }
+    :global(.td-big-name) { font-family: var(--font-display); font-size: 22px; display: block; margin-bottom: 4px; }
+    :global(.td-big-gloss) { font-size: 15px; line-height: 1.6; color: var(--text); }
+    :global(.td-universal-note) {
+      font-size: 14px; line-height: 1.6; color: var(--text-muted);
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    :global(.td-personal-lab) { font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+    :global(.td-inputs) { display: flex; gap: 8px; flex-wrap: wrap; }
+    :global(.td-inputs select), :global(.td-inputs input) {
+      padding: 11px 14px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); background: var(--surface);
+      color: var(--text); font-size: 15px; font-family: inherit;
+    }
+    :global(.td-inputs select) { min-width: 140px; }
+    :global(.td-inputs input) { width: 92px; }
+    :global(.td-inputs select:focus), :global(.td-inputs input:focus) { outline: none; border-color: var(--accent); }
+    :global(.td-go) {
+      padding: 11px 22px; border: none; border-radius: var(--radius-md);
+      background: var(--accent); color: #fff; font-size: 15px; font-weight: 500;
+      cursor: pointer; transition: background 0.15s var(--ease);
+    }
+    :global(.td-go:hover) { background: var(--accent-hover); }
+    :global(.td-error) { color: var(--accent-tx); font-size: 15px; margin-top: 12px; }
+
+    :global(.td-result) { margin-top: 20px; }
+    :global(.td-personal-result) {
+      display: flex; align-items: center; gap: 20px;
+      padding: 20px 24px; border-left: 3px solid var(--plane-soul);
+      background: var(--surface); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    :global(.td-pnum) { font-size: 52px; line-height: 1; }
+    :global(.td-pname) { font-family: var(--font-display); font-size: 18px; display: block; margin-bottom: 6px; }
+    :global(.td-pgloss) { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    :global(.td-pnote) { font-size: 13px; color: var(--text-muted); }
+
+    @media (max-width: 560px) {
+      :global(.td-big) { flex-direction: column; align-items: flex-start; gap: 12px; }
+      :global(.td-personal-result) { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</Base>

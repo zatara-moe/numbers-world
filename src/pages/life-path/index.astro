@@ -1,0 +1,130 @@
+---
+/**
+ * /life-path/ — the hub. Explains what a Life Path is, how it's calculated,
+ * and links to all twelve number pages. Entry point for the meaning-page cluster.
+ */
+import Base from '../../layouts/Base.astro';
+import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
+import { meaningFor } from '../../data/meanings';
+
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to calculate your Life Path number',
+    step: [
+      { '@type': 'HowToStep', text: 'Write out every digit of your full birth date.' },
+      { '@type': 'HowToStep', text: 'Add all the digits together.' },
+      { '@type': 'HowToStep', text: 'Reduce to a single digit, preserving master numbers 11 and 22.' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Life Path Numbers — meanings for 1 to 9, 11, 22, and 33"
+  description="What every Life Path number means, how it is calculated, and where the traditions disagree. Free, sourced, and shown through three lenses."
+  path="/life-path/"
+  jsonLd={jsonLd}
+>
+  <section class="hub-head wrap">
+    <h1>Life Path numbers</h1>
+    <p class="hub-lede prose">
+      Your Life Path is the single number your full birth date reduces to. It is
+      the most-read number in numerology — the closest thing to a through-line
+      the tradition offers. Here is what each one means, how it is calculated,
+      and where the traditions genuinely disagree.
+    </p>
+    <a href="/" class="hub-cta">Calculate yours &rarr;</a>
+  </section>
+
+  <section class="hub-grid-wrap wrap">
+    <div class="hub-grid">
+      {numbers.map((n) => {
+        const m = meaningFor(n);
+        const c = LIFE_PATH_CONTENT[n];
+        const master = n === 11 || n === 22 || n === 33;
+        return (
+          <a href={`/life-path/${n}/`} class="hub-card">
+            <span class={`hub-num num-hero ${master ? 'hub-num-master' : ''}`}>{n}</span>
+            <span class="hub-card-title">{m.title}</span>
+            <span class="hub-card-essence">{c.essence}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <style>
+    .hub-head {
+      padding: 48px 20px 24px;
+    }
+    .hub-head h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+    .hub-lede {
+      font-size: 18px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .hub-cta {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .hub-cta:hover {
+      text-decoration: underline;
+    }
+    .hub-grid-wrap {
+      padding: 8px 20px 20px;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      background: var(--surface);
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+    .hub-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .hub-num {
+      font-size: 40px;
+      color: var(--plane-soul);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .hub-num-master {
+      color: var(--plane-mind);
+    }
+    .hub-card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .hub-card-essence {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 640px) {
+      .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</Base>

@@ -1,0 +1,113 @@
+---
+/**
+ * /angel-numbers/ — the hub. Explains what angel numbers are (honestly), and
+ * links to every sequence page. The honest framing is the differentiator.
+ */
+import Base from '../../layouts/Base.astro';
+import { ANGEL_NUMBERS, ANGEL_ORDER } from '../../data/angel-numbers';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Angel Numbers',
+    description:
+      'What repeating number sequences mean, read as reflective patterns rather than predictions.',
+  },
+];
+---
+
+<Base
+  title="Angel Numbers — meanings for 111, 222, 333 and more"
+  description="What repeating number sequences mean, read honestly as reflective patterns rather than predictions. Free, sourced, and grounded in the actual numerology."
+  path="/angel-numbers/"
+  jsonLd={jsonLd}
+>
+  <section class="hub-head wrap">
+    <h1>Angel numbers</h1>
+    <p class="hub-lede prose">
+      An angel number is a sequence you keep noticing, like 111 on a clock or 444
+      on a receipt. Most sites will tell you the universe is sending a message.
+      We read them differently, and more honestly: a repeated sequence catches
+      the eye, and when it does, it tends to surface a question you were already
+      carrying. The number is a mirror, not a forecast. Here is what each one
+      tends to point to, grounded in the actual numerology.
+    </p>
+  </section>
+
+  <section class="hub-grid-wrap wrap">
+    <div class="hub-grid">
+      {ANGEL_ORDER.map((seq) => {
+        const a = ANGEL_NUMBERS[seq];
+        return (
+          <a href={`/angel-numbers/${seq}/`} class="hub-card">
+            <span class="hub-seq num-hero">{seq}</span>
+            <span class="hub-card-title">{a.title}</span>
+            <span class="hub-card-answer">{a.answer}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <style>
+    .hub-head {
+      padding: 48px 20px 24px;
+    }
+    .hub-head h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+    .hub-lede {
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: var(--measure);
+    }
+    .hub-grid-wrap {
+      padding: 8px 20px 24px;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      background: var(--surface);
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+    }
+    .hub-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .hub-seq {
+      font-size: 34px;
+      color: var(--plane-mind);
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .hub-card-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .hub-card-answer {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 640px) {
+      .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</Base>

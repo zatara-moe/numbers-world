@@ -1,53 +1,51 @@
-# Numbers World
+# Numbers World — Astro rebuild (in progress)
 
-A free, ad-free numerology encyclopedia and set of interactive tools, built on an honest premise: no numerology system is scientifically proven, so we show the traditions side by side and let people decide for themselves.
+Rebuild of numbersworld.org as an Astro static site, per the build brief.
+Static output, deployable to Vercel via the existing GitHub pipeline.
 
-## What's here
+## What's built and verified
 
-### Interactive tools (the app shell)
-- **index.html** — the single-page app: Blueprint, Numbers, Cycle, Decoder, Compatibility
-- **today.html** — the Almanac's live "today" view: today's universal number, calculated and explained
-- **calendar.html** — the Almanac wall calendar: every day's energy number, with your personal day laid over it
-- **compatibility.html** — two birth dates, three kinds of relationship (love, work, friendship)
-- **name-numerology.html** — Expression, Soul Urge, and Personality in both Pythagorean and Chaldean systems
+**The calculation engine — ported to TypeScript, `src/lib/numerology/`.**
+This is the "don't rebuild this" core. It reproduces both brief acceptance cases exactly:
 
-### Content pages (SEO + GEO)
-- **angel-numbers/** — hub plus per-sequence pages (111–999, 1111), each explaining the numerology underneath, the popular reading, and the honest line
-- **life-path/** — all 12 Life Path numbers (1–9, master numbers 11, 22, 33)
-- **chaldean-vs-pythagorean.html** — the comparison pillar page
+- `11/27/2004` -> Life Path **8**, with the hidden master **11 located in the month**.
+- `3/3/1993` -> Life Path **1**, mind-weighted, reduction ladder `28 -> 10 -> 1`.
 
-### Infrastructure
-- **sitemap.xml** — all 30 URLs
-- **robots.txt** — welcomes search and AI crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended)
-- **og/** — Open Graph share cards (1200×630), one per number, generated from a single template
+Modules:
+- `core.ts` — reduction primitives (`reduceLadder`, `reduce`, `base`, digit helpers). Ladders are the reveal data.
+- `planes.ts` — the 3x3 grid, plane weighting, the eight arrows (present/absent).
+- `structural-parser.ts` — `parse(m,d,y)` -> `{ digits, structure[], lifePath, dayNum, plane, signature, counts }`. `structure[]` flags `repetition | palindrome | plane_concentration | absent_plane`.
+- `master-reveal.ts` — `masterReveal(m,d,y)` -> `{ lifePath, lifePathStrict, diverges, divergenceReason, trace{units,finalTrace,total}, hiddenMasters[], plane }`.
+- `name.ts` — Expression / Soul Urge / Personality (Pythagorean letter table, per-part reduction; matches the competitor's method).
+- `cycles.ts` — Personal Year / Personal Day / Universal Day + a nine-year arc.
 
-## Design system
+**Design system, `src/styles/tokens.css`.**
+Dual light/dark themes to the brief's exact spec. Plane hues identical across themes (they carry meaning); empty cells neutral, never black. One font per role (Fraunces / Inter / DM Sans), uniform body size, two weights.
 
-Hand-built token system (no Tailwind), for consistency and rebrand-safety.
-- **Type:** Fraunces (serif display numerals, weight 400), Inter (body and labels)
-- **Three planes as colors:** Physical = teal `#0e7490`, Soul = green `#1D9E75`, Mind = indigo `#534AB7`
-- Surface `#f5f5f7`, ink `#1d1d1f`, frosted-glass nav, consistent radii and shadows via CSS variables
+**Base layout, `src/layouts/Base.astro`.**
+Nav, footer thesis, per-page SEO meta + JSON-LD slots, no-flash theme toggle (system default, remembered choice).
 
-Every page shares one shell: top nav with almanac tabs (Today, Calendar) and a bottom tab bar (Blueprint, Numbers, Cycle, Compat, Decoder). Only the active state changes per page.
+**The signature reveal — `src/scripts/reveal.ts` + `src/components/Reveal.astro`.**
+A framework-free custom element (`<number-reveal>`), shipped as a single `client:visible` island — zero framework runtime, matching "zero client JS by default". Four beats: date as entered -> its digits ("nothing added") -> the reduction ladder -> the number, large, in Fraunces, with name + one line. Only after the number lands do patterns / hidden masters / plane weighting appear, below. Reduced motion respected. All copy descriptive.
 
-## Voice
+**Home page, `src/pages/index.astro`.**
+One primary input (date), the reveal, the three-point thesis, "go deeper" links. No email/account/unlock walls.
 
-Reading copy is second person, with no em dashes, varied sentence rhythm, and specificity over hype. Every page carries an honesty note. The voice guide lives in the project notes.
+## Run it
 
-## Rebrand note
+    cd numbers-world
+    npm install
+    npm run dev      # local dev server
+    npm run build    # static output to dist/
 
-The Open Graph cards are generated from one template (`og` builder) where number, label, question, and plane color are variables. To rebrand, edit that one template and re-render the batch, rather than touching each card.
+## Not yet built (next passes)
 
-## Deploying
+- `/calculator` five-core hub (name numbers island)
+- Content collections + templates for `/life-path`, `/numbers`, `/angel-numbers`
+- `/passport` chart view + shareable card
+- Explainer/credibility pages (`/planes`, `/arrows`, `/master-numbers`, `/methodology`)
+- SEO/GEO plumbing: `llms.txt`, `robots.txt`, per-page OG cards, 301 map
 
-Static site. The directory structure matches the canonical URLs (`/life-path/7`, `/angel-numbers/444`), so it works on any static host (GitHub Pages, Netlify, Cloudflare Pages) with clean URLs. For GitHub Pages, serve from the repo root.
+## Notes
 
-## Open threads / next steps
-
-- The calendar's harmony model (which day-number pairings read as aligned vs friction) is an editorial construction, not sourced from a specific tradition. Worth validating or labeling as the site's own model.
-- OG card auto-rendering pipeline could be wired into a build step rather than run manually.
-- Per-number content could expand (more long-tail modifiers, more angel sequences like 1212, 1010, 1234).
-
-## On honesty
-
-No numerology system has been shown to predict anything, and numerology is not a science. These tools are framed as prompts for reflection, not forecasts. That honesty is deliberate, and it's the thing that sets the site apart.
+The old site's math lived inline in `index.html`; there were no standalone `structural-parser.js` / `master-reveal.js` files. The port reconstructs those modules to the output shapes named in the brief, verified against known cases. Master preservation: 11 and 22 preserved by default; 33 handled with dual-lens honesty (shown both ways, neither asserted).
