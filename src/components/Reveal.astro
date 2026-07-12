@@ -44,12 +44,20 @@
   .reveal .field-in {
     font-family: var(--font-body);
     font-size: 16px;
-    padding: 11px 12px;
+    height: 46px;
+    padding: 0 12px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
     background: var(--bg);
     color: var(--text);
     width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .reveal select.field-in {
+    -webkit-appearance: menulist;
+    appearance: menulist;
   }
   .reveal .field-in:focus-visible {
     outline: 2px solid var(--plane-physical);
@@ -59,15 +67,20 @@
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 500;
-    padding: 12px 18px;
+    height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--accent);
     border-radius: var(--radius-sm);
     background: var(--accent);
     color: #fff;
     white-space: nowrap;
+    box-sizing: border-box;
+    cursor: pointer;
     transition: background 0.15s var(--ease);
   }
   .reveal-go:hover {
     background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 
   .reveal-chips {
