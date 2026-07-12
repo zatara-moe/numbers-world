@@ -9,6 +9,11 @@ import { meaningFor } from '../../data/meanings';
 
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
 
+const PHYSICAL = [1, 4, 7, 22];
+const SOUL = [2, 5, 8, 11];
+const planeOf = (n: number) =>
+  PHYSICAL.includes(n) ? 'physical' : SOUL.includes(n) ? 'soul' : 'mind';
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -46,11 +51,14 @@ const jsonLd = [
         const m = meaningFor(n);
         const c = LIFE_PATH_CONTENT[n];
         const master = n === 11 || n === 22 || n === 33;
+        const plane = planeOf(n);
         return (
-          <a href={`/life-path/${n}/`} class="hub-card">
-            <span class={`hub-num num-hero ${master ? 'hub-num-master' : ''}`}>{n}</span>
+          <a href={`/life-path/${n}/`} class={`hub-card hub-card--${plane}`}>
+            <div class="hub-card-glow" />
+            <span class="hub-num">{n}</span>
             <span class="hub-card-title">{m.title}</span>
             <span class="hub-card-essence">{c.essence}</span>
+            {master && <span class="hub-master">Master number</span>}
           </a>
         );
       })}
@@ -91,35 +99,77 @@ const jsonLd = [
     .hub-card {
       display: flex;
       flex-direction: column;
-      padding: 20px;
+      padding: 22px 20px 20px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       text-decoration: none;
       background: var(--surface);
-      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(90, 60, 30, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease),
+        box-shadow 0.15s var(--ease);
     }
     .hub-card:hover {
       border-color: var(--border-strong);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(90, 60, 30, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
     }
+    .hub-card-glow {
+      position: absolute;
+      top: -44px;
+      right: -44px;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      opacity: 0.09;
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .hub-card--physical .hub-card-glow { background: var(--plane-physical); }
+    .hub-card--soul     .hub-card-glow { background: var(--plane-soul); }
+    .hub-card--mind     .hub-card-glow { background: var(--plane-mind); }
+
     .hub-num {
-      font-size: 40px;
-      color: var(--plane-soul);
+      font-family: var(--font-display);
+      font-size: 44px;
       line-height: 1;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
     }
-    .hub-num-master {
-      color: var(--plane-mind);
-    }
+    .hub-card--physical .hub-num { color: var(--phys-tx); }
+    .hub-card--soul     .hub-num { color: var(--soul-tx); }
+    .hub-card--mind     .hub-num { color: var(--mind-tx); }
+
     .hub-card-title {
       font-family: var(--font-display);
       font-size: 18px;
       margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
     }
     .hub-card-essence {
       font-size: 13px;
       color: var(--text-muted);
       line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+    .hub-master {
+      margin-top: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-tx);
+      background: var(--accent-bg);
+      padding: 3px 9px;
+      border-radius: 99px;
+      align-self: flex-start;
+      position: relative;
+      z-index: 1;
     }
     @media (max-width: 640px) {
       .hub-grid {

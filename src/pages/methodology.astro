@@ -7,6 +7,34 @@
  * and AI citation. The Pythagorean attribution problem is surfaced as an asset.
  */
 import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+
+const faqItems = [
+  {
+    q: 'Is numerology scientifically proven?',
+    a: 'No. No system of numerology has been shown under controlled conditions to describe or predict people better than chance. Numbers World treats it as a structured language for reflection, closer to a well-made set of prompts than to a science. Held that way it can be useful; sold as fact it is not honest.',
+  },
+  {
+    q: 'Why do two calculators give me different numbers?',
+    a: 'Almost always because of master numbers. The traditions split on whether to preserve 11, 22, and 33 or reduce them to 2, 4, and 6. A calculator that reduces them will hand you a different Life Path than one that keeps them. Numbers World preserves master numbers and shows you the full reduction so you can see exactly where the difference comes from.',
+  },
+  {
+    q: 'What is the difference between the Pythagorean and Chaldean systems?',
+    a: 'The Pythagorean system assigns letters to numbers in plain alphabetical order and is the modern Western standard. The Chaldean system uses an older, sound-based letter table tied to the planets. They disagree on several letter values. Rather than pick one and hide the other, Numbers World shows both where they differ.',
+  },
+  {
+    q: 'Did Pythagoras actually invent this?',
+    a: 'There is no historical evidence that Pythagoras practiced letter numerology at all. The name is later and largely symbolic. We treat this as a feature of an honest methodology rather than something to hide. A tradition can be a useful lens without being ancient or correctly attributed, as long as we tell you the truth about where it comes from.',
+  },
+  {
+    q: 'Does Numbers World store my birth date?',
+    a: 'No. Your birth date is used to calculate your numbers in your browser and is not sent anywhere or saved on our side. There is no account, no email gate, and no tracking of the dates you enter.',
+  },
+  {
+    q: 'Is any of this free?',
+    a: 'All of it. There are no paywalls, no email gates, and no ads anywhere on the site. Numbers World is built to be a place you visit and leave, having seen something worth seeing.',
+  },
+];
 
 const jsonLd = [
   {
@@ -170,6 +198,8 @@ const jsonLd = [
         and leave, having seen something worth seeing.
       </p>
     </section>
+
+    <FAQ title="Common questions" items={faqItems} />
 
     <section class="me-section wrap me-next">
       <h2>Explore the method</h2>
