@@ -1,0 +1,109 @@
+---
+/**
+ * HowItWorks.astro
+ * A three-step "how it works" sequence. Structure inspired by the WebcoreUI
+ * HowTo block, but reimplemented in Numbers World's own token system with no
+ * external dependency. Each step is plane-colored to reinforce the site's
+ * visual language.
+ */
+
+interface Step {
+  n: string;
+  title: string;
+  text: string;
+  plane: 'physical' | 'soul' | 'mind';
+}
+
+const steps: Step[] = [
+  {
+    n: '1',
+    title: 'Enter your full birth date',
+    text: 'Month, day, and year. Nothing else is needed, and nothing is stored.',
+    plane: 'physical',
+  },
+  {
+    n: '2',
+    title: 'Watch every digit reduce',
+    text: 'The sum, each step, and the final number appear on screen. No result arrives unexplained.',
+    plane: 'soul',
+  },
+  {
+    n: '3',
+    title: 'Read your number three ways',
+    text: 'Structure, practice, and feeling, each sourced from a named tradition rather than asserted.',
+    plane: 'mind',
+  },
+];
+---
+
+<section class="how wrap">
+  <h2>How it works</h2>
+  <ol class="how-steps">
+    {steps.map((step) => (
+      <li class={`how-step how-step--${step.plane}`}>
+        <span class="how-num num-hero">{step.n}</span>
+        <div class="how-body">
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .how {
+    padding: 64px 20px 28px;
+  }
+  .how h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    margin-bottom: 26px;
+  }
+  .how-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .how-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-left: 14px;
+    border-left: 2px solid var(--border-strong);
+  }
+  .how-step--physical { border-left-color: var(--plane-physical); }
+  .how-step--soul     { border-left-color: var(--plane-soul); }
+  .how-step--mind     { border-left-color: var(--plane-mind); }
+
+  .how-num {
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .how-step--physical .how-num { color: var(--plane-physical); }
+  .how-step--soul     .how-num { color: var(--plane-soul); }
+  .how-step--mind     .how-num { color: var(--plane-mind); }
+
+  .how-body h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 4px 0 6px;
+  }
+  .how-body p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .how-steps {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

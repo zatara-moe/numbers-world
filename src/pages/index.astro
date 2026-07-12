@@ -34,22 +34,24 @@ const jsonLd = [
   path="/"
   jsonLd={jsonLd}
 >
-  <section class="hero wrap">
-    <p class="eyebrow">Free numerology, with the math shown</p>
-    <h1>
-      Start with the one number<br />
-      everyone comes here for.
-    </h1>
-    <p class="lede">
-      Enter your birth date. Watch it reduce, digit by digit, to your Life Path
-      number — nothing hidden, nothing added. The depth comes after, and all of
-      it is free.
-    </p>
-  </section>
+  <div class="hero-band">
+    <section class="hero wrap">
+      <p class="eyebrow">Free numerology, with the math shown</p>
+      <h1>
+        Start with the one number<br />
+        everyone comes here for.
+      </h1>
+      <p class="lede">
+        Enter your birth date. Watch it reduce, digit by digit, to your Life Path
+        number — nothing hidden, nothing added. The depth comes after, and all of
+        it is free.
+      </p>
+    </section>
 
-  <section class="wrap reveal-wrap">
-    <Reveal />
-  </section>
+    <section class="wrap reveal-wrap">
+      <Reveal />
+    </section>
+  </div>
 
   <section class="wrap lens-demo">
     <ThreeLens number={5} dominant="soul" />
@@ -118,9 +120,11 @@ const jsonLd = [
   </section>
 
   <style>
+    .hero-band {
+      background: linear-gradient(180deg, var(--accent-bg, rgba(176,106,60,0.035)) 0%, transparent 100%);
+    }
     .hero {
       padding: 64px 20px 36px;
-      background: linear-gradient(180deg, var(--accent-bg, rgba(176,106,60,0.035)) 0%, transparent 100%);
     }
     .eyebrow {
       font-size: 14px;
