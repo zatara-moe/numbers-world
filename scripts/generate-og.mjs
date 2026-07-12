@@ -21,7 +21,7 @@ const PLANE = {
   soul: { hex: '#5b8c7e', tx: '#3d6155', bg: '#f4f8f6' },
   mind: { hex: '#6d6491', tx: '#4a4266', bg: '#f6f5f9' },
 };
-const ACCENT = '#b06a3c';
+const ACCENT = '#7c5a86';
 const INK = '#18181a';
 const MUTED = '#6a6a72';
 const PAPER = '#fbfbfc';

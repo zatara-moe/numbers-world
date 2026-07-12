@@ -3,7 +3,7 @@
   <rect width="1200" height="630" fill="#f4f8f6" opacity="0.4"/>
   <circle cx="1050" cy="120" r="260" fill="#5b8c7e" opacity="0.06"/>
   <g transform="translate(96,110)">
-    <text x="0" y="0" font-family="Georgia, serif" font-size="40" fill="#b06a3c">7</text>
+    <text x="0" y="0" font-family="Georgia, serif" font-size="40" fill="#7c5a86">7</text>
     <text x="52" y="0" font-family="Inter, sans-serif" font-size="36" font-weight="500" fill="#18181a">Numbers World</text>
   </g>
   <text x="96" y="330" font-family="Georgia, serif" font-size="72" fill="#18181a">Free numerology,</text>

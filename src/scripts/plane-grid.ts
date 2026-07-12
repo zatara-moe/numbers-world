@@ -51,7 +51,7 @@ const GAP = 10;
 const LABEL_W = 68; // horizontal label column
 const X0 = LABEL_W + 8;
 const Y0 = 10;
-const ARROW_COLOR_FALLBACK = '#b06a3c'; /* warm accent */
+const ARROW_COLOR_FALLBACK = '#7c5a86'; /* plum accent */
 
 const NS = 'http://www.w3.org/2000/svg';
 function svgEl(tag: string, attrs: Record<string, string | number>): SVGElement {
@@ -122,22 +122,38 @@ export function buildPlaneGrid(
   const fills: { digit: SVGTextElement; extras: SVGElement[] }[] = [];
 
   // --- LAYER 1: cell background rects (painted first, sit at the back). ---
+  // Three states: a real digit present (solid plane fill), a master placed but
+  // no real digit (dashed outline, no fill — it does NOT count toward arrows),
+  // or empty (faint). Keeping master-only cells visually distinct means the
+  // absence of an arrow through them reads correctly rather than as a bug.
   rows.forEach((row, r) => {
     GRID[r].forEach((num, c) => {
       const x = cellX(c);
       const y = cellY(r);
       const cnt = counts[num] || 0;
       const master = masters.find((m) => m.cell === num);
-      const filled = cnt > 0 || !!master;
+      const hasDigit = cnt > 0;
+      const masterOnly = !hasDigit && !!master;
 
-      svg.appendChild(
-        svgEl('rect', {
-          x, y, width: CELL, height: CELL, rx: 8,
-          fill: filled ? row.fill : 'var(--cell-empty)',
-          stroke: filled ? row.stroke : 'var(--cell-empty-border)',
-          'stroke-width': filled ? 1 : 0.5,
-        })
-      );
+      const attrs: Record<string, string | number> = {
+        x, y, width: CELL, height: CELL, rx: 8,
+      };
+      if (hasDigit) {
+        attrs.fill = row.fill;
+        attrs.stroke = row.stroke;
+        attrs['stroke-width'] = 1;
+      } else if (masterOnly) {
+        attrs.fill = 'var(--cell-empty)';
+        attrs.stroke = row.stroke;
+        attrs['stroke-width'] = 1;
+        attrs['stroke-dasharray'] = '4 3';
+        attrs.opacity = 0.7;
+      } else {
+        attrs.fill = 'var(--cell-empty)';
+        attrs.stroke = 'var(--cell-empty-border)';
+        attrs['stroke-width'] = 0.5;
+      }
+      svg.appendChild(svgEl('rect', attrs));
     });
   });
 
@@ -168,14 +184,18 @@ export function buildPlaneGrid(
       if (filled) {
         const cx = x + CELL / 2;
         const extras: SVGElement[] = [];
+        const masterOnly = cnt === 0 && !!master;
 
-        // The digit itself.
+        // The digit itself. A master-only cell shows a muted digit (the number
+        // isn't really in the chart — a master was placed here), so it reads as
+        // distinct from a genuinely lit cell.
         const digit = svgEl('text', {
           x: cx, y: y + CELL / 2 - (cnt > 1 ? 6 : 0),
           'text-anchor': 'middle', 'dominant-baseline': 'central',
           'font-family': 'Fraunces, Georgia, serif', 'font-size': 28,
-          fill: row.tx, class: 'pg-digit',
-          opacity: opts.instant ? 1 : 0,
+          fill: masterOnly ? 'var(--text-muted)' : row.tx, class: 'pg-digit',
+          opacity: opts.instant ? (masterOnly ? 0.55 : 1) : 0,
+          'data-master-only': masterOnly ? '1' : '0',
         }) as SVGTextElement;
         digit.textContent = String(num);
         svg.appendChild(digit);
@@ -232,8 +252,9 @@ export function buildPlaneGrid(
 
   async function animate(stepMs: number) {
     for (const f of fills) {
+      const masterOnly = f.digit.getAttribute('data-master-only') === '1';
       f.digit.style.transition = 'opacity 0.26s ease';
-      f.digit.style.opacity = '1';
+      f.digit.style.opacity = masterOnly ? '0.55' : '1';
       f.extras.forEach((e) => {
         (e as unknown as HTMLElement).style.transition = 'opacity 0.26s ease 0.08s';
         (e as unknown as HTMLElement).style.opacity = '1';
