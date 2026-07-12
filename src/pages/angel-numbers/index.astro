@@ -1,116 +1,188 @@
 ---
 /**
- * /angel-numbers/ — the hub. Explains what angel numbers are (honestly), and
- * links to every sequence page. The honest framing is the differentiator.
+ * /angel-numbers/ — the hub, rebuilt as a real destination for the curious
+ * visitor who keeps seeing a repeating number. Answers "why do I keep seeing
+ * numbers" up front, groups the sequences so the page reads rather than dumps,
+ * and bridges gently toward the birth-date tool at the end.
  */
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import FAQ from '../../components/FAQ.astro';
 import { ANGEL_NUMBERS, ANGEL_ORDER } from '../../data/angel-numbers';
 
-const jsonLd = [
+const coreOrder = ['111', '222', '333', '444', '555', '666', '777', '888', '999', '000'];
+const core = coreOrder.filter((s) => ANGEL_NUMBERS[s]);
+const others = ANGEL_ORDER.filter((s) => !coreOrder.includes(s) && ANGEL_NUMBERS[s]);
+
+const faqItems = [
   {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'Angel Numbers',
-    description:
-      'What repeating number sequences mean, read as reflective patterns rather than predictions.',
+    q: 'Why do I keep seeing the same number?',
+    a: 'Usually because it caught your attention once and then your mind started noticing it everywhere, a completely normal effect called frequency bias. That does not make it meaningless. A number that keeps surfacing tends to line up with a question you were already carrying, which is why it feels significant. We read it as a mirror for that question, not as a message being sent to you.',
+  },
+  {
+    q: 'Are angel numbers real?',
+    a: 'There is no evidence that repeating numbers carry supernatural messages, and we will not pretend otherwise. What is real is that a recurring sequence can be a useful prompt for reflection. Held that way, honestly, it has value. Sold as a forecast, it does not.',
+  },
+  {
+    q: 'What is the difference between an angel number and a Life Path number?',
+    a: 'An angel number is a moment reading. It is about the season you are noticing right now, and anyone can see the same sequence. A Life Path number comes from your birth date and describes your fixed nature. One is the weather, the other is the climate. Both are on this site.',
+  },
+  {
+    q: 'Do angel numbers predict the future?',
+    a: 'No. Nothing on this site predicts anything. An angel number describes a pattern or a question that tends to be present when the sequence keeps appearing. What you do with that is entirely yours.',
   },
 ];
 ---
 
 <Base
-  title="Angel Numbers — meanings for 111, 222, 333 and more"
-  description="What repeating number sequences mean, read honestly as reflective patterns rather than predictions. Free, sourced, and grounded in the actual numerology."
+  title="Angel Numbers — meanings for 111, 444, 1111 and every sequence"
+  description="Keep seeing a repeating number? Find what 111, 444, 555, 1111 and more actually mean, read honestly as reflective patterns rather than predictions. Free and sourced."
   path="/angel-numbers/"
-  jsonLd={jsonLd}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Angel Numbers',
+      description:
+        'What repeating number sequences mean, read as reflective patterns rather than predictions.',
+    },
+  ]}
 >
-  <section class="hub-head wrap">
-    <h1>Angel numbers</h1>
-    <p class="hub-lede prose">
-      An angel number is a sequence you keep noticing, like 111 on a clock or 444
-      on a receipt. Most sites will tell you the universe is sending a message.
-      We read them differently, and more honestly: a repeated sequence catches
-      the eye, and when it does, it tends to surface a question you were already
-      carrying. The number is a mirror, not a forecast. Here is what each one
-      tends to point to, grounded in the actual numerology.
-    </p>
-  </section>
+  <article class="an-hub">
+    <PageHeader
+      eyebrow="Numbers you keep seeing"
+      title="Angel numbers"
+      lede="A number you keep noticing, like 111 on a clock or 444 on a receipt. Most sites say the universe is sending a message. We read them more honestly: a repeated sequence catches the eye, and when it does, it tends to surface a question you were already holding. A mirror, not a forecast. Find yours below."
+    />
 
-  <section class="hub-grid-wrap wrap">
-    <div class="hub-grid">
-      {ANGEL_ORDER.map((seq) => {
-        const a = ANGEL_NUMBERS[seq];
-        return (
-          <a href={`/angel-numbers/${seq}/`} class="hub-card">
-            <span class="hub-seq num-hero">{seq}</span>
-            <span class="hub-card-title">{a.title}</span>
-            <span class="hub-card-answer">{a.answer}</span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
+    <section class="an-lookup-band wrap" aria-label="Look up a number">
+      <p class="an-lookup-lab">Jump straight to a number</p>
+      <div class="an-quicklinks">
+        {['111', '222', '333', '444', '555', '777', '888', '1111'].map((seq) => (
+          <a href={`/angel-numbers/${seq}/`} class="an-quicklink">{seq}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="an-group wrap">
+      <h2>The core repeating numbers</h2>
+      <p class="an-group-note prose">
+        The single-digit triples are the ones people notice most. Each reduces to
+        a root number that colors its meaning.
+      </p>
+      <div class="an-grid">
+        {core.map((seq) => {
+          const a = ANGEL_NUMBERS[seq];
+          return (
+            <a href={`/angel-numbers/${seq}/`} class="an-tile">
+              <span class="an-tile-seq num-hero">{seq}</span>
+              <span class="an-tile-title">{a.title}</span>
+              <span class="an-tile-answer">{a.answer}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    {others.length > 0 && (
+      <section class="an-group wrap">
+        <h2>Other sequences you might see</h2>
+        <p class="an-group-note prose">
+          Mixed and longer sequences, like 1010 or 1234. These blend the meanings
+          of their digits rather than amplifying a single one.
+        </p>
+        <div class="an-grid">
+          {others.map((seq) => {
+            const a = ANGEL_NUMBERS[seq];
+            return (
+              <a href={`/angel-numbers/${seq}/`} class="an-tile">
+                <span class="an-tile-seq num-hero">{seq}</span>
+                <span class="an-tile-title">{a.title}</span>
+                <span class="an-tile-answer">{a.answer}</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <FAQ title="About angel numbers" items={faqItems} />
+
+    <section class="an-bridge wrap">
+      <div class="an-bridge-card">
+        <p class="an-bridge-lab">Going deeper</p>
+        <h2>The number you keep seeing is one lens. Your birth number is another.</h2>
+        <p class="an-bridge-sub prose">
+          Angel numbers describe the season you are noticing right now. The number
+          in your birth date describes your fixed nature, the part that does not
+          change. If the mirror is interesting, that is the deeper one.
+        </p>
+        <a href="/" class="an-bridge-cta">Calculate your Life Path number &rarr;</a>
+      </div>
+    </section>
+  </article>
 
   <style>
-    .hub-head {
-      padding: var(--page-top) 20px var(--page-head-btm);
+    .an-lookup-band { padding: 4px 20px 8px; }
+    .an-lookup-lab {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
     }
-    .hub-head h1 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: var(--page-title-size);
-      letter-spacing: -0.01em;
-      line-height: 1.08;
-      margin-bottom: 18px;
+    .an-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .an-quicklink {
+      font-family: var(--font-numeric); font-size: 16px; font-weight: 500;
+      color: var(--accent-tx); background: var(--accent-bg);
+      border: 1px solid transparent; border-radius: var(--radius-sm);
+      padding: 8px 14px; text-decoration: none;
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
     }
-    .hub-lede {
-      font-size: 18px;
-      line-height: 1.65;
-      max-width: var(--measure);
+    .an-quicklink:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .an-group { padding: 40px 20px 0; }
+    .an-group h2 {
+      font-family: var(--font-display); font-weight: 400; font-size: 24px; margin-bottom: 8px;
     }
-    .hub-grid-wrap {
-      padding: 8px 20px 24px;
-    }
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .hub-card {
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      text-decoration: none;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
+    .an-group-note { color: var(--text-muted); margin-bottom: 20px; }
+    .an-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .an-tile {
+      display: flex; flex-direction: column; padding: 20px;
+      border: 1px solid var(--border); border-radius: var(--card-radius);
+      text-decoration: none; background: var(--surface); box-shadow: var(--shadow-sm);
       transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
     }
-    .hub-card:hover {
-      border-color: var(--border-strong); box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
+    .an-tile:hover {
+      border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-1px);
     }
-    .hub-seq {
-      font-size: 34px;
-      color: var(--plane-mind);
-      line-height: 1;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
+    .an-tile-seq {
+      font-size: 34px; color: var(--plane-mind); line-height: 1;
+      margin-bottom: 10px; letter-spacing: -0.02em;
     }
-    .hub-card-title {
-      font-family: var(--font-display);
-      font-size: 18px;
-      margin-bottom: 4px;
+    .an-tile-title { font-family: var(--font-display); font-size: 18px; margin-bottom: 4px; }
+    .an-tile-answer { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .an-bridge { padding: 48px 20px 32px; }
+    .an-bridge-card {
+      border: 1px solid var(--border-accent); border-radius: var(--radius-lg);
+      background: var(--accent-bg); box-shadow: var(--shadow-sm); padding: 28px 28px 30px;
     }
-    .hub-card-answer {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
+    .an-bridge-lab {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--accent-tx); margin-bottom: 10px;
     }
+    .an-bridge-card h2 {
+      font-family: var(--font-display); font-weight: 400; font-size: 24px;
+      line-height: 1.15; max-width: 34rem; margin-bottom: 10px;
+    }
+    .an-bridge-sub { color: var(--text-muted); margin-bottom: 18px; }
+    .an-bridge-cta {
+      display: inline-block; font-size: 16px; font-weight: 500; color: #fff;
+      background: var(--accent); border-radius: var(--radius-sm);
+      padding: 12px 20px; text-decoration: none; transition: background 0.15s var(--ease);
+    }
+    .an-bridge-cta:hover { background: var(--accent-hover); }
+
     @media (max-width: 640px) {
-      .hub-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .an-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </Base>

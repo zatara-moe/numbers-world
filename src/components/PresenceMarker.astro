@@ -1,0 +1,279 @@
+---
+/**
+ * PresenceMarker.astro — the almanac companion in the header.
+ *
+ * When a birth date is stored, this shows the visitor's fixed Life Path numeral
+ * plus where they are today (their Personal Day), and opens to a small entry
+ * addressed to them. When nothing is stored it renders nothing. All behavior is
+ * client-side (reads presence-store); the markup here is the shell the script
+ * populates, so there is no flash of empty state.
+ */
+---
+
+<div class="presence" data-presence hidden>
+  <button class="presence-marker" data-presence-toggle aria-expanded="false" aria-label="Your number">
+    <span class="presence-num" data-presence-num></span>
+    <span class="presence-txt">
+      <span class="presence-day" data-presence-day></span>
+      <span class="presence-lp" data-presence-lp></span>
+    </span>
+  </button>
+
+  <div class="presence-panel" data-presence-panel hidden>
+    <div class="presence-panel-top">
+      <span class="presence-panel-num" data-presence-panel-num></span>
+      <div class="presence-panel-id">
+        <span class="presence-panel-name" data-presence-name></span>
+        <span class="presence-panel-role" data-presence-role></span>
+      </div>
+    </div>
+    <div class="presence-almanac">
+      <span class="presence-almanac-lab">Where you are today</span>
+      <p class="presence-almanac-line" data-presence-almanac></p>
+    </div>
+    <div class="presence-actions">
+      <a href="/" class="presence-act" data-presence-chart>See your chart</a>
+      <a href="/" class="presence-act" data-presence-change>Change date</a>
+      <button class="presence-act presence-act--forget" data-presence-forget>Forget me</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getPresence, clearStoredDate } from '../scripts/presence-store';
+
+  // Short, non-predictive "what this day tends to hold" phrases, keyed by the
+  // Personal Day number. Kept descriptive and calm — the almanac register.
+  const DAY_FEELING: Record<number, string> = {
+    1: 'a day that leans toward beginnings and moving first',
+    2: 'a day that favors patience, pairs, and quiet attention',
+    3: 'a day tuned to expression and lightness',
+    4: 'a day for steady, grounded work',
+    5: 'a day that leans toward change and movement',
+    6: 'a day weighted toward care, home, and responsibility',
+    7: 'a day that favors depth, solitude, and thought',
+    8: 'a day with weight to it, tuned to effort and consequence',
+    9: 'a day of endings and release, making room for what is next',
+    11: 'a heightened day, tuned to intuition and signal',
+    22: 'a day that can hold something larger than usual',
+  };
+
+  const PLANE: Record<number, string> = {
+    1: 'physical', 4: 'physical', 7: 'physical', 22: 'physical',
+    2: 'soul', 5: 'soul', 8: 'soul', 11: 'soul',
+    3: 'mind', 6: 'mind', 9: 'mind', 33: 'mind',
+  };
+
+  const root = document.querySelector('[data-presence]') as HTMLElement | null;
+  if (root) {
+    const numEl = root.querySelector('[data-presence-num]') as HTMLElement;
+    const dayEl = root.querySelector('[data-presence-day]') as HTMLElement;
+    const lpEl = root.querySelector('[data-presence-lp]') as HTMLElement;
+    const panel = root.querySelector('[data-presence-panel]') as HTMLElement;
+    const toggle = root.querySelector('[data-presence-toggle]') as HTMLButtonElement;
+    const panelNum = root.querySelector('[data-presence-panel-num]') as HTMLElement;
+    const nameEl = root.querySelector('[data-presence-name]') as HTMLElement;
+    const roleEl = root.querySelector('[data-presence-role]') as HTMLElement;
+    const almanacEl = root.querySelector('[data-presence-almanac]') as HTMLElement;
+    const forgetBtn = root.querySelector('[data-presence-forget]') as HTMLButtonElement;
+
+    function render() {
+      const p = getPresence();
+      if (!p) {
+        root.hidden = true;
+        return;
+      }
+      root.hidden = false;
+
+      const planeVar = `var(--plane-${PLANE[p.lifePath] ?? 'mind'})`;
+      numEl.textContent = String(p.lifePath);
+      numEl.style.color = planeVar;
+      panelNum.textContent = String(p.lifePath);
+      panelNum.style.color = planeVar;
+
+      dayEl.textContent = `Personal Day ${p.personalDay}`;
+      lpEl.textContent = `Life Path ${p.lifePath}`;
+
+      nameEl.textContent = p.lifePathTitle;
+      roleEl.textContent = `Life Path ${p.lifePath} · your fixed nature`;
+
+      const feeling = DAY_FEELING[p.personalDay] ?? 'a day of its own texture';
+      almanacEl.textContent = `Personal Day ${p.personalDay} — ${feeling}. It passes at midnight.`;
+    }
+
+    function setOpen(open: boolean) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(panel.hidden);
+    });
+
+    // Close on outside click or Escape.
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    forgetBtn.addEventListener('click', () => {
+      clearStoredDate();
+      setOpen(false);
+    });
+
+    // Re-render when the date changes anywhere (another tab, another tool).
+    window.addEventListener('nw-presence-change', render);
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'nw-birthdate') render();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .presence {
+    position: relative;
+  }
+  .presence-marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 5px;
+    border: 1px solid var(--border-accent);
+    border-radius: 99px;
+    background: linear-gradient(120deg, var(--accent-bg), transparent);
+    cursor: pointer;
+    transition: border-color 0.15s var(--ease);
+  }
+  .presence-marker:hover {
+    border-color: var(--accent);
+  }
+  .presence-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .presence-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+  .presence-day {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .presence-lp {
+    font-size: 9px;
+    color: var(--text-muted);
+  }
+
+  .presence-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    padding: 16px 18px;
+    z-index: 60;
+  }
+  .presence-panel-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .presence-panel-num {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--accent-bg);
+    border: 1px solid var(--border-accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .presence-panel-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--text);
+  }
+  .presence-panel-role {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .presence-almanac {
+    border-top: 0.5px solid var(--border);
+    padding-top: 11px;
+    margin-bottom: 12px;
+  }
+  .presence-almanac-lab {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-tx);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .presence-almanac-line {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .presence-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .presence-act {
+    font-size: 11px;
+    color: var(--text-secondary);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s var(--ease);
+  }
+  .presence-act:hover {
+    border-color: var(--border-strong);
+  }
+  .presence-act--forget {
+    color: var(--text-muted);
+    border-color: transparent;
+    margin-left: auto;
+  }
+
+  /* On narrow screens the marker collapses to just the numeral. */
+  @media (max-width: 560px) {
+    .presence-txt {
+      display: none;
+    }
+    .presence-marker {
+      padding: 4px;
+    }
+  }
+</style>

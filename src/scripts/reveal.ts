@@ -21,6 +21,7 @@ import { base } from '../lib/numerology/core';
 import { buildPlaneGrid } from './plane-grid';
 import { findIsolated, pivotFive } from '../lib/numerology/isolation';
 import { notableCountReadings } from '../lib/numerology/count-readings';
+import { setStoredDate } from './presence-store';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -148,6 +149,9 @@ class NumberReveal extends HTMLElement {
 
     const mr = masterReveal(m, d, y);
     const pr = parse(m, d, y);
+    // Remember this date so the site carries it: the presence marker and every
+    // tool read from here. Browser-only; the visitor can clear it any time.
+    setStoredDate(m, d, y);
     this.stage.innerHTML = '';
 
     // BEAT 1 — the date exactly as entered.

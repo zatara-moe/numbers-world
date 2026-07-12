@@ -71,6 +71,7 @@
   --mind-bg: #f6f5f9;
   --accent-bg: #f0ebf2;
   --accent-tx: #5a3f63;
+  --border-accent: #c9b3d0;
 
   /* An empty plane cell reads as "unfilled," never deficient. */
   --cell-empty: #fafafa;
@@ -113,6 +114,7 @@
   --accent-hover: #b89ac1;
   --accent-bg: rgba(124, 90, 134, 0.18);
   --accent-tx: #bfa3c8;
+  --border-accent: rgba(169, 139, 179, 0.4);
 
   --cell-empty: #1a1a1c;
   --cell-empty-border: rgba(255, 255, 255, 0.1);

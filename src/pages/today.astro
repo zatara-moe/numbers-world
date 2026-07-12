@@ -59,6 +59,25 @@ const jsonLd = [
     }
 
     :global(.td-personal-lab) { font-size: 15px; font-weight: 500; margin-bottom: 12px; }
+    :global(.td-form-note) { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+    :global(.td-personal-known) {
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      background: var(--accent-bg);
+      padding: 22px 24px;
+    }
+    :global(.td-change) {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: transparent;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s var(--ease);
+    }
+    :global(.td-change:hover) { border-color: var(--border-strong); }
     :global(.td-inputs) { display: flex; gap: 8px; flex-wrap: wrap; }
     :global(.td-inputs select), :global(.td-inputs input) {
       padding: 11px 14px; border: 1px solid var(--border);

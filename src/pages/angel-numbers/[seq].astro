@@ -9,6 +9,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import { ANGEL_NUMBERS, ANGEL_ORDER } from '../../data/angel-numbers';
+import { meaningFor } from '../../data/meanings';
 
 export function getStaticPaths() {
   return ANGEL_ORDER.map((seq) => ({ params: { seq }, props: { seq } }));
@@ -20,6 +21,17 @@ const a = ANGEL_NUMBERS[seq];
 const idx = ANGEL_ORDER.indexOf(seq);
 const prev = idx > 0 ? ANGEL_ORDER[idx - 1] : null;
 const next = idx < ANGEL_ORDER.length - 1 ? ANGEL_ORDER[idx + 1] : null;
+
+// The root number's own meaning, used to ground the "how the numbers connect"
+// section from real data rather than hand-written prose per sequence.
+const rootMeaning = a.root ? meaningFor(a.root) : null;
+
+// A few related sequences to keep people exploring: the ones sharing this root.
+const related = ANGEL_ORDER.filter(
+  (s) => s !== seq && ANGEL_NUMBERS[s].root === a.root
+).slice(0, 3);
+
+const hasLifeAreas = !!(a.inLove || a.inWork || a.inMoney);
 
 const jsonLd = [
   {
@@ -46,6 +58,20 @@ const jsonLd = [
         name: `Why do I keep seeing ${seq}?`,
         acceptedAnswer: { '@type': 'Answer', text: a.season },
       },
+      ...(a.inLove
+        ? [{
+            '@type': 'Question',
+            name: `What does ${seq} mean in love?`,
+            acceptedAnswer: { '@type': 'Answer', text: a.inLove },
+          }]
+        : []),
+      ...(a.inWork
+        ? [{
+            '@type': 'Question',
+            name: `What does ${seq} mean for work or career?`,
+            acceptedAnswer: { '@type': 'Answer', text: a.inWork },
+          }]
+        : []),
     ],
   },
 ];
@@ -82,9 +108,56 @@ const jsonLd = [
     </section>
 
     <section id="the-season" class="an-section wrap">
-      <h2>The season it tends to mark</h2>
+      <h2>Why you might be seeing it</h2>
       <p class="prose">{a.season}</p>
     </section>
+
+    {hasLifeAreas && (
+      <section id="in-your-life" class="an-section wrap">
+        <h2>What {seq} tends to touch</h2>
+        <div class="an-areas">
+          {a.inLove && (
+            <div class="an-area">
+              <h3>In love</h3>
+              <p class="prose">{a.inLove}</p>
+            </div>
+          )}
+          {a.inWork && (
+            <div class="an-area">
+              <h3>In work</h3>
+              <p class="prose">{a.inWork}</p>
+            </div>
+          )}
+          {a.inMoney && (
+            <div class="an-area">
+              <h3>In money</h3>
+              <p class="prose">{a.inMoney}</p>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {rootMeaning && (
+      <section id="the-root" class="an-section wrap">
+        <h2>How the numbers connect</h2>
+        <p class="prose">
+          {seq} reduces to {a.root}, so its meaning is colored by that root.
+          {' '}{rootMeaning.plain}
+        </p>
+        {related.length > 0 && (
+          <p class="an-related-note prose">
+            Other sequences that reduce to {a.root}:{' '}
+            {related.map((r, i) => (
+              <>
+                <a href={`/angel-numbers/${r}/`} class="an-related-link">{r}</a>
+                {i < related.length - 1 ? ', ' : '.'}
+              </>
+            ))}
+          </p>
+        )}
+      </section>
+    )}
 
     <section id="the-question" class="an-section wrap">
       <div class="an-mirror">
@@ -229,6 +302,33 @@ const jsonLd = [
       font-size: 15px;
       color: var(--text-muted);
       line-height: 1.7;
+    }
+    .an-areas {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 4px;
+    }
+    .an-area h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--plane-soul);
+    }
+    .an-related-note {
+      margin-top: 16px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .an-related-link {
+      font-family: var(--font-numeric);
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .an-related-link:hover {
+      text-decoration: underline;
     }
     .an-nav {
       display: flex;

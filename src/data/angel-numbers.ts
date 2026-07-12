@@ -39,6 +39,11 @@ export interface AngelNumber {
   season: string;
   /** The mirror question, direct but never predictive. */
   question: string;
+  /** Optional life-area reads. Present on deepened pages; absent ones simply
+   *  don't render the section. Lets pages be enriched incrementally. */
+  inLove?: string;
+  inWork?: string;
+  inMoney?: string;
 }
 
 export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
@@ -143,6 +148,12 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
       'This sequence tends to show up when things are shifting, expected or not. The tradition reads it as a nudge to embrace the change rather than fear it. The reduction adds depth: the freedom you are reaching for is really looking for a place to settle, not just an exit.',
     question:
       'If 555 keeps finding you: what are you moving toward, and is it freedom you want or a truer place to land?',
+    inLove:
+      'In relationships, 555 tends to surface when something wants to move. That can be a relationship deepening into a new phase, or the honest recognition that you have outgrown where you are. The reduction to 6, the number of home and belonging, is the useful part: the restlessness is not really about escape. It is about wanting a connection that feels like somewhere you belong rather than somewhere you are passing through. The question is less "should I go" and more "what would make this feel like home."',
+    inWork:
+      'At work, 555 often shows up around a change you can feel coming before it arrives: a role you have grown past, a direction that has stopped fitting, an itch to try something new. Read honestly, it is not a sign to quit on impulse. It is a prompt to notice that your sense of freedom and your sense of belonging are both asking to be met by what you do. The steadiest version of this change is one that moves toward a place you actually want to be, not just away from where you are.',
+    inMoney:
+      'With money, 555 tends to mark a moment of flux: income shifting, a financial decision in motion, the pull to spend your way toward a different life. The 5 loves movement and the 6 wants security, and the honest read holds both. Change here is not the enemy, but change made only to feel free tends to unsettle the belonging the 6 is really after. The question underneath is whether a money decision is buying you freedom or buying you a place to stand.',
   },
   '666': {
     seq: '666',

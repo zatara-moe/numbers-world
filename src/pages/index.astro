@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Reveal from '../components/Reveal.astro';
+import NumberLookup from '../components/NumberLookup.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 
 const jsonLd = [
@@ -29,27 +30,44 @@ const jsonLd = [
 ---
 
 <Base
-  title="Numbers World — free numerology calculator that shows the math"
-  description="Enter your birth date and watch it reduce, step by step, to your Life Path number. Free, ad-free, no sign-up. Shows where traditions disagree instead of hiding it."
+  title="Numbers World — what your numbers mean, honestly"
+  description="Look up a repeating number you keep seeing, like 111 or 444, or calculate your Life Path from your birth date. Free, ad-free, no sign-up. Describes patterns, never predicts."
   path="/"
   jsonLd={jsonLd}
 >
   <div class="hero-band">
     <section class="hero wrap">
-      <p class="eyebrow">Free numerology, with the math shown</p>
-      <h1>
-        Start with the one number<br />
-        everyone comes here for.
-      </h1>
+      <p class="eyebrow">Free numerology, honestly done</p>
+      <h1>Every number is a mirror.</h1>
       <p class="lede">
-        Enter your birth date. Watch it reduce, digit by digit, to your Life Path
-        number — nothing hidden, nothing added. The depth comes after, and all of
-        it is free.
+        The one on the clock, the one in your birth date. Look up what any number
+        reflects back — described honestly, never predicted.
       </p>
     </section>
 
-    <section class="wrap reveal-wrap">
-      <Reveal />
+    <section class="wrap door-wrap">
+      <div class="door door--primary">
+        <div class="door-head">
+          <p class="door-lab">Keep seeing a number?</p>
+          <h2 class="door-title">Look it up</h2>
+          <p class="door-sub">
+            111, 444, 11:11 on the clock. Find what a repeating number means,
+            no birth date needed.
+          </p>
+        </div>
+        <NumberLookup />
+      </div>
+
+      <div class="door door--secondary">
+        <div class="door-head">
+          <p class="door-lab">Know your birth date?</p>
+          <h2 class="door-title">Calculate your number</h2>
+          <p class="door-sub">
+            Your Life Path, with every step of the math shown on screen.
+          </p>
+        </div>
+        <Reveal />
+      </div>
     </section>
   </div>
 
@@ -172,8 +190,45 @@ const jsonLd = [
       line-height: 1.6;
       color: var(--text);
     }
-    .reveal-wrap {
-      padding: 8px 20px 12px;
+    .door-wrap {
+      padding: 8px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .door {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      padding: 24px 24px 26px;
+    }
+    .door--primary {
+      border-color: var(--border-accent);
+    }
+    .door-head {
+      margin-bottom: 18px;
+    }
+    .door-lab {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-tx);
+      margin-bottom: 8px;
+    }
+    .door-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .door-sub {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 40rem;
     }
     .paths {
       padding: 64px 20px 28px;

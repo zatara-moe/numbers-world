@@ -10,6 +10,7 @@ import '@fontsource-variable/inter';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '../styles/tokens.css';
+import PresenceMarker from '../components/PresenceMarker.astro';
 
 export interface Props {
   title: string;
@@ -30,11 +31,11 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
 const navLinks = [
   { href: '/',                label: 'Calculator'    },
-  { href: '/today/',          label: 'Today'         },
-  { href: '/blueprint/',      label: 'Blueprint'     },
+  { href: '/angel-numbers/',  label: 'Angel numbers' },
   { href: '/life-path/',      label: 'Life Path'     },
   { href: '/numbers/',        label: 'Numbers'       },
-  { href: '/angel-numbers/',  label: 'Angel numbers' },
+  { href: '/today/',          label: 'Today'         },
+  { href: '/blueprint/',      label: 'Blueprint'     },
   { href: '/methodology/',    label: 'Methodology'   },
 ];
 
@@ -101,8 +102,10 @@ function isActive(href: string): boolean {
           ))}
         </nav>
 
-        <!-- Right controls: theme toggle + hamburger -->
+        <!-- Right controls: presence marker + theme toggle + hamburger -->
         <div class="nav-controls">
+          <PresenceMarker />
+
           <button
             id="theme-toggle"
             class="theme-toggle"
