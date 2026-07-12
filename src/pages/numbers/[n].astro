@@ -100,19 +100,19 @@ const jsonLd = [
     <section class="nb-section wrap nb-next">
       <h2>Where {n} shows up</h2>
       <div class="nb-next-grid">
-        <a href={`/life-path/${n}/`} class="nb-door">
+        <a href={`/life-path/${n}/`} class="card-door">
           <strong>Life Path {n}</strong>
           <span>The {n} as a life path, read in full.</span>
         </a>
-        <a href="/" class="nb-door">
+        <a href="/" class="card-door">
           <strong>Find your numbers</strong>
           <span>See where the {n} appears in your own chart.</span>
         </a>
-        <a href="/numbers/" class="nb-door">
+        <a href="/numbers/" class="card-door">
           <strong>All the numbers</strong>
           <span>Browse 1 through 9.</span>
         </a>
-        <a href="/planes/" class="nb-door">
+        <a href="/planes/" class="card-door">
           <strong>The planes</strong>
           <span>Why {n} sits on the {PLANE_NAME[plane]} plane.</span>
         </a>
@@ -161,14 +161,6 @@ const jsonLd = [
     .nb-lens-body { font-size: 15px; line-height: 1.65; }
     .nb-next { padding-top: 34px; padding-bottom: 24px; }
     .nb-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .nb-door {
-      display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease);
-    }
-    .nb-door:hover { border-color: var(--border-strong); }
-    .nb-door strong { font-weight: 500; font-size: 15px; }
-    .nb-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
     @media (max-width: 640px) {
       .nb-next-grid { grid-template-columns: 1fr; }
       .nb-numeral { font-size: 72px; }

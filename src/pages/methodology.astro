@@ -199,19 +199,19 @@ const jsonLd = [
     <section class="me-section wrap me-next">
       <h2>Explore the method</h2>
       <div class="me-next-grid">
-        <a href="/planes/" class="me-door">
+        <a href="/planes/" class="card-door">
           <strong>The planes</strong>
           <span>The 3×3 grid the whole system is built on.</span>
         </a>
-        <a href="/master-numbers/" class="me-door">
+        <a href="/master-numbers/" class="card-door">
           <strong>Master numbers</strong>
           <span>Why 11, 22, and 33 are read differently.</span>
         </a>
-        <a href="/chaldean-vs-pythagorean/" class="me-door">
+        <a href="/chaldean-vs-pythagorean/" class="card-door">
           <strong>The two systems</strong>
           <span>Where Chaldean and Pythagorean disagree.</span>
         </a>
-        <a href="/glossary/" class="me-door">
+        <a href="/glossary/" class="card-door">
           <strong>Glossary</strong>
           <span>Every term, defined plainly.</span>
         </a>
@@ -240,14 +240,6 @@ const jsonLd = [
     .me-sources strong { font-weight: 500; }
     .me-next { padding-top: 34px; padding-bottom: 24px; }
     .me-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .me-door {
-      display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
-      border: 1px solid var(--border); border-radius: var(--radius-md);
-      text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease);
-    }
-    .me-door:hover { border-color: var(--border-strong); }
-    .me-door strong { font-weight: 500; font-size: 15px; }
-    .me-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
     @media (max-width: 640px) {
       .me-next-grid { grid-template-columns: 1fr; }
       .me-head h1 { font-size: 29px; }

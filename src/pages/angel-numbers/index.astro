@@ -83,10 +83,11 @@ const jsonLd = [
       border-radius: var(--radius-md);
       text-decoration: none;
       background: var(--surface);
-      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
     }
     .hub-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--border-strong); box-shadow: var(--shadow-md);
       transform: translateY(-1px);
     }
     .hub-seq {
