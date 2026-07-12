@@ -1,0 +1,130 @@
+/**
+ * blueprint.ts — the "where you are now" tool, as a framework-free island.
+ *
+ * The person enters a birth date. We compute their Life Path (fixed nature) and
+ * their Personal Year (current season), then render the plane-chemistry reading
+ * that connects the two: reinforcement when both sit on the same plane, stretch
+ * when they cross. The reading is the point; the numbers are the setup.
+ *
+ * All copy is descriptive, mirror-not-oracle. Shows the math.
+ */
+
+import { masterReveal } from '../lib/numerology/master-reveal';
+import { personalYear, universalYear } from '../lib/numerology/cycles';
+import { planeChemistry } from '../data/plane-chemistry';
+import { PLANE_NAME, PLANE_VERB } from '../lib/numerology/planes';
+import { meaningFor } from '../data/meanings';
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+class BlueprintTool extends HTMLElement {
+  connectedCallback() {
+    this.innerHTML = `
+      <div class="bp">
+        <form class="bp-form" id="bp-form">
+          <label class="bp-label">Your birth date</label>
+          <div class="bp-inputs">
+            <select id="bp-month" aria-label="Month">
+              ${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}
+            </select>
+            <input id="bp-day" type="number" min="1" max="31" placeholder="Day" aria-label="Day" />
+            <input id="bp-year" type="number" min="1900" max="2025" placeholder="Year" aria-label="Year" />
+            <button type="submit" class="bp-go">Read the year</button>
+          </div>
+        </form>
+        <div class="bp-result" id="bp-result" hidden></div>
+      </div>`;
+
+    const form = this.querySelector('#bp-form') as HTMLFormElement;
+    const result = this.querySelector('#bp-result') as HTMLElement;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const month = parseInt((this.querySelector('#bp-month') as HTMLSelectElement).value, 10);
+      const day = parseInt((this.querySelector('#bp-day') as HTMLInputElement).value, 10);
+      const year = parseInt((this.querySelector('#bp-year') as HTMLInputElement).value, 10);
+
+      if (!day || !year || day < 1 || day > 31 || year < 1900 || year > 2025) {
+        result.hidden = false;
+        result.innerHTML = `<p class="bp-error">Please enter a full, valid birth date.</p>`;
+        return;
+      }
+
+      this.render(result, month, day, year);
+    });
+  }
+
+  render(el: HTMLElement, month: number, day: number, year: number) {
+    const mr = masterReveal(month, day, year);
+    const lp = mr.lifePath; // Life Path, master-preserving
+    const lpForChem = lp === 11 ? 11 : lp === 22 ? 22 : lp === 33 ? 33 : lp;
+    const thisYear = new Date().getFullYear();
+    const py = personalYear(month, day, thisYear);
+    const uy = universalYear(thisYear);
+
+    const chem = planeChemistry(lpForChem, py);
+    const lpMeaning = meaningFor(lp);
+    const pyMeaning = meaningFor(py);
+
+    if (!chem) {
+      el.hidden = false;
+      el.innerHTML = `<p class="bp-error">Could not compute the reading for this combination.</p>`;
+      return;
+    }
+
+    const relLabel = chem.relationship === 'reinforcement' ? 'Reinforcement' : 'Stretch';
+    const relClass = chem.relationship === 'reinforcement' ? 'bp-reinforce' : 'bp-stretch';
+
+    el.hidden = false;
+    el.innerHTML = `
+      <div class="bp-numbers">
+        <div class="bp-num-card">
+          <span class="bp-num-lab">Your Life Path</span>
+          <span class="bp-num num-hero" data-plane="${chem.lifePathPlane}">${lp}</span>
+          <span class="bp-num-name">${lpMeaning.title}</span>
+          <span class="bp-num-plane">${PLANE_NAME[chem.lifePathPlane]} plane · ${PLANE_VERB[chem.lifePathPlane]}</span>
+        </div>
+        <div class="bp-num-join">
+          <span class="bp-join-rel ${relClass}">${relLabel}</span>
+        </div>
+        <div class="bp-num-card">
+          <span class="bp-num-lab">${thisYear} Personal Year</span>
+          <span class="bp-num num-hero" data-plane="${chem.yearPlane}">${py}</span>
+          <span class="bp-num-name">${pyMeaning.title}</span>
+          <span class="bp-num-plane">${PLANE_NAME[chem.yearPlane]} plane · ${PLANE_VERB[chem.yearPlane]}</span>
+        </div>
+      </div>
+
+      <div class="bp-reading ${relClass}">
+        <p>${chem.reading}</p>
+      </div>
+
+      <details class="bp-math">
+        <summary>See the math</summary>
+        <div class="bp-math-body">
+          <p><strong>Life Path ${lp}</strong> comes from your full birth date reduced to a single number${lp === 11 || lp === 22 || lp === 33 ? ', held as a master number rather than reduced further' : ''}.</p>
+          <p><strong>Personal Year ${py}</strong> comes from your month and day of birth (${MONTHS[month - 1]} ${day}) added to the current year (${thisYear}), then reduced. It shifts each January.</p>
+          <p>The ${thisYear} <strong>Universal Year is ${uy}</strong>, the background tone everyone shares. Your Personal Year is your own current thread inside it.</p>
+          <p class="bp-math-note">Numerologists differ on whether the Personal Year turns on January 1st or on your birthday. We use the calendar-year convention. Near your birthday, read both.</p>
+        </div>
+      </details>
+
+      <div class="bp-doors">
+        <a href="/life-path/${lp}/" class="bp-door">Read your Life Path ${lp} in full &rarr;</a>
+        <a href="/methodology/" class="bp-door bp-door-quiet">How we read this &rarr;</a>
+      </div>`;
+
+    // Recolor the two numerals to their planes.
+    el.querySelectorAll('[data-plane]').forEach((n) => {
+      const plane = (n as HTMLElement).dataset.plane;
+      (n as HTMLElement).style.color = `var(--plane-${plane === 'phys' ? 'physical' : plane})`;
+    });
+
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+customElements.define('blueprint-tool', BlueprintTool);

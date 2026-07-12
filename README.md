@@ -1,80 +1,51 @@
-# Numbers World — session updates
+# Numbers World — Astro rebuild (in progress)
 
-Drop-in files from this design session. The folder mirrors your `src/` layout, so
-in most cases you can copy each file to the matching path in your project.
+Rebuild of numbersworld.org as an Astro static site, per the build brief.
+Static output, deployable to Vercel via the existing GitHub pipeline.
 
-## How to integrate
+## What's built and verified
 
-Copy the folders over your project root, preserving structure:
+**The calculation engine — ported to TypeScript, `src/lib/numerology/`.**
+This is the "don't rebuild this" core. It reproduces both brief acceptance cases exactly:
 
-```
-cp -r src/*    <your-project>/src/
-cp -r scripts/ <your-project>/scripts/
-cp -r public/  <your-project>/public/
-cp package.json <your-project>/     # review the diff first — see note below
-```
+- `11/27/2004` -> Life Path **8**, with the hidden master **11 located in the month**.
+- `3/3/1993` -> Life Path **1**, mind-weighted, reduction ladder `28 -> 10 -> 1`.
 
-Then install the one new dependency and rebuild:
+Modules:
+- `core.ts` — reduction primitives (`reduceLadder`, `reduce`, `base`, digit helpers). Ladders are the reveal data.
+- `planes.ts` — the 3x3 grid, plane weighting, the eight arrows (present/absent).
+- `structural-parser.ts` — `parse(m,d,y)` -> `{ digits, structure[], lifePath, dayNum, plane, signature, counts }`. `structure[]` flags `repetition | palindrome | plane_concentration | absent_plane`.
+- `master-reveal.ts` — `masterReveal(m,d,y)` -> `{ lifePath, lifePathStrict, diverges, divergenceReason, trace{units,finalTrace,total}, hiddenMasters[], plane }`.
+- `name.ts` — Expression / Soul Urge / Personality (Pythagorean letter table, per-part reduction; matches the competitor's method).
+- `cycles.ts` — Personal Year / Personal Day / Universal Day + a nine-year arc.
 
-```
-npm install        # picks up sharp, added for OG image rendering
-npm run build      # now runs OG generation, then the Astro build
-```
+**Design system, `src/styles/tokens.css`.**
+Dual light/dark themes to the brief's exact spec. Plane hues identical across themes (they carry meaning); empty cells neutral, never black. One font per role (Fraunces / Inter / DM Sans), uniform body size, two weights.
 
-## What changed, by area
+**Base layout, `src/layouts/Base.astro`.**
+Nav, footer thesis, per-page SEO meta + JSON-LD slots, no-flash theme toggle (system default, remembered choice).
 
-### Navigation and layout — `src/layouts/Base.astro`
-- Mobile navigation drawer (hamburger → slide-down panel, backdrop, Escape to close)
-- Active-page indicator with `aria-current="page"`
-- Today and Blueprint added to the primary nav
-- Global `:focus-visible` ring across all interactive elements
+**The signature reveal — `src/scripts/reveal.ts` + `src/components/Reveal.astro`.**
+A framework-free custom element (`<number-reveal>`), shipped as a single `client:visible` island — zero framework runtime, matching "zero client JS by default". Four beats: date as entered -> its digits ("nothing added") -> the reduction ladder -> the number, large, in Fraunces, with name + one line. Only after the number lands do patterns / hidden masters / plane weighting appear, below. Reduced motion respected. All copy descriptive.
 
-### Homepage — `src/pages/index.astro`, `src/components/HowItWorks.astro`, `src/components/Reveal.astro`
-- Full-bleed warm hero band (gradient no longer clips at the content edge)
-- Clay accent CTA button; elevated calculator card
-- The confusing Three Lens demo is replaced by a plane-colored "How it works" section
-- Path cards upgraded to icon + text + arrow, plane-tinted
+**Home page, `src/pages/index.astro`.**
+One primary input (date), the reveal, the three-point thesis, "go deeper" links. No email/account/unlock walls.
 
-### Methodology — `src/pages/methodology.astro`, `src/components/FAQ.astro`
-- Native accessible FAQ accordion (semantic `<details>`, zero JS, keyboard-friendly)
-- Emits `FAQPage` JSON-LD for rich results and AI citability
+## Run it
 
-### Life Path identity — plane color, no emblem
-- Each Life Path number is identified by its numeral plus its plane color, not a
-  separate glyph (the emblem was dropped as redundant next to the number)
-- The hub cards keep a soft plane-tinted glow and warm shadow
-- Master numbers (11, 22, 33) are styled like any other number, with a plain
-  "Master number" text label — no special glyph
-- Applies to the Life Path hub (`src/pages/life-path/index.astro`), the individual
-  number pages (`src/pages/life-path/[n].astro`), and the calculator result
-  (`src/scripts/reveal.ts`)
+    cd numbers-world
+    npm install
+    npm run dev      # local dev server
+    npm run build    # static output to dist/
 
-### Open Graph share cards — `scripts/`, `public/og/`
-- `scripts/generate-og.mjs` builds a branded 1200×630 SVG card per number (plus a
-  default site card), each carrying the plane-colored numeral, the LIFE PATH label
-  (with "· MASTER NUMBER" where relevant), the archetype name, and the essence
-- `scripts/rasterize-og.mjs` converts them to PNG via sharp
-- `public/og/` holds the generated `.svg` and `.png` assets
-- `package.json` runs both before every build (`npm run og`)
+## Not yet built (next passes)
 
-## Note on package.json
+- `/calculator` five-core hub (name numbers island)
+- Content collections + templates for `/life-path`, `/numbers`, `/angel-numbers`
+- `/passport` chart view + shareable card
+- Explainer/credibility pages (`/planes`, `/arrows`, `/master-numbers`, `/methodology`)
+- SEO/GEO plumbing: `llms.txt`, `robots.txt`, per-page OG cards, 301 map
 
-The only changes are:
-- `sharp` added to `dependencies` (OG rasterization)
-- `build` now runs `npm run og && astro build`
-- a new `og` script
+## Notes
 
-If your live `package.json` has diverged, hand-merge those three lines rather than
-overwriting the whole file.
-
-## Regenerating OG cards
-
-If you edit an emblem or an archetype's copy, regenerate the cards:
-
-```
-npm run og
-```
-
-Archetype names and essences live in the `DATA` table inside
-`scripts/generate-og.mjs`. If you rename an archetype or reword an essence, update
-that table so the share cards match the site copy.
+The old site's math lived inline in `index.html`; there were no standalone `structural-parser.js` / `master-reveal.js` files. The port reconstructs those modules to the output shapes named in the brief, verified against known cases. Master preservation: 11 and 22 preserved by default; 33 handled with dual-lens honesty (shown both ways, neither asserted).

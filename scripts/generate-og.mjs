@@ -1,13 +1,12 @@
 /**
  * generate-og.mjs
  * Generates branded Open Graph share cards (1200×630) for every Life Path
- * number, plus a default site card. Each card carries the number's emblem,
- * numeral, archetype name, and essence, using the plane color system.
+ * number, plus a default site card. Each card carries the plane-colored numeral,
+ * the LIFE PATH label, the archetype name, and the essence.
  *
- * Emblem marks are kept in sync with src/lib/emblems.ts by hand-mirroring the
- * mark table below. Run: node scripts/generate-og.mjs
- * Rasterization to PNG is done by rasterize-og.mjs (headless), but the SVGs are
- * valid share cards on their own.
+ * Archetype names and essences live in the DATA table below. Run:
+ * node scripts/generate-og.mjs, then rasterize-og.mjs to produce PNGs.
+ * The SVGs are valid share cards on their own.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

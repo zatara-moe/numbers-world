@@ -1,0 +1,172 @@
+---
+/**
+ * /calendar — the almanac. Explains the universal/personal cycle system.
+ * Computes the current universal year/month/day at build time as a reference,
+ * with a note that the day updates. Mostly content, GEO-citable.
+ */
+import Base from '../layouts/Base.astro';
+import { universalYear, universalDay } from '../lib/numerology/cycles';
+import { base } from '../lib/numerology/core';
+
+const now = new Date();
+const uy = universalYear(now.getFullYear());
+const ud = universalDay(now);
+const um = base(now.getFullYear() + (now.getMonth() + 1)); // universal month, simple form
+const thisYear = now.getFullYear();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'The Numerology Calendar: Universal and Personal Cycles',
+    description:
+      'How numerology reads time: the Universal Year, Month, and Day everyone shares, and the Personal cycles that run inside them.',
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+  },
+];
+---
+
+<Base
+  title="The Numerology Calendar — Universal and Personal Cycles"
+  description="How numerology reads time: the Universal Year, Month, and Day everyone shares, and the Personal cycles that run inside them. Explained, with the math."
+  path="/calendar/"
+  jsonLd={jsonLd}
+>
+  <article class="cal">
+    <header class="cal-head wrap">
+      <p class="cal-eyebrow">The almanac</p>
+      <h1>The numerology calendar</h1>
+      <p class="cal-lede prose">
+        Numerology reads time in nested cycles. There is a number for the year,
+        the month, and the day that everyone shares, and inside those there are
+        personal cycles keyed to your birth date. None of it predicts events. It
+        describes a background tone, the way a season has a feel without deciding
+        what happens in it.
+      </p>
+    </header>
+
+    <section id="right-now" class="cal-section wrap">
+      <h2>Right now</h2>
+      <div class="cal-now">
+        <div class="cal-now-card">
+          <span class="cal-now-num num-hero">{uy}</span>
+          <span class="cal-now-lab">Universal Year</span>
+          <span class="cal-now-sub">{thisYear}</span>
+        </div>
+        <div class="cal-now-card">
+          <span class="cal-now-num num-hero">{um}</span>
+          <span class="cal-now-lab">Universal Month</span>
+          <span class="cal-now-sub">this month</span>
+        </div>
+        <div class="cal-now-card">
+          <span class="cal-now-num num-hero">{ud}</span>
+          <span class="cal-now-lab">Universal Day</span>
+          <span class="cal-now-sub">today</span>
+        </div>
+      </div>
+      <p class="cal-now-note prose">
+        These are the same for everyone. The day number changes each day, the
+        month each month, the year each January. For your own version of the day,
+        see <a href="/today/">today's reading</a>.
+      </p>
+    </section>
+
+    <section id="universal-cycles" class="cal-section wrap">
+      <h2>The universal cycles</h2>
+      <p class="prose">
+        The <strong>Universal Year</strong> comes from adding the digits of the
+        calendar year and reducing to one number. It is read as the shared theme
+        of the year, the tone the whole world is working under. A Universal Year
+        1 reads as beginnings; a 9 reads as endings and clearing.
+      </p>
+      <p class="prose">
+        The <strong>Universal Month</strong> and <strong>Universal Day</strong>
+        narrow that down, layering the month and the full date on top. They shift
+        the tone in shorter arcs. The day is the one people check most, because
+        it turns over fast enough to notice.
+      </p>
+    </section>
+
+    <section id="personal-cycles" class="cal-section wrap">
+      <h2>The personal cycles</h2>
+      <p class="prose">
+        Inside the universal tone, everyone has their own cycle keyed to their
+        birth date. Your <strong>Personal Year</strong> comes from your month and
+        day of birth added to the current year. It is your own thread inside the
+        shared year, and it turns over each January (some traditions turn it on
+        your birthday instead, which is a real disagreement about timing).
+      </p>
+      <p class="prose">
+        The <strong>Personal Month</strong> and <strong>Personal Day</strong>
+        work the same way at shorter scales. Together they are the numerology
+        answer to the question the birth chart cannot answer: not who you are,
+        but what season you are in right now.
+      </p>
+    </section>
+
+    <section id="how-to-read-it" class="cal-section wrap">
+      <h2>How to actually use it</h2>
+      <p class="prose">
+        The honest use is not planning your life around the numbers. It is
+        noticing. If today reads as a 7, a day the tradition ties to reflection
+        and depth, you might take that as a small permission to go quiet rather
+        than a command to. The number is a prompt, not an instruction. It works
+        best held lightly.
+      </p>
+    </section>
+
+    <section class="cal-section wrap cal-next">
+      <h2>Related</h2>
+      <div class="cal-next-grid">
+        <a href="/today/" class="cal-door">
+          <strong>Today's reading</strong>
+          <span>The live Universal Day, and your own Personal Day.</span>
+        </a>
+        <a href="/blueprint/" class="cal-door">
+          <strong>Your blueprint</strong>
+          <span>Your Life Path meeting your current Personal Year.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .cal-head { padding: 48px 20px 8px; }
+    .cal-eyebrow {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .cal-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 38px; margin-bottom: 18px; }
+    .cal-lede { font-size: 18px; line-height: 1.65; }
+    .cal-section { padding: 30px 20px 0; }
+    .cal-section h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin-bottom: 14px; }
+    .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
+    .prose strong { font-weight: 500; }
+    .cal-now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .cal-now-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 20px 12px; border: 1px solid var(--border);
+      border-radius: var(--radius-lg); background: var(--surface);
+    }
+    .cal-now-num { font-size: 52px; line-height: 1; color: var(--plane-mind); margin-bottom: 8px; }
+    .cal-now-lab { font-size: 13px; font-weight: 500; }
+    .cal-now-sub { font-size: 12px; color: var(--text-muted); }
+    .cal-now-note { font-size: 15px; }
+    .cal-now-note a { color: var(--accent); font-weight: 500; }
+    .cal-next { padding-top: 34px; padding-bottom: 24px; }
+    .cal-next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cal-door {
+      display: flex; flex-direction: column; gap: 4px; padding: 16px 18px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease);
+    }
+    .cal-door:hover { border-color: var(--border-strong); }
+    .cal-door strong { font-weight: 500; font-size: 15px; }
+    .cal-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    @media (max-width: 640px) {
+      .cal-next-grid { grid-template-columns: 1fr; }
+      .cal-head h1 { font-size: 30px; }
+    }
+  </style>
+</Base>
