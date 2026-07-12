@@ -148,19 +148,20 @@ const jsonLd = [
       background: linear-gradient(180deg, var(--accent-bg, rgba(124,90,134,0.05)) 0%, transparent 100%);
     }
     .hero {
-      padding: 64px 20px 36px;
+      padding: var(--page-top) 20px 36px;
     }
     .eyebrow {
-      font-size: 14px;
+      font-size: var(--page-eyebrow-size);
       font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 0.01em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       margin-bottom: 16px;
     }
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(32px, 5.5vw, 52px);
+      font-size: clamp(32px, 5vw, 44px);
       line-height: 1.08;
       letter-spacing: -0.01em;
     }
