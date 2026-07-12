@@ -16,6 +16,19 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --measure: 34rem; /* readable line length */
 
+  /* Shared vertical rhythm. Every page uses these so the cadence never jumps
+     between sections. --page-top is the gap from the nav to the first content;
+     --section-gap is the standard space between blocks. */
+  --page-top: 52px;
+  --page-head-btm: 12px;
+  --section-gap: 56px;
+  --section-gap-lg: 76px;
+
+  /* Shared page-header type scale. One title size site-wide. */
+  --page-title-size: 38px;
+  --page-title-size-sm: 30px; /* mobile */
+  --page-eyebrow-size: 12px;
+
   /* Plane colors — muted, editorial hues. Identical across themes; they carry meaning.
      Slate-teal (Physical), sage (Soul), dusty violet (Mind). Used as ACCENTS
      (borders, text, strokes) on clean surfaces, never as pale panel fills. */

@@ -3,6 +3,7 @@
  * /today — today's numerology. Universal Day + optional Personal Day.
  */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const jsonLd = [
   {
@@ -22,16 +23,12 @@ const jsonLd = [
   path="/today/"
   jsonLd={jsonLd}
 >
-  <section class="td-head wrap">
-    <h1>Today's numerology</h1>
-    <p class="td-lede prose">
-      Every day carries a number, the same one for everyone: the Universal Day.
-      It is just today's date reduced to a single digit. It sets a background
-      tone. If you add your birth date, you also get your Personal Day, your own
-      thread inside the shared one. Neither predicts anything. Both are a texture
-      you can notice or ignore.
-    </p>
-  </section>
+  <PageHeader
+    eyebrow="The calendar"
+    title="Today's numerology"
+    lede="Every day carries a number, the same one for everyone: the Universal Day. It is just today's date reduced to a single digit. It sets a background tone. If you add your birth date, you also get your Personal Day, your own thread inside the shared one. Neither predicts anything. Both are a texture you can notice or ignore."
+    tight
+  />
 
   <section class="td-tool-wrap wrap">
     <today-tool></today-tool>
@@ -42,9 +39,6 @@ const jsonLd = [
   </script>
 
   <style>
-    .td-head { padding: 48px 20px 20px; }
-    .td-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 40px; margin-bottom: 16px; }
-    .td-lede { font-size: 18px; line-height: 1.65; max-width: var(--measure); }
     .td-tool-wrap { padding: 8px 20px 40px; }
 
     :global(.td-universal) {

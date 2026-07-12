@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'The Three Planes of Numerology',description:'The 3x3 grid the Pythagorean system is built on: the Physical, Soul, and Mind planes.',author:{'@type':'Organization',name:'Numbers World'},publisher:{'@type':'Organization',name:'Numbers World'}}];
 ---
 <Base title="The Three Planes — the grid numerology is built on" description="The Physical, Soul, and Mind planes: the 3x3 grid at the heart of Pythagorean numerology, and what each plane governs. Explained plainly." path="/planes/" jsonLd={jsonLd}>
   <article class="doc">
-    <header class="doc-head wrap">
-      <p class="doc-eyebrow">The method</p>
-      <h1>The three planes</h1>
-      <p class="doc-lede prose">Underneath every reading on this site is a simple grid. The nine single digits sort onto three planes, and the plane a number sits on tells you the register it works in. Learn the grid and the rest of the system falls into place.</p>
-    </header>
+    <PageHeader
+      eyebrow="The method"
+      title="The three planes"
+      lede="Underneath every reading on this site is a simple grid. The nine single digits sort onto three planes, and the plane a number sits on tells you the register it works in. Learn the grid and the rest of the system falls into place."
+    />
     <section id="the-grid" class="doc-section wrap">
       <h2>The grid</h2>
       <p class="prose">The Pythagorean system arranges the numbers 1 through 9 into a three-by-three square, and reads it in three horizontal rows. Each row is a plane, a mode of being. Every number belongs to exactly one.</p>

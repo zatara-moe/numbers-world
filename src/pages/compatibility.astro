@@ -3,6 +3,7 @@
  * /compatibility — read two Life Paths together, per context. No score.
  */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const jsonLd = [
   {
@@ -23,17 +24,12 @@ const jsonLd = [
   path="/compatibility/"
   jsonLd={jsonLd}
 >
-  <section class="cm-head wrap">
-    <h1>Compatibility</h1>
-    <p class="cm-lede prose">
-      Most compatibility calculators hand you a percentage. We do not, because
-      there is no honest way to score a relationship with numbers. What
-      numerology can do is describe how two natures tend to meet: where they
-      recognise each other easily, and where they will have to translate. We read
-      that through the planes, and we let you see it across love, work, and
-      friendship, because the same pairing plays differently in each.
-    </p>
-  </section>
+  <PageHeader
+    eyebrow="The reading"
+    title="Compatibility"
+    lede="Most compatibility calculators hand you a percentage. We do not, because there is no honest way to score a relationship with numbers. What numerology can do is describe how two natures tend to meet: where they recognise each other easily, and where they will have to translate. We read that through the planes, and we let you see it across love, work, and friendship, because the same pairing plays differently in each."
+    tight
+  />
 
   <section class="cm-tool-wrap wrap">
     <compat-tool></compat-tool>

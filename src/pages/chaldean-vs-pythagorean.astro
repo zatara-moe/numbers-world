@@ -5,6 +5,7 @@
  * The Pythagorean attribution problem is surfaced as a credibility asset.
  */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const jsonLd = [
   {
@@ -27,16 +28,11 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <article class="cp">
-    <header class="cp-head wrap">
-      <p class="cp-eyebrow">The two systems</p>
-      <h1>Chaldean vs Pythagorean numerology</h1>
-      <p class="cp-lede prose">
-        Most numerology you meet online is one of two systems, and they disagree.
-        Not on everything, but enough that the same name can give you different
-        numbers depending on which one a site uses. Here is what actually
-        separates them, where they genuinely conflict, and why we show both.
-      </p>
-    </header>
+    <PageHeader
+      eyebrow="The two systems"
+      title="Chaldean vs Pythagorean numerology"
+      lede="Most numerology you meet online is one of two systems, and they disagree. Not on everything, but enough that the same name can give you different numbers depending on which one a site uses. Here is what actually separates them, where they genuinely conflict, and why we show both."
+    />
 
     <section id="the-short-answer" class="cp-section wrap">
       <h2>The short answer</h2>

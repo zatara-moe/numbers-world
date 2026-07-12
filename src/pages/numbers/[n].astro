@@ -121,14 +121,14 @@ const jsonLd = [
   </article>
 
   <style>
-    .nb-head { padding: 52px 20px 4px; }
+    .nb-head { padding: var(--page-top) 20px var(--page-head-btm); }
     .nb-eyebrow {
-      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+      font-size: var(--page-eyebrow-size); font-weight: 500; letter-spacing: 0.08em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px;
     }
     .nb-hero { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
     .nb-numeral { font-size: 96px; line-height: 0.8; }
-    .nb-title { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; }
+    .nb-title { font-family: var(--font-display); font-weight: 400; font-size: var(--page-title-size); line-height: 1.08; letter-spacing: -0.01em; }
     .nb-keyword { font-size: 16px; color: var(--text-muted); margin-top: 4px; text-transform: lowercase; }
     .nb-plane { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
     .nb-plain { font-size: 18px; line-height: 1.65; }
@@ -172,7 +172,7 @@ const jsonLd = [
     @media (max-width: 640px) {
       .nb-next-grid { grid-template-columns: 1fr; }
       .nb-numeral { font-size: 72px; }
-      .nb-title { font-size: 27px; }
+      .nb-title { font-size: var(--page-title-size-sm); }
     }
   </style>
 </Base>

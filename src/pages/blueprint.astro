@@ -7,6 +7,7 @@
  * product; the numbers set it up. One client island.
  */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const jsonLd = [
   {
@@ -27,16 +28,12 @@ const jsonLd = [
   path="/blueprint/"
   jsonLd={jsonLd}
 >
-  <section class="bp-head wrap">
-    <h1>Your blueprint</h1>
-    <p class="bp-lede prose">
-      Your Life Path is your fixed nature, the thread that does not change. Your
-      Personal Year is the season you are in right now, and it turns over every
-      January. This reads one against the other. When they share a plane, the
-      year reinforces who you are. When they cross, it stretches you. Neither is
-      better. Both are worth knowing.
-    </p>
-  </section>
+  <PageHeader
+    eyebrow="The almanac"
+    title="Your blueprint"
+    lede="Your Life Path is your fixed nature, the thread that does not change. Your Personal Year is the season you are in right now, and it turns over every January. This reads one against the other. When they share a plane, the year reinforces who you are. When they cross, it stretches you. Neither is better. Both are worth knowing."
+    tight
+  />
 
   <section class="bp-tool-wrap wrap">
     <blueprint-tool></blueprint-tool>

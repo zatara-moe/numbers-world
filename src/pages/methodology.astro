@@ -8,6 +8,7 @@
  */
 import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const faqItems = [
   {
@@ -57,17 +58,11 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <article class="me">
-    <header class="me-head wrap">
-      <p class="me-eyebrow">Methodology</p>
-      <h1>How we read numbers, and what we won't pretend</h1>
-      <p class="me-lede prose">
-        Most numerology sites ask you to take their readings on faith and never
-        show their sources. This page is the opposite. Here is exactly what we
-        use, where it comes from, where the traditions disagree with each other,
-        and the honest limits of the whole practice. If a claim on this site
-        cannot be traced, it should not be here.
-      </p>
-    </header>
+    <PageHeader
+      eyebrow="Methodology"
+      title="How we read numbers, and what we won't pretend"
+      lede="Most numerology sites ask you to take their readings on faith and never show their sources. This page is the opposite. Here is exactly what we use, where it comes from, where the traditions disagree with each other, and the honest limits of the whole practice. If a claim on this site cannot be traced, it should not be here."
+    />
 
     <section id="the-core-stance" class="me-section wrap">
       <h2>The core stance: mirror, not oracle</h2>

@@ -4,6 +4,7 @@
  * Rebuilt fresh on the engine (name.ts). Shows the letter math.
  */
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const jsonLd = [
   {
@@ -34,15 +35,12 @@ const jsonLd = [
   path="/name-numerology/"
   jsonLd={jsonLd}
 >
-  <section class="nm-head wrap">
-    <h1>Name numerology</h1>
-    <p class="nm-lede prose">
-      Your birth date gives your Life Path. Your name gives three more numbers.
-      The Expression reads the whole name, the Soul Urge reads the vowels, and
-      the Personality reads the consonants. They are three angles on the same
-      word. Here they are, with every letter's value shown, nothing hidden.
-    </p>
-  </section>
+  <PageHeader
+    eyebrow="The reading"
+    title="Name numerology"
+    lede="Your birth date gives your Life Path. Your name gives three more numbers. The Expression reads the whole name, the Soul Urge reads the vowels, and the Personality reads the consonants. They are three angles on the same word. Here they are, with every letter's value shown, nothing hidden."
+    tight
+  />
 
   <section class="nm-tool-wrap wrap">
     <name-tool></name-tool>

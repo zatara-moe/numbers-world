@@ -1,0 +1,104 @@
+---
+/**
+ * PageHeader.astro — the single page-header used across the whole site.
+ *
+ * Replaces the eight per-template header conventions (lp-open, nb-head, an-head,
+ * td-head, bp-head, me-head, cm-head, cal-head) so the title size, eyebrow
+ * style, and top/bottom rhythm are identical on every page. This is what stops
+ * pages from feeling like they shift when you navigate between them.
+ *
+ * Usage:
+ *   <PageHeader eyebrow="The method" title="Master numbers" lede="..." />
+ *
+ * For pages that need custom content beside the title (a big numeral, a date),
+ * pass it via the default slot; it renders to the right of the title block.
+ * A `lede` can be passed as a prop (plain string) or omitted and supplied as
+ * markup via the "lede" slot for richer content.
+ */
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  /** Optional plane/accent color for the title, e.g. 'var(--plane-soul)'. */
+  titleColor?: string;
+  /** Tighten the bottom gap when the next block is a hero/tool, not prose. */
+  tight?: boolean;
+}
+
+const { eyebrow, title, lede, titleColor, tight = false } = Astro.props;
+const hasAside = Astro.slots.has('default');
+const hasLedeSlot = Astro.slots.has('lede');
+---
+
+<header class:list={['page-header', 'wrap', { 'page-header--tight': tight }]}>
+  <div class="page-header-main">
+    <div class="page-header-text">
+      {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+      <h1 class="page-title" style={titleColor ? `color:${titleColor}` : undefined}>
+        {title}
+      </h1>
+      {lede && <p class="page-lede prose">{lede}</p>}
+      {hasLedeSlot && <div class="page-lede prose"><slot name="lede" /></div>}
+    </div>
+    {hasAside && (
+      <div class="page-header-aside">
+        <slot />
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-top: var(--page-top);
+    padding-bottom: var(--page-head-btm);
+  }
+  .page-header--tight {
+    padding-bottom: 4px;
+  }
+  .page-header-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .page-header-text {
+    min-width: 0;
+  }
+  .page-eyebrow {
+    font-size: var(--page-eyebrow-size);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--page-title-size);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .page-lede {
+    margin-top: 14px;
+    max-width: var(--measure);
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page-header-aside {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .page-title {
+      font-size: var(--page-title-size-sm);
+    }
+    .page-header-main {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+</style>

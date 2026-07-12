@@ -129,12 +129,12 @@ const jsonLd = [
 
   <style>
     .an-head {
-      padding: 52px 20px 4px;
+      padding: var(--page-top) 20px var(--page-head-btm);
     }
     .an-eyebrow {
-      font-size: 13px;
+      font-size: var(--page-eyebrow-size);
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
       margin-bottom: 18px;
@@ -153,8 +153,9 @@ const jsonLd = [
     .an-title {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: 32px;
-      line-height: 1.05;
+      font-size: var(--page-title-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
       margin-bottom: 8px;
     }
     .an-answer {
@@ -292,7 +293,7 @@ const jsonLd = [
         font-size: 52px;
       }
       .an-title {
-        font-size: 27px;
+        font-size: var(--page-title-size-sm);
       }
     }
   </style>

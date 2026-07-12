@@ -15,13 +15,13 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Maste
     </div></section>
   </article>
   <style>
-    .doc-head{padding:48px 20px 8px}.doc-eyebrow{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
-    .doc-head h1{font-family:var(--font-display);font-weight:400;font-size:38px;margin-bottom:18px}.doc-lede{font-size:18px;line-height:1.65}
+    .doc-head{padding:var(--page-top) 20px var(--page-head-btm)}.doc-eyebrow{font-size:var(--page-eyebrow-size);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+    .doc-head h1{font-family:var(--font-display);font-weight:400;font-size:var(--page-title-size);letter-spacing:-.01em;line-height:1.08;margin-bottom:18px}.doc-lede{font-size:18px;line-height:1.65}
     .doc-section{padding:30px 20px 0}.doc-section h2{font-family:var(--font-display);font-weight:400;font-size:24px;margin-bottom:14px}
     .prose{max-width:var(--measure);line-height:1.7;margin-bottom:14px}.prose a{color:var(--accent);font-weight:500}.prose strong{font-weight:500}
     .doc-next{padding-top:34px;padding-bottom:24px}.doc-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .doc-door{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius-md);text-decoration:none;background:var(--surface);transition:border-color .15s var(--ease)}
     .doc-door:hover{border-color:var(--border-strong)}.doc-door strong{font-weight:500;font-size:15px}.doc-door span{font-size:13px;color:var(--text-muted);line-height:1.5}
-    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}.doc-head h1{font-size:30px}}
+    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}.doc-head h1{font-size:var(--page-title-size-sm)}}
   </style>
 </Base>
