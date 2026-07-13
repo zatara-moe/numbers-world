@@ -89,6 +89,7 @@ const jsonLd = [
       transition: all 0.25s var(--ease); cursor: default;
     }
     :global(.yg-empty) { border-style: dashed; opacity: 0.5; cursor: pointer; }
+    :global(.yg-count) { font-size: 11px; vertical-align: sub; margin-left: 1px; opacity: 0.7; }
     :global(.yg-empty:hover) { opacity: 0.85; border-color: var(--border-strong); }
     :global(.yg-on) { color: var(--text); }
     :global(.yg-on.yg-p-phys) { border-color: var(--plane-physical); }
@@ -108,6 +109,26 @@ const jsonLd = [
     :global(.yg-hint) { font-size: 14px !important; color: var(--text-muted) !important; margin-bottom: 0 !important; }
     :global(.yg-reset) { margin-top: 16px; height: 34px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; color: var(--text); cursor: pointer; }
     :global(.yg-honest) { max-width: var(--measure); margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text-muted); font-style: italic; }
+
+    :global(.yg-name) { max-width: var(--measure); margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
+    :global(.yg-name-field) { display: flex; flex-direction: column; gap: 6px; }
+    :global(.yg-name-field span) { font-size: 13px; color: var(--text); font-weight: 500; }
+    :global(.yg-name-input) {
+      height: 42px; padding: 0 14px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); background: var(--surface); font-size: 16px; color: var(--text);
+      max-width: 340px;
+    }
+    :global(.yg-name-input:focus) { outline: none; border-color: var(--plane-mind); }
+    :global(.yg-name-help) { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-top: 8px; }
+    :global(.yg-name-fill) { border-style: dashed; border-color: var(--plane-mind); color: var(--plane-mind); opacity: 0.9; background: var(--mind-bg); }
+    :global(.yg-name-badge) { font-size: 10px; color: var(--plane-mind); vertical-align: super; margin-left: 1px; font-weight: 500; }
+    :global(.yg-name-read) { margin-top: 18px; padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border-strong); background: var(--surface); }
+    :global(.yg-nr-reconnects) { border-left-color: var(--accent); background: var(--surface); }
+    :global(.yg-nr-balance) { border-left-color: var(--plane-soul); background: var(--soul-bg); }
+    :global(.yg-nr-intensify) { border-left-color: var(--plane-physical); }
+    :global(.yg-nr-nothing) { border-left-color: var(--border-strong); }
+    :global(.yg-name-read p) { font-size: 15px; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+    :global(.yg-name-mirror) { font-family: var(--font-display); font-size: 16px !important; color: var(--text) !important; margin-top: 10px; margin-bottom: 0 !important; }
 
     .yg-next { padding-top: 32px; padding-bottom: 24px; }
     .yg-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
