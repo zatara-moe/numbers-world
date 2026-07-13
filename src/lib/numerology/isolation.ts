@@ -30,7 +30,7 @@ const ISOLATION_RULES: { digit: number; requires: number[]; reading: string }[] 
     digit: 1,
     requires: [2, 4, 5],
     reading:
-      'The 1 is isolated from the rest of the chart. Phillips reads this as the ego feeling cut off — difficulty putting inner feelings into words, and a tendency to feel misunderstood. Developing the qualities of the 5 (compassion, emotional freedom) reconnects it.',
+      'The 1 is isolated from the rest of the chart. Phillips reads this as the ego feeling cut off, difficulty putting inner feelings into words, and a tendency to feel misunderstood. Developing the qualities of the 5 (compassion, emotional freedom) reconnects it.',
   },
   {
     digit: 3,
@@ -42,7 +42,7 @@ const ISOLATION_RULES: { digit: number; requires: number[]; reading: string }[] 
     digit: 7,
     requires: [4, 5, 8],
     reading:
-      'The 7 is isolated. Phillips reads this as lessons that must be repeated — in health, love, or material life — until recognised, because learning cannot translate to the mind when cut off. Developing the 4, 5, and 8 reconnects it.',
+      'The 7 is isolated. Phillips reads this as lessons that must be repeated, in health, love, or material life, until recognised, because learning cannot translate to the mind when cut off. Developing the 4, 5, and 8 reconnects it.',
   },
   {
     digit: 9,
@@ -51,6 +51,19 @@ const ISOLATION_RULES: { digit: number; requires: number[]; reading: string }[] 
       'The 9 is isolated. Phillips reads this as impractical idealism or unrequited ambition, depending on the rest of the chart. The vision cannot find a channel to action. Developing the 5, 6, and 8 reconnects it.',
   },
 ];
+
+/**
+ * The link cells for each corner (the cells that, if filled, keep it connected).
+ * Exposed for the completable-grid UI so it can drive interaction without
+ * duplicating the isolation rules. Order matches Phillips: the 5 always
+ * reconnects; the others are the corner-specific links.
+ */
+export const CORNER_LINKS: Record<number, number[]> = {
+  1: [2, 4, 5],
+  3: [2, 5, 6],
+  7: [4, 5, 8],
+  9: [5, 6, 8],
+};
 
 /**
  * Detect isolated corner numbers.
@@ -88,7 +101,7 @@ export function pivotFive(counts: Counts): PivotFiveReading {
       present: false,
       count: 0,
       reading:
-        'The 5 is absent from your chart. Phillips calls it the only number in direct contact with every other cell — its absence means corner numbers can become isolated, and emotional freedom has to be consciously developed rather than drawn on as a given.',
+        'The 5 is absent from your chart. Phillips calls it the only number in direct contact with every other cell, its absence means corner numbers can become isolated, and emotional freedom has to be consciously developed rather than drawn on as a given.',
     };
   }
   if (c === 1) {
@@ -96,7 +109,7 @@ export function pivotFive(counts: Counts): PivotFiveReading {
       present: true,
       count: 1,
       reading:
-        'A single 5 sits at the centre. Phillips reads this as the best chance of achieving a balanced personality — it ensures no corner number is isolated, strengthens fortitude and compassion, and acts as a reliable intuitive guide.',
+        'A single 5 sits at the centre. Phillips reads this as the best chance of achieving a balanced personality, it ensures no corner number is isolated, strengthens fortitude and compassion, and acts as a reliable intuitive guide.',
     };
   }
   if (c === 2) {
@@ -104,13 +117,13 @@ export function pivotFive(counts: Counts): PivotFiveReading {
       present: true,
       count: 2,
       reading:
-        'Two 5s at the centre. Phillips reads this as driving intensity — powerful determination with an air of great confidence. The emotional freedom doubles, but it demands greater intuitive guidance before leaping into action.',
+        'Two 5s at the centre. Phillips reads this as driving intensity, powerful determination with an air of great confidence. The emotional freedom doubles, but it demands greater intuitive guidance before leaping into action.',
     };
   }
   // 3+
   return {
     present: true,
     count: c,
-    reading: `${c} fives at the centre. Phillips reads this as an intense emotional drive that needs conscious channelling — the freedom impulse is strong enough to scatter if not given a deliberate direction.`,
+    reading: `${c} fives at the centre. Phillips reads this as an intense emotional drive that needs conscious channelling, the freedom impulse is strong enough to scatter if not given a deliberate direction.`,
   };
 }

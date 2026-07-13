@@ -871,7 +871,7 @@ export const PLANE_CHEMISTRY: PlaneChemistry[] = [
     lifePathPlane: 'mind',
     yearPlane: 'mind',
     relationship: 'reinforcement',
-    reading: "Both on the Mind plane, and both about care, this is reinforcement at the 33's native frequency. Life Path 33 is thinking as devotion, and a 6 year is thinking as home and duty. The pairing tends to read as a year of deep, meaningful tending, the calling and the calendar finally aligned. The shadow is total depletion: a giver amplified by a giving year, with no one assigned to the giver."
+    reading: "Both on the Mind plane, and both about care, this is reinforcement at the 33's native register. Life Path 33 is thinking as devotion, and a 6 year is thinking as home and duty. The pairing tends to read as a year of deep, meaningful tending, the calling and the calendar finally aligned. The shadow is total depletion: a giver amplified by a giving year, with no one assigned to the giver."
   },
   {
     lifePath: 33,

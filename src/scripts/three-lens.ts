@@ -51,7 +51,7 @@ class ThreeLens extends HTMLElement {
       <div class="tl">
         <div class="tl-eyebrow">Your ${meaning.title.replace(/^The /, '')} number, three ways</div>
         <h3 class="tl-h">The same number reads differently by plane</h3>
-        <p class="tl-sub">Numerology sorts energy into three planes \u2014 Mind, Soul, and Physical. Most people lean toward one. Read your ${num} through each lens and notice which lands.</p>
+        <p class="tl-sub">Numerology sorts energy into three planes, Mind, Soul, and Physical. Most people lean toward one. Read your ${num} through each lens and notice which lands.</p>
         <div class="tl-tabs" role="tablist">
           ${LENSES.map((l) => {
             const c = PLANE_HEX[l.plane];
@@ -95,7 +95,7 @@ class ThreeLens extends HTMLElement {
     if (dominant && noteEl) {
       const fittingLens = LENSES.find((l) => l.plane === dominant)!;
       noteEl.innerHTML =
-        `<span class="tl-note-mark">\u25C6</span><span>Your chart leans ${PLANE_NAME[dominant]} \u2014 so the ` +
+        `<span class="tl-note-mark">\u25C6</span><span>Your chart leans ${PLANE_NAME[dominant]}, so the ` +
         `<strong>${fittingLens.label}</strong> lens is the one that likely fits you. ` +
         `Not a guess from what you tapped; it is in your numbers.</span>`;
     }

@@ -19,7 +19,7 @@ const jsonLd = [
 ---
 
 <Base
-  title="Numerology Compatibility — two Life Paths, read honestly"
+  title="Numerology Compatibility, two Life Paths, read honestly"
   description="Read two Life Paths together across love, work, and friendship, using the plane system. Descriptive, no fake percentages, no verdicts. Free."
   path="/compatibility/"
   jsonLd={jsonLd}
@@ -107,6 +107,46 @@ const jsonLd = [
       padding: 18px 22px; border-left: 3px solid var(--accent);
       background: var(--surface); border-radius: 0 var(--radius-md) var(--radius-md) 0;
       margin-bottom: 20px;
+    }
+    :global(.cm-signals) { max-width: var(--measure); margin-bottom: 18px; }
+    :global(.cm-synthesis) {
+      font-family: var(--font-display); font-size: 17px; line-height: 1.55;
+      color: var(--text); margin-bottom: 18px;
+    }
+    :global(.cm-grids) { display: flex; gap: 28px; margin-bottom: 20px; flex-wrap: wrap; }
+    :global(.cm-grid-col) { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    :global(.cm-grid) { display: flex; flex-direction: column; gap: 5px; }
+    :global(.cm-grid-row) { display: flex; gap: 5px; }
+    :global(.cm-cell) {
+      width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-numeric); font-size: 13px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    :global(.cm-cell-off) { opacity: 0.35; border-style: dashed; color: var(--text-muted); }
+    :global(.cm-cell-five) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); font-weight: 500; }
+    :global(.cm-cell-iso) { border-color: var(--accent); border-style: dashed; color: var(--accent); }
+    :global(.cm-grid-lab) { font-size: 12px; color: var(--text-muted); }
+    :global(.cm-signal-cards) { display: flex; flex-direction: column; gap: 12px; }
+    :global(.cm-signal) {
+      padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      border-left: 3px solid var(--border-strong); background: var(--surface);
+    }
+    :global(.cm-signal-pivot) { border-left-color: var(--plane-soul); }
+    :global(.cm-signal-balance) { border-left-color: var(--plane-mind); }
+    :global(.cm-signal-isolation) { border-left-color: var(--plane-physical); }
+    :global(.cm-signal-lab) {
+      display: block; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 7px;
+    }
+    :global(.cm-signal-intro) { font-size: 13px; line-height: 1.55; color: var(--text-muted); margin-bottom: 8px; }
+    :global(.cm-signal-body) { font-size: 15px; line-height: 1.65; color: var(--text); }
+    :global(.cm-five-flag) {
+      display: inline-block; margin-left: 8px;
+      padding: 1px 8px; border-radius: 999px;
+      font-size: 10px; letter-spacing: 0.02em; text-transform: none;
+      background: var(--bg); color: var(--text-muted);
+      vertical-align: middle;
     }
     :global(.cm-note) {
       font-size: 14px; color: var(--text-muted); font-style: italic;

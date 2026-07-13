@@ -499,53 +499,60 @@
     margin-bottom: 16px;
     max-width: 36rem;
   }
-  .tl-tabs {
-    display: flex;
-    gap: 8px;
+  .tl-grid {
+    display: grid;
+    gap: 12px;
     margin-bottom: 14px;
   }
-  .tl-tab {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
+  .tl-card {
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--border-strong);
     background: var(--surface);
-    text-align: left;
-    transition: border-color 0.15s var(--ease);
   }
-  .tl-tab:hover {
-    border-color: var(--border-strong);
+  .tl-card-mind { border-left-color: var(--plane-mind); }
+  .tl-card-phys { border-left-color: var(--plane-physical); }
+  .tl-card-soul { border-left-color: var(--plane-soul); }
+  .tl-card-fits {
+    border-width: 1px;
+    border-style: solid;
+    box-shadow: 0 0 0 1px var(--border-strong) inset;
   }
-  .tl-tab.active {
-    border-width: 2px;
-  }
-  .tl-tab-lens {
+  .tl-card-fits.tl-card-mind { box-shadow: 0 0 0 1px var(--plane-mind) inset; }
+  .tl-card-fits.tl-card-phys { box-shadow: 0 0 0 1px var(--plane-physical) inset; }
+  .tl-card-fits.tl-card-soul { box-shadow: 0 0 0 1px var(--plane-soul) inset; }
+  .tl-card-label {
     display: block;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-muted);
-    margin-bottom: 2px;
+    margin-bottom: 8px;
   }
-  .tl-tab-q {
-    font-size: 14px;
-    font-weight: 500;
+  .tl-card-mind .tl-card-label { color: var(--mind-tx); }
+  .tl-card-phys .tl-card-label { color: var(--phys-tx); }
+  .tl-card-soul .tl-card-label { color: var(--soul-tx); }
+  .tl-card-flag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    background: var(--soul-bg);
+    color: var(--soul-tx);
+    vertical-align: middle;
   }
-  .tl-panel {
-    border-radius: 12px;
-    padding: 18px 20px;
-    border-left: 3px solid var(--border-strong);
-    background: var(--surface);
-    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
-  }
-  .tl-lead {
+  .tl-card-fits.tl-card-mind .tl-card-flag { background: var(--mind-bg); color: var(--mind-tx); }
+  .tl-card-fits.tl-card-phys .tl-card-flag { background: var(--phys-bg); color: var(--phys-tx); }
+  .tl-card-lead {
     font-family: var(--font-display);
     font-size: 17px;
     line-height: 1.45;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .tl-body {
+  .tl-card-body {
     font-size: 15px;
     line-height: 1.65;
     color: var(--text);
@@ -570,9 +577,6 @@
   @media (max-width: 640px) {
     .reveal {
       padding: 18px;
-    }
-    .tl-tabs {
-      flex-direction: column;
     }
     .reveal-form {
       grid-template-columns: 1fr 1fr;

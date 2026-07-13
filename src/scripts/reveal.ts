@@ -218,7 +218,7 @@ class NumberReveal extends HTMLElement {
     const bdayMeaning = meaningFor(bdayNum);
     bday.innerHTML = `<span class="sub-lab">Birthday number</span>
       <span class="sub-num num-hero" style="color:var(--plane-${planeCss(mr.plane)})">${bdayNum}</span>
-      <span class="sub-txt">${bdayMeaning.title} — from the day you were born${
+      <span class="sub-txt">${bdayMeaning.title}, from the day you were born${
         bdayNum === base(d) ? '' : `, written ${d} \u2192 ${bdayNum}`
       }.</span>`;
     this.stage.appendChild(bday);
@@ -254,13 +254,13 @@ class NumberReveal extends HTMLElement {
     }
 
     // ---- THREE-LENS MOMENT ----
-    // The hook: same number, three framings. Tabs teach the planes; the
-    // data-note draws the conclusion from real grid weighting, not the tap.
+    // Same number, three framings, all shown at once (no toggle). The three
+    // planes are the teaching point, so we render all three rather than hide
+    // two behind a tap. The fitting lens is marked from real grid weighting.
     const facet = facetsFor(lp);
     const lensKeys: LensKey[] = ['mind', 'phys', 'soul'];
     const planeToLens: Record<Plane, LensKey> = { mind: 'mind', phys: 'phys', soul: 'soul' };
 
-    // We need the dominant plane for the data-note, computed early.
     const weightsEarly = planeWeights(pr.counts);
     const dominantEarly = [...weightsEarly].sort((a, b) => b.count - a.count)[0];
     const fittingKey = planeToLens[dominantEarly.plane];
@@ -269,48 +269,23 @@ class NumberReveal extends HTMLElement {
     lens.innerHTML = `
       <div class="tl-eyebrow">Your ${meaning.title.replace(/^The /, '')} number, three ways</div>
       <h3 class="tl-h">The same number reads differently by plane</h3>
-      <p class="tl-sub">Numerology sorts energy into three planes \u2014 Mind, Soul, and Physical. Most people lean toward one. Read your ${lp} through each lens and notice which lands.</p>
-      <div class="tl-tabs" role="tablist">
-        ${lensKeys.map((k) => {
-          const m = LENS_META[k];
-          return `<button class="tl-tab" role="tab" data-lens="${k}">
-            <span class="tl-tab-lens">${m.label}</span>
-            <span class="tl-tab-q">${m.verb}</span>
-          </button>`;
-        }).join('')}
+      <p class="tl-sub">Numerology sorts numbers across three planes: Mind, Soul, and Physical. Most people lean toward one. Here is your ${lp} in all three registers, with the one your chart leans toward marked.</p>
+      <div class="tl-grid">
+        ${lensKeys
+          .map((k) => {
+            const m = LENS_META[k];
+            const fits = k === fittingKey;
+            return `<div class="tl-card tl-card-${k}${fits ? ' tl-card-fits' : ''}">
+              <span class="tl-card-label">${m.label} \u00B7 ${m.verb}${fits ? '<span class="tl-card-flag">Likely your lens</span>' : ''}</span>
+              <p class="tl-card-lead">${facet[k].lead}</p>
+              <p class="tl-card-body">${facet[k].body}</p>
+            </div>`;
+          })
+          .join('')}
       </div>
-      <div class="tl-panel" id="tl-panel">
-        <p class="tl-lead" id="tl-lead"></p>
-        <p class="tl-body" id="tl-body"></p>
-      </div>
-      <p class="tl-note"><span class="tl-note-mark">\u25C6</span><span>Your chart leans ${PLANE_NAME[dominantEarly.plane]} \u2014 so the <strong>${LENS_META[fittingKey].label}</strong> lens is the one that likely fits you. Not a guess from what you tapped; it is in your numbers.</span></p>`;
+      <p class="tl-note"><span class="tl-note-mark">\u25C6</span><span>Your chart leans ${PLANE_NAME[dominantEarly.plane]}, so the <strong>${LENS_META[fittingKey].label}</strong> lens is the one that likely fits you. Not a guess from anything you tapped; it is in your numbers.</span></p>`;
     depth.appendChild(lens);
     await this.appear(lens);
-
-    // Wire the lens tabs.
-    const tlPanel = lens.querySelector('#tl-panel') as HTMLElement;
-    const tlLead = lens.querySelector('#tl-lead') as HTMLElement;
-    const tlBody = lens.querySelector('#tl-body') as HTMLElement;
-    const tlTabs = Array.from(lens.querySelectorAll('.tl-tab')) as HTMLElement[];
-
-    const showLens = (k: LensKey) => {
-      const f = facet[k];
-      const plane = k === 'mind' ? 'mind' : k === 'phys' ? 'phys' : 'soul';
-      tlLead.textContent = f.lead;
-      tlBody.textContent = f.body;
-      tlPanel.style.borderLeftColor = `var(--plane-${planeCss(plane)})`;
-      tlPanel.style.background = `var(--${plane === 'phys' ? 'phys' : plane}-bg)`;
-      tlTabs.forEach((t) => {
-        const on = t.dataset.lens === k;
-        t.classList.toggle('active', on);
-        t.style.borderColor = on ? `var(--plane-${planeCss(plane)})` : 'var(--border)';
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-    };
-    tlTabs.forEach((t) =>
-      t.addEventListener('click', () => showLens(t.dataset.lens as LensKey))
-    );
-    showLens(fittingKey);
 
     // ---- THE GRID ----
     // Phillips' reading order: compounding first, then isolation, then arrows.
@@ -357,8 +332,8 @@ class NumberReveal extends HTMLElement {
     // Context line above the grid.
     const context = el('p', 'pg-context');
     context.textContent =
-      'Each row is a plane \u2014 a kind of energy. A lit cell is a number you carry. ' +
-      'A \u00d72 means it appears that many times. Faint cells are empty on your chart \u2014 ' +
+      'Each row is a plane, a kind of energy. A lit cell is a number you carry. ' +
+      'A \u00d72 means it appears that many times. Faint cells are empty on your chart, ' +
       'Phillips treats them as qualities to develop, not flaws, though he does call them weaknesses to acknowledge.';
     pw.appendChild(context);
 
@@ -425,14 +400,14 @@ class NumberReveal extends HTMLElement {
     // Tap wiring — strength arrows.
     const detailEl = reading.querySelector('#pg-arrow-detail') as HTMLElement | null;
     const ARROW_MEANING: Record<string, string> = {
-      Practicality: 'The 1\u20114\u20117 line, all Physical. Phillips reads this as a hands-on, grounded competence \u2014 comfortable making things real and material.',
-      'Emotional balance': 'The 2\u20115\u20118 line, all Soul. Phillips reads this as balanced sensitivity \u2014 a natural talent for perceiving others\u2019 needs and a reliable intuitive guide.',
-      Intellect: 'The 3\u20116\u20119 line, all Mind. Phillips reads this as sharp mental capacity \u2014 memory, reasoning, and the ability to synthesise quickly.',
-      'The planner': 'The 1\u20112\u20113 line across the gateway numbers. Phillips reads this as a gift for order, method, and understanding \u2014 inspired planning, though sometimes preferring to organise rather than execute.',
-      Will: 'The 4\u20115\u20116 line through the centre. Phillips reads this as sustained determination \u2014 the drive to see a thing through from start to finish.',
-      Action: 'The 7\u20118\u20119 line. Phillips reads this as a bias toward doing \u2014 quick to act once a direction is set, with a natural momentum.',
+      Practicality: 'The 1\u20114\u20117 line, all Physical. Phillips reads this as a hands-on, grounded competence, comfortable making things real and material.',
+      'Emotional balance': 'The 2\u20115\u20118 line, all Soul. Phillips reads this as balanced sensitivity, a natural talent for perceiving others\u2019 needs and a reliable intuitive guide.',
+      Intellect: 'The 3\u20116\u20119 line, all Mind. Phillips reads this as sharp mental capacity, memory, reasoning, and the ability to synthesise quickly.',
+      'The planner': 'The 1\u20112\u20113 line across the gateway numbers. Phillips reads this as a gift for order, method, and understanding, inspired planning, though sometimes preferring to organise rather than execute.',
+      Will: 'The 4\u20115\u20116 line through the centre. Phillips reads this as sustained determination, the drive to see a thing through from start to finish.',
+      Action: 'The 7\u20118\u20119 line. Phillips reads this as a bias toward doing, quick to act once a direction is set, with a natural momentum.',
       Determination: 'The 1\u20115\u20119 diagonal. Phillips reads this as persistence and decisive purpose, with the 5 at the centre providing the compassion that keeps determination from becoming stubbornness.',
-      Spirituality: 'The 3\u20115\u20117 diagonal. Phillips reads this as a searching, questioning depth \u2014 linking understanding, compassion, and philosophic learning across the three planes.',
+      Spirituality: 'The 3\u20115\u20117 diagonal. Phillips reads this as a searching, questioning depth, linking understanding, compassion, and philosophic learning across the three planes.',
     };
     function showArrowDetail(label: string) {
       if (detailEl) detailEl.textContent = ARROW_MEANING[label] ?? label;
@@ -450,14 +425,14 @@ class NumberReveal extends HTMLElement {
     // Tap wiring — weakness arrows.
     const weakDetailEl = reading.querySelector('#pg-arrow-detail-weak') as HTMLElement | null;
     const WEAK_MEANING: Record<string, string> = {
-      Frustration: 'The 1\u20114\u20117 line is empty \u2014 no numbers on the Physical plane. Phillips reads this as frustration with practical matters until patience and hands-on experience are consciously developed.',
-      Hypersensitivity: 'The 2\u20115\u20118 line is empty \u2014 no numbers on the Soul plane. Phillips reads this as exposed sensitivity, easily hurt, often masked by shyness or emotional withdrawal. Not an absence of soul, but a lack of its natural protection.',
-      'Poor memory': 'The 3\u20116\u20119 line is empty \u2014 no numbers on the Mind plane. Phillips reads this as a need to develop memory, analytical skill, and the capacity for sustained thought.',
-      'Scattered focus': 'The 1\u20112\u20113 line is empty. Phillips reads this as a tendency toward disorder \u2014 life becomes theory without physical follow-through. Developing practical habits from an early age is the correction.',
-      'Frustrated will': 'The 4\u20115\u20116 line is empty. Phillips reads this as procrastination \u2014 the chart is divided, separating the analytical from the practical, and things get delayed or not executed.',
-      Inactivity: 'The 7\u20118\u20119 line is empty. Phillips reads this as a tendency toward physical inertia \u2014 the person may not recognise that their purpose is to learn through experience and physical engagement.',
-      Hesitancy: 'The 1\u20115\u20119 diagonal is empty. Phillips reads this as indecision and a reluctance to commit \u2014 the opposite of the determination this line carries when filled.',
-      Scepticism: 'The 3\u20115\u20117 diagonal is empty. Phillips reads this as a lack of spiritual or philosophic grounding \u2014 the questioning depth this line provides when filled is absent, sometimes replaced by rigid materialism.',
+      Frustration: 'The 1\u20114\u20117 line is empty, no numbers on the Physical plane. Phillips reads this as frustration with practical matters until patience and hands-on experience are consciously developed.',
+      Hypersensitivity: 'The 2\u20115\u20118 line is empty, no numbers on the Soul plane. Phillips reads this as exposed sensitivity, easily hurt, often masked by shyness or emotional withdrawal. Not an absence of soul, but a lack of its natural protection.',
+      'Poor memory': 'The 3\u20116\u20119 line is empty, no numbers on the Mind plane. Phillips reads this as a need to develop memory, analytical skill, and the capacity for sustained thought.',
+      'Scattered focus': 'The 1\u20112\u20113 line is empty. Phillips reads this as a tendency toward disorder, life becomes theory without physical follow-through. Developing practical habits from an early age is the correction.',
+      'Frustrated will': 'The 4\u20115\u20116 line is empty. Phillips reads this as procrastination, the chart is divided, separating the analytical from the practical, and things get delayed or not executed.',
+      Inactivity: 'The 7\u20118\u20119 line is empty. Phillips reads this as a tendency toward physical inertia, the person may not recognise that their purpose is to learn through experience and physical engagement.',
+      Hesitancy: 'The 1\u20115\u20119 diagonal is empty. Phillips reads this as indecision and a reluctance to commit, the opposite of the determination this line carries when filled.',
+      Scepticism: 'The 3\u20115\u20117 diagonal is empty. Phillips reads this as a lack of spiritual or philosophic grounding, the questioning depth this line provides when filled is absent, sometimes replaced by rigid materialism.',
     };
     reading.querySelectorAll('.pg-chip-weakness').forEach((chip) =>
       chip.addEventListener('click', () => {
@@ -510,7 +485,7 @@ function planeSentence(
   dominant: Plane
 ): string {
   const empty = weights.filter((w) => w.count === 0);
-  let s = `Most of your digits fall on the ${PLANE_NAME[dominant]} plane — the plane of ${PLANE_VERB[dominant]}.`;
+  let s = `Most of your digits fall on the ${PLANE_NAME[dominant]} plane, the plane of ${PLANE_VERB[dominant]}.`;
   if (empty.length === 1) {
     s += ` Nothing lands on the ${PLANE_NAME[empty[0].plane]} plane; in this tradition that reads as a quality to grow into, not a lack.`;
   } else if (empty.length === 2) {

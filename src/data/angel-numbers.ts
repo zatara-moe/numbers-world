@@ -126,7 +126,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
       'What 444 means: foundation, stability, and hard work quietly serving something creative. Read as a reflective pattern, sourced and explained.',
     answer: '444 is about foundation and steady, patient work.',
     structure:
-      'The 4 is structure, discipline, the work of building something that lasts. Three of them is that solidity at its strongest. And 444 reduces through 12 to 3, expression, which is the surprise: all this foundation is quietly in service of something creative. The ground is being laid for something you will eventually make on it.',
+      'The 4 is structure, discipline, the work of building something that lasts. Three of them is that solidity at its strongest. And 444 reduces through 12 to 3, expression, which is the surprise: all this foundation is quietly in service of something creative. The ground is being laid for something to be made on it.',
     season:
       'People notice 444 in demanding, effortful stretches, the kind that feel more like labour than magic. The tradition reads it as reassurance that the effort is not wasted and the ground is holding. The reduction adds the why: you are building a base for something expressive, not just building for its own sake.',
     question:
@@ -185,7 +185,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
     structure:
       'The 7 is the seeker, the one who learns by going inward and by living things directly. Three of them is that depth at its most concentrated. And 777 reduces through 21 to 3, expression, which is the turn: the private search is not meant to stay private. What you find in the quiet is asking, eventually, to be shared.',
     season:
-      'This sequence tends to arrive in reflective, searching stretches, when the pull is toward solitude and questions rather than action. The tradition reads it as permission to go inward and trust that. The reduction adds the arc: the inner work is gathering something you will one day give voice to.',
+      'This sequence tends to arrive in reflective, searching stretches, when the pull is toward solitude and questions rather than action. The tradition reads it as permission to go inward and trust that. The reduction adds the arc: the inner work is gathering something that is looking for its voice.',
     question:
       'If 777 keeps finding you: what are you working out on the inside, and what would it mean to eventually say it out loud?',
   },
@@ -234,7 +234,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
       'What 1111 means: a strong new beginning that already wants to become something solid. Read as a reflective pattern, sourced and explained.',
     answer: '1111 is about a beginning strong enough to build on.',
     structure:
-      'The 1 is pure beginning, the will to start, and four of them is that force at full volume. But add them up and they become 4, the number of foundation and patient work. That is the real signature of 1111: a beginning that already wants to become something solid. Not just a fresh start, but a fresh start asking what you will build with it.',
+      'The 1 is pure beginning, the will to start, and four of them is that force at full volume. But add them up and they become 4, the number of foundation and patient work. That is the real signature of 1111: a beginning that already wants to become something solid. Not just a fresh start, but a fresh start asking what it is for.',
     season:
       'People tend to notice 1111 when they are standing at a threshold, a decision half made, a change they can feel coming but have not stepped into. The tradition reads it as a wake-up call toward that beginning. The reduction adds the weight: this is not a whim, it is a start that means to last.',
     question:
@@ -286,7 +286,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
     seoTitle: '1221 Meaning: The Mirror',
     seoDescription: 'What 1221 means: a palindrome that goes out from the self into connection and comes back, with home at the root.',
     answer: '1221 is about going out toward someone and coming back changed, or not changed, and noticing which.',
-    structure: '1221 is a palindrome: it reads the same both ways. The shape is a journey out and a return. You leave as a 1, a self, meet the doubled 2 at the center, the deepest point of connection, and come back to the 1 again. It reduces to 6, love and home, which names what the round trip is for. The mirror shape asks whether the self that returns is the same one that left.',
+    structure: '1221 is a palindrome: it reads the same both ways. The shape is a path out and a return. You leave as a 1, a self, meet the doubled 2 at the center, the deepest point of connection, and come back to the 1 again. It reduces to 6, love and home, which names what the round trip is for. The mirror shape asks whether the self that returns is the same one that left.',
     season: 'The tradition tends to read palindromes as reflective seasons, and 1221 often marks a phase where a relationship has become a mirror: you are seeing yourself in how you connect. It reads as a mid-passage number, after the going-out and before the settling. The 6 at the root suggests the question underneath is what home means now.',
     question: 'If 1221 keeps finding you: what has closeness with someone shown you about yourself lately, and have you let yourself come all the way back with what you saw?',
   },

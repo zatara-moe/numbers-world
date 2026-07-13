@@ -1,5 +1,5 @@
 /**
- * meanings.ts — the single source of number meanings.
+ * meanings.ts: the single source of number meanings.
  *
  * Voice: descriptive, never prescriptive. No "you will," "you are," "you must."
  * Findings are stated as sourced tradition ("in the Pythagorean tradition this is
@@ -22,7 +22,7 @@ export const MEANINGS: Record<number, Meaning> = {
   1: {
     title: 'The Pioneer',
     keyword: 'Initiation',
-    plain: 'The 1 is read as the number of beginnings and independent action — arriving first, moving before permission.',
+    plain: 'The 1 is read as the number of beginnings and independent action. Arriving first, moving before permission.',
     reflective:
       'In the Pythagorean tradition the 1 carries initiation and courage: the impulse to lead, and the long lesson of leading without needing the credit.',
     teaches: 'Leading without ego',
@@ -32,17 +32,17 @@ export const MEANINGS: Record<number, Meaning> = {
   2: {
     title: 'The Harmonizer',
     keyword: 'Cooperation',
-    plain: 'The 2 is read as sensitivity and cooperation — attunement to what a room is holding before it is spoken.',
+    plain: 'The 2 is read as sensitivity and cooperation. It attunes to what a room is holding before it is spoken.',
     reflective:
       'The 2 is traditionally read as the number of partnership and deep feeling, and the work is often framed as trusting that sensitivity as a strength rather than a flaw.',
     teaches: 'Trusting sensitivity',
     watch: 'Disappearing into others’ needs',
-    rarity: 'Rare — only totals of 20 produce a pure 2.',
+    rarity: 'Rare. Only totals of 20 produce a pure 2.',
   },
   3: {
     title: 'The Storyteller',
     keyword: 'Expression',
-    plain: 'The 3 is read as expression and joy — meaning made by putting the inner world into words, colour, or play.',
+    plain: 'The 3 is read as expression and joy, meaning made by putting the inner world into words, colour, or play.',
     reflective:
       'In tradition the 3 carries creativity and communication; the pattern often described is a need to express in order to feel real.',
     teaches: 'Expressing without fear',
@@ -52,7 +52,7 @@ export const MEANINGS: Record<number, Meaning> = {
   4: {
     title: 'The Builder',
     keyword: 'Foundation',
-    plain: 'The 4 is read as foundation and discipline — turning effort into structure that lasts.',
+    plain: 'The 4 is read as foundation and discipline, turning effort into structure that lasts.',
     reflective:
       'The 4 is traditionally the number of the builder: reliability and patient work, with a described lesson of leaving a door in the structure for oneself.',
     teaches: 'Building a door for yourself too',
@@ -62,7 +62,7 @@ export const MEANINGS: Record<number, Meaning> = {
   5: {
     title: 'The Adventurer',
     keyword: 'Freedom',
-    plain: 'The 5 is read as freedom and change — a need for variety and direct experience.',
+    plain: 'The 5 is read as freedom and change, a need for variety and direct experience.',
     reflective:
       'In tradition the 5 carries versatility and restlessness; the discovery often described is that freedom is the presence of choice, not the absence of commitment.',
     teaches: 'Freedom through choice',
@@ -72,7 +72,7 @@ export const MEANINGS: Record<number, Meaning> = {
   6: {
     title: 'The Nurturer',
     keyword: 'Responsibility',
-    plain: 'The 6 is read as responsibility and care — a pull toward home, service, and the people nearby.',
+    plain: 'The 6 is read as responsibility and care, a pull toward home, service, and the people nearby.',
     reflective:
       'The 6 is traditionally the number of love and duty, with a described lesson that care given from an empty tank is a pattern rather than devotion.',
     teaches: 'Care without depletion',
@@ -82,7 +82,7 @@ export const MEANINGS: Record<number, Meaning> = {
   7: {
     title: 'The Seeker',
     keyword: 'Wisdom',
-    plain: 'The 7 is read as analysis and depth — a mind that processes everything through a filter first.',
+    plain: 'The 7 is read as analysis and depth, a mind that processes everything through a filter first.',
     reflective:
       'In tradition the 7 carries wisdom and solitude; the pattern often described is trusting intuitive knowing as much as what can be proven.',
     teaches: 'Trusting inner knowing',
@@ -92,7 +92,7 @@ export const MEANINGS: Record<number, Meaning> = {
   8: {
     title: 'The Powerhouse',
     keyword: 'Authority',
-    plain: 'The 8 is read as authority and material mastery — a grasp of how systems, money, and power move.',
+    plain: 'The 8 is read as authority and material mastery, a grasp of how systems, money, and power move.',
     reflective:
       'The 8 is traditionally the number of executive vision, with a described lifelong lesson that real authority serves something beyond itself.',
     teaches: 'Power with heart',
@@ -102,7 +102,7 @@ export const MEANINGS: Record<number, Meaning> = {
   9: {
     title: 'The Visionary',
     keyword: 'Compassion',
-    plain: 'The 9 is read as breadth and compassion — the wide view, and a care that reaches beyond the immediate.',
+    plain: 'The 9 is read as breadth and compassion, the wide view, and a care that reaches beyond the immediate.',
     reflective:
       'As the last single digit the 9 is traditionally read as the number that has absorbed all that came before; the described work is holding the wide view while learning to let go.',
     teaches: 'Releasing, compassion',
@@ -125,7 +125,7 @@ export const MEANINGS: Record<number, Meaning> = {
     keyword: 'Master builder',
     plain: 'The 22 is read as the master builder: large vision made structural and lasting.',
     reflective:
-      'The 22 is traditionally read as the double 11 grounded by the practical 4 — vision paired with the capacity to make it material.',
+      'The 22 is traditionally read as the double 11 grounded by the practical 4, vision paired with the capacity to make it material.',
     teaches: 'Building at scale',
     watch: 'The pressure of the vision',
     rarity: 'Master number. Rare.',
@@ -134,7 +134,7 @@ export const MEANINGS: Record<number, Meaning> = {
   33: {
     title: 'The Teacher',
     keyword: 'Devotion',
-    plain: 'The 33 is read by many as the master teacher — care and creativity turned outward at scale.',
+    plain: 'The 33 is read by many as the master teacher, care and creativity turned outward at scale.',
     reflective:
       'Modern systems often read the 33 as devotion turned toward the whole. Phillips holds it is not a true master number, only a powerful 6. Both positions are shown here, and neither is asserted.',
     teaches: 'Devotion turned outward',

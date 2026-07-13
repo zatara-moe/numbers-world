@@ -19,13 +19,13 @@ export interface CountReading {
 const READINGS: Record<number, Record<number, string>> = {
   1: {
     1: 'A single 1: some difficulty putting inner feelings into words. Verbal expression does not come easily, but develops with maturity.',
-    2: 'Two 1s: balanced self-expression. The gift of seeing both sides of a situation — often able to take the other side mid-conversation if it appears more valid.',
-    3: 'Three 1s: two types emerge — the talkative, bright chatterbox who enjoys varied activity, or the quiet, introspective one who opens up in trusted company.',
+    2: 'Two 1s: balanced self-expression. The gift of seeing both sides of a situation, often able to take the other side mid-conversation if it appears more valid.',
+    3: 'Three 1s: two types emerge, the talkative, bright chatterbox who enjoys varied activity, or the quiet, introspective one who opens up in trusted company.',
     4: 'Four 1s: difficulty with verbal expression that often leads to being misunderstood. Life teaches them to mask emotional turmoil, but the work is learning to release it.',
   },
   2: {
     1: 'A single 2: a sound basic level of intuition and sensitivity to build on, though not always enough in a competitive world without conscious development.',
-    2: 'Two 2s: the ideal balance of intuitive sensitivity. An innate, above-average understanding of people and circumstances — almost instant, reliable first impressions.',
+    2: 'Two 2s: the ideal balance of intuitive sensitivity. An innate, above-average understanding of people and circumstances, almost instant, reliable first impressions.',
     3: 'Three 2s: hypersensitivity. Deeply attuned to others, but the sensitivity can become an emotional load that needs careful, continuous grounding.',
     4: 'Four 2s: extreme impressionability. Everything is felt intensely; careful and deliberate grounding becomes essential.',
   },
@@ -37,9 +37,9 @@ const READINGS: Record<number, Record<number, string>> = {
   },
   4: {
     1: 'A single 4: practical, organised, and comfortable with the concrete and material. A natural capacity for patience and hands-on work.',
-    2: 'Two 4s: strongly utilitarian. The physical and material dominate — benefits from consciously developing the mental and spiritual to balance.',
+    2: 'Two 4s: strongly utilitarian. The physical and material dominate, benefits from consciously developing the mental and spiritual to balance.',
     3: 'Three 4s: an intense practicality that tends to relate everything to the material. Phillips notes particular attention to physical health is needed.',
-    4: 'Four 4s: a heavily physical emphasis that demands widening toward feeling and thought. Extremely rare — last occurred 4/24/1944.',
+    4: 'Four 4s: a heavily physical emphasis that demands widening toward feeling and thought. Extremely rare, last occurred 4/24/1944.',
   },
   5: {
     1: 'A single 5: the best chance of balanced personality. It ensures no corner number is isolated, and strengthens fortitude, compassion, and emotional control.',
@@ -49,7 +49,7 @@ const READINGS: Record<number, Record<number, string>> = {
   },
   6: {
     1: 'A single 6: a natural sense of creativity, home responsibility, and care. Strong domestic awareness and a protective instinct.',
-    2: 'Two 6s: a deep, sometimes self-sacrificing devotion. Anxiety about home and loved ones can dominate — the worry needs to be consciously managed.',
+    2: 'Two 6s: a deep, sometimes self-sacrificing devotion. Anxiety about home and loved ones can dominate, the worry needs to be consciously managed.',
     3: 'Three 6s: care that can become over-responsibility, anxiety, or possessiveness toward those in the domestic circle.',
     4: 'Four 6s: an intense caretaking load. The devotion is absolute, but it needs to learn that care and control are not the same.',
   },

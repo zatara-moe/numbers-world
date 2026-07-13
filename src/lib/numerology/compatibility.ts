@@ -11,6 +11,7 @@
  * Descriptive, mirror-not-oracle. No scores, no verdicts, no "you are meant to be."
  */
 
+import { pairedSignals } from '../../data/paired-signals';
 import { PLANE_OF, PLANE_NAME, type Plane } from './planes';
 import { base } from './core';
 
@@ -64,4 +65,106 @@ export function readCompatibility(lifePathA: number, lifePathB: number): CompatR
   const same = planeA === planeB;
   const body = same ? samePlaneReading(planeA) : crossPlaneReading(planeA, planeB);
   return { planeA, planeB, samePlane: same, ...body };
+}
+
+/**
+ * The liberating 5, OUR EXTENSION of Phillips, not his claim.
+ *
+ * Phillips reads the 5 as the balancing pivot of a SINGLE chart. We extend that
+ * to pairs: a 5 in either person's chart is read as a potential bridge for the
+ * two of them. This is inference, not sourced tradition, and every reading it
+ * returns is flagged as such. Keyed off how many people in the pair carry a 5
+ * (0, 1, or 2), from each person's own grid counts.
+ */
+export interface FiveReading {
+  /** How many of the two people carry at least one 5. */
+  carriers: 0 | 1 | 2;
+  /** True when exactly one carries it (the possible bridge). */
+  oneCarries: boolean;
+  reading: string;
+}
+
+export function readFive(hasFiveA: boolean, hasFiveB: boolean): FiveReading {
+  const carriers = ((hasFiveA ? 1 : 0) + (hasFiveB ? 1 : 0)) as 0 | 1 | 2;
+  if (carriers === 0) {
+    return {
+      carriers: 0,
+      oneCarries: false,
+      reading:
+        "Neither chart carries a 5. We read this as a pair that may have to build its bridging quality consciously, the way a single chart without a 5 develops emotional freedom by choice rather than default. This is our inference from Phillips' pivot idea, not a sourced reading, so hold it lightly.",
+    };
+  }
+  if (carriers === 2) {
+    return {
+      carriers: 2,
+      oneCarries: false,
+      reading:
+        'Both charts carry a 5. We read the pair as doubly free and doubly mobile, with scatter as the matching risk: two pivots and no fixed point. Again, our reading rather than a sourced one.',
+    };
+  }
+  return {
+    carriers: 1,
+    oneCarries: true,
+    reading:
+      "One chart carries a 5 and the other does not. We read that person as the one who may find it easier to hold the pair's balance, to loosen a stuck dynamic. A tendency, not a role: nothing here says that person must lead, and the reading is our extension of Phillips, not his claim.",
+  };
+}
+
+/**
+ * BALANCE, the second of the three paired signals.
+ *
+ * Whether each chart's digits spread across the planes or concentrate on one.
+ * Uses the exact shipped rule from structural-parser.ts: a chart is
+ * CONCENTRATED when >= 60% of its filled digits sit on one plane AND that
+ * plane holds >= 3 digits. Independent of the 5 and of isolation.
+ */
+export function isConcentrated(counts: Record<number, number>): boolean {
+  const planes: Record<string, number> = { phys: 0, soul: 0, mind: 0 };
+  let filled = 0;
+  for (let n = 1; n <= 9; n++) {
+    const c = counts[n] || 0;
+    planes[PLANE_OF[n]] += c;
+    filled += c;
+  }
+  if (!filled) return false;
+  return Object.values(planes).some((c) => c / filled >= 0.6 && c >= 3);
+}
+
+export interface BalanceReading {
+  concentratedCount: 0 | 1 | 2;
+  reading: string;
+}
+
+export function readBalance(concA: boolean, concB: boolean): BalanceReading {
+  const concentratedCount = ((concA ? 1 : 0) + (concB ? 1 : 0)) as 0 | 1 | 2;
+  const reading =
+    concentratedCount === 0
+      ? pairedSignals.balance.bothBalanced
+      : concentratedCount === 2
+        ? pairedSignals.balance.bothConcentrated
+        : pairedSignals.balance.mixed;
+  return { concentratedCount, reading };
+}
+
+/**
+ * ISOLATION, the third paired signal.
+ *
+ * Whether each chart actually has a cut-off corner right now (per the
+ * isolation rules in isolation.ts). Distinct from balance and from merely
+ * lacking a 5: a chart without a 5 can still have every corner linked.
+ */
+export interface IsolationPairReading {
+  isolatedCount: 0 | 1 | 2;
+  reading: string;
+}
+
+export function readIsolationPair(isoA: boolean, isoB: boolean): IsolationPairReading {
+  const isolatedCount = ((isoA ? 1 : 0) + (isoB ? 1 : 0)) as 0 | 1 | 2;
+  const reading =
+    isolatedCount === 0
+      ? pairedSignals.isolation.neither
+      : isolatedCount === 2
+        ? pairedSignals.isolation.both
+        : pairedSignals.isolation.one;
+  return { isolatedCount, reading };
 }

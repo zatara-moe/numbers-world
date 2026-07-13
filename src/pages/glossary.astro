@@ -19,7 +19,7 @@ const terms=[
 ];
 const jsonLd=[{'@context':'https://schema.org','@type':'DefinedTermSet',name:'Numbers World Glossary',hasDefinedTerm:terms.map(([id,name,def])=>({'@type':'DefinedTerm',name,description:def}))}];
 ---
-<Base title="Numerology Glossary — every term, defined plainly" description="Plain definitions of every numerology term used on Numbers World: Life Path, master numbers, planes, angel numbers, and more." path="/glossary/" jsonLd={jsonLd}>
+<Base title="Numerology Glossary, every term, defined plainly" description="Plain definitions of every numerology term used on Numbers World: Life Path, master numbers, planes, angel numbers, and more." path="/glossary/" jsonLd={jsonLd}>
   <section class="doc-head wrap"><p class="doc-eyebrow">Reference</p><h1>Glossary</h1><p class="doc-lede prose">Every term this site uses, defined plainly and in one place. Each has its own anchor, so you can link straight to a definition.</p></section>
   <section class="gl-wrap wrap"><dl class="gl">
     {terms.map(([id,name,def])=>(<div class="gl-item" id={id}><dt class="gl-term">{name}</dt><dd class="gl-def">{def}</dd></div>))}

@@ -6,7 +6,10 @@
  */
 
 import { masterReveal } from '../lib/numerology/master-reveal';
-import { readCompatibility, type Context } from '../lib/numerology/compatibility';
+import { readCompatibility, readFive, readBalance, readIsolationPair, isConcentrated, type Context } from '../lib/numerology/compatibility';
+import { findIsolated } from '../lib/numerology/isolation';
+import { pairedSignals } from '../data/paired-signals';
+import { parse } from '../lib/numerology/structural-parser';
 import { meaningFor } from '../data/meanings';
 import { PLANE_NAME, PLANE_OF } from '../lib/numerology/planes';
 import { base } from '../lib/numerology/core';
@@ -70,6 +73,21 @@ class CompatTool extends HTMLElement {
     const lpA = masterReveal(m1, d1, y1).lifePath;
     const lpB = masterReveal(m2, d2, y2).lifePath;
     const reading = readCompatibility(lpA, lpB);
+    const gridA = parse(m1, d1, y1).counts;
+    const gridB = parse(m2, d2, y2).counts;
+    const five = readFive((gridA[5] || 0) > 0, (gridB[5] || 0) > 0);
+    const balance = readBalance(isConcentrated(gridA), isConcentrated(gridB));
+    const isoA = findIsolated(gridA).map((i) => i.digit);
+    const isoB = findIsolated(gridB).map((i) => i.digit);
+    const isoPair = readIsolationPair(isoA.length > 0, isoB.length > 0);
+    const miniGrid = (counts: Record<number, number>, iso: number[]) =>
+      `<div class="cm-grid">${[[3,6,9],[2,5,8],[1,4,7]].map(
+        (row) => `<div class="cm-grid-row">${row.map((n) => {
+          const c = counts[n] || 0;
+          const cls = c > 0 ? (n === 5 ? ' cm-cell-five' : iso.includes(n) ? ' cm-cell-iso' : ' cm-cell-on') : ' cm-cell-off';
+          return `<span class="cm-cell${cls}">${c > 1 ? String(n).repeat(Math.min(c, 3)) : n}</span>`;
+        }).join('')}</div>`
+      ).join('')}</div>`;
     const mA = meaningFor(lpA), mB = meaningFor(lpB);
     const planeA = PLANE_OF[base(lpA)], planeB = PLANE_OF[base(lpB)];
     const relLabel = reading.samePlane ? 'Same plane' : 'Complementary planes';
@@ -96,6 +114,31 @@ class CompatTool extends HTMLElement {
         ${CONTEXTS.map((c, i) => `<button class="cm-tab ${i === 0 ? 'active' : ''}" data-ctx="${c.key}" role="tab">${c.label}</button>`).join('')}
       </div>
       <div class="cm-context" id="cm-context">${reading.love}</div>
+
+      <div class="cm-signals">
+        <p class="cm-synthesis">${pairedSignals.synthesis}</p>
+        <div class="cm-grids">
+          <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
+          <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>
+        </div>
+        <div class="cm-signal-cards">
+          <div class="cm-signal cm-signal-pivot">
+            <span class="cm-signal-lab">The pivot 5 <span class="cm-five-flag">our extension, not Phillips</span></span>
+            <p class="cm-signal-intro">${pairedSignals.pivot.intro}</p>
+            <p class="cm-signal-body">${five.reading}</p>
+          </div>
+          <div class="cm-signal cm-signal-balance">
+            <span class="cm-signal-lab">Balance <span class="cm-five-flag">our extension, not Phillips</span></span>
+            <p class="cm-signal-intro">${pairedSignals.balance.intro}</p>
+            <p class="cm-signal-body">${balance.reading}</p>
+          </div>
+          <div class="cm-signal cm-signal-isolation">
+            <span class="cm-signal-lab">Isolation <span class="cm-five-flag">our extension, not Phillips</span></span>
+            <p class="cm-signal-intro">${pairedSignals.isolation.intro}</p>
+            <p class="cm-signal-body">${isoPair.reading}</p>
+          </div>
+        </div>
+      </div>
 
       <p class="cm-note">This is a reading of how two natures tend to meet, not a score and not a verdict. No pairing is decided by numbers. People are not their Life Paths.</p>
 

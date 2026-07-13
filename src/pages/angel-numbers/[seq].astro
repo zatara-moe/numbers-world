@@ -8,28 +8,32 @@
  * All prose server-rendered for crawlers. JSON-LD + stable anchors for GEO.
  */
 import Base from '../../layouts/Base.astro';
-import { ANGEL_NUMBERS, ANGEL_ORDER } from '../../data/angel-numbers';
+import { ANGEL_ORDER } from '../../data/angel-numbers';
 import { meaningFor } from '../../data/meanings';
+import { ALL_SEQUENCES, sequenceFor, isCurated, rootOf } from '../../lib/numerology/decoder';
 
 export function getStaticPaths() {
-  return ANGEL_ORDER.map((seq) => ({ params: { seq }, props: { seq } }));
+  return ALL_SEQUENCES.map((seq) => ({ params: { seq }, props: { seq } }));
 }
 
 const { seq } = Astro.props as { seq: string };
-const a = ANGEL_NUMBERS[seq];
+const a = sequenceFor(seq);
 
+// Prev/next stays a curated walk; engine pages link back to the hub instead.
 const idx = ANGEL_ORDER.indexOf(seq);
 const prev = idx > 0 ? ANGEL_ORDER[idx - 1] : null;
-const next = idx < ANGEL_ORDER.length - 1 ? ANGEL_ORDER[idx + 1] : null;
+const next = idx >= 0 && idx < ANGEL_ORDER.length - 1 ? ANGEL_ORDER[idx + 1] : null;
 
 // The root number's own meaning, used to ground the "how the numbers connect"
 // section from real data rather than hand-written prose per sequence.
 const rootMeaning = a.root ? meaningFor(a.root) : null;
 
 // A few related sequences to keep people exploring: the ones sharing this root.
-const related = ANGEL_ORDER.filter(
-  (s) => s !== seq && ANGEL_NUMBERS[s].root === a.root
-).slice(0, 3);
+// Curated pages first, engine pages fill the remainder.
+const related = [
+  ...ANGEL_ORDER.filter((s) => s !== seq && rootOf(s) === a.root),
+  ...ALL_SEQUENCES.filter((s) => !isCurated(s) && s !== seq && rootOf(s) === a.root),
+].slice(0, 3);
 
 const hasLifeAreas = !!(a.inLove || a.inWork || a.inMoney);
 
@@ -188,7 +192,7 @@ const jsonLd = [
           <strong>Calculate your full chart</strong>
           <span>The numbers that are actually yours, from your birth date.</span>
         </a>
-        <a href={`/numbers/${a.root ?? 1}/`} class="card-door">
+        <a href={a.root && a.root > 9 ? '/master-numbers/' : `/numbers/${a.root ?? 1}/`} class="card-door">
           <strong>The number {a.root ?? seq} in depth</strong>
           <span>What this sequence reduces to.</span>
         </a>

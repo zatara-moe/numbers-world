@@ -1,0 +1,149 @@
+---
+/**
+ * /planes/the-five — the centre cell as the chart's pivot.
+ *
+ * Content from planes-deep-dive.ts (pivotFive). Describes the 5's structural
+ * role: only centre, the isolation mechanic, its four arrows, present vs absent.
+ * The interactive grid that demonstrates activation lives on the hub; this page
+ * is the written companion.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { planesDeepDive } from '../../data/planes-deep-dive';
+
+const five = planesDeepDive.pivotFive;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'The pivot 5 in the numerology grid',
+    description: five.essence,
+    about: { '@type': 'Thing', name: 'The number 5, grid pivot' },
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: 'https://numbersworld.org/planes/the-five/',
+  },
+];
+---
+
+<Base
+  title="The Pivot 5: the centre of the grid"
+  description={five.essence}
+  path="/planes/the-five/"
+  jsonLd={jsonLd}
+>
+  <article class="fv">
+    <PageHeader eyebrow="The planes" title="The pivot 5" lede={five.essence} />
+
+    <section id="activation" class="fv-section wrap">
+      <h2>Why the 5 activates the chart</h2>
+      <p class="prose">{five.activation}</p>
+      <div class="fv-grid-note">
+        <div class="fv-mini">
+          <span class="fv-mini-row">3 · 6 · 9</span>
+          <span class="fv-mini-row fv-mini-mid">2 · <b>5</b> · 8</span>
+          <span class="fv-mini-row">1 · 4 · 7</span>
+        </div>
+        <p class="prose fv-mini-cap">The 5 sits at the centre, the only cell touching all four corners (1, 3, 7, 9).</p>
+      </div>
+    </section>
+
+    <section id="arrows" class="fv-section wrap">
+      <h2>The 5 on the arrows</h2>
+      <p class="prose">{five.onTheArrows}</p>
+    </section>
+
+    <section id="present-absent" class="fv-section wrap">
+      <h2>Present, or absent</h2>
+      <div class="fv-pair">
+        <div class="fv-card fv-present">
+          <span class="fv-card-lab">A 5 is in the chart</span>
+          <p class="prose">{five.present}</p>
+        </div>
+        <div class="fv-card fv-absent">
+          <span class="fv-card-lab">No 5 in the chart</span>
+          <p class="prose">{five.absent}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mirror" class="fv-section wrap">
+      <div class="fv-mirror">
+        <span class="fv-mirror-lab">The reflection</span>
+        <p class="fv-mirror-q">{five.mirror}</p>
+      </div>
+    </section>
+
+    <section class="fv-section wrap fv-next">
+      <div class="fv-next-grid">
+        <a href="/" class="card-door">
+          <strong>See your own grid</strong>
+          <span>Calculate your chart and check whether a 5 sits at its centre.</span>
+        </a>
+        <a href="/planes/" class="card-door">
+          <strong>The three planes</strong>
+          <span>The grid the 5 sits at the heart of.</span>
+        </a>
+        <a href="/arrows/" class="card-door">
+          <strong>The arrows</strong>
+          <span>The four lines that run through the 5.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .fv-section { padding: 30px 20px 0; }
+    .fv-section h2 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 22px; margin-bottom: 12px;
+    }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+    .fv-grid-note {
+      display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+      margin-top: 18px; max-width: var(--measure);
+    }
+    .fv-mini {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 16px 20px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      font-family: var(--font-numeric); font-size: 18px; letter-spacing: 0.08em;
+    }
+    .fv-mini-mid b { color: var(--plane-soul); }
+    .fv-mini-cap { color: var(--text-muted); font-size: 15px; flex: 1; min-width: 200px; }
+    .fv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: var(--measure); }
+    .fv-card {
+      padding: 18px 20px; border-radius: var(--radius-md);
+      border-left: 3px solid var(--border-strong); background: var(--surface);
+    }
+    .fv-present { border-left-color: var(--plane-soul); background: var(--soul-bg); }
+    .fv-absent { border-left-color: var(--border-strong); }
+    .fv-card-lab {
+      display: block; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 8px;
+    }
+    .fv-present .fv-card-lab { color: var(--soul-tx); }
+    .fv-mirror {
+      max-width: var(--measure); padding: 20px 24px;
+      border-left: 3px solid var(--plane-soul); background: var(--soul-bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .fv-mirror-lab {
+      display: block; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--soul-tx); margin-bottom: 8px;
+    }
+    .fv-mirror-q {
+      font-family: var(--font-display); font-size: 19px;
+      line-height: 1.5; color: var(--text);
+    }
+    .fv-next { padding-top: 32px; padding-bottom: 24px; }
+    .fv-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) {
+      .fv-pair { grid-template-columns: 1fr; }
+      .fv-next-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

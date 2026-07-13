@@ -1,44 +1,131 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'The Three Planes of Numerology',description:'The 3x3 grid the Pythagorean system is built on: the Physical, Soul, and Mind planes.',author:{'@type':'Organization',name:'Numbers World'},publisher:{'@type':'Organization',name:'Numbers World'}}];
+import { planesDeepDive } from '../data/planes-deep-dive';
+
+const slot = planesDeepDive.slotEvolution;
+const planes = planesDeepDive.planes;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'The Three Planes of Numerology',
+    description:
+      'The 3x3 grid the Pythagorean system is built on: the Physical, Soul, and Mind planes, the pivot 5 at their centre, and how a single cell deepens.',
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: 'https://numbersworld.org/planes/',
+  },
+];
+
+const planeMeta = {
+  phys: { css: 'physical', tx: 'phys-tx' },
+  soul: { css: 'soul', tx: 'soul-tx' },
+  mind: { css: 'mind', tx: 'mind-tx' },
+} as const;
 ---
-<Base title="The Three Planes — the grid numerology is built on" description="The Physical, Soul, and Mind planes: the 3x3 grid at the heart of Pythagorean numerology, and what each plane governs. Explained plainly." path="/planes/" jsonLd={jsonLd}>
+
+<Base
+  title="The Three Planes, the grid numerology is built on"
+  description="The Physical, Soul, and Mind planes: the 3x3 grid at the heart of Pythagorean numerology, the pivot 5 that connects it, and how a cell deepens. Explained plainly."
+  path="/planes/"
+  jsonLd={jsonLd}
+>
   <article class="doc">
     <PageHeader
       eyebrow="The method"
       title="The three planes"
       lede="Underneath every reading on this site is a simple grid. The nine single digits sort onto three planes, and the plane a number sits on tells you the register it works in. Learn the grid and the rest of the system falls into place."
     />
+
     <section id="the-grid" class="doc-section wrap">
       <h2>The grid</h2>
       <p class="prose">The Pythagorean system arranges the numbers 1 through 9 into a three-by-three square, and reads it in three horizontal rows. Each row is a plane, a mode of being. Every number belongs to exactly one.</p>
       <div class="plane-rows">
-        <div class="plane-row" style="border-left-color:var(--plane-physical)"><span class="plane-nums">1 · 4 · 7</span><span class="plane-name" style="color:var(--phys-tx)">The Physical plane</span><span class="plane-verb">doing</span></div>
-        <div class="plane-row" style="border-left-color:var(--plane-soul)"><span class="plane-nums">2 · 5 · 8</span><span class="plane-name" style="color:var(--soul-tx)">The Soul plane</span><span class="plane-verb">feeling</span></div>
-        <div class="plane-row" style="border-left-color:var(--plane-mind)"><span class="plane-nums">3 · 6 · 9</span><span class="plane-name" style="color:var(--mind-tx)">The Mind plane</span><span class="plane-verb">thinking</span></div>
+        {planes.map((p) => (
+          <a class="plane-row" href={`/planes/${p.plane}/`} style={`border-left-color:var(--plane-${planeMeta[p.plane].css})`}>
+            <span class="plane-nums">{p.numbers.join(' · ')}</span>
+            <span class="plane-name" style={`color:var(--${planeMeta[p.plane].tx})`}>The {p.name} plane</span>
+            <span class="plane-verb">{p.verb}</span>
+            <span class="plane-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        ))}
+      </div>
+      <p class="prose plane-doornote">Each plane has its own page: the three numbers as a progression, what a full row carries, and what an empty one asks for.</p>
+    </section>
+
+    <section id="the-pivot" class="doc-section wrap">
+      <h2>The 5 at the centre</h2>
+      <p class="prose">The 5 is the only number at the middle of the grid, and the only cell in direct contact with every other. It is the chart's pivot. When a 5 is present, the four corners stay connected to the rest of the chart; when it is absent, a corner can cut off on its own. Toggle it and watch.</p>
+      <plane-pivot-demo></plane-pivot-demo>
+      <p class="prose plane-doornote"><a href="/planes/your-grid/">Build your own grid</a> and see whether any corner sits isolated, then watch it reconnect. <a href="/planes/the-five/">The pivot 5 in full</a>, including the four arrows that run through it.</p>
+    </section>
+
+    <section id="slot-evolution" class="doc-section wrap">
+      <h2>How a single cell deepens</h2>
+      <p class="prose">{slot.intro}</p>
+      <p class="prose">{slot.connectionAxis}</p>
+      <ul class="plane-corners">
+        {slot.corners.map((c) => (
+          <li class="plane-corner"><span class="plane-corner-n">{c.n}</span><p class="prose">{c.line}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="weighting" class="doc-section wrap">
+      <h2>Why the weighting matters</h2>
+      <p class="prose">Most people lean toward one plane. That lean is the single most useful thing the grid tells you, because it explains where someone is fluent and where they have to translate. It is also why the same number reads differently depending on the plane you meet it through, the idea behind the three-lens readings across this site. Your own weighting comes from your full birth chart, not a guess.</p>
+    </section>
+
+    <section class="doc-section wrap doc-next">
+      <h2>Related</h2>
+      <div class="doc-next-grid">
+        <a href="/" class="card-door"><strong>Find your weighting</strong><span>Calculate your chart and see your dominant plane.</span></a>
+        <a href="/planes/the-five/" class="card-door"><strong>The pivot 5</strong><span>The centre cell that keeps the grid connected.</span></a>
+        <a href="/arrows/" class="card-door"><strong>The arrows</strong><span>What the lines across the grid mean.</span></a>
       </div>
     </section>
-    <section id="physical" class="doc-section wrap"><h2>The Physical plane: doing</h2><p class="prose">The numbers 1, 4, and 7 make up the Physical plane. This is the register of action and the concrete: starting things, building them, and grounding them in the material world. Someone weighted here meets life by doing, and tends to trust what can be touched, made, and finished.</p></section>
-    <section id="soul" class="doc-section wrap"><h2>The Soul plane: feeling</h2><p class="prose">The numbers 2, 5, and 8 make up the Soul plane. This is the register of emotion, intuition, and connection: sensing a room, following a feeling, moving through the world by what it stirs rather than what it argues. Someone weighted here meets life through the heart before the head.</p></section>
-    <section id="mind" class="doc-section wrap"><h2>The Mind plane: thinking</h2><p class="prose">The numbers 3, 6, and 9 make up the Mind plane. This is the register of thought, imagination, and expression: turning the inner world into ideas and words. Someone weighted here meets life by thinking it through, and tends to process experience by making meaning of it.</p></section>
-    <section id="weighting" class="doc-section wrap"><h2>Why the weighting matters</h2><p class="prose">Most people lean toward one plane. That lean is the single most useful thing the grid tells you, because it explains where someone is fluent and where they have to translate. It is also why the same number reads differently depending on the plane you meet it through, the idea behind the three-lens readings across this site. Your own weighting comes from your full birth chart, not a guess.</p></section>
-    <section class="doc-section wrap doc-next"><h2>Related</h2><div class="doc-next-grid">
-      <a href="/" class="card-door"><strong>Find your weighting</strong><span>Calculate your chart and see your dominant plane.</span></a>
-      <a href="/arrows/" class="card-door"><strong>The arrows</strong><span>What the lines across the grid mean.</span></a>
-    </div></section>
   </article>
+
+  <script>
+    import '../scripts/plane-pivot-demo.ts';
+  </script>
+
   <style>
-    .doc-head{padding:48px 20px 8px}.doc-eyebrow{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
-    .doc-head h1{font-family:var(--font-display);font-weight:400;font-size:38px;margin-bottom:18px}.doc-lede{font-size:18px;line-height:1.65}
     .doc-section{padding:30px 20px 0}.doc-section h2{font-family:var(--font-display);font-weight:400;font-size:24px;margin-bottom:14px}
     .prose{max-width:var(--measure);line-height:1.7;margin-bottom:14px}.prose a{color:var(--accent);font-weight:500}
     .plane-rows{display:flex;flex-direction:column;gap:10px;max-width:var(--measure)}
-    .plane-row{display:flex;align-items:baseline;gap:16px;padding:14px 18px;border-left:3px solid var(--border-strong);background:var(--surface);border-radius:0 var(--radius-md) var(--radius-md) 0}
-    .plane-nums{font-family:var(--font-numeric);font-size:18px;font-weight:500;min-width:80px}.plane-name{font-family:var(--font-display);font-size:17px}.plane-verb{font-size:13px;color:var(--text-muted);margin-left:auto}
-    .doc-next{padding-top:34px;padding-bottom:24px}.doc-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .doc-door{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius-md);text-decoration:none;background:var(--surface);transition:border-color .15s var(--ease)}
-    .doc-door:hover{border-color:var(--border-strong)}.doc-door strong{font-weight:500;font-size:15px}.doc-door span{font-size:13px;color:var(--text-muted);line-height:1.5}
-    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}.doc-head h1{font-size:30px}}
+    .plane-row{display:flex;align-items:baseline;gap:16px;padding:14px 18px;border-left:3px solid var(--border-strong);background:var(--surface);border-radius:0 var(--radius-md) var(--radius-md) 0;text-decoration:none;transition:transform .15s var(--ease)}
+    .plane-row:hover{transform:translateX(2px)}
+    .plane-nums{font-family:var(--font-numeric);font-size:18px;font-weight:500;min-width:80px;color:var(--text)}
+    .plane-name{font-family:var(--font-display);font-size:17px}
+    .plane-verb{font-size:13px;color:var(--text-muted);margin-left:auto}
+    .plane-arrow{color:var(--text-muted);font-size:15px}
+    .plane-doornote{margin-top:14px;font-size:15px;color:var(--text-muted)}
+    .plane-corners{list-style:none;display:flex;flex-direction:column;gap:12px;max-width:var(--measure);margin-top:4px}
+    .plane-corner{display:flex;gap:14px;align-items:flex-start}
+    .plane-corner-n{flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:var(--font-numeric);font-size:16px;font-weight:500;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px}
+    .plane-corner p{margin-bottom:0}
+    .doc-next{padding-top:34px;padding-bottom:24px}.doc-next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+    .pd{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:6px 0 4px;max-width:var(--measure)}
+    .pd-grid{display:flex;flex-direction:column;gap:8px}
+    .pd-row{display:flex;gap:8px}
+    .pd-cell{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-family:var(--font-numeric);font-size:22px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);transition:opacity .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+    .pd-corner.pd-isolated{opacity:.38;border-style:dashed}
+    .pd-corner.pd-connected{opacity:1;border-color:var(--plane-soul);color:var(--text)}
+    .pd-five{color:var(--text-muted);opacity:.35;border-style:dashed}
+    .pd-five.pd-five-on{opacity:1;border-style:solid;border-color:var(--plane-soul);background:var(--soul-bg);color:var(--soul-tx);font-weight:500}
+    .pd-controls{display:flex;flex-direction:column;gap:10px;min-width:200px;flex:1}
+    .pd-toggle{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:0;text-align:left}
+    .pd-toggle-track{flex-shrink:0;width:38px;height:22px;border-radius:11px;background:var(--border-strong);position:relative;transition:background .2s var(--ease)}
+    .pd-toggle[aria-pressed="true"] .pd-toggle-track{background:var(--plane-soul)}
+    .pd-toggle-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+    .pd-toggle[aria-pressed="true"] .pd-toggle-knob{transform:translateX(16px)}
+    .pd-toggle-lab{font-size:15px;font-weight:500;color:var(--text)}
+    .pd-status{font-size:14px;color:var(--text-muted);line-height:1.55;margin:0}
+
+    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}.pd{gap:20px}}
   </style>
 </Base>

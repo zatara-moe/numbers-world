@@ -1,0 +1,116 @@
+---
+/**
+ * /planes/your-grid : the completable birth-chart grid.
+ * Interactive destination where a visitor builds their grid, sees isolated
+ * corners, and fills empty cells to watch a corner reconnect. Phase 1 of the
+ * living matrix.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Your birth chart grid, and how to complete it',
+    description:
+      'Build your Pythagorean birth chart grid, see which corner numbers sit isolated, and watch how filling the empty cells reconnects them. Interactive and honest.',
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: 'https://numbersworld.org/planes/your-grid/',
+  },
+];
+---
+
+<Base
+  title="Your grid: see it, and complete it"
+  description="Build your Pythagorean birth chart grid and see which numbers sit isolated. Fill the empty cells to watch a corner reconnect, the way a balancing name would. Interactive."
+  path="/planes/your-grid/"
+  jsonLd={jsonLd}
+>
+  <article class="yg-page">
+    <PageHeader
+      eyebrow="The planes"
+      title="Your grid, and how to complete it"
+      lede="Your birth date fills some cells of the grid and leaves others empty. A corner number can sit isolated when the cells that would link it are all empty. Build your grid below, then fill an empty cell to see what reconnects it. Phillips read the empty spaces as the real work: what you develop matters more than what you were born with."
+    />
+
+    <section class="yg-section wrap">
+      <your-grid></your-grid>
+    </section>
+
+    <section id="how" class="yg-section wrap">
+      <h2>How to read it</h2>
+      <p class="prose">Each present number sits in its fixed cell. A corner (1, 3, 7, or 9) turns marked when it is isolated, meaning every cell that could connect it to the rest of the chart is empty. Filling any of those linking cells reconnects it, and the centre 5 reconnects every corner at once. When you fill a cell here, you are seeing a hypothetical: what a balancing name, or a consciously developed quality, would add. Your birth chart itself does not change.</p>
+    </section>
+
+    <section class="yg-section wrap yg-next">
+      <div class="yg-next-grid">
+        <a href="/planes/the-five/" class="card-door"><strong>The pivot 5</strong><span>Why the centre reconnects every corner.</span></a>
+        <a href="/planes/" class="card-door"><strong>The three planes</strong><span>The grid this all sits on.</span></a>
+        <a href="/compatibility/" class="card-door"><strong>Two charts together</strong><span>How a pair reads across the planes.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import '../../scripts/your-grid.ts';
+  </script>
+
+  <style>
+    .yg-section { padding: 26px 20px 0; }
+    .yg-section h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin-bottom: 12px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+
+    :global(.yg-form) { max-width: var(--measure); }
+    :global(.yg-fields) { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    :global(.yg-field) { display: flex; flex-direction: column; gap: 5px; }
+    :global(.yg-field span) { font-size: 12px; color: var(--text-muted); letter-spacing: 0.03em; }
+    :global(.yg-field select), :global(.yg-field input) {
+      height: 40px; padding: 0 12px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); background: var(--surface); font-size: 15px; color: var(--text);
+    }
+    :global(.yg-field input) { width: 90px; }
+    :global(.yg-go) {
+      height: 40px; padding: 0 18px; border-radius: var(--radius-md);
+      border: 1px solid var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx);
+      font-size: 15px; font-weight: 500; cursor: pointer;
+    }
+    :global(.yg-go:hover) { background: var(--surface); }
+
+    :global(.yg-result) { margin-top: 24px; }
+    :global(.yg-cols) { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+    :global(.yg-grid) { display: flex; flex-direction: column; gap: 6px; }
+    :global(.yg-row) { display: flex; gap: 6px; }
+    :global(.yg-cell) {
+      width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-numeric); font-size: 21px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+      transition: all 0.25s var(--ease); cursor: default;
+    }
+    :global(.yg-empty) { border-style: dashed; opacity: 0.5; cursor: pointer; }
+    :global(.yg-empty:hover) { opacity: 0.85; border-color: var(--border-strong); }
+    :global(.yg-on) { color: var(--text); }
+    :global(.yg-on.yg-p-phys) { border-color: var(--plane-physical); }
+    :global(.yg-on.yg-p-soul) { border-color: var(--plane-soul); }
+    :global(.yg-on.yg-p-mind) { border-color: var(--plane-mind); }
+    :global(.yg-added) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); font-weight: 500; cursor: pointer; }
+    :global(.yg-iso) { border: 1.5px dashed var(--accent); color: var(--accent); background: var(--surface); font-weight: 500; }
+
+    :global(.yg-panel) { flex: 1; min-width: 240px; }
+    :global(.yg-note) { padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border-strong); background: var(--surface); }
+    :global(.yg-note-iso) { border-left-color: var(--accent); background: var(--surface); }
+    :global(.yg-note-ok) { border-left-color: var(--plane-soul); background: var(--soul-bg); }
+    :global(.yg-note-lab) { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+    :global(.yg-note-iso .yg-note-lab) { color: var(--accent); }
+    :global(.yg-note-ok .yg-note-lab) { color: var(--soul-tx); }
+    :global(.yg-note p) { font-size: 15px; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+    :global(.yg-hint) { font-size: 14px !important; color: var(--text-muted) !important; margin-bottom: 0 !important; }
+    :global(.yg-reset) { margin-top: 16px; height: 34px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; color: var(--text); cursor: pointer; }
+    :global(.yg-honest) { max-width: var(--measure); margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text-muted); font-style: italic; }
+
+    .yg-next { padding-top: 32px; padding-bottom: 24px; }
+    .yg-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .yg-next-grid { grid-template-columns: 1fr; } }
+  </style>
+</Base>

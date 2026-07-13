@@ -1,0 +1,174 @@
+---
+/**
+ * /planes/[plane] — a dedicated page per plane (Physical, Soul, Mind).
+ *
+ * Renders the plane deep-dive content: essence, the three-number progression,
+ * the full-row and empty-row arrow readings, over-weighting, and a mirror.
+ * All values come from planes-deep-dive.ts (prose) keyed to the fixed engine
+ * assignments; nothing is recomputed here.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { planesDeepDive } from '../../data/planes-deep-dive';
+import { meaningFor } from '../../data/meanings';
+
+export function getStaticPaths() {
+  return planesDeepDive.planes.map((p) => ({ params: { plane: p.plane }, props: { plane: p } }));
+}
+
+const { plane } = Astro.props as { plane: (typeof planesDeepDive.planes)[number] };
+const cssPlane = plane.plane === 'phys' ? 'physical' : plane.plane;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `The ${plane.name} plane in numerology`,
+    description: plane.essence,
+    about: { '@type': 'Thing', name: `${plane.name} plane` },
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: `https://numbersworld.org/planes/${plane.plane}/`,
+  },
+];
+
+const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
+---
+
+<Base
+  title={`The ${plane.name} Plane: ${plane.verb}`}
+  description={plane.essence}
+  path={`/planes/${plane.plane}/`}
+  jsonLd={jsonLd}
+>
+  <article class="pl" style={`--pl-c: var(--plane-${cssPlane}); --pl-bg: var(--${plane.plane}-bg); --pl-tx: var(--${plane.plane}-tx);`}>
+    <PageHeader eyebrow="The planes" title={`The ${plane.name} plane`} lede={plane.essence} />
+
+    <section id="numbers" class="pl-section wrap">
+      <h2>The numbers</h2>
+      <p class="pl-nums">{plane.numbers.join(' · ')}</p>
+      <p class="prose pl-verb">This is the register of {plane.verb}.</p>
+    </section>
+
+    <section id="progression" class="pl-section wrap">
+      <h2>How the plane matures</h2>
+      <p class="prose pl-intro">Read the row as a progression. Each number carries the plane a step further.</p>
+      <ol class="pl-prog">
+        {plane.progression.map((step) => (
+          <li class="pl-step">
+            <span class="pl-step-num">{step.n}</span>
+            <div>
+              <span class="pl-step-key">{step.keyword}</span>
+              <p class="prose">{step.line}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="full-row" class="pl-section wrap">
+      <h2>The full row: {plane.fullRow.arrowLabel}</h2>
+      <p class="prose">{plane.fullRow.line}</p>
+    </section>
+
+    <section id="empty-row" class="pl-section wrap">
+      <h2>The empty row: {plane.emptyRow.arrowLabel}</h2>
+      <p class="prose">{plane.emptyRow.line}</p>
+    </section>
+
+    <section id="overweight" class="pl-section wrap">
+      <h2>Leaning hard on this plane</h2>
+      <p class="prose">{plane.overweight}</p>
+    </section>
+
+    <section id="mirror" class="pl-section wrap">
+      <div class="pl-mirror">
+        <span class="pl-mirror-lab">The reflection</span>
+        <p class="pl-mirror-q">{plane.mirror}</p>
+      </div>
+    </section>
+
+    <nav class="pl-nav wrap">
+      <a href="/planes/" class="pl-nav-hub">All three planes</a>
+      <div class="pl-nav-others">
+        {others.map((o) => (
+          <a href={`/planes/${o.plane}/`} class="pl-nav-link">The {o.name} plane &rarr;</a>
+        ))}
+      </div>
+    </nav>
+
+    <section class="pl-section wrap pl-next">
+      <div class="pl-next-grid">
+        <a href="/" class="card-door">
+          <strong>Find your weighting</strong>
+          <span>Calculate your chart and see which plane you lean toward.</span>
+        </a>
+        <a href="/planes/the-five/" class="card-door">
+          <strong>The pivot 5</strong>
+          <span>The centre cell that keeps the grid connected.</span>
+        </a>
+        <a href="/arrows/" class="card-door">
+          <strong>The arrows</strong>
+          <span>What the full and empty lines across the grid mean.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .pl-section { padding: 30px 20px 0; }
+    .pl-section h2 {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: 22px; margin-bottom: 12px;
+    }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+    .pl-nums {
+      font-family: var(--font-numeric); font-size: 40px; font-weight: 500;
+      color: var(--pl-c); letter-spacing: 0.02em; margin-bottom: 8px;
+    }
+    .pl-verb { color: var(--text-muted); }
+    .pl-intro { margin-bottom: 18px; }
+    .pl-prog { list-style: none; display: flex; flex-direction: column; gap: 16px; max-width: var(--measure); }
+    .pl-step { display: flex; gap: 16px; align-items: flex-start; }
+    .pl-step-num {
+      flex-shrink: 0; width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-numeric); font-size: 22px; font-weight: 500;
+      color: var(--pl-c); background: var(--pl-bg);
+      border-radius: 12px;
+    }
+    .pl-step-key {
+      display: block; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--pl-tx); margin-bottom: 4px; padding-top: 4px;
+    }
+    .pl-mirror {
+      max-width: var(--measure); padding: 20px 24px;
+      border-left: 3px solid var(--pl-c); background: var(--pl-bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .pl-mirror-lab {
+      display: block; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--pl-tx); margin-bottom: 8px;
+    }
+    .pl-mirror-q {
+      font-family: var(--font-display); font-size: 19px;
+      line-height: 1.5; color: var(--text);
+    }
+    .pl-nav {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; padding: 36px 20px 0; flex-wrap: wrap;
+    }
+    .pl-nav-hub { font-size: 15px; color: var(--text-muted); text-decoration: none; }
+    .pl-nav-hub:hover { text-decoration: underline; }
+    .pl-nav-others { display: flex; gap: 20px; flex-wrap: wrap; }
+    .pl-nav-link { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
+    .pl-nav-link:hover { text-decoration: underline; }
+    .pl-next { padding-top: 32px; padding-bottom: 24px; }
+    .pl-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) {
+      .pl-next-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

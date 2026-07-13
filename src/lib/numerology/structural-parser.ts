@@ -44,7 +44,10 @@ function isPalindrome(seq: number[]): boolean {
 
 /**
  * Parse a birth date structurally.
- * lifePath preserves masters; dayNum reduces the day (masters preserved).
+ * lifePath preserves 11 and 22 as masters; 33 reduces to 6, following the
+ * site's default (Phillips reads 33 as a powerful 6, not a true master). The
+ * contested 33 reading is surfaced separately via masterReveal, not here.
+ * dayNum reduces the day (11 and 22 preserved).
  */
 export function parse(m: number, d: number, y: number): ParseResult {
   const digits = allDigits(m, d, y);
