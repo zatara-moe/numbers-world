@@ -1,0 +1,93 @@
+---
+/**
+ * GridMark.astro — the site's icon language: a small 3x3 plane grid with
+ * specific cells lit. Replaces borrowed glyphs everywhere (nav dropdowns,
+ * homepage shortcuts). Each pattern is chosen to be TRUE to the destination,
+ * not decorative:
+ *
+ *   Canonical (straight from the system):
+ *     grid    — all nine lit; the page is the whole grid
+ *     plane   — one full row lit; a plane is a row
+ *     pivot   — centre (5) lit; the cell every chart turns on
+ *     arrow   — a diagonal lit; an arrow is a line through the grid
+ *   Interpretive (defensible visual metaphors, not sourced claims):
+ *     pair    — two opposite corners; two people meeting on one grid
+ *     column  — a column lit; a through-line down time (blueprint)
+ *     seq     — a repeating pair; a recurring sequence (angel numbers)
+ *     name    — top row lit; the mind/expression register a name reads
+ *
+ * Cell index (canonical layout, Mind row on top):
+ *   0 1 2   ← Mind   (3 6 9)
+ *   3 4 5   ← Soul   (2 5 8)
+ *   6 7 8   ← Physical (1 4 7)
+ *
+ * Colour comes from `tint` (a plane var or accent). Size defaults to 26px to
+ * match the nav dropdown; pass a larger `size` for homepage shortcuts.
+ */
+
+export type MarkPattern =
+  | 'grid' | 'plane' | 'pivot' | 'arrow'
+  | 'pair' | 'column' | 'seq' | 'name';
+
+export interface Props {
+  pattern: MarkPattern;
+  /** A CSS colour, usually a plane var e.g. 'var(--plane-mind)' or 'var(--accent)'. */
+  tint?: string;
+  /** Pixel size of the square mark. */
+  size?: number;
+  /** Which row/column to light for row/column patterns: 'mind'|'soul'|'phys'. */
+  plane?: 'mind' | 'soul' | 'phys';
+}
+
+const { pattern, tint = 'var(--accent)', size = 26, plane = 'mind' } = Astro.props;
+
+const rows = { mind: [0, 1, 2], soul: [3, 4, 5], phys: [6, 7, 8] };
+const cols = { mind: [0, 3, 6], soul: [1, 4, 7], phys: [2, 5, 8] };
+
+function litCells(): number[] {
+  switch (pattern) {
+    case 'grid':   return [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    case 'plane':  return rows[plane];
+    case 'column': return cols[plane];
+    case 'pivot':  return [4];
+    case 'arrow':  return [2, 4, 6];        // anti-diagonal, a line through centre
+    case 'pair':   return [0, 8];           // two opposite corners
+    case 'seq':    return [0, 4, 8];         // a repeating beat down the grid
+    case 'name':   return [0, 1, 2];         // top (mind/expression) row
+    default:       return [4];
+  }
+}
+const lit = new Set(litCells());
+const cells = Array.from({ length: 9 }, (_, i) => lit.has(i));
+---
+<span
+  class="gridmark"
+  style={`--gm-size:${size}px; --gm-tint:${tint};`}
+  aria-hidden="true"
+>
+  {cells.map((on) => <i class:list={['gm-cell', { 'is-on': on }]} />)}
+</span>
+
+<style>
+  .gridmark {
+    width: var(--gm-size);
+    height: var(--gm-size);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    padding: 4px;
+    border-radius: 7px;
+    background: var(--accent-bg);
+    color: var(--gm-tint);
+    flex-shrink: 0;
+  }
+  .gm-cell {
+    border-radius: 1.5px;
+    background: currentColor;
+    opacity: 0.16;
+  }
+  .gm-cell.is-on {
+    opacity: 1;
+  }
+</style>

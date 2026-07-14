@@ -6,6 +6,7 @@
  * and bridges gently toward the birth-date tool at the end.
  */
 import Base from '../../layouts/Base.astro';
+import HubCard from '../../components/HubCard.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import FAQ from '../../components/FAQ.astro';
 import { ANGEL_NUMBERS, ANGEL_ORDER } from '../../data/angel-numbers';
@@ -74,11 +75,7 @@ const faqItems = [
         {core.map((seq) => {
           const a = ANGEL_NUMBERS[seq];
           return (
-            <a href={`/angel-numbers/${seq}/`} class="an-tile">
-              <span class="an-tile-seq num-hero">{seq}</span>
-              <span class="an-tile-title">{a.title}</span>
-              <span class="an-tile-answer">{a.answer}</span>
-            </a>
+            <HubCard href={`/angel-numbers/${seq}/`} num={seq} title={a.title} essence={a.answer} />
           );
         })}
       </div>
@@ -95,11 +92,7 @@ const faqItems = [
           {others.map((seq) => {
             const a = ANGEL_NUMBERS[seq];
             return (
-              <a href={`/angel-numbers/${seq}/`} class="an-tile">
-                <span class="an-tile-seq num-hero">{seq}</span>
-                <span class="an-tile-title">{a.title}</span>
-                <span class="an-tile-answer">{a.answer}</span>
-              </a>
+              <HubCard href={`/angel-numbers/${seq}/`} num={seq} title={a.title} essence={a.answer} />
             );
           })}
         </div>
@@ -144,21 +137,7 @@ const faqItems = [
     }
     .an-group-note { color: var(--text-muted); margin-bottom: 20px; }
     .an-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .an-tile {
-      display: flex; flex-direction: column; padding: 20px;
-      border: 1px solid var(--border); border-radius: var(--card-radius);
-      text-decoration: none; background: var(--surface); box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
-    }
-    .an-tile:hover {
-      border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-1px);
-    }
-    .an-tile-seq {
-      font-size: 40px; color: var(--plane-mind); line-height: 1;
-      margin-bottom: 10px; letter-spacing: -0.02em;
-    }
-    .an-tile-title { font-family: var(--font-display); font-weight: 500; font-size: 18px; margin-bottom: 4px; }
-    .an-tile-answer { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
 
     .an-bridge { padding: 48px 20px 32px; }
     .an-bridge-card {

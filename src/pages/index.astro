@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Reveal from '../components/Reveal.astro';
 import NumberLookup from '../components/NumberLookup.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import GridMark from '../components/GridMark.astro';
 
 const jsonLd = [
   {
@@ -38,38 +38,51 @@ const jsonLd = [
   <div class="hero-band">
     <section class="hero wrap">
       <p class="eyebrow">Free numerology, honestly done</p>
-      <h1>Every number is a mirror.</h1>
+      <h1>What does that number <b>mean?</b></h1>
       <p class="lede">
-        The one on the clock, the one in your birth date. Look up what any number
-        reflects back, described honestly, never predicted.
+        The one on the clock. On the receipt. The time you keep catching.
+        Type what you saw, and read what it reflects, described honestly,
+        never predicted.
       </p>
-    </section>
-
-    <section class="wrap door-wrap">
-      <div class="door door--primary">
-        <div class="door-head">
-          <p class="door-lab">Keep seeing a number?</p>
-          <h2 class="door-title">Look it up</h2>
-          <p class="door-sub">
-            111, 444, 11:11 on the clock. Find what a repeating number means,
-            no birth date needed.
-          </p>
-        </div>
+      <div class="hero-lookup">
         <NumberLookup />
-      </div>
-
-      <div class="door door--secondary">
-        <div class="door-head">
-          <p class="door-lab">Know your birth date?</p>
-          <h2 class="door-title">Calculate your number</h2>
-          <p class="door-sub">
-            Your Life Path, with every step of the math shown on screen.
-          </p>
-        </div>
-        <Reveal />
       </div>
     </section>
   </div>
+
+  <section class="wrap shortcuts" data-reveal>
+    <p class="shortcuts-lab">Or go deeper</p>
+    <div class="shortcuts-grid">
+      <a href="/calculator/" class="shortcut">
+        <GridMark pattern="pivot" plane="soul" tint="var(--plane-soul)" size={44} />
+        <span class="shortcut-txt">
+          <b>Your birth date</b>
+          <span>Your Life Path, planes, and grid, with every step of the math shown.</span>
+        </span>
+      </a>
+      <a href="/blueprint/" class="shortcut">
+        <GridMark pattern="column" plane="mind" tint="var(--plane-mind)" size={44} />
+        <span class="shortcut-txt">
+          <b>Your blueprint</b>
+          <span>Where your Life Path meets the year you are in.</span>
+        </span>
+      </a>
+      <a href="/numbers/" class="shortcut">
+        <GridMark pattern="grid" plane="phys" tint="var(--plane-physical)" size={44} />
+        <span class="shortcut-txt">
+          <b>The numbers, 1–9</b>
+          <span>What each digit means, described on its own terms.</span>
+        </span>
+      </a>
+      <a href="/compatibility/" class="shortcut">
+        <GridMark pattern="pair" plane="soul" tint="var(--plane-soul)" size={44} />
+        <span class="shortcut-txt">
+          <b>Compatibility</b>
+          <span>Two charts laid over each other, read together.</span>
+        </span>
+      </a>
+    </div>
+  </section>
 
   <HowItWorks />
 
@@ -166,70 +179,91 @@ const jsonLd = [
       background: linear-gradient(180deg, var(--accent-bg, rgba(124,90,134,0.05)) 0%, transparent 100%);
     }
     .hero {
-      padding: var(--page-top) 20px 36px;
+      padding: var(--page-top) 20px 40px;
+      text-align: center;
     }
     .eyebrow {
       font-size: var(--page-eyebrow-size);
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--accent-tx);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
     .hero h1 {
       font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 450;
+      font-size: clamp(30px, 5vw, 42px);
       line-height: 1.08;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.012em;
+    }
+    .hero h1 b {
+      color: var(--accent-tx);
+      font-weight: 600;
     }
     .lede {
-      margin-top: 20px;
-      max-width: 36rem;
+      margin: 16px auto 0;
+      max-width: 32rem;
       font-size: 18px;
       line-height: 1.6;
-      color: var(--text);
+      color: var(--text-muted);
     }
-    .door-wrap {
-      padding: 8px 20px 16px;
+    .hero-lookup {
+      max-width: 480px;
+      margin: 28px auto 0;
+    }
+
+    /* ── Shortcut grid (grid-mark led) ── */
+    .shortcuts {
+      padding: 8px 20px 8px;
+    }
+    .shortcuts-lab {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-tx);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .shortcuts-grid { grid-template-columns: 1fr; }
+    }
+    .shortcut {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .door {
+      gap: 15px;
+      align-items: center;
+      padding: 18px 20px;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       background: var(--surface);
       box-shadow: var(--shadow-sm);
-      padding: 24px 24px 26px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
     }
-    .door--primary {
+    .shortcut:hover {
       border-color: var(--border-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
-    .door-head {
-      margin-bottom: 18px;
-    }
-    .door-lab {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent-tx);
-      margin-bottom: 8px;
-    }
-    .door-title {
+    .shortcut-txt b {
       font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 24px;
-      line-height: 1.1;
-      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 17px;
+      display: block;
+      margin-bottom: 3px;
     }
-    .door-sub {
-      font-size: 15px;
-      line-height: 1.55;
+    .shortcut-txt span {
+      font-size: 14px;
+      line-height: 1.5;
       color: var(--text-muted);
-      max-width: 40rem;
     }
+
     .paths {
       padding: 64px 20px 28px;
     }

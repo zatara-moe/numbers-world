@@ -13,16 +13,15 @@ const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
 
 <div class="lookup">
   <form class="lookup-form" action="/angel-numbers/" method="get" data-lookup>
-    <label class="lookup-lab" for="lookup-input">Enter a number you keep seeing</label>
+    <label class="lookup-lab" for="lookup-input">A repeating number, a clock time, a sequence</label>
     <div class="lookup-row">
       <input
         id="lookup-input"
         class="lookup-input"
         type="text"
         inputmode="numeric"
-        pattern="[0-9]*"
-        maxlength="4"
-        placeholder="e.g. 111"
+        maxlength="7"
+        placeholder="111  ·  11:11  ·  444"
         autocomplete="off"
         data-lookup-input
       />

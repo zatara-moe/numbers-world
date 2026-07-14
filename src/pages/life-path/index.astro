@@ -5,6 +5,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import HubCard from '../../components/HubCard.astro';
 import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
 import { meaningFor } from '../../data/meanings';
 
@@ -36,6 +37,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <PageHeader
+    eyebrow="The meanings"
     title="The <b>Life Path</b>, one to thirty-three"
     lede="Your Life Path is the single number your full birth date reduces to. It is the most-read number in numerology, the closest thing to a through-line the tradition offers. Here is what each one means, how it is calculated, and where the traditions genuinely disagree."
   />
@@ -50,14 +52,16 @@ const jsonLd = [
         const c = LIFE_PATH_CONTENT[n];
         const master = n === 11 || n === 22 || n === 33;
         const plane = planeOf(n);
+        const planeShort = plane === 'physical' ? 'phys' : plane;
         return (
-          <a href={`/life-path/${n}/`} class={`hub-card hub-card--${plane}`}>
-            <div class="hub-card-glow" />
-            <span class="hub-num">{n}</span>
-            <span class="hub-card-title">{m.title}</span>
-            <span class="hub-card-essence">{c.essence}</span>
-            {master && <span class="hub-master">Master number</span>}
-          </a>
+          <HubCard
+            href={`/life-path/${n}/`}
+            num={n}
+            title={m.title}
+            essence={c.essence}
+            plane={planeShort}
+            master={master}
+          />
         );
       })}
     </div>
@@ -65,7 +69,6 @@ const jsonLd = [
 
   <style>
 
-    
     .hub-cta-wrap {
       margin-top: 4px;
       margin-bottom: 8px;
@@ -86,82 +89,9 @@ const jsonLd = [
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
-    .hub-card {
-      display: flex;
-      flex-direction: column;
-      padding: 22px 20px 20px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      text-decoration: none;
-      background: var(--surface);
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s var(--ease), transform 0.15s var(--ease),
-        box-shadow 0.15s var(--ease);
-    }
-    .hub-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .hub-card-glow {
-      position: absolute;
-      top: -44px;
-      right: -44px;
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      opacity: 0.09;
-      filter: blur(6px);
-      pointer-events: none;
-    }
-    .hub-card--physical .hub-card-glow { background: var(--plane-physical); }
-    .hub-card--soul     .hub-card-glow { background: var(--plane-soul); }
-    .hub-card--mind     .hub-card-glow { background: var(--plane-mind); }
 
-    .hub-num {
-      font-family: var(--font-display);
-      font-size: 40px;
-      line-height: 1;
-      margin-bottom: 12px;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 1;
-    }
-    .hub-card--physical .hub-num { color: var(--phys-tx); }
-    .hub-card--soul     .hub-num { color: var(--soul-tx); }
-    .hub-card--mind     .hub-num { color: var(--mind-tx); }
 
-    .hub-card-title {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 18px;
-      margin-bottom: 4px;
-      position: relative;
-      z-index: 1;
-    }
-    .hub-card-essence {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      position: relative;
-      z-index: 1;
-    }
-    .hub-master {
-      margin-top: 12px;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent-tx);
-      background: var(--accent-bg);
-      padding: 3px 9px;
-      border-radius: 99px;
-      align-self: flex-start;
-      position: relative;
-      z-index: 1;
-    }
+
     @media (max-width: 640px) {
       .hub-grid {
         grid-template-columns: repeat(2, 1fr);

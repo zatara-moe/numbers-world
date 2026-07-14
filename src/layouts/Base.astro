@@ -10,6 +10,7 @@ import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '../styles/tokens.css';
 import PresenceMarker from '../components/PresenceMarker.astro';
+import GridMark from '../components/GridMark.astro';
 
 export interface Props {
   title: string;
@@ -40,35 +41,35 @@ const navGroups = [
     label: 'Tools',
     heading: 'Read your own numbers',
     items: [
-      { href: '/',              label: 'Calculator',    desc: 'Your Life Path from your birth date', ico: '✦', tint: 'var(--accent)' },
-      { href: '/blueprint/',    label: 'Blueprint',     desc: 'Your Life Path meets your year',      ico: '◷', tint: 'var(--plane-mind)' },
-      { href: '/compatibility/',label: 'Compatibility', desc: 'Two charts, read together',           ico: '♥', tint: 'var(--plane-soul)' },
-      { href: '/today/',        label: 'Today',         desc: 'The Universal and your Personal day', ico: '☀', tint: 'var(--plane-physical)' },
+      { href: '/calculator/',  label: 'Calculator',    desc: 'Your Life Path from your birth date', mark: 'pivot',  plane: 'soul', tint: 'var(--plane-soul)' },
+      { href: '/blueprint/',    label: 'Blueprint',     desc: 'Your Life Path meets your year',      mark: 'column', plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/compatibility/',label: 'Compatibility', desc: 'Two charts, read together',           mark: 'pair',   plane: 'soul', tint: 'var(--plane-soul)' },
+      { href: '/today/',        label: 'Today',         desc: 'The Universal and your Personal day', mark: 'pivot',  plane: 'phys', tint: 'var(--plane-physical)' },
     ],
   },
   {
     label: 'Meanings',
     heading: 'The meanings',
     items: [
-      { href: '/numbers/',        label: 'The numbers, 1–9', desc: 'Every digit, described honestly',       ico: '1',  tint: 'var(--plane-physical)' },
-      { href: '/life-path/',      label: 'Life Path',        desc: '1 to 9, 11, 22, 33',                    ico: '✧',  tint: 'var(--plane-soul)' },
-      { href: '/angel-numbers/',  label: 'Angel numbers',    desc: 'Repeating sequences you keep seeing',   ico: '∷',  tint: 'var(--plane-mind)' },
-      { href: '/name-numerology/',label: 'Name numerology',  desc: 'Expression, Soul Urge, Personality',    ico: 'Aa', tint: 'var(--accent)' },
+      { href: '/numbers/',        label: 'The numbers, 1–9', desc: 'Every digit, described honestly',       mark: 'grid',  plane: 'phys', tint: 'var(--plane-physical)' },
+      { href: '/life-path/',      label: 'Life Path',        desc: '1 to 9, 11, 22, 33',                    mark: 'pivot', plane: 'soul', tint: 'var(--plane-soul)' },
+      { href: '/angel-numbers/',  label: 'Angel numbers',    desc: 'Repeating sequences you keep seeing',   mark: 'seq',   plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/name-numerology/',label: 'Name numerology',  desc: 'Expression, Soul Urge, Personality',    mark: 'name',  plane: 'mind', tint: 'var(--accent)' },
     ],
     heading2: 'The system it is built on',
     items2: [
-      { href: '/planes/',        label: 'The planes',    desc: 'The grid underneath everything', ico: '⊞',  tint: 'var(--plane-mind)' },
-      { href: '/arrows/',        label: 'The arrows',    desc: 'Lines across the chart',          ico: '↗',  tint: 'var(--plane-physical)' },
-      { href: '/master-numbers/',label: 'Master numbers',desc: '11, 22, 33',                     ico: '11', tint: 'var(--accent)' },
+      { href: '/planes/',        label: 'The planes',    desc: 'The grid underneath everything', mark: 'plane', plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/arrows/',        label: 'The arrows',    desc: 'Lines across the chart',          mark: 'arrow', plane: 'phys', tint: 'var(--plane-physical)' },
+      { href: '/master-numbers/',label: 'Master numbers',desc: '11, 22, 33',                     mark: 'pair',  plane: 'mind', tint: 'var(--accent)' },
     ],
   },
   {
     label: 'Destiny Matrix',
     heading: 'A second system',
     items: [
-      { href: '/matrix/',              label: 'Your matrix',        desc: 'Read one ring at a time',        ico: '◇', tint: 'var(--accent)' },
-      { href: '/matrix/method/',       label: "How it's calculated",desc: 'The method, step by step',       ico: '∑', tint: 'var(--plane-mind)' },
-      { href: '/matrix/vs-numerology/',label: 'Matrix vs numerology',desc: "What you're actually looking at",ico: '⇄', tint: 'var(--plane-soul)' },
+      { href: '/matrix/',              label: 'Your matrix',        desc: 'Read one ring at a time',        mark: 'grid',   plane: 'mind', tint: 'var(--accent)' },
+      { href: '/matrix/method/',       label: "How it's calculated",desc: 'The method, step by step',       mark: 'column', plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/matrix/vs-numerology/',label: 'Matrix vs numerology',desc: "What you're actually looking at",mark: 'pair',   plane: 'soul', tint: 'var(--plane-soul)' },
     ],
   },
 ];
@@ -172,7 +173,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
                 {group.heading && <p class="nav-dd-head">{group.heading}</p>}
                 {group.items.map((item) => (
                   <a href={item.href} class="nav-dd-link" role="menuitem" aria-current={isActive(item.href) ? 'page' : undefined}>
-                    <span class="nav-dd-ico" style={`background:${item.tint}`}>{item.ico}</span>
+                    <GridMark pattern={item.mark} plane={item.plane} tint={item.tint} size={30} />
                     <span class="nav-dd-txt"><span class="nav-dd-t">{item.label}</span><span class="nav-dd-d">{item.desc}</span></span>
                   </a>
                 ))}
@@ -180,7 +181,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
                 {('heading2' in group && group.heading2) && <p class="nav-dd-head">{group.heading2}</p>}
                 {('items2' in group && group.items2) && group.items2.map((item) => (
                   <a href={item.href} class="nav-dd-link" role="menuitem" aria-current={isActive(item.href) ? 'page' : undefined}>
-                    <span class="nav-dd-ico" style={`background:${item.tint}`}>{item.ico}</span>
+                    <GridMark pattern={item.mark} plane={item.plane} tint={item.tint} size={30} />
                     <span class="nav-dd-txt"><span class="nav-dd-t">{item.label}</span><span class="nav-dd-d">{item.desc}</span></span>
                   </a>
                 ))}
@@ -526,11 +527,6 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         text-decoration: none; color: var(--text); align-items: flex-start;
       }
       .nav-dd-link:hover { background: var(--accent-bg); }
-      .nav-dd-ico {
-        width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-        display: flex; align-items: center; justify-content: center;
-        font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #fff; margin-top: 1px;
-      }
       .nav-dd-txt { display: flex; flex-direction: column; }
       .nav-dd-t { font-size: 14px; font-weight: 500; line-height: 1.3; }
       .nav-dd-d { font-size: 12px; color: var(--text-muted); margin-top: 1px; line-height: 1.4; }

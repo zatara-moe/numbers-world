@@ -245,6 +245,63 @@ ul {
   margin-bottom: 20px;
 }
 
+/* ── Consolidated content-section + lede (Stage D) ───────────────────
+   These class names each used to carry an identical rule on their own page
+   (.doc-section, .me-section, .cp-section, etc. were all `padding: 30px 20px 0`;
+   the ledes were all `font-size: 18px; line-height: 1.65`). Defining them once
+   here removes ~13 duplicate blocks. Used together with `.wrap`, which supplies
+   the horizontal gutter. */
+.doc-section,
+.me-section,
+.cp-section,
+.cal-section,
+.fv-section,
+.ma-section,
+.nb-section,
+.pl-section {
+  padding-top: 30px;
+}
+.yg-section {
+  padding-top: 26px;
+}
+.doc-lede,
+.me-lede,
+.cp-lede,
+.cal-lede,
+.cm-lede,
+.nm-lede {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: var(--measure);
+}
+
+/* Related/next footer grid — the "keep reading" block at the bottom of doc
+   pages. Was duplicated as .doc-next-grid / .cal-next-grid / .me-next-grid /
+   .cp-next-grid, all the same two-column responsive grid. */
+.doc-next,
+.me-next,
+.cp-next,
+.cal-next {
+  padding-top: 34px;
+  padding-bottom: 24px;
+}
+.doc-next-grid,
+.me-next-grid,
+.cp-next-grid,
+.cal-next-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .doc-next-grid,
+  .me-next-grid,
+  .cp-next-grid,
+  .cal-next-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0s !important;

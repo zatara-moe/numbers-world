@@ -1,0 +1,94 @@
+---
+/**
+ * HubCard.astro — the single grid-card used by every hub page.
+ *
+ * Replaces three near-identical systems (hub-card on /numbers and /life-path,
+ * an-tile on /angel-numbers). Same anatomy everywhere: a big numeral or
+ * sequence, a title, and one essence line, optionally plane-tinted with a
+ * master-number badge. This is what stops the three hub pages from each having
+ * their own card styling that drifts apart.
+ *
+ * Props:
+ *   href     — where the card links
+ *   num      — the big display value (a number 1-9, a Life Path, or a sequence like '111')
+ *   title    — the card's name (e.g. 'The Pioneer')
+ *   essence  — one short line under the title
+ *   plane    — optional 'phys' | 'soul' | 'mind' to tint the numeral
+ *   master   — optional; shows a small 'Master number' badge
+ */
+
+export interface Props {
+  href: string;
+  num: string | number;
+  title: string;
+  essence: string;
+  plane?: 'phys' | 'soul' | 'mind';
+  master?: boolean;
+}
+
+const { href, num, title, essence, plane, master = false } = Astro.props;
+const planeClass = plane ? `hubcard--${plane}` : '';
+---
+
+<a href={href} class:list={['hubcard', planeClass]}>
+  <span class="hubcard-num">{num}</span>
+  <span class="hubcard-title">{title}</span>
+  <span class="hubcard-essence">{essence}</span>
+  {master && <span class="hubcard-master">Master number</span>}
+</a>
+
+<style>
+  .hubcard {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
+  }
+  .hubcard:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .hubcard-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent-tx);
+    margin-bottom: 10px;
+  }
+  /* Plane tints for the numeral, matching the site's plane colours. */
+  .hubcard--phys .hubcard-num { color: var(--plane-physical); }
+  .hubcard--soul .hubcard-num { color: var(--plane-soul); }
+  .hubcard--mind .hubcard-num { color: var(--plane-mind); }
+  .hubcard-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+  .hubcard-essence {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .hubcard-master {
+    margin-top: 10px;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-tx);
+    background: var(--accent-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+</style>
