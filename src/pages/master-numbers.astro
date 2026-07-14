@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Master Numbers 11, 22, and 33',description:'What master numbers are, why they are not reduced, and why calculators disagree about them.',author:{'@type':'Organization',name:'Numbers World'},publisher:{'@type':'Organization',name:'Numbers World'}},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Why do numerology calculators give different results?',acceptedAnswer:{'@type':'Answer',text:'Because they handle master numbers differently. Some preserve 11, 22, and 33; others reduce them to 2, 4, and 6.'}}]}];
 ---
 <Base title="Master Numbers 11, 22, 33, and why calculators disagree" description="What master numbers are, why they are held rather than reduced, and why two calculators can give different results from the same birth date." path="/master-numbers/" jsonLd={jsonLd}>
   <article class="doc">
-    <header class="doc-head wrap"><p class="doc-eyebrow">The method</p><h1>The <b>master numbers</b></h1><p class="doc-lede prose">If two numerology calculators ever gave you different Life Path numbers from the same birth date, this is almost always why. Master numbers are the one place the traditions genuinely split, and most sites never tell you the split exists.</p></header>
+    <PageHeader eyebrow="The method" title="The <b>master numbers</b>" lede="If two numerology calculators ever gave you different Life Path numbers from the same birth date, this is almost always why. Master numbers are the one place the traditions genuinely split, and most sites never tell you the split exists." />
     <section id="what-they-are" class="doc-section wrap"><h2>What a master number is</h2><p class="prose">Normally a numerology number reduces to a single digit. But three double-digit numbers, 11, 22, and 33, are held by many practitioners as special and left unreduced. They are read as higher, more intense octaves of the numbers they would reduce to: 11 as a heightened 2, 22 as a heightened 4, 33 as a heightened 6. The tradition treats them as carrying more power and more difficulty at once.</p></section>
     <section id="the-disagreement" class="doc-section wrap"><h2>The disagreement</h2><p class="prose">Here is the fork. Some practitioners preserve every master number they find. Others reduce them all the way to a single digit, treating 11 as a 2 and so on. Both are established positions. Neither is provably correct. So the same birth date can produce a Life Path of 11 on one site and 2 on another, and both are following a real tradition. We preserve 11 and 22 by default, and we always show you the reduced reading alongside, so you can see both.</p></section>
     <section id="the-33-question" class="doc-section wrap"><h2>The special case of 33</h2><p class="prose">The number 33 is contested even among people who accept master numbers. Many modern systems read it as the master teacher. But David Phillips, one of our main sources, holds that 33 is not a true master number at all, only a powerful 6. We treat this as a genuine open question rather than settling it, and the Life Path 33 page shows both readings side by side.</p></section>
@@ -15,13 +16,12 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Maste
     </div></section>
   </article>
   <style>
-    .doc-head{padding:var(--page-top) 20px var(--page-head-btm)}.doc-eyebrow{font-size:var(--page-eyebrow-size);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
-    .doc-head h1{font-family:var(--font-display);font-weight:400;font-size:var(--page-title-size);letter-spacing:-.01em;line-height:1.08;margin-bottom:18px}.doc-lede{font-size:18px;line-height:1.65}
-    .doc-section{padding:30px 20px 0}.doc-section h2{font-family:var(--font-display);font-weight:400;font-size:24px;margin-bottom:14px}
+
+    .doc-section{padding:30px 20px 0}.doc-section h2{font-family:var(--font-display);font-weight: 500; font-size: var(--h2-size); margin-bottom: 12px;}
     .prose{max-width:var(--measure);line-height:1.7;margin-bottom:14px}.prose a{color:var(--accent);font-weight:500}.prose strong{font-weight:500}
     .doc-next{padding-top:34px;padding-bottom:24px}.doc-next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .doc-door{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius-md);text-decoration:none;background:var(--surface);transition:border-color .15s var(--ease)}
     .doc-door:hover{border-color:var(--border-strong)}.doc-door strong{font-weight:500;font-size:15px}.doc-door span{font-size:13px;color:var(--text-muted);line-height:1.5}
-    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}.doc-head h1{font-size:var(--page-title-size-sm)}}
+    @media(max-width:640px){.doc-next-grid{grid-template-columns:1fr}}
   </style>
 </Base>

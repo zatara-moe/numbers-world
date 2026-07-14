@@ -10,11 +10,12 @@
 
   /* Uniform body size, two weights only (400, 500). */
   --text-size: 17px;
+  --leading: 1.75; /* generous body line-height */
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --measure: 34rem; /* readable line length */
+  --measure: 40rem; /* readable line length, roomy */
 
   /* Shared vertical rhythm. Every page uses these so the cadence never jumps
      between sections. --page-top is the gap from the nav to the first content;
@@ -28,6 +29,13 @@
   --page-title-size: 40px;
   --page-title-size-sm: 30px; /* mobile */
   --page-eyebrow-size: 12px;
+
+  /* Section heading scale. Replaces the 13 per-page h2 redeclarations.
+     --h2-size drives .section-title; --h3-size drives sub-headings and card
+     titles. --block-gap is the space inside a block (heading to prose, etc). */
+  --h2-size: 27px;
+  --h3-size: 18px;
+  --block-gap: 20px;
 
   /* Plane colors — muted, editorial hues. Identical across themes; they carry meaning.
      Slate-teal (Physical), sage (Soul), dusty violet (Mind). Used as ACCENTS
@@ -55,7 +63,7 @@
   --bg: #fbfbfc;        /* bright, barely-warm white */
   --surface: #ffffff;
   --text: #18181a;
-  --text-muted: #6a6a72;
+  --text-muted: #5c5c64;
   --border: rgba(20, 20, 26, 0.09);
   --border-strong: rgba(20, 20, 26, 0.16);
 
@@ -95,7 +103,7 @@
   --bg: #0c0c0e;
   --surface: #151517;
   --text: #ececee;
-  --text-muted: #8f8f96;
+  --text-muted: #9a9aa2;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
 
@@ -141,7 +149,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-size);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: var(--leading);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -202,6 +210,39 @@ ul {
 }
 .prose {
   max-width: var(--measure);
+  line-height: var(--leading);
+}
+
+/* ── Section rhythm ──────────────────────────────────────────────────
+   One heading + spacing convention every content page uses, so section
+   cadence never jumps between pages. Replaces per-page .doc-section /
+   .me-section / .an-group h2 rules. */
+.section {
+  padding-top: 44px;
+}
+.section:first-of-type {
+  padding-top: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--h2-size);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 40;
+  font-optical-sizing: auto;
+  margin-bottom: 16px;
+}
+.section-title b {
+  color: var(--accent-tx);
+  font-weight: 600;
+  font-style: normal;
+}
+.section > p {
+  color: var(--text-muted);
+  max-width: var(--measure);
+  line-height: var(--leading);
+  margin-bottom: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {

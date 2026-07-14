@@ -4,6 +4,7 @@
  * and links to all twelve number pages. Entry point for the meaning-page cluster.
  */
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
 import { meaningFor } from '../../data/meanings';
 
@@ -34,16 +35,13 @@ const jsonLd = [
   path="/life-path/"
   jsonLd={jsonLd}
 >
-  <section class="hub-head wrap">
-    <h1>The <b>Life Path</b>, one to thirty-three</h1>
-    <p class="hub-lede prose">
-      Your Life Path is the single number your full birth date reduces to. It is
-      the most-read number in numerology, the closest thing to a through-line
-      the tradition offers. Here is what each one means, how it is calculated,
-      and where the traditions genuinely disagree.
-    </p>
+  <PageHeader
+    title="The <b>Life Path</b>, one to thirty-three"
+    lede="Your Life Path is the single number your full birth date reduces to. It is the most-read number in numerology, the closest thing to a through-line the tradition offers. Here is what each one means, how it is calculated, and where the traditions genuinely disagree."
+  />
+  <div class="wrap hub-cta-wrap">
     <a href="/" class="hub-cta">Calculate yours &rarr;</a>
-  </section>
+  </div>
 
   <section class="hub-grid-wrap wrap">
     <div class="hub-grid">
@@ -66,21 +64,11 @@ const jsonLd = [
   </section>
 
   <style>
-    .hub-head {
-      padding: var(--page-top) 20px var(--page-head-btm);
-    }
-    .hub-head h1 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: var(--page-title-size);
-      letter-spacing: -0.01em;
-      line-height: 1.08;
-      margin-bottom: 18px;
-    }
-    .hub-lede {
-      font-size: 18px;
-      line-height: 1.65;
-      margin-bottom: 18px;
+
+    
+    .hub-cta-wrap {
+      margin-top: 4px;
+      margin-bottom: 8px;
     }
     .hub-cta {
       color: var(--accent);
