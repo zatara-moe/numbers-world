@@ -1,0 +1,106 @@
+---
+/**
+ * /matrix/karmic-tail/[n] — what a repeated arcana in the karmic tail
+ * concentrates. Works from the ARCANA seeds, enriches with
+ * matrix-karmic-tail-deepdive.ts when present. Ships functional, upgrades.
+ * FIREWALL: matrix register only. A repeat is concentrated attention, never
+ * a debt or a verdict.
+ */
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { ARCANA } from '../../../data/destiny-matrix';
+import { matrixKarmicTailDeepDive } from '../../../data/matrix-karmic-tail-deepdive';
+
+export function getStaticPaths() {
+  return Object.keys(ARCANA).map((k) => ({ params: { n: k }, props: { n: Number(k) } }));
+}
+
+const { n } = Astro.props as { n: number };
+const a = ARCANA[n];
+const deep = matrixKarmicTailDeepDive[n];
+
+const concentrates = deep?.concentrates ?? `A repeated ${a.name} in the karmic tail concentrates the theme of ${a.domain}. In this system it reads as that material carrying more weight, showing up more than once because it asks for more attention.`;
+const defusing = deep?.defusing ?? `A repeat here is not a debt, a punishment, or a verdict. It marks a theme that recurs, nothing more.`;
+const oneLine = deep?.oneLine ?? `A repeated ${a.name} in the tail concentrates ${a.domain}, read as attention, not debt.`;
+
+const prev = n === 1 ? 22 : n - 1;
+const next = n === 22 ? 1 : n + 1;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: `A repeated ${a.name} in the Destiny Matrix karmic tail`,
+    description: oneLine,
+    inDefinedTermSet: 'https://numbersworld.org/matrix/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What does a repeated ${a.name} in the karmic tail mean?`,
+        acceptedAnswer: { '@type': 'Answer', text: concentrates },
+      },
+      {
+        '@type': 'Question',
+        name: `Is a repeated arcana in the karmic tail bad?`,
+        acceptedAnswer: { '@type': 'Answer', text: defusing },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title={`A Repeated ${a.name} in the Karmic Tail`}
+  description={`What a repeated ${a.name} (arcana ${n}) in the Destiny Matrix karmic tail concentrates, and why a repeat is attention, not a debt. Descriptive, honest.`}
+  path={`/matrix/karmic-tail/${n}/`}
+  jsonLd={jsonLd}
+>
+  <article class="mk">
+    <PageHeader
+      eyebrow={`Destiny Matrix · Karmic tail`}
+      title={`Repeated ${a.name}`}
+      lede={concentrates}
+    >
+      <div class="mk-numeral" aria-hidden="true">{n}<span>{n}</span></div>
+    </PageHeader>
+
+    <section id="not-a-debt" class="mk-section wrap">
+      <h2>Not a debt</h2>
+      <p class="prose">{defusing} The tail is the four raw digits of the birth year; when one arcana appears more than once, this system reads its theme as concentrated, not as something owed. There is a fuller account on the <a href="/matrix/lines/karmic-tail/">karmic tail overlay page</a>.</p>
+    </section>
+
+    {deep && (
+      <section id="working-with" class="mk-section wrap">
+        <h2>Holding it</h2>
+        <p class="prose">{deep.workingWith}</p>
+      </section>
+    )}
+
+    <nav class="mk-section wrap mk-ring" aria-label="Browse repeated arcana">
+      <a href={`/matrix/karmic-tail/${prev}/`} class="mk-ring-link"><span>Repeated</span><strong>{ARCANA[prev].name}</strong></a>
+      <a href="/matrix/" class="mk-ring-link mk-ring-home"><span>Back to</span><strong>Your matrix</strong></a>
+      <a href={`/matrix/karmic-tail/${next}/`} class="mk-ring-link mk-ring-link--next"><span>Repeated</span><strong>{ARCANA[next].name}</strong></a>
+    </nav>
+  </article>
+
+  <style>
+    .mk-numeral { font-family: var(--font-numeric); font-size: 44px; font-weight: 500; color: var(--accent); line-height: 1; letter-spacing: -2px; }
+    .mk-numeral span { opacity: 0.4; }
+    .mk-section { padding: 30px 20px 0; }
+    .mk-section h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; margin-bottom: 14px; }
+    .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
+    .prose a { color: var(--accent); font-weight: 500; }
+    .mk-ring { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding-top: 34px; padding-bottom: 24px; }
+    .mk-ring-link { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease); }
+    .mk-ring-link:hover { border-color: var(--text-muted); }
+    .mk-ring-link span { font-size: 11px; color: var(--text-muted); }
+    .mk-ring-link strong { font-weight: 500; font-size: 14px; color: var(--text); }
+    .mk-ring-link--next { text-align: right; }
+    .mk-ring-home { text-align: center; }
+    @media (max-width: 560px) { .mk-ring { grid-template-columns: 1fr; } .mk-ring-link--next, .mk-ring-home { text-align: left; } }
+  </style>
+</Base>

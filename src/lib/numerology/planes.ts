@@ -112,3 +112,23 @@ export function arrows(counts: Counts): ArrowFinding[] {
   }
   return out;
 }
+
+/**
+ * The arrow lines that pass through a given cell, with their present/absent
+ * state for a chart. Used by the cell inspector. A line is 'present' when all
+ * three of its cells are filled, 'absent' when all three are empty, and
+ * 'partial' otherwise (the cell sits on the line but the line is incomplete).
+ */
+export function arrowsThrough(
+  n: number,
+  counts: Counts
+): { label: string; kind: 'present' | 'absent' | 'partial' }[] {
+  const out: { label: string; kind: 'present' | 'absent' | 'partial' }[] = [];
+  for (const l of ARROW_LINES) {
+    if (!l.n.includes(n)) continue;
+    if (l.n.every((c) => counts[c] > 0)) out.push({ label: l.s, kind: 'present' });
+    else if (l.n.every((c) => counts[c] === 0)) out.push({ label: l.g, kind: 'absent' });
+    else out.push({ label: l.s, kind: 'partial' });
+  }
+  return out;
+}

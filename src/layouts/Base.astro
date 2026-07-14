@@ -4,8 +4,7 @@
  * Handles: fonts, dual-theme (no flash), sticky nav with mobile drawer,
  * active-page indicator, per-page SEO meta and JSON-LD.
  */
-import '@fontsource/fraunces/400.css';
-import '@fontsource/fraunces/500.css';
+import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/inter';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
@@ -32,6 +31,7 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const navLinks = [
   { href: '/',                label: 'Calculator'    },
   { href: '/angel-numbers/',  label: 'Angel numbers' },
+  { href: '/matrix/',         label: 'Destiny Matrix'},
   { href: '/life-path/',      label: 'Life Path'     },
   { href: '/numbers/',        label: 'Numbers'       },
   { href: '/today/',          label: 'Today'         },
@@ -85,7 +85,6 @@ function isActive(href: string): boolean {
 
         <!-- Brand -->
         <a href="/" class="brand" aria-label="Numbers World home">
-          <span class="brand-mark num-hero">7</span>
           <span class="brand-name">Numbers World</span>
         </a>
 
@@ -279,14 +278,11 @@ function isActive(href: string): boolean {
         margin-right: auto;
         flex-shrink: 0;
       }
-      .brand-mark {
-        font-size: 22px;
-        color: var(--accent);
-      }
       .brand-name {
+        font-family: var(--font-display);
         font-weight: 500;
         letter-spacing: -0.01em;
-        font-size: 16px;
+        font-size: 18px;
       }
 
       /* ── Desktop nav links ── */

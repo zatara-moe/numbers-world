@@ -9,6 +9,8 @@ import { masterReveal } from '../lib/numerology/master-reveal';
 import { readCompatibility, readFive, readBalance, readIsolationPair, isConcentrated, type Context } from '../lib/numerology/compatibility';
 import { findIsolated } from '../lib/numerology/isolation';
 import { pairedSignals } from '../data/paired-signals';
+import { mutualFilling } from '../data/mutual-filling';
+import { classifyNameGrid } from '../lib/numerology/name-grid-classify';
 import { parse } from '../lib/numerology/structural-parser';
 import { meaningFor } from '../data/meanings';
 import { PLANE_NAME, PLANE_OF } from '../lib/numerology/planes';
@@ -24,6 +26,31 @@ const CONTEXTS: { key: Context; label: string }[] = [
   { key: 'work', label: 'Work' },
   { key: 'friendship', label: 'Friendship' },
 ];
+
+function mutualCard(title: string, res: { relation: 'reconnects' | 'balance' | 'intensify' | 'nothing'; reconnected: number[]; fills: number[]; intensifies: string[] }): string {
+  const labels: Record<string, string> = {
+    reconnects: 'reconnects a corner',
+    balance: 'balances',
+    intensify: 'intensifies',
+    nothing: 'does little',
+  };
+  const bodyMap: Record<string, string> = {
+    reconnects: mutualFilling.relationships.reconnects,
+    balance: mutualFilling.relationships.balance,
+    intensify: mutualFilling.relationships.intensify,
+    nothing: mutualFilling.relationships.nothing,
+  };
+  let detail = '';
+  if (res.relation === 'reconnects' && res.reconnected.length) detail = `Reaches the ${res.reconnected.join(', ')}.`;
+  else if (res.relation === 'balance' && res.fills.length) detail = `Fills ${res.fills.join(', ')}.`;
+  else if (res.relation === 'intensify' && res.intensifies.length) detail = `Adds to ${res.intensifies.map((p) => PLANE_NAME[p as 'phys' | 'soul' | 'mind']).join(', ')}.`;
+  return `
+    <div class="cm-mutual-card cm-mf-${res.relation}">
+      <span class="cm-signal-lab">${title}: ${labels[res.relation]} <span class="cm-five-flag">our extension, not Phillips</span></span>
+      <p class="cm-signal-body">${bodyMap[res.relation]}</p>
+      ${detail ? `<p class="cm-mutual-detail">${detail}</p>` : ''}
+    </div>`;
+}
 
 function dateInputs(who: string, n: number): string {
   return `
@@ -79,6 +106,10 @@ class CompatTool extends HTMLElement {
     const balance = readBalance(isConcentrated(gridA), isConcentrated(gridB));
     const isoA = findIsolated(gridA).map((i) => i.digit);
     const isoB = findIsolated(gridB).map((i) => i.digit);
+    // classifyNameGrid(recipient, filler): what the filler does to the recipient's chart.
+    // "B gives to A" => A is recipient. "A gives to B" => B is recipient.
+    const bGivesA = classifyNameGrid(gridA, gridB);
+    const aGivesB = classifyNameGrid(gridB, gridA);
     const isoPair = readIsolationPair(isoA.length > 0, isoB.length > 0);
     const miniGrid = (counts: Record<number, number>, iso: number[]) =>
       `<div class="cm-grid">${[[3,6,9],[2,5,8],[1,4,7]].map(
@@ -138,6 +169,16 @@ class CompatTool extends HTMLElement {
             <p class="cm-signal-body">${isoPair.reading}</p>
           </div>
         </div>
+      </div>
+
+      <div class="cm-mutual">
+        <p class="cm-synthesis">${mutualFilling.intro}</p>
+        <div class="cm-mutual-cards">
+          ${mutualCard('What B gives A', bGivesA)}
+          ${mutualCard('What A gives B', aGivesB)}
+        </div>
+        <p class="cm-mutual-dir">${mutualFilling.directionality}</p>
+        <p class="cm-mutual-mirror">${mutualFilling.mirror}</p>
       </div>
 
       <p class="cm-note">This is a reading of how two natures tend to meet, not a score and not a verdict. No pairing is decided by numbers. People are not their Life Paths.</p>

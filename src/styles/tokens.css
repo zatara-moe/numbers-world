@@ -4,7 +4,7 @@
 
 :root {
   /* Typography roles */
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-numeric: 'DM Sans', 'Inter', system-ui, sans-serif;
 
@@ -25,7 +25,7 @@
   --section-gap-lg: 76px;
 
   /* Shared page-header type scale. One title size site-wide. */
-  --page-title-size: 38px;
+  --page-title-size: 40px;
   --page-title-size-sm: 30px; /* mobile */
   --page-eyebrow-size: 12px;
 
@@ -172,6 +172,26 @@ ul {
   font-family: var(--font-display);
   font-weight: 400;
   line-height: 1;
+}
+
+/* ── Title accent word ──────────────────────────────────────────────
+   Any <b> inside a page/section h1 is the single plum accent word.
+   Plum, a touch heavier, never italic. Covers PageHeader plus the older
+   doc-head / hub-head conventions so every h1 accents identically. */
+.page-title b,
+.doc-head h1 b,
+.hub-head h1 b {
+  color: var(--accent-tx);
+  font-weight: 600;
+  font-style: normal;
+}
+/* Unify the display-title weight across the older header conventions so
+   they match PageHeader's Source Serif 4 tuning. */
+.doc-head h1,
+.hub-head h1 {
+  font-weight: 450;
+  font-variation-settings: 'opsz' 60;
+  font-optical-sizing: auto;
 }
 
 /* Shared layout helpers */

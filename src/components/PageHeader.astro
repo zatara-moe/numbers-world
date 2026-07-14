@@ -18,7 +18,15 @@
 
 export interface Props {
   eyebrow?: string;
+  /** The visible, editorial h1. Wrap the accent word in <b>…</b> to plum it. */
   title: string;
+  /**
+   * Optional keyword-rich string for the document <title> / SEO. When omitted,
+   * the visible title is reused. Set this in the page's Base layout, not here;
+   * PageHeader only renders the visible h1. Exposed so callers can keep the two
+   * in sync from one place.
+   */
+  seoTitle?: string;
   lede?: string;
   /** Optional plane/accent color for the title, e.g. 'var(--plane-soul)'. */
   titleColor?: string;
@@ -29,15 +37,20 @@ export interface Props {
 const { eyebrow, title, lede, titleColor, tight = false } = Astro.props;
 const hasAside = Astro.slots.has('default');
 const hasLedeSlot = Astro.slots.has('lede');
+// Titles may carry a single <b>accent</b> span (plum, heavier weight, no italic).
+// set:html renders that inline markup; plain titles pass through unchanged.
 ---
 
 <header class:list={['page-header', 'wrap', { 'page-header--tight': tight }]}>
   <div class="page-header-main">
     <div class="page-header-text">
       {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
-      <h1 class="page-title" style={titleColor ? `color:${titleColor}` : undefined}>
-        {title}
-      </h1>
+      <h1
+        class="page-title"
+        style={titleColor ? `color:${titleColor}` : undefined}
+        set:html={title}
+      />
+
       {lede && <p class="page-lede prose">{lede}</p>}
       {hasLedeSlot && <div class="page-lede prose"><slot name="lede" /></div>}
     </div>
@@ -76,10 +89,18 @@ const hasLedeSlot = Astro.slots.has('lede');
   }
   .page-title {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 450;
     font-size: var(--page-title-size);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    line-height: 1.06;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 60;
+    font-optical-sizing: auto;
+  }
+  /* The single accent word: plum, a touch heavier, never italic. */
+  .page-title :global(b) {
+    color: var(--accent-tx);
+    font-weight: 600;
+    font-style: normal;
   }
   .page-lede {
     margin-top: 14px;
