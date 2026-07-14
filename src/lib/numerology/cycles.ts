@@ -8,6 +8,30 @@
 
 import { base } from './core';
 
+/**
+ * dayWord — a short, descriptive phrase for the Universal Day, shown in the nav
+ * strip as "a day for ___". Drawn from each number's keyword but phrased as a
+ * day, and kept descriptive ("a day for", never "favours"/"expect") to stay in
+ * the mirror-not-oracle register. Master days reduce to their root here, since
+ * the strip shows a single digit.
+ */
+export const DAY_WORDS: Record<number, string> = {
+  1: 'starting things',
+  2: 'cooperation',
+  3: 'expression',
+  4: 'steady work',
+  5: 'change',
+  6: 'tending to others',
+  7: 'stepping back',
+  8: 'getting things handled',
+  9: 'letting go',
+};
+
+export function dayWord(date = new Date()): string {
+  return DAY_WORDS[universalDay(date)] ?? '';
+}
+
+
 function sumDigits(...parts: number[]): number {
   return parts
     .map(String)

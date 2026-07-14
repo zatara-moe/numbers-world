@@ -126,6 +126,36 @@ const jsonLd = [
     :global(.cm-cell-five) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); font-weight: 500; }
     :global(.cm-cell-iso) { border-color: var(--accent); border-style: dashed; color: var(--accent); }
     :global(.cm-grid-lab) { font-size: 12px; color: var(--text-muted); }
+
+    /* ── Pair overlay grid (three-colour: A / B / both) ── */
+    :global(.cm-overlay-wrap) { max-width: var(--measure); margin: 0 auto 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    :global(.cm-overlay-head) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    :global(.cm-overlay-title) { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
+    :global(.cm-overlay) { display: flex; flex-direction: column; gap: 8px; }
+    :global(.cm-overlay .cm-grid-row) { display: flex; gap: 8px; }
+    :global(.cm-ov-cell) {
+      width: 74px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 12px; text-decoration: none; position: relative;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+    :global(.cm-ov-num) { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1; }
+    :global(.cm-ov-trait) { font-size: 10px; font-weight: 500; margin-top: 4px; text-align: center; line-height: 1.15; padding: 0 4px; }
+    :global(.cm-ov-none) { background: var(--cell-empty, #fafafa); border: 1px solid var(--border); color: var(--text-muted); }
+    :global(.cm-ov-none .cm-ov-trait) { opacity: 0.5; }
+    /* A = plane-physical (teal), B = terracotta (its own hue for "the other person") */
+    :global(.cm-ov-a) { background: var(--phys-bg); border: 1px solid var(--plane-physical); color: var(--phys-tx); box-shadow: var(--shadow-sm); }
+    :global(.cm-ov-b) { background: #f6ede7; border: 1px solid #c17a4a; color: #7a4a22; box-shadow: var(--shadow-sm); }
+    /* both = the blend, elevated (V3) so shared cells read as the payload */
+    :global(.cm-ov-ab) { background: var(--plane-mind); border: 1px solid transparent; color: #fff; box-shadow: var(--shadow-md); transform: translateY(-3px) scale(1.04); z-index: 1; }
+    :global(.cm-overlay-legend) { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--text-muted); }
+    :global(.cm-overlay-legend span) { display: inline-flex; align-items: center; gap: 6px; }
+    :global(.cm-lg) { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+    :global(.cm-lg-a) { background: var(--plane-physical); }
+    :global(.cm-lg-b) { background: #c17a4a; }
+    :global(.cm-lg-ab) { background: var(--plane-mind); }
+    :global(.cm-overlay-synth) { font-family: var(--font-display); font-size: 17px; text-align: center; max-width: 30rem; line-height: 1.4; }
+    :global(.cm-overlay-synth b) { color: var(--accent-tx); font-weight: 600; }
+    :global([data-theme='dark'] .cm-ov-b) { background: rgba(193,122,74,0.16); border-color: #d99a6a; color: #e0a884; }
     :global(.cm-signal-cards) { display: flex; flex-direction: column; gap: 12px; }
     :global(.cm-signal) {
       padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0;

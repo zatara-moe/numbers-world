@@ -15,6 +15,7 @@ import { parse } from '../lib/numerology/structural-parser';
 import { meaningFor } from '../data/meanings';
 import { PLANE_NAME, PLANE_OF } from '../lib/numerology/planes';
 import { base } from '../lib/numerology/core';
+import { TRAIT_WORDS, PLANE_TRAIT } from '../data/trait-words';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -119,6 +120,38 @@ class CompatTool extends HTMLElement {
           return `<span class="cm-cell${cls}">${c > 1 ? String(n).repeat(Math.min(c, 3)) : n}</span>`;
         }).join('')}</div>`
       ).join('')}</div>`;
+
+    // Overlay grid — one 3x3 coloured by who fills each cell:
+    //   A only, B only, both (the blend), or neither. The "both" and pairing
+    //   reading is OUR EXTENSION (see mutual-filling.ts), flagged in the UI.
+    const owner = (n: number): 'a' | 'b' | 'ab' | null => {
+      const a = (gridA[n] || 0) > 0, b = (gridB[n] || 0) > 0;
+      return a && b ? 'ab' : a ? 'a' : b ? 'b' : null;
+    };
+    const overlayGrid = () =>
+      `<div class="cm-overlay">${[[3,6,9],[2,5,8],[1,4,7]].map(
+        (row) => `<div class="cm-grid-row">${row.map((n) => {
+          const o = owner(n);
+          const trait = TRAIT_WORDS[n] || '';
+          return `<span class="cm-ov-cell${o ? ' cm-ov-' + o : ' cm-ov-none'}">
+            <span class="cm-ov-num">${n}</span>
+            <span class="cm-ov-trait">${trait}</span>
+          </span>`;
+        }).join('')}</div>`
+      ).join('')}</div>`;
+    // Shared-trait synthesis line: the cells both people carry.
+    const sharedCells = [1,2,3,4,5,6,7,8,9].filter((n) => owner(n) === 'ab');
+    const sharedByPlane: Record<string, number[]> = { phys: [], soul: [], mind: [] };
+    sharedCells.forEach((n) => sharedByPlane[PLANE_OF[n]].push(n));
+    const sharedPlaneTraits = Object.keys(sharedByPlane)
+      .filter((p) => sharedByPlane[p].length >= 2)
+      .map((p) => PLANE_TRAIT[p]);
+    const sharedTraitWords = sharedCells.map((n) => TRAIT_WORDS[n]);
+    const overlaySynthesis = sharedCells.length
+      ? (sharedPlaneTraits.length
+          ? `You are both <b>${sharedPlaneTraits.join('</b> and <b>')}</b>.`
+          : `You are both <b>${sharedTraitWords.slice(0, 3).join('</b>, <b>')}</b>.`)
+      : 'You share no cells in common; each of you brings different numbers to the grid.';
     const mA = meaningFor(lpA), mB = meaningFor(lpB);
     const planeA = PLANE_OF[base(lpA)], planeB = PLANE_OF[base(lpB)];
     const relLabel = reading.samePlane ? 'Same plane' : 'Complementary planes';
@@ -148,6 +181,19 @@ class CompatTool extends HTMLElement {
 
       <div class="cm-signals">
         <p class="cm-synthesis">${pairedSignals.synthesis}</p>
+        <div class="cm-overlay-wrap">
+          <div class="cm-overlay-head">
+            <span class="cm-overlay-title">Your grids, laid over each other</span>
+            <span class="cm-five-flag">a lens we offer, not Phillips</span>
+          </div>
+          ${overlayGrid()}
+          <div class="cm-overlay-legend">
+            <span><i class="cm-lg cm-lg-a"></i> Person A</span>
+            <span><i class="cm-lg cm-lg-b"></i> Person B</span>
+            <span><i class="cm-lg cm-lg-ab"></i> both</span>
+          </div>
+          <p class="cm-overlay-synth">${overlaySynthesis}</p>
+        </div>
         <div class="cm-grids">
           <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
           <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>

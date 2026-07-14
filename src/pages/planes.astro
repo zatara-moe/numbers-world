@@ -96,8 +96,9 @@ const planeMeta = {
     .doc-section{padding:30px 20px 0}.doc-section h2{font-family:var(--font-display);font-weight:400;font-size:24px;margin-bottom:14px}
     .prose{max-width:var(--measure);line-height:1.7;margin-bottom:14px}.prose a{color:var(--accent);font-weight:500}
     .plane-rows{display:flex;flex-direction:column;gap:10px;max-width:var(--measure)}
-    .plane-row{display:flex;align-items:baseline;gap:16px;padding:14px 18px;border-left:3px solid var(--border-strong);background:var(--surface);border-radius:0 var(--radius-md) var(--radius-md) 0;text-decoration:none;transition:transform .15s var(--ease)}
-    .plane-row:hover{transform:translateX(2px)}
+    .plane-row{display:flex;align-items:baseline;gap:16px;padding:14px 18px;border-left:3px solid var(--border-strong);background:var(--surface);border-radius:0 var(--radius-md) var(--radius-md) 0;text-decoration:none;transition:transform .35s var(--ease),opacity .35s var(--ease),filter .35s var(--ease),border-left-width .2s var(--ease),box-shadow .35s var(--ease)}
+    .plane-rows:hover .plane-row:not(:hover){opacity:.5;filter:saturate(.65)}
+    .plane-row:hover{transform:translateX(5px);border-left-width:6px;box-shadow:var(--shadow-md)}
     .plane-nums{font-family:var(--font-numeric);font-size:18px;font-weight:500;min-width:80px;color:var(--text)}
     .plane-name{font-family:var(--font-display);font-size:17px}
     .plane-verb{font-size:13px;color:var(--text-muted);margin-left:auto}

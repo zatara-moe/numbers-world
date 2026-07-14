@@ -28,20 +28,65 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
 // Normalise the current path for active-state comparison.
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
-const navLinks = [
-  { href: '/',                label: 'Calculator'    },
-  { href: '/angel-numbers/',  label: 'Angel numbers' },
-  { href: '/matrix/',         label: 'Destiny Matrix'},
-  { href: '/life-path/',      label: 'Life Path'     },
-  { href: '/numbers/',        label: 'Numbers'       },
-  { href: '/today/',          label: 'Today'         },
-  { href: '/blueprint/',      label: 'Blueprint'     },
-  { href: '/methodology/',    label: 'Methodology'   },
+// Live daily number + word for the top strip.
+import { universalDay, dayWord } from '../lib/numerology/cycles';
+const todayNum = universalDay();
+const todayWord = dayWord();
+
+// Grouped navigation: three menus + one solo link. Every page has a home here,
+// sorted by the four intents (tools / meanings / a second system / meta).
+const navGroups = [
+  {
+    label: 'Tools',
+    heading: 'Read your own numbers',
+    items: [
+      { href: '/',              label: 'Calculator',    desc: 'Your Life Path from your birth date', ico: '✦', tint: 'var(--accent)' },
+      { href: '/blueprint/',    label: 'Blueprint',     desc: 'Your Life Path meets your year',      ico: '◷', tint: 'var(--plane-mind)' },
+      { href: '/compatibility/',label: 'Compatibility', desc: 'Two charts, read together',           ico: '♥', tint: 'var(--plane-soul)' },
+      { href: '/today/',        label: 'Today',         desc: 'The Universal and your Personal day', ico: '☀', tint: 'var(--plane-physical)' },
+    ],
+  },
+  {
+    label: 'Meanings',
+    heading: 'The meanings',
+    items: [
+      { href: '/numbers/',        label: 'The numbers, 1–9', desc: 'Every digit, described honestly',       ico: '1',  tint: 'var(--plane-physical)' },
+      { href: '/life-path/',      label: 'Life Path',        desc: '1 to 9, 11, 22, 33',                    ico: '✧',  tint: 'var(--plane-soul)' },
+      { href: '/angel-numbers/',  label: 'Angel numbers',    desc: 'Repeating sequences you keep seeing',   ico: '∷',  tint: 'var(--plane-mind)' },
+      { href: '/name-numerology/',label: 'Name numerology',  desc: 'Expression, Soul Urge, Personality',    ico: 'Aa', tint: 'var(--accent)' },
+    ],
+    heading2: 'The system it is built on',
+    items2: [
+      { href: '/planes/',        label: 'The planes',    desc: 'The grid underneath everything', ico: '⊞',  tint: 'var(--plane-mind)' },
+      { href: '/arrows/',        label: 'The arrows',    desc: 'Lines across the chart',          ico: '↗',  tint: 'var(--plane-physical)' },
+      { href: '/master-numbers/',label: 'Master numbers',desc: '11, 22, 33',                     ico: '11', tint: 'var(--accent)' },
+    ],
+  },
+  {
+    label: 'Destiny Matrix',
+    heading: 'A second system',
+    items: [
+      { href: '/matrix/',              label: 'Your matrix',        desc: 'Read one ring at a time',        ico: '◇', tint: 'var(--accent)' },
+      { href: '/matrix/method/',       label: "How it's calculated",desc: 'The method, step by step',       ico: '∑', tint: 'var(--plane-mind)' },
+      { href: '/matrix/vs-numerology/',label: 'Matrix vs numerology',desc: "What you're actually looking at",ico: '⇄', tint: 'var(--plane-soul)' },
+    ],
+  },
 ];
+
+// Flat list for the mobile drawer + active-state checks.
+const allNavItems = navGroups.flatMap((g) => [
+  ...g.items,
+  ...(('items2' in g && g.items2) ? g.items2 : []),
+]);
 
 function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
+}
+
+function groupActive(group: (typeof navGroups)[number]): boolean {
+  const items = [...group.items, ...(('items2' in group && group.items2) ? group.items2 : [])];
+  return items.some((i) => i.href !== '/' && currentPath.startsWith(i.href));
 }
 ---
 
@@ -68,6 +113,9 @@ function isActive(href: string): boolean {
     {/* No-flash theme: set data-theme before paint from saved choice. */}
     <script is:inline>
       (function () {
+        // Mark JS as available so reveal-hidden content is safe to animate;
+        // without JS, the .no-js fallback keeps [data-reveal] fully visible.
+        document.documentElement.classList.add('js');
         try {
           var saved = localStorage.getItem('nw-theme');
           if (saved === 'light' || saved === 'dark') {
@@ -80,6 +128,25 @@ function isActive(href: string): boolean {
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
+    <!-- Tier 1: daily strip -->
+    <div class="topstrip">
+      <div class="topstrip-in wrap">
+        <a href="/today/" class="today-pill">
+          <span class="today-num">{todayNum}</span>
+          <span class="today-txt">
+            <span class="today-l1">Today is a {todayNum}</span>
+            <span class="today-l2">a day for <span class="today-word">{todayWord}</span></span>
+          </span>
+        </a>
+        <span class="strip-sep" aria-hidden="true"></span>
+        <a href="/angel-numbers/" class="strip-link strip-hide-sm">Angel numbers <span class="strip-hot">popular</span></a>
+        <span class="strip-sep strip-hide-sm" aria-hidden="true"></span>
+        <a href="/blueprint/" class="strip-link strip-hide-sm">Your blueprint</a>
+        <span class="strip-right"><a href="/glossary/" class="strip-link strip-dim">Glossary</a></span>
+      </div>
+    </div>
+
+    <!-- Tier 2: main bar -->
     <header class="nav" id="site-nav">
       <div class="nav-inner wrap">
 
@@ -88,17 +155,39 @@ function isActive(href: string): boolean {
           <span class="brand-name">Numbers World</span>
         </a>
 
-        <!-- Desktop nav links -->
+        <!-- Desktop grouped nav -->
         <nav class="nav-links" aria-label="Primary">
-          {navLinks.map(({ href, label }) => (
-            <a
-              href={href}
-              class:list={['nav-link', { 'nav-link--active': isActive(href) }]}
-              aria-current={isActive(href) ? 'page' : undefined}
-            >
-              {label}
-            </a>
+          {navGroups.map((group) => (
+            <div class="nav-group" data-nav-group>
+              <button
+                type="button"
+                class:list={['nav-link', 'nav-group-trigger', { 'nav-link--active': groupActive(group) }]}
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                {group.label}
+                <span class="nav-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="nav-dropdown" role="menu">
+                {group.heading && <p class="nav-dd-head">{group.heading}</p>}
+                {group.items.map((item) => (
+                  <a href={item.href} class="nav-dd-link" role="menuitem" aria-current={isActive(item.href) ? 'page' : undefined}>
+                    <span class="nav-dd-ico" style={`background:${item.tint}`}>{item.ico}</span>
+                    <span class="nav-dd-txt"><span class="nav-dd-t">{item.label}</span><span class="nav-dd-d">{item.desc}</span></span>
+                  </a>
+                ))}
+                {('heading2' in group && group.heading2) && <div class="nav-dd-sep"></div>}
+                {('heading2' in group && group.heading2) && <p class="nav-dd-head">{group.heading2}</p>}
+                {('items2' in group && group.items2) && group.items2.map((item) => (
+                  <a href={item.href} class="nav-dd-link" role="menuitem" aria-current={isActive(item.href) ? 'page' : undefined}>
+                    <span class="nav-dd-ico" style={`background:${item.tint}`}>{item.ico}</span>
+                    <span class="nav-dd-txt"><span class="nav-dd-t">{item.label}</span><span class="nav-dd-d">{item.desc}</span></span>
+                  </a>
+                ))}
+              </div>
+            </div>
           ))}
+          <a href="/methodology/" class:list={['nav-link', 'nav-link-solo', { 'nav-link--active': isActive('/methodology/') }]}>About</a>
         </nav>
 
         <!-- Right controls: presence marker + theme toggle + hamburger -->
@@ -136,15 +225,28 @@ function isActive(href: string): boolean {
     <!-- Mobile drawer (portal — sits outside the sticky header) -->
     <div id="mobile-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Navigation menu">
       <nav class="drawer-nav" aria-label="Mobile primary">
-        {navLinks.map(({ href, label }) => (
-          <a
-            href={href}
-            class:list={['drawer-link', { 'drawer-link--active': isActive(href) }]}
-            aria-current={isActive(href) ? 'page' : undefined}
-          >
-            {label}
-          </a>
+        <a href="/today/" class="drawer-today">
+          <span class="drawer-today-num">{todayNum}</span>
+          <span>Today is a {todayNum} — a day for {todayWord}</span>
+        </a>
+        {navGroups.map((group) => (
+          <div class="drawer-group">
+            <p class="drawer-group-label">{group.label}</p>
+            {[...group.items, ...(('items2' in group && group.items2) ? group.items2 : [])].map((item) => (
+              <a
+                href={item.href}
+                class:list={['drawer-link', { 'drawer-link--active': isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
         ))}
+        <div class="drawer-group">
+          <a href="/methodology/" class:list={['drawer-link', { 'drawer-link--active': isActive('/methodology/') }]}>About</a>
+          <a href="/glossary/" class:list={['drawer-link', { 'drawer-link--active': isActive('/glossary/') }]}>Glossary</a>
+        </div>
       </nav>
     </div>
     <!-- Backdrop -->
@@ -237,6 +339,74 @@ function isActive(href: string): boolean {
             link.addEventListener('click', closeDrawer);
           });
         }
+
+        /* ── Desktop grouped dropdowns ── */
+        var groups = Array.prototype.slice.call(document.querySelectorAll('[data-nav-group]'));
+        function closeAllGroups(except) {
+          groups.forEach(function (g) {
+            if (g !== except) {
+              g.classList.remove('open');
+              var t = g.querySelector('.nav-group-trigger');
+              if (t) t.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+        groups.forEach(function (g) {
+          var trigger = g.querySelector('.nav-group-trigger');
+          if (!trigger) return;
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = g.classList.contains('open');
+            closeAllGroups(g);
+            g.classList.toggle('open', !isOpen);
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+          });
+          g.addEventListener('mouseenter', function () {
+            closeAllGroups(g);
+            g.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+          });
+          g.addEventListener('mouseleave', function () {
+            g.classList.remove('open');
+            trigger.setAttribute('aria-expanded', 'false');
+          });
+        });
+        document.addEventListener('click', function () { closeAllGroups(null); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeAllGroups(null);
+        });
+
+        /* ── Nav elevation on scroll ── */
+        var nav = document.getElementById('site-nav');
+        if (nav) {
+          var onScroll = function () {
+            nav.classList.toggle('is-scrolled', window.scrollY > 8);
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
+
+        /* ── Scroll-reveal ── */
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (revealEls.length) {
+          if (reduce || !('IntersectionObserver' in window)) {
+            revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
+          } else {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(function (el, i) {
+              el.style.transitionDelay = Math.min(i * 60, 240) + 'ms';
+              io.observe(el);
+            });
+          }
+        }
       })();
     </script>
 
@@ -255,6 +425,119 @@ function isActive(href: string): boolean {
       .skip:focus { left: 12px; top: 12px; }
 
       /* ── Nav shell ── */
+      /* ── Tier 1: daily strip (deep plum, fixed across themes) ── */
+      .topstrip {
+        background: #2e2438;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 13px;
+      }
+      .topstrip-in {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 38px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+      .today-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        padding: 3px 12px 3px 4px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .today-num {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 14px;
+        background: #e9dcee;
+        color: #3a2a44;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .today-txt { display: flex; flex-direction: column; line-height: 1.15; }
+      .today-l1 { font-size: 12px; color: rgba(255, 255, 255, 0.62); }
+      .today-l2 { font-size: 12.5px; font-weight: 500; }
+      .today-word { font-family: var(--font-display); font-weight: 600; }
+      .strip-link {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .strip-link:hover { color: #fff; }
+      .strip-dim { color: rgba(255, 255, 255, 0.58); font-size: 12.5px; }
+      .strip-hot {
+        font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+        background: var(--accent); color: #fff; border-radius: 4px; padding: 1px 5px; font-weight: 600;
+      }
+      .strip-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.2); }
+      .strip-right { margin-left: auto; display: flex; gap: 14px; }
+      @media (max-width: 720px) { .strip-hide-sm { display: none !important; } }
+
+      /* ── Grouped dropdown nav ── */
+      .nav-group { position: relative; }
+      .nav-group-trigger {
+        background: none;
+        border: none;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .nav-chev { font-size: 9px; opacity: 0.55; transition: transform 0.2s var(--ease); }
+      .nav-group.open .nav-chev { transform: rotate(180deg); }
+      .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.14);
+        padding: 7px;
+        min-width: 252px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
+        z-index: 120;
+      }
+      .nav-group.open .nav-dropdown { opacity: 1; visibility: visible; transform: none; }
+      .nav-dd-head {
+        font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--text-muted); padding: 9px 12px 5px; font-weight: 600;
+      }
+      .nav-dd-link {
+        display: flex; gap: 11px; padding: 10px 12px; border-radius: 9px;
+        text-decoration: none; color: var(--text); align-items: flex-start;
+      }
+      .nav-dd-link:hover { background: var(--accent-bg); }
+      .nav-dd-ico {
+        width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #fff; margin-top: 1px;
+      }
+      .nav-dd-txt { display: flex; flex-direction: column; }
+      .nav-dd-t { font-size: 14px; font-weight: 500; line-height: 1.3; }
+      .nav-dd-d { font-size: 12px; color: var(--text-muted); margin-top: 1px; line-height: 1.4; }
+      .nav-dd-sep { height: 1px; background: var(--border); margin: 6px 10px; }
+      .nav-link-solo { align-self: center; }
+
+      /* ── Tier 2: main bar ── */
       .nav {
         border-bottom: 1px solid var(--border);
         background: var(--bg);
@@ -421,6 +704,23 @@ function isActive(href: string): boolean {
         flex-direction: column;
         padding: 0 20px;
         gap: 2px;
+      }
+      .drawer-today {
+        display: flex; align-items: center; gap: 10px;
+        background: #2e2438; color: rgba(255,255,255,.92);
+        border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px;
+        text-decoration: none; font-size: 14px; font-weight: 500;
+      }
+      .drawer-today-num {
+        font-family: var(--font-display); font-weight: 600; font-size: 15px;
+        background: #e9dcee; color: #3a2a44; width: 26px; height: 26px;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .drawer-group { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+      .drawer-group:last-child { border-bottom: none; }
+      .drawer-group-label {
+        font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--accent-tx); font-weight: 600; padding: 6px 14px 4px;
       }
       .drawer-link {
         font-size: 16px;
