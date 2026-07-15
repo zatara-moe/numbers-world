@@ -224,33 +224,49 @@ const jsonLd = [
     /* ── Interactive overlay (Step B, progressive enhancement) ── */
     /* the overlay grid becomes the positioning context for the SVG */
     :global(.cm-overlay) { position: relative; }
-    :global(.cm-arw-svg) { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
-    :global(.cm-arw-trace) { pointer-events: stroke; cursor: pointer; transition: opacity 0.25s; }
-    :global(.cm-arw-head) { transition: opacity 0.25s; }
-    /* cells sit above the grid background but below is fine; keep numbers legible */
-    :global(.cm-overlay .cm-ov-cell) { position: relative; z-index: 1; transition: opacity 0.25s, transform 0.25s; }
-    /* when focused, dim traces/heads not on the active arrow */
+    /* traces sit BELOW the cells so numbers stay legible; cells are above */
+    :global(.cm-arw-svg) { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+    :global(.cm-overlay .cm-grid-row) { position: relative; z-index: 1; }
+    :global(.cm-overlay .cm-ov-cell) { position: relative; z-index: 1; transition: opacity 0.25s, transform 0.25s, box-shadow 0.25s; }
+    :global(.cm-arw-trace) { pointer-events: stroke; cursor: pointer; transition: opacity 0.25s, stroke-width 0.2s; opacity: 0.4; }
+    :global(.cm-arw-head) { transition: opacity 0.25s; opacity: 0.4; }
+    /* in the default (unfocused) state traces are quiet background structure */
+    /* on focus: the active arrow lights fully, the rest nearly vanish */
     :global(.cm-arw-focused .cm-arw-trace),
-    :global(.cm-arw-focused .cm-arw-head) { opacity: 0.12; }
-    :global(.cm-arw-focused .cm-arw-trace.cm-arw-on),
+    :global(.cm-arw-focused .cm-arw-head) { opacity: 0.08; }
+    :global(.cm-arw-focused .cm-arw-trace.cm-arw-on) { opacity: 1; stroke-width: 4; }
     :global(.cm-arw-focused .cm-arw-head.cm-arw-on) { opacity: 1; }
-    /* dim cells not on the active arrow */
-    :global(.cm-ov-cell.cm-ov-dim) { opacity: 0.25; }
+    /* the active arrow's cells lift; the rest dim */
+    :global(.cm-arw-focused .cm-ov-cell.cm-ov-dim) { opacity: 0.3; }
+    :global(.cm-arw-focused .cm-ov-cell:not(.cm-ov-dim)) { box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
 
-    /* chips row (shown only when JS enhances; hidden by default) */
-    :global(.cm-arw-chips) { display: none; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+    /* chips row: only shown once JS enhances */
+    :global(.cm-arw-chips) { display: none; flex-wrap: wrap; gap: 6px; margin: 6px 0 16px; }
     :global(.cm-arw-chips.cm-arw-chips-ready) { display: flex; }
     :global(.cm-arw-chip) {
-      font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 999px;
       border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted);
-      cursor: pointer; transition: all 0.18s; font-family: inherit;
+      cursor: pointer; transition: all 0.16s; font-family: inherit;
     }
-    :global(.cm-arw-chip:hover) { border-color: var(--accent-tx); color: var(--text); }
-    :global(.cm-arw-chip-on) { background: var(--accent-bg); border-color: var(--accent-tx); color: var(--accent-tx); }
+    :global(.cm-arw-chip:hover) { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+    :global(.cm-arw-chip:active) { transform: translateY(0); }
+    :global(.cm-arw-chip-on) { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    /* when a card is active/hidden via chip focus */
-    :global(.cm-arw-card-active) { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-    :global(.cm-arw-card-hidden) { display: none; }
+    /* default prompt: shown in interactive mode when nothing is focused */
+    :global(.cm-arw-prompt) { display: none; }
+    :global(.cm-arw-interactive .cm-arw-prompt) {
+      display: block; font-size: 14px; color: var(--text-muted); line-height: 1.55;
+      padding: 14px 16px; background: var(--accent-bg); border-radius: var(--radius-md);
+    }
+    :global(.cm-arw-interactive.cm-arw-has-focus .cm-arw-prompt) { display: none; }
+    :global(.cm-arw-prompt b) { color: var(--accent-tx); font-weight: 600; }
+
+    /* in interactive mode, hide all cards by default; reveal only the focused one */
+    :global(.cm-arw-interactive .cm-arw-card) { display: none; }
+    :global(.cm-arw-interactive .cm-arw-card-active) { display: flex; }
+    /* when a card is active, it spans full width as a reading panel */
+    :global(.cm-arw-interactive .cm-arw-cards) { display: block; }
+    :global(.cm-arw-interactive .cm-arw-card-active) { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
 
     :global(.cm-note) {
       font-size: 16px; color: var(--text-muted); font-style: italic;

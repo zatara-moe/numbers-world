@@ -88,7 +88,12 @@ export function enhanceArrows(root: HTMLElement, gridA: Record<number, number>, 
   const arrows = computePairArrows(gridA, gridB);
   if (!arrows.length) return;
 
-  // reveal the interactive chips now that JS is running
+  // JS is running: switch the section from the static card-wall (the no-JS
+  // fallback) into interactive mode. The wrap gets a class the CSS uses to
+  // (a) reveal the chips, (b) hide all cards by default, and (c) show the
+  // "tap a line" prompt. Clicking a chip or trace then reveals exactly one card.
+  const section = root.querySelector<HTMLElement>('.cm-arrows-wrap');
+  section?.classList.add('cm-arw-interactive');
   root.querySelector('.cm-arw-chips')?.classList.add('cm-arw-chips-ready');
 
   // draw / redraw the SVG sized to the grid
@@ -100,8 +105,23 @@ export function enhanceArrows(root: HTMLElement, gridA: Record<number, number>, 
   };
   draw();
 
+  // inject a default "tap a line" prompt shown when nothing is focused
+  const cardsWrap = root.querySelector<HTMLElement>('.cm-arw-cards');
+  if (cardsWrap && !root.querySelector('.cm-arw-prompt')) {
+    const partnership = arrows.filter((a) => a.status === 'partnership').length;
+    const gaps = arrows.filter((a) => a.status === 'shared-gap').length;
+    const bits: string[] = [`${arrows.length} ${arrows.length === 1 ? 'line' : 'lines'} cross your two charts`];
+    if (partnership) bits.push(`${partnership} form only together`);
+    if (gaps) bits.push(`${gaps} ${gaps === 1 ? 'is a shared gap' : 'are shared gaps'}`);
+    const prompt = document.createElement('p');
+    prompt.className = 'cm-arw-prompt';
+    prompt.innerHTML = `${bits.join(', ')}. <b>Tap a line above to read it.</b>`;
+    cardsWrap.parentElement?.insertBefore(prompt, cardsWrap);
+  }
+
   // focus handling: toggle a class on the wrap, dim non-active elements
   const setFocus = (id: string | null) => {
+    section?.classList.toggle('cm-arw-has-focus', !!id);
     wrap.classList.toggle('cm-arw-focused', !!id);
     // SVG elements: read the attribute directly (dataset is unreliable on SVG)
     grid.querySelectorAll('[data-arrow]').forEach((el) => {
@@ -121,7 +141,6 @@ export function enhanceArrows(root: HTMLElement, gridA: Record<number, number>, 
     });
     root.querySelectorAll<HTMLElement>('.cm-arw-card').forEach((card) => {
       card.classList.toggle('cm-arw-card-active', card.dataset.arrow === id);
-      card.classList.toggle('cm-arw-card-hidden', !!id && card.dataset.arrow !== id);
     });
   };
 
