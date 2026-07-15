@@ -213,24 +213,18 @@ class PlanesPage extends HTMLElement {
       </div>
 
       <div class="pp-reading">
-        <div class="pp-grid-wrap">
-          ${this.gridHTML('plain')}
-          <p class="pp-summary">${summary}</p>
-        </div>
-      </div>
-
-      <div class="pp-explain">
-        <p class="pp-explain-h">What you are looking at</p>
-        <p class="pp-explain-sub">The three ideas behind every reading on this site, shown on your grid.</p>
         <div class="pp-tabs" role="tablist">
           <button class="pp-tab ${this.tab === 'planes' ? 'is-on' : ''}" data-t="planes" role="tab">Your planes</button>
           <button class="pp-tab ${this.tab === 'pivot' ? 'is-on' : ''}" data-t="pivot" role="tab">The pivot 5</button>
           <button class="pp-tab ${this.tab === 'arrows' ? 'is-on' : ''}" data-t="arrows" role="tab">Your arrows</button>
         </div>
-        <div class="pp-tab-grid">
-          ${this.gridHTML(this.tab)}
+        <div class="pp-grid-wrap">
+          <div class="pp-grid-slot">
+            ${this.gridHTML(this.tab)}
+          </div>
+          <p class="pp-summary">${summary}</p>
+          <p class="pp-cap">${contextCaption(this.tab, this.counts)}</p>
         </div>
-        <p class="pp-cap">${contextCaption(this.tab, this.counts)}</p>
       </div>
 
       <div class="pp-doors">
@@ -298,8 +292,8 @@ class PlanesPage extends HTMLElement {
           t.classList.toggle('is-on', t === el);
           t.setAttribute('aria-selected', String(t === el));
         });
-        const gridWrap = this.querySelector('.pp-tab-grid') as HTMLElement;
-        gridWrap.innerHTML = this.gridHTML(this.tab);
+        const gridSlot = this.querySelector('.pp-grid-slot') as HTMLElement;
+        gridSlot.innerHTML = this.gridHTML(this.tab);
         (this.querySelector('.pp-cap') as HTMLElement).textContent = contextCaption(this.tab, this.counts);
       });
     });

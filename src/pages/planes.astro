@@ -121,13 +121,13 @@ const jsonLd = [
     :global(.pp-bar-edit) { font-size: 13px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
 
     /* READING GRID */
-    :global(.pp-reading) { margin-bottom: 28px; }
+    :global(.pp-reading) { text-align: center; margin-bottom: 28px; }
     :global(.pp-grid-wrap) { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     :global(.pp-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
     :global(.pp-row) { display: flex; gap: 6px; }
     :global(.pp-cell) {
-      width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-numeric); font-size: 24px; border-radius: 13px;
+      width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-numeric); font-size: 28px; border-radius: 15px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
       transition: all .35s var(--ease); position: relative;
     }
@@ -144,15 +144,11 @@ const jsonLd = [
     :global(.pp-summary) { text-align: center; font-size: 15px; line-height: 1.6; color: var(--text-secondary); max-width: 44ch; margin: 0; }
     :global(.pp-summary b) { font-weight: 500; color: var(--text); }
 
-    /* EXPLAIN TABS */
-    :global(.pp-explain) { text-align: center; padding-top: 28px; border-top: 1px solid var(--border); margin-bottom: 28px; }
-    :global(.pp-explain-h) { font-family: var(--font-display); font-size: 18px; font-weight: 500; margin: 0 0 4px; }
-    :global(.pp-explain-sub) { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; }
     :global(.pp-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
     :global(.pp-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }
     :global(.pp-tab:hover) { border-color: var(--border-strong); }
     :global(.pp-tab.is-on) { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 500; }
-    :global(.pp-tab-grid) { margin-bottom: 14px; display: flex; justify-content: center; }
+    :global(.pp-grid-slot) { margin-bottom: 16px; display: flex; justify-content: center; }
     :global(.pp-cap) { font-size: 14px; line-height: 1.65; color: var(--text-secondary); max-width: 46ch; margin: 0 auto; }
 
     /* CONTEXTUAL DOORS */
@@ -215,7 +211,7 @@ const jsonLd = [
     section.wrap { margin-bottom: 56px; }
 
     @media (max-width: 640px) {
-      :global(.pp-cell) { width: 54px; height: 54px; font-size: 21px; }
+      :global(.pp-cell) { width: 60px; height: 60px; font-size: 24px; }
       :global(.pe-cell) { width: 54px; height: 54px; font-size: 21px; }
       .pl-doors-grid { grid-template-columns: 1fr; }
     }
