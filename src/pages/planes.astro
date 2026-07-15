@@ -11,6 +11,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { planesDeepDive } from '../data/planes-deep-dive';
+import '../styles/your-grid.css';
 
 const planes = planesDeepDive.planes;
 const slot = planesDeepDive.slotEvolution;
@@ -67,22 +68,24 @@ const jsonLd = [
 
     <section class="pl-live wrap" id="build">
       <div class="pl-live-head">
-        <p class="pl-eyebrow pl-eyebrow-accent">The grid is yours now</p>
-        <h2>Build your own</h2>
-        <p class="prose">A corner number can sit isolated when the cells that would link it are all empty. Build your grid, then fill an empty cell to see what reconnects it, or add a name or a second person as a separate layer.</p>
+        <p class="pl-eyebrow pl-eyebrow-accent">Now the grid is yours</p>
+        <h2>Read your own grid</h2>
+        <p class="prose">Enter your birth date. Your numbers fill some cells and leave others empty, and the empty ones are where the reading lives. A corner can sit isolated when the cells that would link it are all empty, so fill one to see what reconnects it, or add a name or a second person as a separate layer.</p>
       </div>
       <your-grid></your-grid>
-    </section>
 
-    <section class="pl-slot wrap" id="slot-evolution">
-      <h2>How a single cell deepens</h2>
-      <p class="prose">{slot.intro}</p>
-      <p class="prose">{slot.connectionAxis}</p>
-      <ul class="pl-corners">
-        {slot.corners.map((c) => (
-          <li class="pl-corner"><span class="pl-corner-n">{c.n}</span><p class="prose">{c.line}</p></li>
-        ))}
-      </ul>
+      <details class="pl-theory">
+        <summary>How a single cell deepens</summary>
+        <div class="pl-theory-body">
+          <p class="prose">{slot.intro}</p>
+          <p class="prose">{slot.connectionAxis}</p>
+          <ul class="pl-corners">
+            {slot.corners.map((c) => (
+              <li class="pl-corner"><span class="pl-corner-n">{c.n}</span><p class="prose">{c.line}</p></li>
+            ))}
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section class="pl-doors wrap" id="deeper">
@@ -168,11 +171,17 @@ const jsonLd = [
 
     .pl-tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; background: var(--accent-bg); color: var(--accent-tx); vertical-align: middle; margin-left: 6px; letter-spacing: 0.02em; }
 
-    .pl-live { padding-top: 40px; border-top: 1px solid var(--border); }
-    .pl-live-head { margin-bottom: 24px; }
+    .pl-live { padding-top: 44px; border-top: 1px solid var(--border); }
+    .pl-live-head { margin-bottom: 26px; text-align: center; }
+    .pl-live-head .prose { margin-inline: auto; }
 
-    .pl-slot { padding-top: 8px; }
-    .pl-corners { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); margin-top: 4px; padding: 0; }
+    .pl-theory { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 8px; max-width: var(--measure); }
+    .pl-theory summary { cursor: pointer; list-style: none; padding: 14px 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .pl-theory summary::-webkit-details-marker { display: none; }
+    .pl-theory summary::before { content: "+"; font-family: var(--font-numeric); font-size: 20px; color: var(--text-muted); width: 18px; }
+    .pl-theory[open] summary::before { content: "\2212"; }
+    .pl-theory-body { padding-top: 4px; padding-bottom: 12px; }
+    .pl-corners { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); margin-top: 8px; padding: 0; }
     .pl-corner { display: flex; gap: 14px; align-items: flex-start; }
     .pl-corner-n { flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-size: 16px; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
     .pl-corner p { margin-bottom: 0; }
