@@ -249,12 +249,12 @@ const jsonLd = [
     :global(.cm-arw-svg) { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
     :global(.cm-overlay .cm-grid-row) { position: relative; z-index: 1; }
     :global(.cm-overlay .cm-ov-cell) { position: relative; z-index: 1; transition: opacity 0.25s, transform 0.25s, box-shadow 0.25s; }
-    :global(.cm-arw-trace) { pointer-events: stroke; cursor: pointer; transition: opacity 0.25s, stroke-width 0.2s; opacity: 0.4; }
-    :global(.cm-arw-head) { transition: opacity 0.25s; opacity: 0.4; }
-    /* in the default (unfocused) state traces are quiet background structure */
-    /* on focus: the active arrow lights fully, the rest nearly vanish */
+    :global(.cm-arw-trace) { pointer-events: stroke; cursor: pointer; transition: opacity 0.25s, stroke-width 0.2s; opacity: 0.55; }
+    :global(.cm-arw-head) { transition: opacity 0.25s; opacity: 0.5; }
+    /* in the default (unfocused) state all traces are visible as a full picture */
+    /* on focus: the active arrow lights fully, the rest soften but stay visible */
     :global(.cm-arw-focused .cm-arw-trace),
-    :global(.cm-arw-focused .cm-arw-head) { opacity: 0.08; }
+    :global(.cm-arw-focused .cm-arw-head) { opacity: 0.15; }
     :global(.cm-arw-focused .cm-arw-trace.cm-arw-on) { opacity: 1; stroke-width: 4; }
     :global(.cm-arw-focused .cm-arw-head.cm-arw-on) { opacity: 1; }
     /* the active arrow's cells lift; the rest dim */
@@ -265,11 +265,12 @@ const jsonLd = [
     :global(.cm-arw-chips) { display: none; flex-wrap: wrap; gap: 6px; margin: 6px 0 16px; }
     :global(.cm-arw-chips.cm-arw-chips-ready) { display: flex; }
     :global(.cm-arw-chip) {
-      font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 999px;
-      border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted);
+      font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 999px;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text);
       cursor: pointer; transition: all 0.16s; font-family: inherit;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
-    :global(.cm-arw-chip:hover) { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+    :global(.cm-arw-chip:hover) { border-color: var(--accent); background: var(--accent-bg); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     :global(.cm-arw-chip:active) { transform: translateY(0); }
     :global(.cm-arw-chip-on) { background: var(--accent); border-color: var(--accent); color: #fff; }
 
