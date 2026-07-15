@@ -162,10 +162,14 @@ function arrowSection(
     : '';
 
   return `
-    <p class="cm-arw-intro">Phillips reads three cells in a straight line as an arrow. ${DIRECTION_FRAME.row} ${DIRECTION_FRAME.column} ${DIRECTION_FRAME.diagonal}</p>
     ${synth}
     <div class="cm-arw-chips">${chips}</div>
-    <div class="cm-arw-cards">${cards}</div>`;
+    <p class="cm-arw-prompt">3 lines cross your two charts${partnership.length ? `, ${partnership.length} form${partnership.length === 1 ? 's' : ''} only together` : ''}. <b>Tap a line above to read it.</b></p>
+    <div class="cm-arw-cards">${cards}</div>
+    <details class="cm-arw-about">
+      <summary class="cm-arw-about-sum">About Phillips' arrows</summary>
+      <p class="cm-arw-intro">When three numbers line up in a row, a column, or a diagonal on the grid, Phillips calls it an arrow, a named strength or a lesson depending on whether the line is full or empty. ${DIRECTION_FRAME.row} ${DIRECTION_FRAME.column} ${DIRECTION_FRAME.diagonal}</p>
+    </details>`;
 }
 
 function dateInputs(who: string, n: number): string {
@@ -326,27 +330,32 @@ class CompatTool extends HTMLElement {
           ${arrowSection(gridA, gridB, y1, y2)}
         </div>
 
-        <div class="cm-grids">
-          <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
-          <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>
-        </div>
-        <div class="cm-signal-cards">
-          <div class="cm-signal cm-signal-pivot">
-            <span class="cm-signal-lab">The pivot 5 <span class="cm-five-flag">our extension, not Phillips</span></span>
-            <p class="cm-signal-intro">${pairedSignals.pivot.intro}</p>
-            <p class="cm-signal-body">${five.reading}</p>
+        <details class="cm-behind">
+          <summary class="cm-behind-sum">Behind the reading</summary>
+          <div class="cm-behind-body">
+            <div class="cm-grids">
+              <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
+              <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>
+            </div>
+            <div class="cm-signal-cards">
+              <div class="cm-signal cm-signal-pivot">
+                <span class="cm-signal-lab">The pivot 5 <span class="cm-five-flag">our extension, not Phillips</span></span>
+                <p class="cm-signal-intro">${pairedSignals.pivot.intro}</p>
+                <p class="cm-signal-body">${five.reading}</p>
+              </div>
+              <div class="cm-signal cm-signal-balance">
+                <span class="cm-signal-lab">Balance <span class="cm-five-flag">our extension, not Phillips</span></span>
+                <p class="cm-signal-intro">${pairedSignals.balance.intro}</p>
+                <p class="cm-signal-body">${balance.reading}</p>
+              </div>
+              <div class="cm-signal cm-signal-isolation">
+                <span class="cm-signal-lab">Isolation <span class="cm-five-flag">our extension, not Phillips</span></span>
+                <p class="cm-signal-intro">${pairedSignals.isolation.intro}</p>
+                <p class="cm-signal-body">${isoPair.reading}</p>
+              </div>
+            </div>
           </div>
-          <div class="cm-signal cm-signal-balance">
-            <span class="cm-signal-lab">Balance <span class="cm-five-flag">our extension, not Phillips</span></span>
-            <p class="cm-signal-intro">${pairedSignals.balance.intro}</p>
-            <p class="cm-signal-body">${balance.reading}</p>
-          </div>
-          <div class="cm-signal cm-signal-isolation">
-            <span class="cm-signal-lab">Isolation <span class="cm-five-flag">our extension, not Phillips</span></span>
-            <p class="cm-signal-intro">${pairedSignals.isolation.intro}</p>
-            <p class="cm-signal-body">${isoPair.reading}</p>
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="cm-mutual">

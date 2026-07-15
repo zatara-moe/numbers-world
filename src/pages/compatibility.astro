@@ -221,6 +221,27 @@ const jsonLd = [
     :global(.cm-arw-who .cm-five-flag) { margin-left: 0; margin-top: 6px; display: inline-block; }
     :global(.cm-arw-empty) { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
 
+    /* ── Collapsible sections ── */
+    :global(.cm-behind) { max-width: var(--measure); margin: 22px auto 0; }
+    :global(.cm-behind-sum) {
+      font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer;
+      padding: 10px 0; list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    :global(.cm-behind-sum::-webkit-details-marker) { display: none; }
+    :global(.cm-behind-sum::before) { content: '\203A'; font-size: 18px; transition: transform 0.2s; display: inline-block; }
+    :global(.cm-behind[open] .cm-behind-sum::before) { transform: rotate(90deg); }
+    :global(.cm-behind-body) { padding-top: 12px; }
+
+    :global(.cm-arw-about) { max-width: var(--measure); margin: 14px 0 0; }
+    :global(.cm-arw-about-sum) {
+      font-size: 12px; font-weight: 500; color: var(--text-muted); cursor: pointer;
+      padding: 6px 0; list-style: none; display: flex; align-items: center; gap: 5px;
+    }
+    :global(.cm-arw-about-sum::-webkit-details-marker) { display: none; }
+    :global(.cm-arw-about-sum::before) { content: '\203A'; font-size: 16px; transition: transform 0.2s; display: inline-block; }
+    :global(.cm-arw-about[open] .cm-arw-about-sum::before) { transform: rotate(90deg); }
+    :global(.cm-arw-about .cm-arw-intro) { margin-top: 8px; }
+
     /* ── Interactive overlay (Step B, progressive enhancement) ── */
     /* the overlay grid becomes the positioning context for the SVG */
     :global(.cm-overlay) { position: relative; }
