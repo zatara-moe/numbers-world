@@ -2,14 +2,12 @@
 /**
  * /planes — the flagship hub.
  *
- * A single 3x3 grid drives the whole page. It narrates itself through four
- * movements as the reader scrolls (planes, pivot, arrows, handoff), pinned in a
- * sticky column, then hands off to the live <your-grid> component where the same
- * grid becomes fully interactive: toggle the pivot, tap a cell, enter a date.
- *
- * The scroll narration is a <plane-stage> island. The live grid is the existing
- * <your-grid> island, unchanged. Deep-dive doors close the page. All narration
- * copy is fixed here or drawn from planes-deep-dive; nothing is recomputed.
+ * A calm, single-column editorial page. The hero offers two doors (build now, or
+ * learn first). A static tabbed <plane-explainer> teaches the three ideas
+ * (planes, pivot, arrows) on one centred grid with a live pivot toggle, then the
+ * page hands off to the live <your-grid> where the reader enters their own date.
+ * Deep-dive doors close the page. All explainer copy is fixed in the component;
+ * slot-evolution copy is drawn from planes-deep-dive. Nothing is recomputed.
  */
 import Base from '../layouts/Base.astro';
 import { planesDeepDive } from '../data/planes-deep-dive';
@@ -59,39 +57,12 @@ const jsonLd = [
       </div>
     </header>
 
-    <section class="pl-narr ps-scope wrap" id="the-grid">
-      <div class="pl-narr-stage">
-        <plane-stage></plane-stage>
-      </div>
-      <div class="pl-narr-panels">
-        <div class="ps-panel" data-step="0" id="the-planes">
-          <p class="ps-num">Movement one</p>
-          <h2>Three planes, three registers</h2>
-          <p class="prose">The Pythagorean system arranges the numbers 1 through 9 into a three-by-three square, read in three horizontal rows. Each row is a plane, a mode of being: the Physical at the base (doing), the Soul in the middle (feeling), the Mind on top (thinking).</p>
-          <p class="prose">The plane a number sits on tells you the register it works in. Every number belongs to exactly one.</p>
-        </div>
-
-        <div class="ps-panel" data-step="1" id="the-pivot">
-          <p class="ps-num">Movement two</p>
-          <h2>The 5 holds it together</h2>
-          <p class="prose">The 5 is the only number at the middle of the grid, and the only cell in direct contact with every other. It is the chart's pivot. When a 5 is present, the four corners stay connected to the rest of the chart; when it is absent, a corner can cut off on its own.</p>
-          <p class="prose">The switch on the grid is yours. Break the pivot and watch the corners loosen, then restore it.</p>
-        </div>
-
-        <div class="ps-panel" data-step="2" id="arrows">
-          <p class="ps-num">Movement three</p>
-          <h2>Lines across the grid <span class="pl-tag">held lightly</span></h2>
-          <p class="prose">When a full row, column, or diagonal fills with the numbers of a birth date, the tradition reads it as an arrow of strength. The line highlighted here, 3 through 5 to 7, is the one Phillips labels Spirituality.</p>
-          <p class="prose">The arrows are the most speculative part of the system. We include them because they are part of the tradition and some find them a useful lens, but we hedge them more than the core numbers. If any part of this site should be held most lightly, it is this one.</p>
-        </div>
-
-        <div class="ps-panel" data-step="3" id="your-grid-cue">
-          <p class="ps-num">Movement four</p>
-          <h2>Now the grid is yours</h2>
-          <p class="prose">You have watched the system on a generic grid. Below, the same grid turns live. Your birth date fills some cells and leaves others empty, and Phillips read the empty spaces as the real work: what you develop matters more than what you were born with.</p>
-          <p class="prose">Enter your date, toggle the pivot, or tap any cell. Nothing here goes inert.</p>
-        </div>
-      </div>
+    <section class="pl-explainer wrap" id="the-grid">
+      <p class="pl-eyebrow">The method</p>
+      <h2 class="pl-explainer-h">How the grid works</h2>
+      <p class="pl-explainer-sub">Three things to know before you read your own. Tap through, then build yours below.</p>
+      <plane-explainer></plane-explainer>
+      <p class="pl-explainer-cue"><a href="#build">That is the demo. Yours is next, and fully live &darr;</a></p>
     </section>
 
     <section class="pl-live wrap" id="build">
@@ -133,7 +104,7 @@ const jsonLd = [
   </article>
 
   <script>
-    import '../scripts/plane-stage.ts';
+    import '../scripts/plane-explainer.ts';
     import '../scripts/your-grid.ts';
   </script>
 
@@ -158,40 +129,43 @@ const jsonLd = [
     .pl-btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
     .pl-btn-ghost:hover { border-color: var(--accent); }
 
-    .pl-narr { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: stretch; max-width: 900px; margin-inline: auto; }
-    .pl-narr-stage { position: relative; }
-    :global(plane-stage) { display: block; height: 100%; }
-    :global(.ps-sticky) { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100vh; text-align: center; }
-    :global(.ps-eye) { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-    :global(.ps-grid) { display: flex; flex-direction: column; gap: 6px; }
-    :global(.ps-row) { display: flex; gap: 6px; }
-    :global(.ps-cell) {
+    .pl-explainer { text-align: center; max-width: 640px; margin-inline: auto; }
+    .pl-explainer-h { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0 0 6px; }
+    .pl-explainer-sub { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 46ch; margin: 0 auto 26px; }
+    .pl-explainer-cue { margin-top: 26px; font-size: 14px; }
+    .pl-explainer-cue a { color: var(--text-muted); text-decoration: none; }
+    .pl-explainer-cue a:hover { color: var(--accent); }
+
+    :global(plane-explainer) { display: block; }
+    :global(.pe-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    :global(.pe-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease); }
+    :global(.pe-tab:hover) { border-color: var(--border-strong); }
+    :global(.pe-tab.is-on) { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 500; }
+
+    :global(.pe-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
+    :global(.pe-row) { display: flex; gap: 6px; }
+    :global(.pe-cell) {
       width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
       font-family: var(--font-numeric); font-size: 24px; border-radius: 13px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
-      transition: opacity .45s var(--ease), border-color .45s var(--ease), background .45s var(--ease), color .45s var(--ease), transform .45s var(--ease);
+      transition: opacity .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease), color .35s var(--ease);
     }
-    :global(.ps-cell.ps-plane) { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 9%, transparent); color: var(--pt); }
-    :global(.ps-cell.ps-pivot) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); border-width: 2px; }
-    :global(.ps-cell.ps-corner-off) { opacity: .34; border-style: dashed; }
-    :global(.ps-cell.ps-arrow) { border-color: var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 10%, transparent); color: var(--mind-tx); }
-    :global(.ps-cell.ps-dim) { opacity: .3; }
+    :global(.pe-cell.pe-plane) { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pt); }
+    :global(.pe-cell.pe-pivot) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); border-width: 2px; }
+    :global(.pe-cell.pe-off) { opacity: .34; border-style: dashed; }
+    :global(.pe-cell.pe-arrow) { border-color: var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 10%, transparent); color: var(--mind-tx); }
+    :global(.pe-cell.pe-dim) { opacity: .3; }
 
-    :global(.ps-toggle-wrap) { min-height: 34px; }
-    :global(.ps-toggle) { display: inline-flex; align-items: center; gap: 9px; background: none; border: 0; cursor: pointer; padding: 6px 4px; font: inherit; color: var(--text); }
-    :global(.ps-toggle-track) { width: 40px; height: 23px; border-radius: 20px; background: var(--plane-soul); position: relative; transition: background .25s var(--ease); flex-shrink: 0; }
-    :global(.ps-toggle[aria-pressed="false"] .ps-toggle-track) { background: var(--border-strong); }
-    :global(.ps-toggle-knob) { position: absolute; top: 3px; left: 20px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: left .25s var(--ease); }
-    :global(.ps-toggle[aria-pressed="false"] .ps-toggle-knob) { left: 3px; }
-    :global(.ps-toggle-lab) { font-size: 13px; }
+    :global(.pe-caption) { max-width: 44ch; margin: 22px auto 0; min-height: 88px; }
+    :global(.pe-cap-text) { font-size: 14px; line-height: 1.65; color: var(--text-secondary); margin: 0; }
+    :global(.pe-toggle-wrap) { margin-top: 14px; }
+    :global(.pe-toggle) { display: inline-flex; align-items: center; gap: 9px; background: none; border: 0; cursor: pointer; padding: 6px 4px; font: inherit; color: var(--text); }
+    :global(.pe-toggle-track) { width: 40px; height: 23px; border-radius: 20px; background: var(--plane-soul); position: relative; transition: background .2s var(--ease); flex-shrink: 0; }
+    :global(.pe-toggle[aria-pressed="false"] .pe-toggle-track) { background: var(--border-strong); }
+    :global(.pe-toggle-knob) { position: absolute; top: 3px; left: 20px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: left .2s var(--ease); }
+    :global(.pe-toggle[aria-pressed="false"] .pe-toggle-knob) { left: 3px; }
+    :global(.pe-toggle-lab) { font-size: 13px; }
 
-    :global(.ps-stepper) { display: none; gap: 6px; flex-wrap: wrap; justify-content: center; }
-    :global(.ps-dot) { font-size: 12px; padding: 7px 11px; border-radius: var(--radius-md); border: 1px solid transparent; background: none; color: var(--text-muted); cursor: pointer; font: inherit; }
-    :global(.ps-dot.is-on) { background: var(--surface); border-color: var(--border); color: var(--text); font-weight: 500; }
-
-    .pl-narr-panels { display: flex; flex-direction: column; }
-    .ps-panel { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
-    .ps-num { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
     .pl-tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; background: var(--accent-bg); color: var(--accent-tx); vertical-align: middle; margin-left: 6px; letter-spacing: 0.02em; }
 
     .pl-live { padding-top: 40px; border-top: 1px solid var(--border); }
@@ -212,12 +186,8 @@ const jsonLd = [
 
     section.wrap { margin-bottom: 64px; }
 
-    @media (max-width: 900px) {
-      .pl-narr { grid-template-columns: 1fr; gap: 8px; max-width: 560px; }
-      :global(.ps-sticky) { position: static; top: auto; min-height: 0; padding-bottom: 8px; }
-      :global(.ps-stepper) { display: flex; }
-      .ps-panel { min-height: 0; padding: 12px 0 24px; border-bottom: 1px dashed var(--border); }
-      .ps-panel:last-child { border-bottom: 0; }
+    @media (max-width: 640px) {
+      :global(.pe-cell) { width: 54px; height: 54px; font-size: 21px; }
       .pl-doors-grid { grid-template-columns: 1fr; }
     }
   </style>
