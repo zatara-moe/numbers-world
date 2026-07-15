@@ -128,9 +128,13 @@ const jsonLd = [
 
     /* READING GRID */
     :global(.pp-reading) { text-align: center; margin-bottom: 28px; }
+    :global(.pp-stage) { position: relative; display: inline-block; }
     :global(.pp-grid-wrap) { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    :global(.pp-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
-    :global(.pp-row) { display: flex; gap: 6px; }
+    :global(.pp-grid) { display: grid; grid-template-columns: auto repeat(3, 72px); gap: 6px; align-items: stretch; }
+    :global(.pp-label) { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-size: 11px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; padding: 3px 7px; border-radius: 10px 0 0 10px; width: 24px; }
+    :global(.pp-label-mind) { background: color-mix(in srgb, var(--plane-mind) 8%, transparent); color: var(--mind-tx); }
+    :global(.pp-label-soul) { background: color-mix(in srgb, var(--plane-soul) 8%, transparent); color: var(--soul-tx); }
+    :global(.pp-label-phys) { background: color-mix(in srgb, var(--plane-physical) 8%, transparent); color: var(--phys-tx); }
     :global(.pp-cell) {
       width: 72px; height: 72px; display: flex; align-items: center; justify-content: center;
       font-family: var(--font-numeric); font-size: 28px; border-radius: 15px;
@@ -149,6 +153,16 @@ const jsonLd = [
     :global(.pp-arrow-dim) { opacity: .35; }
     :global(.pp-summary) { text-align: center; font-size: 15px; line-height: 1.6; color: var(--text-secondary); max-width: 44ch; margin: 0; }
     :global(.pp-summary b) { font-weight: 500; color: var(--text); }
+
+    /* Arrow SVG overlay */
+    :global(.pp-arrows) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+    :global(.pp-arrow-complete) { stroke: var(--plane-mind); stroke-width: 2.5; stroke-linecap: round; opacity: .6; }
+    :global(.pp-arrow-incomplete) { stroke: var(--border-strong); stroke-width: 2; stroke-linecap: round; opacity: .25; stroke-dasharray: 6 4; }
+    :global(.pp-legend) { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    :global(.pp-legend[hidden]) { display: none; }
+    :global(.pp-legend-line) { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+    :global(.pp-legend-complete) { background: var(--plane-mind); }
+    :global(.pp-legend-incomplete) { background: var(--border-strong); opacity: .4; }
 
     :global(.pp-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
     :global(.pp-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }

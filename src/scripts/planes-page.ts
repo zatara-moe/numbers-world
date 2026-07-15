@@ -77,22 +77,22 @@ function contextCaption(tab: 'planes' | 'pivot' | 'arrows', counts: Counts): str
     const heavy = weights.reduce((a, b) => (a.pct > b.pct ? a : b));
     const emptyPlanes = weights.filter((w) => w.count === 0);
     if (emptyPlanes.length) {
-      return `Your chart has nothing on the ${emptyPlanes.map((p) => p.name).join(' or ')} ${emptyPlanes.length === 1 ? 'plane' : 'planes'}. It leans toward the ${heavy.name} plane, the register of ${heavy.note}. Each row is a mode of being: Physical (doing), Soul (feeling), Mind (thinking).`;
+      return `Your numbers land on ${3 - emptyPlanes.length} of 3 rows. Nothing on ${emptyPlanes.map((p) => p.name).join(' or ')}, which is where you grow.`;
     }
-    return `Your chart sits across all three planes, leaning toward the ${heavy.name} plane (${heavy.note}). Physical at the base (doing), Soul in the middle (feeling), Mind on top (thinking).`;
+    return `You cover all three rows, leaning toward ${heavy.name} (${heavy.note}).`;
   }
   if (tab === 'pivot') {
     const has5 = (counts[5] || 0) > 0;
     return has5
-      ? 'Your chart has a 5, so the centre holds. The 5 is the only cell in contact with every other, and with it present, every corner stays connected to the rest of the chart.'
-      : 'Your chart has no 5. The centre cell is empty, which means a corner number can cut off from the rest of the chart if its linking cells are also missing.';
+      ? 'Your 5 is present. The centre holds and every corner stays connected.'
+      : 'Your centre is empty. Corner numbers can get cut off from the rest.';
   }
   // arrows
   const complete = ARROW_LINES.filter((l) => l.n.every((n) => counts[n] > 0));
   if (complete.length) {
-    return `Your chart completes ${complete.length} arrow ${complete.length === 1 ? 'line' : 'lines'}: ${complete.map((l) => l.s).join(', ')}. Phillips reads a complete line as a strength, not a guarantee. The arrows are the most speculative part of the system.`;
+    return `You complete ${complete.length} full ${complete.length === 1 ? 'line' : 'lines'}: ${complete.map((l) => l.s).join(', ')}. Read as natural strengths.`;
   }
-  return 'Your chart does not complete any full arrow lines. That is normal and does not mean absence of those qualities. The arrows are the most speculative part of the system, and we hold them most lightly.';
+  return 'No full lines completed. Normal. Names where you build, not what you lack.';
 }
 
 interface Door {
@@ -215,15 +215,22 @@ class PlanesPage extends HTMLElement {
       <div class="pp-reading">
         <div class="pp-tabs" role="tablist">
           <button class="pp-tab ${this.tab === 'planes' ? 'is-on' : ''}" data-t="planes" role="tab">Your planes</button>
-          <button class="pp-tab ${this.tab === 'pivot' ? 'is-on' : ''}" data-t="pivot" role="tab">The pivot 5</button>
-          <button class="pp-tab ${this.tab === 'arrows' ? 'is-on' : ''}" data-t="arrows" role="tab">Your arrows</button>
+          <button class="pp-tab ${this.tab === 'pivot' ? 'is-on' : ''}" data-t="pivot" role="tab">The pivot</button>
+          <button class="pp-tab ${this.tab === 'arrows' ? 'is-on' : ''}" data-t="arrows" role="tab">Arrows</button>
         </div>
         <div class="pp-grid-wrap">
-          <div class="pp-grid-slot">
-            ${this.gridHTML(this.tab)}
+          <div class="pp-stage">
+            <div class="pp-grid-slot">
+              ${this.gridHTML(this.tab)}
+            </div>
+            <svg class="pp-arrows" aria-hidden="true"></svg>
           </div>
           <p class="pp-summary">${summary}</p>
           <p class="pp-cap">${contextCaption(this.tab, this.counts)}</p>
+          <div class="pp-legend" ${this.tab !== 'arrows' ? 'hidden' : ''}>
+            <span><span class="pp-legend-line pp-legend-complete"></span> Complete</span>
+            <span><span class="pp-legend-line pp-legend-incomplete"></span> Incomplete</span>
+          </div>
         </div>
       </div>
 
@@ -240,26 +247,30 @@ class PlanesPage extends HTMLElement {
       </div>`;
 
     this.bind();
+    if (this.tab === 'arrows') this.drawArrows();
   }
 
   private gridHTML(mode: 'plain' | 'planes' | 'pivot' | 'arrows'): string {
     const c = this.counts;
     const has5 = (c[5] || 0) > 0;
+    const ROW_LABELS: Record<number, { label: string; plane: Plane }> = {
+      0: { label: 'Mind', plane: 'mind' },
+      1: { label: 'Soul', plane: 'soul' },
+      2: { label: 'Body', plane: 'phys' },
+    };
     return `<div class="pp-grid" role="img" aria-label="Your birth chart grid">${LAYOUT.map(
-      (row) =>
-        `<div class="pp-row">${row
+      (row, ri) => {
+        const { label, plane: rowPlane } = ROW_LABELS[ri];
+        const labelHTML = `<div class="pp-label pp-label-${rowPlane}">${label}</div>`;
+        const cellsHTML = row
           .map((n) => {
             const present = (c[n] || 0) > 0;
             const plane = PLANE_OF[n];
             const count = c[n] || 0;
             let cls = present ? 'pp-cell pp-on' : 'pp-cell pp-empty';
-            let style = '';
 
             if (mode === 'plain' || mode === 'planes') {
-              if (present) {
-                cls += ` pp-p-${plane}`;
-                if (mode === 'planes') style = `color:${PLANE_COL[plane]}`;
-              }
+              if (present) cls += ` pp-p-${plane}`;
             } else if (mode === 'pivot') {
               if (n === 5 && present) cls += ' pp-pivot-on';
               else if ([1, 3, 7, 9].includes(n) && present && !has5) cls += ' pp-corner-loose';
@@ -272,10 +283,12 @@ class PlanesPage extends HTMLElement {
               else cls += present ? ' pp-arrow-dim' : '';
             }
 
-            const badge = count > 1 ? `<sub class="pp-count">${count}</sub>` : '';
-            return `<div class="${cls}"${style ? ` style="${style}"` : ''}>${n}${badge}</div>`;
+            const badge = count > 1 ? `<sub class="pp-count">\u00d7${count}</sub>` : '';
+            return `<div class="${cls}" data-n="${n}">${n}${badge}</div>`;
           })
-          .join('')}</div>`,
+          .join('');
+        return labelHTML + cellsHTML;
+      },
     ).join('')}</div>`;
   }
 
@@ -295,8 +308,57 @@ class PlanesPage extends HTMLElement {
         const gridSlot = this.querySelector('.pp-grid-slot') as HTMLElement;
         gridSlot.innerHTML = this.gridHTML(this.tab);
         (this.querySelector('.pp-cap') as HTMLElement).textContent = contextCaption(this.tab, this.counts);
+
+        const svg = this.querySelector('.pp-arrows') as SVGElement;
+        const legend = this.querySelector('.pp-legend') as HTMLElement;
+        if (this.tab === 'arrows') {
+          this.drawArrows();
+          legend.hidden = false;
+        } else {
+          svg.innerHTML = '';
+          svg.style.display = 'none';
+          legend.hidden = true;
+        }
       });
     });
+  }
+
+  private drawArrows() {
+    const svg = this.querySelector('.pp-arrows') as SVGElement;
+    const stage = this.querySelector('.pp-stage') as HTMLElement;
+    if (!svg || !stage) return;
+
+    svg.innerHTML = '';
+    svg.style.display = 'block';
+    const stageRect = stage.getBoundingClientRect();
+    svg.setAttribute('width', String(stage.offsetWidth));
+    svg.setAttribute('height', String(stage.offsetHeight));
+
+    const cells = this.querySelectorAll('.pp-cell[data-n]');
+    const cellMap = new Map<number, HTMLElement>();
+    cells.forEach((c) => cellMap.set(Number((c as HTMLElement).dataset.n), c as HTMLElement));
+
+    for (const line of ARROW_LINES) {
+      const first = cellMap.get(line.n[0]);
+      const last = cellMap.get(line.n[line.n.length - 1]);
+      if (!first || !last) continue;
+
+      const r1 = first.getBoundingClientRect();
+      const r2 = last.getBoundingClientRect();
+      const x1 = r1.left - stageRect.left + r1.width / 2;
+      const y1 = r1.top - stageRect.top + r1.height / 2;
+      const x2 = r2.left - stageRect.left + r2.width / 2;
+      const y2 = r2.top - stageRect.top + r2.height / 2;
+
+      const complete = line.n.every((nn) => (this.counts[nn] || 0) > 0);
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      el.setAttribute('x1', String(x1));
+      el.setAttribute('y1', String(y1));
+      el.setAttribute('x2', String(x2));
+      el.setAttribute('y2', String(y2));
+      el.setAttribute('class', complete ? 'pp-arrow-complete' : 'pp-arrow-incomplete');
+      svg.appendChild(el);
+    }
   }
 
   private esc(s: string): string {
