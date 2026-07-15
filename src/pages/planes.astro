@@ -1,21 +1,21 @@
 ---
 /**
- * /planes — the flagship hub.
+ * /planes — the personal-first hub.
  *
- * A calm, single-column editorial page. The hero offers two doors (build now, or
- * learn first). A static tabbed <plane-explainer> teaches the three ideas
- * (planes, pivot, arrows) on one centred grid with a live pivot toggle, then the
- * page hands off to the live <your-grid> where the reader enters their own date.
- * Deep-dive doors close the page. All explainer copy is fixed in the component;
- * slot-evolution copy is drawn from planes-deep-dive. Nothing is recomputed.
+ * The page leads with a date entry. Type your birthday and everything that
+ * follows is about YOUR grid: contextual tabs teaching on your chart, contextual
+ * doors surfacing what is interesting. A "learn first" skip path drops to the
+ * static <plane-explainer> for visitors who want theory before personal, and for
+ * crawlers who cannot fill the form.
+ *
+ * The <planes-page> island handles both states (empty / filled). The static
+ * explainer and deep-dive doors sit below as fallback content, always rendered.
  */
 import Base from '../layouts/Base.astro';
 import { planesDeepDive } from '../data/planes-deep-dive';
 import '../styles/your-grid.css';
 
 const planes = planesDeepDive.planes;
-const slot = planesDeepDive.slotEvolution;
-
 const planeMeta = {
   phys: { css: 'physical', tx: 'phys-tx' },
   soul: { css: 'soul', tx: 'soul-tx' },
@@ -26,9 +26,9 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'The Three Planes of Numerology',
+    headline: 'The Three Planes: Physical, Soul, and Mind',
     description:
-      'The 3x3 grid the Pythagorean system is built on: the Physical, Soul, and Mind planes, the pivot 5 at their centre, and how a single cell deepens. Interactive.',
+      'The Pythagorean grid explained plainly: three planes, the pivot 5 that connects them, and a live tool to read your own birth chart. No hype, no predictions.',
     author: { '@type': 'Organization', name: 'Numbers World' },
     publisher: { '@type': 'Organization', name: 'Numbers World' },
     mainEntityOfPage: 'https://numbersworld.org/planes/',
@@ -37,55 +37,27 @@ const jsonLd = [
 ---
 
 <Base
-  title="The Three Planes, the grid numerology is built on"
-  description="The Physical, Soul, and Mind planes: the 3x3 grid at the heart of Pythagorean numerology, the pivot 5 that connects it, and how a cell deepens. Interactive and explained plainly."
+  title="The Three Planes: Physical, Soul, and Mind"
+  description="The Pythagorean grid explained plainly: three planes, the pivot 5 that connects them, and a live tool to read your own birth chart. No hype, no predictions."
   path="/planes/"
   jsonLd={jsonLd}
 >
   <article class="pl">
     <header class="pl-hero wrap">
-      <p class="pl-eyebrow">The method</p>
-      <h1>Every reading here is built on <b>nine cells</b></h1>
-      <div class="pl-hero-grid" aria-hidden="true">
-        <div class="pl-hg-row"><span>3</span><span>6</span><span>9</span></div>
-        <div class="pl-hg-row"><span>2</span><span>5</span><span>8</span></div>
-        <div class="pl-hg-row"><span>1</span><span>4</span><span>7</span></div>
-      </div>
-      <p class="pl-lede">The nine single digits sort onto three planes, and the plane a number sits on tells you the register it works in. Learn how the grid works below, or jump straight to your own.</p>
-      <div class="pl-hero-actions">
-        <a class="pl-btn pl-btn-primary" href="#build">Build my grid</a>
-        <a class="pl-btn pl-btn-ghost" href="#the-grid">See how it works first</a>
-      </div>
+      <p class="pl-eyebrow">The Pythagorean grid</p>
+      <h1>Three planes, <b>nine cells</b></h1>
+      <p class="pl-lede">Your birth date fills some cells of a three-by-three grid and leaves others empty. Each row is a plane: Physical, Soul, or Mind. The pattern is what gets read.</p>
     </header>
 
-    <section class="pl-explainer wrap" id="the-grid">
-      <p class="pl-eyebrow">The method</p>
-      <h2 class="pl-explainer-h">How the grid works</h2>
-      <p class="pl-explainer-sub">Three things to know before you read your own. Tap through, then build yours below.</p>
-      <plane-explainer></plane-explainer>
-      <p class="pl-explainer-cue"><a href="#build">That is the demo. Yours is next, and fully live &darr;</a></p>
+    <section class="pl-personal wrap" id="build">
+      <planes-page></planes-page>
+      <p class="pl-skip"><a href="#how">I want to learn how it works first</a></p>
     </section>
 
-    <section class="pl-live wrap" id="build">
-      <div class="pl-live-head">
-        <p class="pl-eyebrow pl-eyebrow-accent">Now the grid is yours</p>
-        <h2>Read your own grid</h2>
-        <p class="prose">Enter your birth date. Your numbers fill some cells and leave others empty, and the empty ones are where the reading lives. A corner can sit isolated when the cells that would link it are all empty, so fill one to see what reconnects it, or add a name or a second person as a separate layer.</p>
-      </div>
-      <your-grid></your-grid>
-
-      <details class="pl-theory">
-        <summary>How a single cell deepens</summary>
-        <div class="pl-theory-body">
-          <p class="prose">{slot.intro}</p>
-          <p class="prose">{slot.connectionAxis}</p>
-          <ul class="pl-corners">
-            {slot.corners.map((c) => (
-              <li class="pl-corner"><span class="pl-corner-n">{c.n}</span><p class="prose">{c.line}</p></li>
-            ))}
-          </ul>
-        </div>
-      </details>
+    <section class="pl-explainer wrap" id="how">
+      <h2 class="pl-explainer-h">How the grid works</h2>
+      <p class="pl-explainer-sub">Three ideas sit behind every reading on this site. Tap through each one.</p>
+      <plane-explainer></plane-explainer>
     </section>
 
     <section class="pl-doors wrap" id="deeper">
@@ -107,58 +79,121 @@ const jsonLd = [
   </article>
 
   <script>
+    import '../scripts/planes-page.ts';
     import '../scripts/plane-explainer.ts';
-    import '../scripts/your-grid.ts';
   </script>
 
   <style>
-    .pl h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 0 0 20px; }
+    .pl h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 0 0 12px; }
     .pl h1 b { color: var(--accent); font-weight: 500; }
     .pl h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin-bottom: 12px; }
     .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
-    .prose a { color: var(--accent); font-weight: 500; }
     .pl-eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
-    .pl-eyebrow-accent { color: var(--accent); }
 
-    .pl-hero { text-align: center; padding: clamp(40px, 8vh, 88px) 20px 56px; display: flex; flex-direction: column; align-items: center; }
-    .pl-lede { max-width: 42ch; color: var(--text-muted); line-height: 1.6; margin: 0 0 20px; }
-    .pl-hero-grid { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 24px; }
-    .pl-hg-row { display: flex; gap: 5px; }
-    .pl-hg-row span { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-size: 16px; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
-    .pl-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
-    .pl-btn { display: inline-flex; align-items: center; padding: 11px 22px; border-radius: var(--radius-md); font-size: 15px; font-weight: 500; text-decoration: none; transition: transform .15s var(--ease), background .15s var(--ease), border-color .15s var(--ease); }
-    .pl-btn-primary { background: var(--accent); color: #fff; }
-    .pl-btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .pl-btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
-    .pl-btn-ghost:hover { border-color: var(--accent); }
+    /* HERO */
+    .pl-hero { text-align: center; padding: clamp(32px, 6vh, 64px) 20px 24px; display: flex; flex-direction: column; align-items: center; }
+    .pl-lede { max-width: 44ch; color: var(--text-muted); line-height: 1.6; margin: 0; }
 
-    .pl-explainer { text-align: center; max-width: 640px; margin-inline: auto; }
+    /* PERSONAL SECTION */
+    .pl-personal { max-width: 640px; margin-inline: auto; }
+    .pl-skip { text-align: center; margin-top: 18px; }
+    .pl-skip a { font-size: 13px; color: var(--text-muted); text-decoration: underline; }
+    .pl-skip a:hover { color: var(--accent); }
+
+    /* PLANES-PAGE COMPONENT */
+    :global(planes-page) { display: block; }
+    :global(.pp-form-wrap) { text-align: center; }
+    :global(.pp-form) { display: inline-block; }
+    :global(.pp-fields) { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+    :global(.pp-field) { display: flex; flex-direction: column; gap: 5px; }
+    :global(.pp-field span) { font-size: 12px; color: var(--text-muted); letter-spacing: 0.03em; }
+    :global(.pp-field select), :global(.pp-field input) { height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); font-size: 15px; color: var(--text); }
+    :global(.pp-mo select) { min-width: 120px; }
+    :global(.pp-dy input) { width: 72px; }
+    :global(.pp-yr input) { width: 90px; }
+    :global(.pp-go) { height: 42px; padding: 0 20px; border-radius: var(--radius-md); border: none; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .15s var(--ease); }
+    :global(.pp-go:hover) { background: var(--accent-hover); }
+
+    /* BAR (post-entry) */
+    :global(.pp-bar) { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; }
+    :global(.pp-bar-label) { font-size: 14px; color: var(--text-muted); }
+    :global(.pp-bar-label b) { color: var(--text); font-weight: 500; }
+    :global(.pp-bar-edit) { font-size: 13px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+
+    /* READING GRID */
+    :global(.pp-reading) { margin-bottom: 28px; }
+    :global(.pp-grid-wrap) { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    :global(.pp-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
+    :global(.pp-row) { display: flex; gap: 6px; }
+    :global(.pp-cell) {
+      width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-numeric); font-size: 24px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+      transition: all .35s var(--ease); position: relative;
+    }
+    :global(.pp-on) { color: var(--text); }
+    :global(.pp-empty) { border-style: dashed; opacity: .4; }
+    :global(.pp-count) { font-size: 11px; vertical-align: sub; margin-left: 1px; opacity: .7; }
+    :global(.pp-on.pp-p-phys) { border-color: var(--plane-physical); background: color-mix(in srgb, var(--plane-physical) 8%, transparent); }
+    :global(.pp-on.pp-p-soul) { border-color: var(--plane-soul); background: color-mix(in srgb, var(--plane-soul) 8%, transparent); }
+    :global(.pp-on.pp-p-mind) { border-color: var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 8%, transparent); }
+    :global(.pp-pivot-on) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); border-width: 2px; }
+    :global(.pp-corner-loose) { opacity: .35; border-style: dashed; }
+    :global(.pp-arrow-on) { border-color: var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 10%, transparent); color: var(--mind-tx); }
+    :global(.pp-arrow-dim) { opacity: .35; }
+    :global(.pp-summary) { text-align: center; font-size: 15px; line-height: 1.6; color: var(--text-secondary); max-width: 44ch; margin: 0; }
+    :global(.pp-summary b) { font-weight: 500; color: var(--text); }
+
+    /* EXPLAIN TABS */
+    :global(.pp-explain) { text-align: center; padding-top: 28px; border-top: 1px solid var(--border); margin-bottom: 28px; }
+    :global(.pp-explain-h) { font-family: var(--font-display); font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+    :global(.pp-explain-sub) { font-size: 13px; color: var(--text-muted); margin: 0 0 20px; }
+    :global(.pp-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    :global(.pp-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }
+    :global(.pp-tab:hover) { border-color: var(--border-strong); }
+    :global(.pp-tab.is-on) { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 500; }
+    :global(.pp-tab-grid) { margin-bottom: 14px; display: flex; justify-content: center; }
+    :global(.pp-cap) { font-size: 14px; line-height: 1.65; color: var(--text-secondary); max-width: 46ch; margin: 0 auto; }
+
+    /* CONTEXTUAL DOORS */
+    :global(.pp-doors) { padding-top: 24px; border-top: 1px solid var(--border); margin-bottom: 24px; }
+    :global(.pp-doors-h) { font-family: var(--font-display); font-size: 17px; font-weight: 500; margin: 0 0 14px; }
+    :global(.pp-doorlist) { display: flex; flex-direction: column; gap: 8px; }
+    :global(.pp-door) { display: flex; flex-direction: column; gap: 3px; padding: 13px 16px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .15s var(--ease), transform .15s var(--ease); }
+    :global(.pp-door:hover) { transform: translateX(3px); border-color: var(--border-strong); }
+    :global(.pp-door-hl) { border-left-color: var(--accent); }
+    :global(.pp-door-text) { font-size: 15px; font-weight: 500; color: var(--text); }
+    :global(.pp-door-detail) { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* FULL GRID LINK */
+    :global(.pp-full-link) { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); }
+    :global(.pp-full-link a) { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
+    :global(.pp-full-link a:hover) { text-decoration: underline; }
+    :global(.pp-full-link span) { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* STATIC EXPLAINER (skip path + crawlers) */
+    .pl-explainer { text-align: center; max-width: 640px; margin-inline: auto; padding-top: 48px; border-top: 1px solid var(--border); }
     .pl-explainer-h { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0 0 6px; }
     .pl-explainer-sub { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 46ch; margin: 0 auto 26px; }
-    .pl-explainer-cue { margin-top: 26px; font-size: 14px; }
-    .pl-explainer-cue a { color: var(--text-muted); text-decoration: none; }
-    .pl-explainer-cue a:hover { color: var(--accent); }
 
     :global(plane-explainer) { display: block; }
     :global(.pe-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
-    :global(.pe-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease); }
+    :global(.pe-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }
     :global(.pe-tab:hover) { border-color: var(--border-strong); }
     :global(.pe-tab.is-on) { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 500; }
-
     :global(.pe-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
     :global(.pe-row) { display: flex; gap: 6px; }
     :global(.pe-cell) {
       width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
       font-family: var(--font-numeric); font-size: 24px; border-radius: 13px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
-      transition: opacity .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease), color .35s var(--ease);
+      transition: all .35s var(--ease);
     }
     :global(.pe-cell.pe-plane) { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pt); }
     :global(.pe-cell.pe-pivot) { border-color: var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx); border-width: 2px; }
     :global(.pe-cell.pe-off) { opacity: .34; border-style: dashed; }
     :global(.pe-cell.pe-arrow) { border-color: var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 10%, transparent); color: var(--mind-tx); }
     :global(.pe-cell.pe-dim) { opacity: .3; }
-
     :global(.pe-caption) { max-width: 44ch; margin: 22px auto 0; min-height: 88px; }
     :global(.pe-cap-text) { font-size: 14px; line-height: 1.65; color: var(--text-secondary); margin: 0; }
     :global(.pe-toggle-wrap) { margin-top: 14px; }
@@ -169,23 +204,7 @@ const jsonLd = [
     :global(.pe-toggle[aria-pressed="false"] .pe-toggle-knob) { left: 3px; }
     :global(.pe-toggle-lab) { font-size: 13px; }
 
-    .pl-tag { display: inline-block; font-size: 11px; padding: 2px 9px; border-radius: 20px; background: var(--accent-bg); color: var(--accent-tx); vertical-align: middle; margin-left: 6px; letter-spacing: 0.02em; }
-
-    .pl-live { padding-top: 44px; border-top: 1px solid var(--border); }
-    .pl-live-head { margin-bottom: 26px; text-align: center; }
-    .pl-live-head .prose { margin-inline: auto; }
-
-    .pl-theory { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 8px; max-width: var(--measure); }
-    .pl-theory summary { cursor: pointer; list-style: none; padding: 14px 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 8px; }
-    .pl-theory summary::-webkit-details-marker { display: none; }
-    .pl-theory summary::before { content: "+"; font-family: var(--font-numeric); font-size: 20px; color: var(--text-muted); width: 18px; }
-    .pl-theory[open] summary::before { content: "\2212"; }
-    .pl-theory-body { padding-top: 4px; padding-bottom: 12px; }
-    .pl-corners { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: var(--measure); margin-top: 8px; padding: 0; }
-    .pl-corner { display: flex; gap: 14px; align-items: flex-start; }
-    .pl-corner-n { flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-size: 16px; font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
-    .pl-corner p { margin-bottom: 0; }
-
+    /* DOORS (static, always visible) */
     .pl-doors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .pl-doors-sec { margin-top: 12px; }
     .pl-door { display: flex; flex-direction: column; gap: 4px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 0 var(--radius-md) var(--radius-md) 0; text-decoration: none; transition: border-color .15s var(--ease), transform .2s var(--ease); }
@@ -193,9 +212,10 @@ const jsonLd = [
     .pl-door strong { font-weight: 500; font-size: 15px; color: var(--text); }
     .pl-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
-    section.wrap { margin-bottom: 64px; }
+    section.wrap { margin-bottom: 56px; }
 
     @media (max-width: 640px) {
+      :global(.pp-cell) { width: 54px; height: 54px; font-size: 21px; }
       :global(.pe-cell) { width: 54px; height: 54px; font-size: 21px; }
       .pl-doors-grid { grid-template-columns: 1fr; }
     }
