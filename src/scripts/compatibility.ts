@@ -18,6 +18,7 @@ import { base } from '../lib/numerology/core';
 import { TRAIT_WORDS, PLANE_TRAIT } from '../data/trait-words';
 import { computePairArrows, isUniversalShare, type ArrowStatus } from '../lib/numerology/pair-arrows';
 import { DIRECTION_FRAME } from '../data/arrows';
+import { enhanceArrows } from './arrow-overlay';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -122,7 +123,7 @@ function arrowSection(
         ? `<span class="cm-five-flag">our extension, not Phillips</span>`
         : '';
       return `
-        <div class="cm-arw-card ${meta.cls}">
+        <div class="cm-arw-card ${meta.cls}" data-arrow="${pa.def.id}">
           <div class="cm-arw-card-head">
             <span class="cm-arw-name">${name}</span>
             <span class="cm-arw-tag">${meta.label}</span>
@@ -131,6 +132,16 @@ function arrowSection(
           <p class="cm-arw-desc">${reading}</p>
           <p class="cm-arw-who">${arrowWhoLine(pa.status, pa.aCells, pa.bCells, pa.missing)} ${oursFlag}</p>
         </div>`;
+    })
+    .join('');
+
+  // interactive chips (progressive enhancement; hidden until JS adds the class)
+  const chips = arrows
+    .map((pa) => {
+      const meta = ARROW_STATUS_META[pa.status];
+      const isEmpty = pa.status === 'shared-gap';
+      const name = isEmpty ? pa.def.emptyName : pa.def.filledName;
+      return `<button class="cm-arw-chip ${meta.cls}" data-arrow="${pa.def.id}" type="button">${name}</button>`;
     })
     .join('');
 
@@ -153,6 +164,7 @@ function arrowSection(
   return `
     <p class="cm-arw-intro">Phillips reads three cells in a straight line as an arrow. ${DIRECTION_FRAME.row} ${DIRECTION_FRAME.column} ${DIRECTION_FRAME.diagonal}</p>
     ${synth}
+    <div class="cm-arw-chips">${chips}</div>
     <div class="cm-arw-cards">${cards}</div>`;
 }
 
@@ -357,6 +369,12 @@ class CompatTool extends HTMLElement {
     el.querySelectorAll('[data-plane]').forEach((n) => {
       const p = (n as HTMLElement).dataset.plane;
       (n as HTMLElement).style.color = `var(--plane-${p === 'phys' ? 'physical' : p})`;
+    });
+
+    // Progressive enhancement: draw interactive arrow overlay over the grid.
+    // Deferred to next frame so the grid has laid out and cells can be measured.
+    requestAnimationFrame(() => {
+      try { enhanceArrows(el, gridA, gridB); } catch { /* static cards remain */ }
     });
 
     const ctxEl = el.querySelector('#cm-context') as HTMLElement;

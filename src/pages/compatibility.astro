@@ -187,29 +187,70 @@ const jsonLd = [
       background: var(--accent-bg); margin-bottom: 18px;
     }
     :global(.cm-arw-synth b) { color: var(--accent-tx); font-weight: 600; }
-    :global(.cm-arw-cards) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    :global(.cm-arw-cards) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
     @media (max-width: 560px) { :global(.cm-arw-cards) { grid-template-columns: 1fr; } }
     :global(.cm-arw-card) {
       padding: 14px 16px; border-radius: var(--radius-md);
       background: var(--surface); border: 1px solid var(--border);
-      border-left-width: 3px;
+      border-left-width: 3px; display: flex; flex-direction: column;
     }
     /* status colours, reusing plane/accent tokens */
     :global(.cm-arw-partnership) { border-left-color: var(--accent); }
     :global(.cm-arw-shared) { border-left-color: var(--plane-soul); }
     :global(.cm-arw-a) { border-left-color: var(--plane-physical); }
     :global(.cm-arw-b) { border-left-color: var(--plane-mind); }
-    :global(.cm-arw-gap) { border-left-style: dashed; border-left-color: var(--border-strong); background: var(--bg); }
+    /* a shared gap is an absence: dashed all around, muted fill, spans full width */
+    :global(.cm-arw-gap) {
+      grid-column: 1 / -1;
+      border: 1.5px dashed var(--border-strong);
+      background: transparent;
+    }
     :global(.cm-arw-card-head) { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     :global(.cm-arw-name) { font-family: var(--font-display); font-weight: 500; font-size: 16px; }
     :global(.cm-arw-tag) {
       font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
       color: var(--text-muted); white-space: nowrap;
+      padding: 2px 7px; border-radius: 999px; background: var(--bg);
     }
     :global(.cm-arw-geo) { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-family: var(--font-numeric); }
     :global(.cm-arw-desc) { font-size: 14px; line-height: 1.6; color: var(--text); margin-bottom: 10px; }
-    :global(.cm-arw-who) { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+    :global(.cm-arw-who) {
+      font-size: 12.5px; line-height: 1.5; color: var(--text-muted);
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    :global(.cm-arw-who .cm-five-flag) { margin-left: 0; margin-top: 6px; display: inline-block; }
     :global(.cm-arw-empty) { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Interactive overlay (Step B, progressive enhancement) ── */
+    /* the overlay grid becomes the positioning context for the SVG */
+    :global(.cm-overlay) { position: relative; }
+    :global(.cm-arw-svg) { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
+    :global(.cm-arw-trace) { pointer-events: stroke; cursor: pointer; transition: opacity 0.25s; }
+    :global(.cm-arw-head) { transition: opacity 0.25s; }
+    /* cells sit above the grid background but below is fine; keep numbers legible */
+    :global(.cm-overlay .cm-ov-cell) { position: relative; z-index: 1; transition: opacity 0.25s, transform 0.25s; }
+    /* when focused, dim traces/heads not on the active arrow */
+    :global(.cm-arw-focused .cm-arw-trace),
+    :global(.cm-arw-focused .cm-arw-head) { opacity: 0.12; }
+    :global(.cm-arw-focused .cm-arw-trace.cm-arw-on),
+    :global(.cm-arw-focused .cm-arw-head.cm-arw-on) { opacity: 1; }
+    /* dim cells not on the active arrow */
+    :global(.cm-ov-cell.cm-ov-dim) { opacity: 0.25; }
+
+    /* chips row (shown only when JS enhances; hidden by default) */
+    :global(.cm-arw-chips) { display: none; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+    :global(.cm-arw-chips.cm-arw-chips-ready) { display: flex; }
+    :global(.cm-arw-chip) {
+      font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted);
+      cursor: pointer; transition: all 0.18s; font-family: inherit;
+    }
+    :global(.cm-arw-chip:hover) { border-color: var(--accent-tx); color: var(--text); }
+    :global(.cm-arw-chip-on) { background: var(--accent-bg); border-color: var(--accent-tx); color: var(--accent-tx); }
+
+    /* when a card is active/hidden via chip focus */
+    :global(.cm-arw-card-active) { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    :global(.cm-arw-card-hidden) { display: none; }
 
     :global(.cm-note) {
       font-size: 16px; color: var(--text-muted); font-style: italic;
