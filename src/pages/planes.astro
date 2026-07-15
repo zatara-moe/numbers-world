@@ -54,26 +54,32 @@ const jsonLd = [
       <p class="pl-skip"><a href="#how">I want to learn how it works first</a></p>
     </section>
 
-    <section class="pl-explainer wrap" id="how">
-      <h2 class="pl-explainer-h">How the grid works</h2>
-      <p class="pl-explainer-sub">Three ideas sit behind every reading on this site. Tap through each one.</p>
-      <plane-explainer></plane-explainer>
+    <section class="pl-ref wrap" id="how">
+      <details class="pl-ref-fold">
+        <summary>How the grid works</summary>
+        <div class="pl-ref-body">
+          <p class="pl-ref-sub">Three ideas sit behind every reading on this site. Tap through each one.</p>
+          <plane-explainer></plane-explainer>
+        </div>
+      </details>
     </section>
 
-    <section class="pl-doors wrap" id="deeper">
+    <section class="pl-deeper wrap" id="deeper">
       <h2>Go deeper</h2>
-      <div class="pl-doors-grid">
+      <div class="pl-planes-row">
         {planes.map((p) => (
-          <a class="pl-door" href={`/planes/${p.plane}/`} style={`border-left-color:var(--plane-${planeMeta[p.plane].css})`}>
-            <strong style={`color:var(--${planeMeta[p.plane].tx})`}>The {p.name} plane</strong>
-            <span>{p.numbers.join(' \u00b7 ')} \u2014 the register of {p.verb}</span>
+          <a class="pl-plane-link" href={`/planes/${p.plane}/`}>
+            <span class="pl-plane-bar" style={`background:var(--plane-${planeMeta[p.plane].css})`}></span>
+            <strong style={`color:var(--${planeMeta[p.plane].tx})`}>{p.name}</strong>
+            <span class="pl-plane-nums">{p.numbers.join(' · ')}</span>
+            <span class="pl-plane-note">The register of {p.verb}</span>
           </a>
         ))}
       </div>
-      <div class="pl-doors-grid pl-doors-sec">
-        <a class="pl-door" href="/planes/the-five/"><strong>The pivot 5</strong><span>The centre cell in full, and the four arrows through it.</span></a>
-        <a class="pl-door" href="/arrows/"><strong>The arrows</strong><span>Every line across the grid, hedged as they should be.</span></a>
-        <a class="pl-door" href="/compatibility/"><strong>Two charts together</strong><span>How a pair reads across the planes.</span></a>
+      <div class="pl-secondary-row">
+        <a class="pl-sec-link" href="/planes/the-five/">The pivot 5 <span>The centre cell in full</span></a>
+        <a class="pl-sec-link" href="/arrows/">The arrows <span>Every line, hedged as it should be</span></a>
+        <a class="pl-sec-link" href="/compatibility/">Two charts together <span>The comparative reading</span></a>
       </div>
     </section>
   </article>
@@ -167,10 +173,30 @@ const jsonLd = [
     :global(.pp-full-link a:hover) { text-decoration: underline; }
     :global(.pp-full-link span) { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
-    /* STATIC EXPLAINER (skip path + crawlers) */
-    .pl-explainer { text-align: center; max-width: 640px; margin-inline: auto; padding-top: 48px; border-top: 1px solid var(--border); }
-    .pl-explainer-h { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0 0 6px; }
-    .pl-explainer-sub { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 46ch; margin: 0 auto 26px; }
+    /* REFERENCE (collapsible, lightweight) */
+    .pl-ref { max-width: 640px; margin-inline: auto; }
+    .pl-ref-fold { border-top: 1px solid var(--border); }
+    .pl-ref-fold summary { cursor: pointer; list-style: none; padding: 18px 0; font-family: var(--font-display); font-size: var(--h2-size); font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 10px; }
+    .pl-ref-fold summary::-webkit-details-marker { display: none; }
+    .pl-ref-fold summary::after { content: "+"; font-family: var(--font-numeric); font-size: 22px; color: var(--text-muted); margin-left: auto; }
+    .pl-ref-fold[open] summary::after { content: "\2212"; }
+    .pl-ref-body { padding-bottom: 16px; text-align: center; }
+    .pl-ref-sub { color: var(--text-muted); font-size: 14px; line-height: 1.6; max-width: 46ch; margin: 0 auto 22px; }
+
+    /* DEEPER — tiered: planes primary, rest secondary */
+    .pl-deeper h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin-bottom: 18px; }
+    .pl-planes-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    .pl-plane-link { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); text-decoration: none; position: relative; overflow: hidden; transition: transform .15s var(--ease), border-color .15s var(--ease); }
+    .pl-plane-link:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .pl-plane-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .pl-plane-link strong { font-size: 17px; font-weight: 600; margin-top: 4px; }
+    .pl-plane-nums { font-family: var(--font-numeric); font-size: 14px; color: var(--text-muted); letter-spacing: 0.04em; }
+    .pl-plane-note { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .pl-secondary-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pl-sec-link { font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; padding: 10px 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); transition: border-color .15s var(--ease); display: inline-flex; align-items: baseline; gap: 6px; }
+    .pl-sec-link:hover { border-color: var(--border-strong); }
+    .pl-sec-link span { font-weight: 400; font-size: 13px; color: var(--text-muted); }
 
     :global(plane-explainer) { display: block; }
     :global(.pe-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
@@ -200,20 +226,13 @@ const jsonLd = [
     :global(.pe-toggle[aria-pressed="false"] .pe-toggle-knob) { left: 3px; }
     :global(.pe-toggle-lab) { font-size: 13px; }
 
-    /* DOORS (static, always visible) */
-    .pl-doors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .pl-doors-sec { margin-top: 12px; }
-    .pl-door { display: flex; flex-direction: column; gap: 4px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 0 var(--radius-md) var(--radius-md) 0; text-decoration: none; transition: border-color .15s var(--ease), transform .2s var(--ease); }
-    .pl-door:hover { border-color: var(--border-strong); transform: translateX(3px); }
-    .pl-door strong { font-weight: 500; font-size: 15px; color: var(--text); }
-    .pl-door span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-
     section.wrap { margin-bottom: 56px; }
 
     @media (max-width: 640px) {
       :global(.pp-cell) { width: 60px; height: 60px; font-size: 24px; }
       :global(.pe-cell) { width: 54px; height: 54px; font-size: 21px; }
-      .pl-doors-grid { grid-template-columns: 1fr; }
+      .pl-planes-row { grid-template-columns: 1fr; }
+      .pl-secondary-row { flex-direction: column; }
     }
   </style>
 </Base>
