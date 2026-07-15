@@ -16,6 +16,8 @@ import { meaningFor } from '../data/meanings';
 import { PLANE_NAME, PLANE_OF } from '../lib/numerology/planes';
 import { base } from '../lib/numerology/core';
 import { TRAIT_WORDS, PLANE_TRAIT } from '../data/trait-words';
+import { computePairArrows, isUniversalShare, type ArrowStatus } from '../lib/numerology/pair-arrows';
+import { DIRECTION_FRAME } from '../data/arrows';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -51,6 +53,107 @@ function mutualCard(title: string, res: { relation: 'reconnects' | 'balance' | '
       <p class="cm-signal-body">${bodyMap[res.relation]}</p>
       ${detail ? `<p class="cm-mutual-detail">${detail}</p>` : ''}
     </div>`;
+}
+
+// Status -> display label + colour class for the arrow section.
+const ARROW_STATUS_META: Record<ArrowStatus, { label: string; cls: string; ours: boolean }> = {
+  partnership: { label: 'forms together', cls: 'cm-arw-partnership', ours: true },
+  shared: { label: 'you both carry', cls: 'cm-arw-shared', ours: true },
+  a: { label: 'Person A', cls: 'cm-arw-a', ours: false },
+  b: { label: 'Person B', cls: 'cm-arw-b', ours: false },
+  'shared-gap': { label: 'empty in both', cls: 'cm-arw-gap', ours: true },
+};
+
+// Build the "who completes it" line for a pair-arrow, grounded in the actual cells.
+function arrowWhoLine(
+  status: ArrowStatus,
+  aCells: number[],
+  bCells: number[],
+  missing: number[],
+): string {
+  const list = (ns: number[]) => ns.join(', ');
+  switch (status) {
+    case 'partnership': {
+      const onlyA = aCells.filter((n) => !bCells.includes(n));
+      const onlyB = bCells.filter((n) => !aCells.includes(n));
+      const shared = aCells.filter((n) => bCells.includes(n));
+      const parts: string[] = [];
+      if (onlyA.length) parts.push(`A brings the ${list(onlyA)}`);
+      if (onlyB.length) parts.push(`B brings the ${list(onlyB)}`);
+      if (shared.length) parts.push(`you share the ${list(shared)}`);
+      return `${parts.join(', ')}. The line completes only with both charts together.`;
+    }
+    case 'shared':
+      return `You each carry the whole line independently.`;
+    case 'a':
+      return `A carries all three cells. This line is complete in A's own chart.`;
+    case 'b':
+      return `B carries all three cells. This line is complete in B's own chart.`;
+    case 'shared-gap':
+      return `Neither of you holds the ${list(missing)}, so both charts carry this empty line. Phillips reads an empty arrow as a weakness to overcome with the chart's strengths, not a verdict.`;
+  }
+}
+
+// Static arrow section (Step A): all arrows listed as cards, grouped by status,
+// with the Phillips-grounded reading. No interactivity yet; the grid overlay
+// above already shows the cells. Partnership and shared-gap results are flagged
+// as our extension.
+function arrowSection(
+  gridA: Record<number, number>,
+  gridB: Record<number, number>,
+  yearA: number,
+  yearB: number,
+): string {
+  const arrows = computePairArrows(gridA, gridB);
+  if (!arrows.length) {
+    return `<p class="cm-arw-empty">No complete arrows form across your two charts, and no line is empty in both. Every line is partly filled by one of you.</p>`;
+  }
+
+  const cards = arrows
+    .map((pa) => {
+      const meta = ARROW_STATUS_META[pa.status];
+      const isEmpty = pa.status === 'shared-gap';
+      const name = isEmpty ? pa.def.emptyName : pa.def.filledName;
+      const reading = isEmpty ? pa.def.empty : pa.def.filled;
+      const geoLabel =
+        pa.def.kind === 'row' ? 'Row' : pa.def.kind === 'column' ? 'Column' : 'Diagonal';
+      const cellStr = pa.def.cells.join(isEmpty ? ' · ' : ' \u2192 ');
+      const oursFlag = meta.ours
+        ? `<span class="cm-five-flag">our extension, not Phillips</span>`
+        : '';
+      return `
+        <div class="cm-arw-card ${meta.cls}">
+          <div class="cm-arw-card-head">
+            <span class="cm-arw-name">${name}</span>
+            <span class="cm-arw-tag">${meta.label}</span>
+          </div>
+          <p class="cm-arw-geo">${geoLabel} · ${cellStr}</p>
+          <p class="cm-arw-desc">${reading}</p>
+          <p class="cm-arw-who">${arrowWhoLine(pa.status, pa.aCells, pa.bCells, pa.missing)} ${oursFlag}</p>
+        </div>`;
+    })
+    .join('');
+
+  // honest synthesis: name partnership completions and shared gaps plainly.
+  const partnership = arrows.filter((a) => a.status === 'partnership').map((a) => a.def.filledName);
+  const gaps = arrows.filter((a) => a.status === 'shared-gap').map((a) => a.def.emptyName);
+  const synthParts: string[] = [];
+  if (partnership.length)
+    synthParts.push(
+      `Read together, your charts complete ${partnership.length === 1 ? 'one line neither has alone' : `${partnership.length} lines neither has alone`}: <b>${partnership.join('</b>, <b>')}</b>.`,
+    );
+  if (gaps.length)
+    synthParts.push(
+      `${gaps.length === 1 ? 'One line is' : `${gaps.length} lines are`} empty in both of you: <b>${gaps.join('</b>, <b>')}</b>, shared ground to build rather than a flaw.`,
+    );
+  const synth = synthParts.length
+    ? `<p class="cm-arw-synth">${synthParts.join(' ')}</p>`
+    : '';
+
+  return `
+    <p class="cm-arw-intro">Phillips reads three cells in a straight line as an arrow. ${DIRECTION_FRAME.row} ${DIRECTION_FRAME.column} ${DIRECTION_FRAME.diagonal}</p>
+    ${synth}
+    <div class="cm-arw-cards">${cards}</div>`;
 }
 
 function dateInputs(who: string, n: number): string {
@@ -147,10 +250,19 @@ class CompatTool extends HTMLElement {
       .filter((p) => sharedByPlane[p].length >= 2)
       .map((p) => PLANE_TRAIT[p]);
     const sharedTraitWords = sharedCells.map((n) => TRAIT_WORDS[n]);
+    // Prefer non-universal shared cells for the synthesis: every 20th-century
+    // date carries the 1 and 9, so those overlaps are shared with the whole
+    // century, not distinctive to the pair. If the only shared cells are
+    // universal, say so plainly rather than dressing it as a special bond.
+    const distinctiveShared = sharedCells.filter((n) => !isUniversalShare(n, y1, y2));
+    const onlyUniversal = sharedCells.length > 0 && distinctiveShared.length === 0;
+    const synthWords = (distinctiveShared.length ? distinctiveShared : sharedCells).map((n) => TRAIT_WORDS[n]);
     const overlaySynthesis = sharedCells.length
       ? (sharedPlaneTraits.length
           ? `You are both <b>${sharedPlaneTraits.join('</b> and <b>')}</b>.`
-          : `You are both <b>${sharedTraitWords.slice(0, 3).join('</b>, <b>')}</b>.`)
+          : onlyUniversal
+            ? `Your only shared cells are the 1 and 9, which every 20th-century birth date carries. That overlap is common to the whole century, not distinctive to you two.`
+            : `You are both <b>${synthWords.slice(0, 3).join('</b>, <b>')}</b>.`)
       : 'You share no cells in common; each of you brings different numbers to the grid.';
     const mA = meaningFor(lpA), mB = meaningFor(lpB);
     const planeA = PLANE_OF[base(lpA)], planeB = PLANE_OF[base(lpB)];
@@ -194,6 +306,14 @@ class CompatTool extends HTMLElement {
           </div>
           <p class="cm-overlay-synth">${overlaySynthesis}</p>
         </div>
+
+        <div class="cm-arrows-wrap">
+          <div class="cm-overlay-head">
+            <span class="cm-overlay-title">The lines that form</span>
+          </div>
+          ${arrowSection(gridA, gridB, y1, y2)}
+        </div>
+
         <div class="cm-grids">
           <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
           <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>

@@ -178,6 +178,39 @@ const jsonLd = [
       background: var(--bg); color: var(--text-muted);
       vertical-align: middle;
     }
+    /* ── The lines that form (arrow section, static) ── */
+    :global(.cm-arrows-wrap) { max-width: var(--measure); margin: 0 auto 22px; padding-top: 22px; border-top: 1px solid var(--border); }
+    :global(.cm-arw-intro) { font-size: 15px; line-height: 1.65; color: var(--text-muted); margin: 10px 0 16px; }
+    :global(.cm-arw-synth) {
+      font-family: var(--font-display); font-size: 17px; line-height: 1.45;
+      padding: 16px 18px; border-radius: var(--radius-md);
+      background: var(--accent-bg); margin-bottom: 18px;
+    }
+    :global(.cm-arw-synth b) { color: var(--accent-tx); font-weight: 600; }
+    :global(.cm-arw-cards) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { :global(.cm-arw-cards) { grid-template-columns: 1fr; } }
+    :global(.cm-arw-card) {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--surface); border: 1px solid var(--border);
+      border-left-width: 3px;
+    }
+    /* status colours, reusing plane/accent tokens */
+    :global(.cm-arw-partnership) { border-left-color: var(--accent); }
+    :global(.cm-arw-shared) { border-left-color: var(--plane-soul); }
+    :global(.cm-arw-a) { border-left-color: var(--plane-physical); }
+    :global(.cm-arw-b) { border-left-color: var(--plane-mind); }
+    :global(.cm-arw-gap) { border-left-style: dashed; border-left-color: var(--border-strong); background: var(--bg); }
+    :global(.cm-arw-card-head) { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    :global(.cm-arw-name) { font-family: var(--font-display); font-weight: 500; font-size: 16px; }
+    :global(.cm-arw-tag) {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); white-space: nowrap;
+    }
+    :global(.cm-arw-geo) { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-family: var(--font-numeric); }
+    :global(.cm-arw-desc) { font-size: 14px; line-height: 1.6; color: var(--text); margin-bottom: 10px; }
+    :global(.cm-arw-who) { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+    :global(.cm-arw-empty) { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
     :global(.cm-note) {
       font-size: 16px; color: var(--text-muted); font-style: italic;
       line-height: 1.6; max-width: var(--measure); margin-bottom: 20px;
