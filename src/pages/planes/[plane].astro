@@ -1,16 +1,18 @@
 ---
 /**
- * /planes/[plane] — a dedicated page per plane (Physical, Soul, Mind).
+ * /planes/[plane]: a dedicated page per plane (Physical, Soul, Mind).
  *
- * Renders the plane deep-dive content: essence, the three-number progression,
- * the full-row and empty-row arrow readings, over-weighting, and a mirror.
- * All values come from planes-deep-dive.ts (prose) keyed to the fixed engine
- * assignments; nothing is recomputed here.
+ * Layout: reading-flow (Option B). Sections are joined by optional connective
+ * lead-ins (flowIntro, arrowFrame) authored in planes-deep-dive.ts. When those
+ * fields are absent the page degrades gracefully to the plain labelled layout
+ * (Option A), so it ships working today and upgrades as the connective copy
+ * lands. Nothing is recomputed here; all values come from the fixed engine data.
+ *
+ * FIREWALL: Pythagorean planes register only.
  */
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { planesDeepDive } from '../../data/planes-deep-dive';
-import { meaningFor } from '../../data/meanings';
 
 export function getStaticPaths() {
   return planesDeepDive.planes.map((p) => ({ params: { plane: p.plane }, props: { plane: p } }));
@@ -18,6 +20,10 @@ export function getStaticPaths() {
 
 const { plane } = Astro.props as { plane: (typeof planesDeepDive.planes)[number] };
 const cssPlane = plane.plane === 'phys' ? 'physical' : plane.plane;
+
+// Optional connective-tissue fields (Fable-authored). Fallbacks keep Option A intact.
+const flowIntro = (plane as any).flowIntro as string | undefined;
+const arrowFrame = (plane as any).arrowFrame as string | undefined;
 
 const jsonLd = [
   {
@@ -45,14 +51,15 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
     <PageHeader eyebrow="The planes" title={`The ${plane.name} plane`} lede={plane.essence} />
 
     <section id="numbers" class="pl-section wrap">
-      <h2>The numbers</h2>
-      <p class="pl-nums">{plane.numbers.join(' · ')}</p>
-      <p class="prose pl-verb">This is the register of {plane.verb}.</p>
+      <p class="pl-nums">{plane.numbers.join('  \u00b7  ')}</p>
+      <p class="pl-nums-key">{plane.progression.map((s) => s.keyword.toLowerCase()).join(', ')}</p>
     </section>
 
     <section id="progression" class="pl-section wrap">
       <h2>How the plane matures</h2>
-      <p class="prose pl-intro">Read the row as a progression. Each number carries the plane a step further.</p>
+      <p class="prose pl-lead">
+        {flowIntro ?? 'Read the row as a progression. Each number carries the plane a step further.'}
+      </p>
       <ol class="pl-prog">
         {plane.progression.map((step) => (
           <li class="pl-step">
@@ -66,14 +73,21 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
       </ol>
     </section>
 
-    <section id="full-row" class="pl-section wrap">
-      <h2>The full row: {plane.fullRow.arrowLabel}</h2>
-      <p class="prose">{plane.fullRow.line}</p>
-    </section>
-
-    <section id="empty-row" class="pl-section wrap">
-      <h2>The empty row: {plane.emptyRow.arrowLabel}</h2>
-      <p class="prose">{plane.emptyRow.line}</p>
+    <section id="arrows" class="pl-section wrap">
+      <h2>The whole row, filled or empty</h2>
+      <p class="prose pl-lead">
+        {arrowFrame ?? 'The bottom row reads as a single arrow. Full, it points one way; empty, the other. Neither is a verdict.'}
+      </p>
+      <div class="pl-arrows">
+        <div class="pl-arrow pl-arrow--full">
+          <span class="pl-arrow-lab">Full row &middot; {plane.fullRow.arrowLabel}</span>
+          <p class="prose">{plane.fullRow.line}</p>
+        </div>
+        <div class="pl-arrow pl-arrow--empty">
+          <span class="pl-arrow-lab">Empty row &middot; {plane.emptyRow.arrowLabel}</span>
+          <p class="prose">{plane.emptyRow.line}</p>
+        </div>
+      </div>
     </section>
 
     <section id="overweight" class="pl-section wrap">
@@ -116,33 +130,50 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
   </article>
 
   <style>
-    
+    .pl-section { padding: 34px 20px 0; }
     .pl-section h2 {
-      font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size);  margin-bottom: 12px;
+      font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin-bottom: 10px;
     }
     .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+
+    #numbers { padding-top: 26px; }
     .pl-nums {
-      font-family: var(--font-numeric); font-size: 40px; font-weight: 500;
-      color: var(--pl-c); letter-spacing: 0.02em; margin-bottom: 8px;
+      font-family: var(--font-numeric); font-size: 46px; font-weight: 500;
+      color: var(--pl-c); letter-spacing: 0.02em; line-height: 1; margin-bottom: 8px;
     }
-    .pl-verb { color: var(--text-muted); }
-    .pl-intro { margin-bottom: 18px; }
+    .pl-nums-key {
+      font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); max-width: var(--measure);
+    }
+
+    .pl-lead { font-size: 17px; color: var(--text); margin-bottom: 18px; }
+
     .pl-prog { list-style: none; display: flex; flex-direction: column; gap: 16px; max-width: var(--measure); }
     .pl-step { display: flex; gap: 16px; align-items: flex-start; }
     .pl-step-num {
       flex-shrink: 0; width: 44px; height: 44px;
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-numeric); font-size: 22px; font-weight: 500;
-      color: var(--pl-c); background: var(--pl-bg);
-      border-radius: 12px;
+      color: var(--pl-c); background: var(--pl-bg); border-radius: 12px;
     }
     .pl-step-key {
       display: block; font-size: 12px; font-weight: 500;
       letter-spacing: 0.05em; text-transform: uppercase;
       color: var(--pl-tx); margin-bottom: 4px; padding-top: 4px;
     }
+
+    .pl-arrows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: var(--measure); }
+    .pl-arrow { padding: 14px 16px; border-radius: var(--radius-md); background: var(--bg); border: 0.5px solid var(--border); }
+    .pl-arrow--full { border-left: 3px solid var(--pl-c); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .pl-arrow--empty { border-left: 3px solid var(--border-strong); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .pl-arrow-lab {
+      display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .pl-arrow .prose { font-size: 15px; line-height: 1.6; }
+
     .pl-mirror {
-      max-width: var(--measure); padding: 20px 24px;
+      max-width: var(--measure); padding: 22px 26px;
       border-left: 3px solid var(--pl-c); background: var(--pl-bg);
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
     }
@@ -151,23 +182,24 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
       letter-spacing: 0.05em; text-transform: uppercase;
       color: var(--pl-tx); margin-bottom: 8px;
     }
-    .pl-mirror-q {
-      font-family: var(--font-display); font-size: 19px;
-      line-height: 1.5; color: var(--text);
-    }
+    .pl-mirror-q { font-family: var(--font-display); font-size: 20px; line-height: 1.5; color: var(--text); }
+
     .pl-nav {
       display: flex; align-items: baseline; justify-content: space-between;
-      gap: 16px; padding: 36px 20px 0; flex-wrap: wrap;
+      gap: 16px; padding: 40px 20px 0; flex-wrap: wrap;
     }
     .pl-nav-hub { font-size: 15px; color: var(--text-muted); text-decoration: none; }
     .pl-nav-hub:hover { text-decoration: underline; }
     .pl-nav-others { display: flex; gap: 20px; flex-wrap: wrap; }
     .pl-nav-link { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
     .pl-nav-link:hover { text-decoration: underline; }
-    .pl-next { padding-top: 32px; padding-bottom: 24px; }
+    .pl-next { padding-top: 34px; padding-bottom: 24px; }
     .pl-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
     @media (max-width: 640px) {
+      .pl-arrows { grid-template-columns: 1fr; }
       .pl-next-grid { grid-template-columns: 1fr; }
+      .pl-nums { font-size: 38px; }
     }
   </style>
 </Base>

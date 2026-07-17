@@ -12,6 +12,10 @@ export const planesDeepDive = {
       name: 'Physical',
       verb: 'doing',
       numbers: [1, 4, 7],
+      flowIntro:
+        'The row is not three separate traits. It is one motion in three beats, and it only reads right in order.',
+      arrowFrame:
+        'Once you have the three beats, the presence or absence of the whole row becomes a single reading. It points one way when complete and the other way when bare.',
       essence:
         'The Physical plane is the register of doing. Its numbers work through the concrete: starting things, building them, and grounding what is learned in direct experience. Someone weighted here trusts what can be touched, made, and finished.',
       progression: [
@@ -51,6 +55,10 @@ export const planesDeepDive = {
       name: 'Soul',
       verb: 'feeling',
       numbers: [2, 5, 8],
+      flowIntro:
+        'Feeling matures more slowly than doing, and this row shows the stages. Each step below asks more of the heart than the one before it.',
+      arrowFrame:
+        'A full emotional row and an empty one are not opposites so much as two answers to the same question: where does feeling settle. Phillips gives each answer a name, and his names run blunter than the patterns underneath them.',
       essence:
         'The Soul plane is the register of feeling. Its numbers work through sensitivity, intuition, and connection: reading a room, following an impression, meeting the world heart first. Someone weighted here senses before they reason.',
       progression: [
@@ -90,6 +98,10 @@ export const planesDeepDive = {
       name: 'Mind',
       verb: 'thinking',
       numbers: [3, 6, 9],
+      flowIntro:
+        'Most people read this row backwards, starting from intelligence and working down. It runs the other way: what begins as a voice grows into a wider way of holding other people in mind.',
+      arrowFrame:
+        "This row's two readings sit further apart than any other plane's, one naming a strength and one naming a leak. Neither is a verdict; both describe where thought tends to pool or drain.",
       essence:
         'The Mind plane is the register of thinking. Its numbers work through imagination, reason, and meaning: turning the inner world into ideas, words, and care that reaches past the immediate. Someone weighted here processes life by making sense of it.',
       progression: [
