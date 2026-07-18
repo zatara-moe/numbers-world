@@ -1,5 +1,5 @@
 /**
- * master-reveal.ts — surfaces every master number hiding in a date, with location.
+ * master-reveal.ts: surfaces every master number hiding in a date, with location.
  *
  * Resolves the #1 user confusion ("am I 22 or 4?") by:
  *  - computing the Life Path both ways (masters preserved vs strictly reduced),

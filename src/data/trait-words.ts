@@ -1,4 +1,4 @@
-// trait-words.ts — one trait adjective per number, for the pair-overlay grid.
+// trait-words.ts: one trait adjective per number, for the pair-overlay grid.
 //
 // A shared cell is read as a shared trait ("you are both intuitive"). Each word
 // is the same Phillips essence worn as an adjective for the pair context, never a

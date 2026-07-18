@@ -1,5 +1,5 @@
 /**
- * angel-numbers.ts — the sequence readings.
+ * angel-numbers.ts: the sequence readings.
  *
  * Register: the numerology-teacher voice. Answer-first (a short title that lands
  * in a few words), a structural read grounded in the digit AND its reduced root,

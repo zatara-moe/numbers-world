@@ -1,5 +1,5 @@
 /**
- * plane-grid.ts — the 3x3 Pythagorean grid, redesigned for first-timers.
+ * plane-grid.ts: the 3x3 Pythagorean grid, redesigned for first-timers.
  *
  * What changed from the previous version:
  *  - Row labels are HORIZONTAL, not rotated. Readability over compactness.
@@ -123,7 +123,7 @@ export function buildPlaneGrid(
 
   // --- LAYER 1: cell background rects (painted first, sit at the back). ---
   // Three states: a real digit present (solid plane fill), a master placed but
-  // no real digit (dashed outline, no fill — it does NOT count toward arrows),
+  // no real digit (dashed outline, no fill, it does NOT count toward arrows),
   // or empty (faint). Keeping master-only cells visually distinct means the
   // absence of an arrow through them reads correctly rather than as a bug.
   rows.forEach((row, r) => {
@@ -187,7 +187,7 @@ export function buildPlaneGrid(
         const masterOnly = cnt === 0 && !!master;
 
         // The digit itself. A master-only cell shows a muted digit (the number
-        // isn't really in the chart — a master was placed here), so it reads as
+        // isn't really in the chart, a master was placed here), so it reads as
         // distinct from a genuinely lit cell.
         const digit = svgEl('text', {
           x: cx, y: y + CELL / 2 - (cnt > 1 ? 6 : 0),
@@ -200,7 +200,7 @@ export function buildPlaneGrid(
         digit.textContent = String(num);
         svg.appendChild(digit);
 
-        // Intensity: "x2", "x3", "x4" — legible at any size.
+        // Intensity: "x2", "x3", "x4", legible at any size.
         if (cnt >= 2) {
           const badge = svgEl('text', {
             x: cx, y: y + CELL - 14,

@@ -1,8 +1,8 @@
 /**
- * three-lens.ts — the signature engagement component.
+ * three-lens.ts: the signature engagement component.
  *
  * Shows one number through three lenses (Structure / Practical / Feeling).
- * The tabs let anyone EXPLORE all three framings freely — that teaches the
+ * The tabs let anyone EXPLORE all three framings freely, that teaches the
  * three-plane idea by doing it. But the "which lens is you" conclusion is
  * drawn from the person's REAL grid weighting, never from which tab they tap.
  * That is the honesty line: the tap invites, the data concludes.
@@ -91,7 +91,7 @@ class ThreeLens extends HTMLElement {
       });
     };
 
-    // The data-driven conclusion — from weighting, not from the tap.
+    // The data-driven conclusion, from weighting, not from the tap.
     if (dominant && noteEl) {
       const fittingLens = LENSES.find((l) => l.plane === dominant)!;
       noteEl.innerHTML =

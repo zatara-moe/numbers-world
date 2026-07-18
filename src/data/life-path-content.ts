@@ -1,5 +1,5 @@
 /**
- * life-path-content.ts — page-level content for each Life Path number.
+ * life-path-content.ts: page-level content for each Life Path number.
  *
  * The three-lens facets and core meaning live in facets.ts / meanings.ts and are
  * reused here. This file adds the LONGER-FORM page content a meaning page needs:
@@ -13,7 +13,7 @@ export interface LifePathContent {
   /** SEO title + meta description. */
   seoTitle: string;
   seoDescription: string;
-  /** The opening portrait — 2-3 sentences that set the number in motion. */
+  /** The opening portrait, 2-3 sentences that set the number in motion. */
   portrait: string;
   /** How this Life Path is calculated, in words (the "show the work" beat). */
   howCalculated: string;

@@ -1,4 +1,4 @@
-/* tokens.css — the hand-built token system. Never hardcode a hex in a component. */
+/* tokens.css: the hand-built token system. Never hardcode a hex in a component. */
 
 /* Fonts self-hosted via @fontsource (imported in the layout). */
 
@@ -37,7 +37,7 @@
   --h3-size: 18px;
   --block-gap: 20px;
 
-  /* Plane colors — muted, editorial hues. Identical across themes; they carry meaning.
+  /* Plane colors, muted, editorial hues. Identical across themes; they carry meaning.
      Slate-teal (Physical), sage (Soul), dusty violet (Mind). Used as ACCENTS
      (borders, text, strokes) on clean surfaces, never as pale panel fills. */
   --plane-physical: #4a7a8c; /* slate-teal */
@@ -45,7 +45,7 @@
   --plane-mind: #6d6491;     /* dusty violet */
 
   /* Accent for everything that ISN'T plane-coded: links, buttons,
-     the brand mark, "go deeper" doors. A muted plum — distinct from the
+     the brand mark, "go deeper" doors. A muted plum, distinct from the
      three plane hues so calls to action read as clearly interactive. */
   --accent: #7c5a86;         /* muted plum */
   --accent-hover: #6b4d75;
@@ -56,7 +56,7 @@
   --mind: var(--plane-mind);
 }
 
-/* Light theme (default) — clean, bright white. Reference-work register. */
+/* Light theme (default), clean, bright white. Reference-work register. */
 :root,
 [data-theme='light'] {
   color-scheme: light;
@@ -68,12 +68,12 @@
   --border-strong: rgba(20, 20, 26, 0.16);
 
   /* Plane accents: the hue for strokes/badges, a darker tint for text on white.
-     No pale background fills — cells and panels stay white/near-white. */
+     No pale background fills, cells and panels stay white/near-white. */
   --phys-tx: #2f5361;
   --soul-tx: #3d6155;
   --mind-tx: #4a4266;
 
-  /* Faint tints kept ONLY for the lit grid cell — very subtle, not candy. */
+  /* Faint tints kept ONLY for the lit grid cell, very subtle, not candy. */
   --phys-bg: #f4f8f9;
   --soul-bg: #f4f8f6;
   --mind-bg: #f6f5f9;
@@ -85,7 +85,7 @@
   --cell-empty: #fafafa;
   --cell-empty-border: rgba(20, 20, 26, 0.08);
 
-  /* Card shadows — warm-tinted so cards feel of a piece with the plum accent.
+  /* Card shadows, warm-tinted so cards feel of a piece with the plum accent.
      --shadow-sm rests, --shadow-md is the raised/hover state. Used site-wide
      via .card-door and .card-feature so depth never appears or vanishes
      between pages. */
@@ -97,7 +97,7 @@
   --card-radius-lg: var(--radius-lg);
 }
 
-/* Dark theme — first-class, not bolted-on. Muted hues lifted for legibility. */
+/* Dark theme, first-class, not bolted-on. Muted hues lifted for legibility. */
 [data-theme='dark'] {
   color-scheme: dark;
   --bg: #0c0c0e;
@@ -130,7 +130,7 @@
   --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
-/* Light is the default for everyone, regardless of OS setting — the clean
+/* Light is the default for everyone, regardless of OS setting, the clean
    reference-work look is the first impression. Dark applies only when the
    visitor explicitly toggles it (data-theme='dark' is set from their saved
    choice by the no-flash script in the layout). */
@@ -275,7 +275,7 @@ ul {
   max-width: var(--measure);
 }
 
-/* Related/next footer grid — the "keep reading" block at the bottom of doc
+/* Related/next footer grid, the "keep reading" block at the bottom of doc
    pages. Was duplicated as .doc-next-grid / .cal-next-grid / .me-next-grid /
    .cp-next-grid, all the same two-column responsive grid. */
 .doc-next,
@@ -382,7 +382,7 @@ ul {
 /* ══ Wave 2: interaction polish ═══════════════════════════════════════
    Additive effects, all reduced-motion-safe via the global rule above. */
 
-/* Scroll-reveal — elements tagged [data-reveal] fade-up once on enter.
+/* Scroll-reveal, elements tagged [data-reveal] fade-up once on enter.
    The JS in Base.astro adds .is-revealed via IntersectionObserver. Content is
    only hidden when JS is confirmed present (html.js), so no-JS keeps it visible. */
 .js [data-reveal] {
@@ -396,7 +396,7 @@ ul {
   transform: none;
 }
 
-/* Lit-cell — a filled grid cell reads as "lit" rather than merely coloured.
+/* Lit-cell, a filled grid cell reads as "lit" rather than merely coloured.
    Applies to the existing cell-on / cell-off convention. */
 .cell-on,
 .cell-off {
@@ -408,11 +408,11 @@ ul {
   box-shadow: inset 0 0 0 1px currentColor, var(--shadow-sm);
 }
 
-/* Nav elevation — the sticky nav gains a hairline shadow once scrolled. */
+/* Nav elevation, the sticky nav gains a hairline shadow once scrolled. */
 .nav { transition: box-shadow 0.25s var(--ease); }
 .nav.is-scrolled { box-shadow: var(--shadow-md); }
 
-/* Branded focus ring — accessibility + polish, one consistent treatment. */
+/* Branded focus ring, accessibility + polish, one consistent treatment. */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible,
@@ -426,3 +426,37 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* ── Recognition chip ─────────────────────────────────────────────────────
+   Shared "the site already knows you" pill. Used by every personal tool that
+   prefills from the stored birth date (calculator, blueprint, your-grid).
+   Echoes the header presence marker. Framework-free, token-driven. */
+.nw-recog-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  font-size: 13px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.nw-recog-icon { color: var(--plane-mind); font-size: 12px; }
+.nw-recog-label { color: var(--accent-tx); font-weight: 500; }
+.nw-recog-change {
+  appearance: none;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 0.5px solid var(--border-accent);
+  cursor: pointer;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+.nw-recog-change:hover { background: var(--accent); color: #fff; }
+.nw-recog-change:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bp-chip-slot:empty, .yg-chip-slot:empty, .reveal-chip-slot:empty, .cm-chip-slot:empty { display: none; }

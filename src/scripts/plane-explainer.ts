@@ -1,5 +1,5 @@
 /**
- * plane-explainer.ts (island) — the calm, static explainer on the /planes hub.
+ * plane-explainer.ts (island), the calm, static explainer on the /planes hub.
  *
  * One 3x3 grid, centred, with three tab buttons above it (planes, pivot,
  * arrows) and a caption below. No scroll driving, no sticky positioning: the

@@ -1,11 +1,11 @@
 /**
- * reveal.ts — the signature interaction, as a framework-free custom element.
+ * reveal.ts: the signature interaction, as a framework-free custom element.
  *
- * Beats (never skippable chrome — this is the trust differentiator):
+ * Beats (never skippable chrome, this is the trust differentiator):
  *   1. Show the date exactly as entered ("March 3, 1993").
  *   2. Transform it into its digits, caption "every number in your date, nothing added."
  *   3. Show the reduction as steps (28 -> 10 -> 1).
- *   4. Land on the result — the number, large, in Fraunces — with name + one line.
+ *   4. Land on the result, the number, large, in Fraunces, with name + one line.
  * Only AFTER the number lands do patterns/planes appear, below, as optional depth.
  *
  * Ships as ONE island (client:visible). No framework runtime. Respects reduced motion.
@@ -21,7 +21,8 @@ import { base } from '../lib/numerology/core';
 import { buildPlaneGrid } from './plane-grid';
 import { findIsolated, pivotFive } from '../lib/numerology/isolation';
 import { notableCountReadings } from '../lib/numerology/count-readings';
-import { setStoredDate } from './presence-store';
+import { setStoredDate, getStoredDate } from './presence-store';
+import { buildRecognitionChip, onPresenceChange } from './presence-prefill';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -51,13 +52,53 @@ class NumberReveal extends HTMLElement {
   private yearInput!: HTMLInputElement;
   private stage!: HTMLDivElement;
   private goBtn!: HTMLButtonElement;
+  private chipSlot!: HTMLDivElement;
+  private quiet = false;
 
   connectedCallback() {
     this.render();
+    this.prefillFromStore();
+    // If the date changes elsewhere (marker, another tool), refresh in place.
+    onPresenceChange(() => this.prefillFromStore());
+  }
+
+  /** If the site already knows the visitor, fill the fields, show the
+   *  recognition chip, and render the numbers quietly (no theatrics, no scroll).
+   *  The signature animation is reserved for an active entry. */
+  private prefillFromStore() {
+    const stored = getStoredDate();
+    if (!stored) {
+      this.chipSlot.innerHTML = '';
+      return;
+    }
+    this.monthSel.value = String(stored.month);
+    this.dayInput.value = String(stored.day);
+    this.yearInput.value = String(stored.year);
+
+    this.chipSlot.innerHTML = '';
+    const chip = buildRecognitionChip({
+      onChange: () => {
+        // Inline swap back to a blank form, focus it, no route jump.
+        this.dayInput.value = '';
+        this.yearInput.value = '';
+        this.monthSel.selectedIndex = 0;
+        this.stage.innerHTML = '';
+        this.chipSlot.innerHTML = '';
+        this.dayInput.focus();
+      },
+    });
+    if (chip) this.chipSlot.appendChild(chip);
+
+    this.quiet = true;
+    void this.run(true).finally(() => { this.quiet = false; });
   }
 
   private render() {
     this.innerHTML = '';
+
+    // Recognition chip slot: filled by prefillFromStore() when a date is known.
+    this.chipSlot = el('div', 'reveal-chip-slot');
+    this.append(this.chipSlot);
 
     const form = el('div', 'reveal-form');
 
@@ -105,7 +146,7 @@ class NumberReveal extends HTMLElement {
 
     form.append(mWrap, dWrap, yWrap, this.goBtn);
 
-    // Example chips — no dark patterns, just quick tries.
+    // Example chips, no dark patterns, just quick tries.
     const chips = el('div', 'reveal-chips');
     const examples: [string, number, number, number][] = [
       ['Try Mar 3 1993', 3, 3, 1993],
@@ -137,7 +178,11 @@ class NumberReveal extends HTMLElement {
     this.append(form, chips, this.stage);
   }
 
-  private async run() {
+  private async run(quiet = false) {
+    // On a quiet auto-render (returning visitor), collapse every beat delay to
+    // zero so the numbers are simply present, not performed. Active entries
+    // still get the full signature reveal.
+    const beat = (ms: number) => (quiet ? Promise.resolve() : wait(ms));
     const m = +this.monthSel.value;
     const d = +this.dayInput.value;
     const y = +this.yearInput.value;
@@ -154,32 +199,32 @@ class NumberReveal extends HTMLElement {
     setStoredDate(m, d, y);
     this.stage.innerHTML = '';
 
-    // BEAT 1 — the date exactly as entered.
+    // BEAT 1, the date exactly as entered.
     const line1 = el('div', 'beat beat-input');
     line1.textContent = `${MONTHS[m - 1]} ${d}, ${y}`;
     this.stage.appendChild(line1);
     await this.appear(line1);
 
-    // BEAT 2 — digits, nothing added.
+    // BEAT 2, digits, nothing added.
     const digWrap = el('div', 'beat beat-digits');
     const digits = `${m}${d}${y}`.split('');
     for (const ch of digits) {
       const s = el('span', 'digit', ch);
       digWrap.appendChild(s);
-      await wait(60);
+      await beat(60);
       s.classList.add('in');
     }
     const cap = el('div', 'beat-cap', 'every number in your date, nothing added');
     this.stage.append(digWrap, cap);
     await this.appear(cap);
 
-    // BEAT 3 — the reduction ladder.
+    // BEAT 3, the reduction ladder.
     const ladder = mr.trace.finalTrace; // e.g. [28, 10, 1] or [17, 8]
     const sumParts = digits.join(' + ');
     const ladWrap = el('div', 'beat beat-ladder');
     const sumEl = el('span', 'ladder-sum', `${sumParts} = ${ladder[0]}`);
     ladWrap.appendChild(sumEl);
-    await wait(120);
+    await beat(120);
     sumEl.classList.add('in');
     for (let i = 1; i < ladder.length; i++) {
       const arrow = el('span', 'ladder-arrow', '\u2192');
@@ -189,13 +234,13 @@ class NumberReveal extends HTMLElement {
         String(ladder[i])
       );
       ladWrap.append(arrow, step);
-      await wait(220);
+      await beat(220);
       arrow.classList.add('in');
       step.classList.add('in');
     }
     this.stage.appendChild(ladWrap);
 
-    // BEAT 4 — the result, large, in Fraunces. The number the user came for is first + largest.
+    // BEAT 4, the result, large, in Fraunces. The number the user came for is first + largest.
     const lp = mr.lifePath;
     const plane = mr.plane;
     const meaning = meaningFor(lp);
@@ -212,7 +257,7 @@ class NumberReveal extends HTMLElement {
     this.stage.appendChild(result);
     await this.appear(result);
 
-    // Birthday number — the second table-stakes number, stated plainly.
+    // Birthday number, the second table-stakes number, stated plainly.
     const bday = el('div', 'result-sub');
     const bdayNum = pr.dayNum;
     const bdayMeaning = meaningFor(bdayNum);
@@ -242,7 +287,7 @@ class NumberReveal extends HTMLElement {
       depth.appendChild(hm);
     }
 
-    // Structural findings — stated in words first.
+    // Structural findings, stated in words first.
     if (pr.structure.length) {
       const st = el('div', 'findings');
       st.innerHTML =
@@ -345,7 +390,7 @@ class NumberReveal extends HTMLElement {
 
     // ---- READING, in Phillips' order ----
 
-    // 1. COMPOUNDING (repeated numbers) — the personality, first and loudest.
+    // 1. COMPOUNDING (repeated numbers), the personality, first and loudest.
     let readHTML = '';
     if (compounded.length) {
       readHTML += `<div class="pg-read-block">
@@ -354,13 +399,13 @@ class NumberReveal extends HTMLElement {
       </div>`;
     }
 
-    // 2. THE 5 AS PIVOT — governs isolation, checked before corners.
+    // 2. THE 5 AS PIVOT, governs isolation, checked before corners.
     readHTML += `<div class="pg-read-block">
       <h4 class="pg-read-h">The centre</h4>
       <p class="pg-read-p">${pivot.reading}</p>
     </div>`;
 
-    // 3. ISOLATED NUMBERS — corners cut off from the rest of the chart.
+    // 3. ISOLATED NUMBERS, corners cut off from the rest of the chart.
     if (isolated.length) {
       readHTML += `<div class="pg-read-block">
         <h4 class="pg-read-h">Isolated number${isolated.length > 1 ? 's' : ''}</h4>
@@ -368,7 +413,7 @@ class NumberReveal extends HTMLElement {
       </div>`;
     }
 
-    // 4. ARROWS OF STRENGTH — completed lines.
+    // 4. ARROWS OF STRENGTH, completed lines.
     if (strengthArrows.length) {
       readHTML += `<div class="pg-read-block">
         <h4 class="pg-read-h">Lines of strength</h4>
@@ -380,7 +425,7 @@ class NumberReveal extends HTMLElement {
       </div>`;
     }
 
-    // 5. ARROWS OF WEAKNESS — three empty cells in a line.
+    // 5. ARROWS OF WEAKNESS, three empty cells in a line.
     if (weaknessArrows.length) {
       readHTML += `<div class="pg-read-block">
         <h4 class="pg-read-h">Lines of weakness</h4>
@@ -397,7 +442,7 @@ class NumberReveal extends HTMLElement {
     pw.appendChild(gridBlock);
     depth.appendChild(pw);
 
-    // Tap wiring — strength arrows.
+    // Tap wiring, strength arrows.
     const detailEl = reading.querySelector('#pg-arrow-detail') as HTMLElement | null;
     const ARROW_MEANING: Record<string, string> = {
       Practicality: 'The 1\u20114\u20117 line, all Physical. Phillips reads this as a hands-on, grounded competence, comfortable making things real and material.',
@@ -422,7 +467,7 @@ class NumberReveal extends HTMLElement {
       )
     );
 
-    // Tap wiring — weakness arrows.
+    // Tap wiring, weakness arrows.
     const weakDetailEl = reading.querySelector('#pg-arrow-detail-weak') as HTMLElement | null;
     const WEAK_MEANING: Record<string, string> = {
       Frustration: 'The 1\u20114\u20117 line is empty, no numbers on the Physical plane. Phillips reads this as frustration with practical matters until patience and hands-on experience are consciously developed.',
@@ -444,7 +489,7 @@ class NumberReveal extends HTMLElement {
       })
     );
 
-    // What next — no dead ends, all free.
+    // What next, no dead ends, all free.
     const next = el('div', 'reveal-next');
     next.innerHTML = `
       <a class="next-link" href="/life-path/${lp}/">Read Life Path ${lp} in full &rarr;</a>
@@ -458,10 +503,17 @@ class NumberReveal extends HTMLElement {
     // Drop the grid digits in one at a time (instant grid already shown if reduced motion).
     if (!reducedMotion()) await animateGrid(140);
 
-    result.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    if (!quiet) {
+      result.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    }
   }
 
   private async appear(node: HTMLElement) {
+    if (this.quiet) {
+      // Returning visitor: land the element already in place, no transition.
+      node.classList.add('in');
+      return;
+    }
     node.classList.add('pre');
     // force reflow so the transition runs
     void node.offsetHeight;

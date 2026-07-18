@@ -1,19 +1,16 @@
 ---
 /**
- * /calendar — the almanac. Explains the universal/personal cycle system.
+ * /calendar, the almanac. Explains the universal/personal cycle system.
  * Computes the current universal year/month/day at build time as a reference,
  * with a note that the day updates. Mostly content, GEO-citable.
  */
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { universalYear, universalDay } from '../lib/numerology/cycles';
-import { base } from '../lib/numerology/core';
-
-const now = new Date();
-const uy = universalYear(now.getFullYear());
-const ud = universalDay(now);
-const um = base(now.getFullYear() + (now.getMonth() + 1)); // universal month, simple form
-const thisYear = now.getFullYear();
+// Note: the "Right now" numbers are computed client-side (see the inline
+// script below), never in this frontmatter. Frontmatter runs once at build
+// time on the server (UTC), which froze a stale day number that disagreed
+// with the live header marker by several hours. The markup ships with a
+// hidden placeholder and is filled in the visitor's own local time on load.
 
 const jsonLd = [
   {
@@ -45,17 +42,17 @@ const jsonLd = [
       <h2>Right now</h2>
       <div class="cal-now">
         <div class="cal-now-card">
-          <span class="cal-now-num num-hero">{uy}</span>
+          <span class="cal-now-num num-hero" data-cal-uy>–</span>
           <span class="cal-now-lab">Universal Year</span>
-          <span class="cal-now-sub">{thisYear}</span>
+          <span class="cal-now-sub" data-cal-year></span>
         </div>
         <div class="cal-now-card">
-          <span class="cal-now-num num-hero">{um}</span>
+          <span class="cal-now-num num-hero" data-cal-um>–</span>
           <span class="cal-now-lab">Universal Month</span>
           <span class="cal-now-sub">this month</span>
         </div>
         <div class="cal-now-card">
-          <span class="cal-now-num num-hero">{ud}</span>
+          <span class="cal-now-num num-hero" data-cal-ud>–</span>
           <span class="cal-now-lab">Universal Day</span>
           <span class="cal-now-sub">today</span>
         </div>
@@ -125,6 +122,28 @@ const jsonLd = [
       </div>
     </section>
   </article>
+
+  <script>
+    // Fill the "Right now" numbers live, in the visitor's own local time.
+    // Kept out of frontmatter on purpose: build-time rendering would freeze a
+    // stale, UTC-based day number that disagrees with the header marker.
+    import { universalYear, universalDay } from '../lib/numerology/cycles';
+    import { base } from '../lib/numerology/core';
+
+    const now = new Date();
+    const uy = universalYear(now.getFullYear());
+    const ud = universalDay(now);
+    const um = base(now.getFullYear() + (now.getMonth() + 1));
+
+    const set = (sel: string, val: string) => {
+      const n = document.querySelector(sel);
+      if (n) n.textContent = val;
+    };
+    set('[data-cal-uy]', String(uy));
+    set('[data-cal-um]', String(um));
+    set('[data-cal-ud]', String(ud));
+    set('[data-cal-year]', String(now.getFullYear()));
+  </script>
 
   <style>
     .cal-head { padding: 48px 20px 8px; }

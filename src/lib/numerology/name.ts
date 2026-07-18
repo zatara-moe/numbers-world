@@ -1,8 +1,8 @@
 /**
- * name.ts — Expression, Soul Urge, and Personality from a birth name.
+ * name.ts: Expression, Soul Urge, and Personality from a birth name.
  *
  * Pythagorean letter table (A=1..I=9, J=1..R=9, S=1..Z=8). Each name PART is
- * summed and reduced first, then the parts are added and reduced — the standard
+ * summed and reduced first, then the parts are added and reduced, the standard
  * method the competitor uses, matched here for parity. Masters preserved.
  */
 
@@ -51,8 +51,8 @@ function nameNumber(parts: string[], filter: Filter, yAsVowel: boolean): number 
 }
 
 export interface NameResult {
-  expression: number | null; // all letters — Destiny
-  soulUrge: number | null; // vowels — Heart's Desire
+  expression: number | null; // all letters, Destiny
+  soulUrge: number | null; // vowels, Heart's Desire
   personality: number | null; // consonants
   normalized: string;
 }

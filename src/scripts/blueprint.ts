@@ -1,5 +1,5 @@
 /**
- * blueprint.ts — the "where you are now" tool, as a framework-free island.
+ * blueprint.ts: the "where you are now" tool, as a framework-free island.
  *
  * The person enters a birth date. We compute their Life Path (fixed nature) and
  * their Personal Year (current season), then render the plane-chemistry reading
@@ -14,6 +14,8 @@ import { personalYear, universalYear } from '../lib/numerology/cycles';
 import { planeChemistry } from '../data/plane-chemistry';
 import { PLANE_NAME, PLANE_VERB } from '../lib/numerology/planes';
 import { meaningFor } from '../data/meanings';
+import { setStoredDate } from './presence-store';
+import { buildRecognitionChip, getStoredDate, onPresenceChange } from './presence-prefill';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -24,6 +26,7 @@ class BlueprintTool extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="bp">
+        <div class="bp-chip-slot"></div>
         <form class="bp-form" id="bp-form">
           <label class="bp-label">Your birth date</label>
           <div class="bp-inputs">
@@ -53,8 +56,50 @@ class BlueprintTool extends HTMLElement {
         return;
       }
 
+      // Persist so the whole site carries it (marker + every other tool).
+      setStoredDate(month, day, year);
       this.render(result, month, day, year);
+      this.refreshChip();
     });
+
+    // If the site already knows the visitor, fill the fields, show the reading,
+    // and drop the recognition chip. No form in the face.
+    this.prefillFromStore();
+    onPresenceChange(() => this.prefillFromStore());
+  }
+
+  private prefillFromStore() {
+    const stored = getStoredDate();
+    const result = this.querySelector('#bp-result') as HTMLElement;
+    if (!stored) {
+      this.refreshChip();
+      return;
+    }
+    (this.querySelector('#bp-month') as HTMLSelectElement).value = String(stored.month);
+    (this.querySelector('#bp-day') as HTMLInputElement).value = String(stored.day);
+    (this.querySelector('#bp-year') as HTMLInputElement).value = String(stored.year);
+    this.render(result, stored.month, stored.day, stored.year);
+    this.refreshChip();
+  }
+
+  private refreshChip() {
+    const slot = this.querySelector('.bp-chip-slot') as HTMLElement;
+    if (!slot) return;
+    slot.innerHTML = '';
+    const chip = buildRecognitionChip({
+      onChange: () => {
+        // Inline swap back to a blank form, no route jump.
+        (this.querySelector('#bp-day') as HTMLInputElement).value = '';
+        (this.querySelector('#bp-year') as HTMLInputElement).value = '';
+        (this.querySelector('#bp-month') as HTMLSelectElement).selectedIndex = 0;
+        const result = this.querySelector('#bp-result') as HTMLElement;
+        result.hidden = true;
+        result.innerHTML = '';
+        slot.innerHTML = '';
+        (this.querySelector('#bp-day') as HTMLInputElement).focus();
+      },
+    });
+    if (chip) slot.appendChild(chip);
   }
 
   render(el: HTMLElement, month: number, day: number, year: number) {

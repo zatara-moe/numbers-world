@@ -1,5 +1,5 @@
 /**
- * planes.ts — the Pythagorean 3x3 grid, plane weighting, and arrows.
+ * planes.ts: the Pythagorean 3x3 grid, plane weighting, and arrows.
  *
  * Source of truth (Phillips): Physical = 1,4,7 · Soul = 2,5,8 · Mind = 3,6,9.
  * Arrows are the grid's complete lines, framed as modern practitioner tradition

@@ -1,5 +1,5 @@
 /**
- * life-path-essay.ts — the lens-essay content for each Life Path.
+ * life-path-essay.ts: the lens-essay content for each Life Path.
  *
  * Direction 2: a quiet opener, then a short flowing essay. Each paragraph reads
  * the same for everyone, but a lens toggle re-emphasises different phrases

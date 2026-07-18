@@ -1,5 +1,5 @@
 /**
- * matrix-line-deepdive.ts — overlay guide prose for the Destiny Matrix.
+ * matrix-line-deepdive.ts: overlay guide prose for the Destiny Matrix.
  * Geometry fixed by destiny-matrix.ts and matrix-reveal.ts; this file describes it.
  * FIREWALL: matrix register only. honestNote carries only the overlay-specific
  * caveat; origin/mirror framing lives on /matrix/method.

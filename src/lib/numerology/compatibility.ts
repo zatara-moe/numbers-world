@@ -1,5 +1,5 @@
 /**
- * compatibility.ts — reading two Life Paths together.
+ * compatibility.ts: reading two Life Paths together.
  *
  * The honest model: numerology has no proven way to score a relationship, so we
  * do not produce a percentage. Instead we read the PLANE RELATIONSHIP between two

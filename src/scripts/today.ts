@@ -1,5 +1,5 @@
 /**
- * today.ts — the daily almanac island.
+ * today.ts: the daily almanac island.
  *
  * Shows today's Universal Day (the shared background number everyone is under)
  * and, if the person gives a birth date, their own Personal Day inside it.
@@ -66,7 +66,7 @@ class TodayTool extends HTMLElement {
     const personal = el.querySelector('#td-personal') as HTMLElement;
 
     // Render the visitor's Personal Day. When we already know their birth date
-    // (from any tool, stored in the browser), we open with the answer — an entry
+    // (from any tool, stored in the browser), we open with the answer, an entry
     // addressed to them, not a form. The form is the fallback for a first visit.
     const renderPersonal = () => {
       const stored = getStoredDate();
@@ -120,7 +120,7 @@ class TodayTool extends HTMLElement {
           result.innerHTML = `<p class="td-error">Enter a valid birth day and four-digit year.</p>`;
           return;
         }
-        // Remember it, then re-render as the known state — the form becomes the
+        // Remember it, then re-render as the known state, the form becomes the
         // answer, and the presence marker in the header lights up too.
         setStoredDate(month, day, year);
         renderPersonal();

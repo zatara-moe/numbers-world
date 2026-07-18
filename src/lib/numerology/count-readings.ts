@@ -1,7 +1,7 @@
 /**
- * count-readings.ts — Phillips' qualitative readings for repeated numbers.
+ * count-readings.ts: Phillips' qualitative readings for repeated numbers.
  *
- * Phillips doesn't just count — the MEANING changes at each threshold.
+ * Phillips doesn't just count, the MEANING changes at each threshold.
  * A single 5 is "balanced personality." Two 5s is "driving intensity."
  * Three 5s is "dominating determination." These are qualitatively different,
  * not degrees of the same thing.

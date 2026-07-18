@@ -1,5 +1,5 @@
 /**
- * matrix-karmic-tail-deepdive.ts — what a REPEATED arcana in the karmic tail
+ * matrix-karmic-tail-deepdive.ts: what a REPEATED arcana in the karmic tail
  * concentrates, one entry per arcana (1 to 22).
  *
  * FIREWALL: Destiny Matrix register only. Expands the fixed ARCANA seeds in

@@ -1,5 +1,5 @@
 /**
- * arrow-overlay.ts — progressive-enhancement layer that draws Phillips' arrows
+ * arrow-overlay.ts: progressive-enhancement layer that draws Phillips' arrows
  * as an SVG over the pair overlay grid, and wires click-to-focus interaction.
  *
  * Robustness: trace geometry is computed from ACTUAL rendered cell positions

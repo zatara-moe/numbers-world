@@ -1,6 +1,6 @@
 ---
 /**
- * HubCard.astro — the single grid-card used by every hub page.
+ * HubCard.astro: the single grid-card used by every hub page.
  *
  * Replaces three near-identical systems (hub-card on /numbers and /life-path,
  * an-tile on /angel-numbers). Same anatomy everywhere: a big numeral or
@@ -9,12 +9,12 @@
  * their own card styling that drifts apart.
  *
  * Props:
- *   href     — where the card links
- *   num      — the big display value (a number 1-9, a Life Path, or a sequence like '111')
- *   title    — the card's name (e.g. 'The Pioneer')
- *   essence  — one short line under the title
- *   plane    — optional 'phys' | 'soul' | 'mind' to tint the numeral
- *   master   — optional; shows a small 'Master number' badge
+ *   href    , where the card links
+ *   num     , the big display value (a number 1-9, a Life Path, or a sequence like '111')
+ *   title   , the card's name (e.g. 'The Pioneer')
+ *   essence , one short line under the title
+ *   plane   , optional 'phys' | 'soul' | 'mind' to tint the numeral
+ *   master  , optional; shows a small 'Master number' badge
  */
 
 export interface Props {

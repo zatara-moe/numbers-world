@@ -1,5 +1,5 @@
 /**
- * name-numerology.ts — the name calculator, as a framework-free island.
+ * name-numerology.ts: the name calculator, as a framework-free island.
  *
  * Takes a name, computes the three name numbers (Expression from all letters,
  * Soul Urge from vowels, Personality from consonants), and shows the letter math

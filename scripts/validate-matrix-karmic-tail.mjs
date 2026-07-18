@@ -1,4 +1,4 @@
-/** validate-matrix-karmic-tail.mjs — stop-gate for the karmic tail batch. */
+/** validate-matrix-karmic-tail.mjs: stop-gate for the karmic tail batch. */
 import { readFileSync } from 'fs';
 const raw0 = readFileSync('src/data/matrix-karmic-tail-deepdive.ts', 'utf8');
 const s = raw0.indexOf('matrixKarmicTailDeepDive: Record');

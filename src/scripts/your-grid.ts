@@ -18,6 +18,8 @@ import { letterBreakdown } from '../lib/numerology/name';
 import { classifyNameGrid } from '../lib/numerology/name-grid-classify';
 import { nameGrid } from '../data/name-grid';
 import { mutualFilling } from '../data/mutual-filling';
+import { setStoredDate } from './presence-store';
+import { buildRecognitionChip, getStoredDate, onPresenceChange } from './presence-prefill';
 
 type Counts = Record<number, number>;
 type Mode = 'solo' | 'name' | 'pair';
@@ -44,6 +46,7 @@ function monthOptions(): string {
 
 class YourGrid extends HTMLElement {
   private birth: Counts = {};
+  private birthDate: { m: number; d: number; y: number } | null = null;
   private added: Counts = {};
   private name: Counts = {};
   private nameText = '';
@@ -55,6 +58,7 @@ class YourGrid extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
+      <div class="yg-chip-slot"></div>
       <form class="yg-form" novalidate>
         <div class="yg-fields">
           <label class="yg-field"><span>Month</span><select name="m" aria-label="Birth month">${monthOptions()}</select></label>
@@ -71,13 +75,59 @@ class YourGrid extends HTMLElement {
       const data = new FormData(form);
       const m = Number(data.get('m')), d = Number(data.get('d')), y = Number(data.get('y'));
       if (!d || !y || d < 1 || d > 31 || y < 1000) return;
-      this.birth = parse(m, d, y).counts;
-      this.added = {}; this.name = {}; this.nameText = '';
-      this.partner = {}; this.partnerSet = false;
-      this.mode = 'solo'; this.selected = null;
-      this.hasChart = true;
-      this.render();
+      setStoredDate(m, d, y);
+      this.build(m, d, y);
+      this.refreshChip();
     });
+
+    // Prefill from the site's shared date if we have one.
+    this.prefillFromStore();
+    onPresenceChange(() => this.prefillFromStore());
+  }
+
+  private build(m: number, d: number, y: number) {
+    this.birth = parse(m, d, y).counts;
+    this.birthDate = { m, d, y };
+    this.added = {}; this.name = {}; this.nameText = '';
+    this.partner = {}; this.partnerSet = false;
+    this.mode = 'solo'; this.selected = null;
+    this.hasChart = true;
+    this.render();
+  }
+
+  private prefillFromStore() {
+    const stored = getStoredDate();
+    if (!stored) { this.refreshChip(); return; }
+    const mSel = this.querySelector('select[name="m"]') as HTMLSelectElement;
+    const dInp = this.querySelector('input[name="d"]') as HTMLInputElement;
+    const yInp = this.querySelector('input[name="y"]') as HTMLInputElement;
+    if (mSel) mSel.value = String(stored.month);
+    if (dInp) dInp.value = String(stored.day);
+    if (yInp) yInp.value = String(stored.year);
+    this.build(stored.month, stored.day, stored.year);
+    this.refreshChip();
+  }
+
+  private refreshChip() {
+    const slot = this.querySelector('.yg-chip-slot') as HTMLElement;
+    if (!slot) return;
+    slot.innerHTML = '';
+    const chip = buildRecognitionChip({
+      onChange: () => {
+        const dInp = this.querySelector('input[name="d"]') as HTMLInputElement;
+        const yInp = this.querySelector('input[name="y"]') as HTMLInputElement;
+        const mSel = this.querySelector('select[name="m"]') as HTMLSelectElement;
+        if (dInp) dInp.value = '';
+        if (yInp) yInp.value = '';
+        if (mSel) mSel.selectedIndex = 0;
+        const result = this.querySelector('.yg-result') as HTMLElement;
+        this.hasChart = false;
+        if (result) { result.hidden = true; result.innerHTML = ''; }
+        slot.innerHTML = '';
+        if (dInp) dInp.focus();
+      },
+    });
+    if (chip) slot.appendChild(chip);
   }
 
   private has(n: number): boolean {

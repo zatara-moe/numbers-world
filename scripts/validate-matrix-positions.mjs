@@ -1,5 +1,5 @@
 /**
- * validate-matrix-positions.mjs — stop-gate validator for the position batch.
+ * validate-matrix-positions.mjs: stop-gate validator for the position batch.
  * Same voice constraints as the arcana validator, adapted to the 5 position fields.
  */
 import { readFileSync } from 'fs';

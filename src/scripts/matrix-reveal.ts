@@ -1,5 +1,5 @@
 /**
- * matrix-reveal.ts (island) — the Destiny Matrix reveal ceremony.
+ * matrix-reveal.ts (island), the Destiny Matrix reveal ceremony.
  *
  * Birth date in, the chart blooms from the center, and the reader opens outward
  * one ring at a time (the interface enforces the "do not read it all at once"
@@ -15,6 +15,7 @@
  */
 
 import { computeMatrix, ARCANA, POSITIONS, type Matrix } from '../data/destiny-matrix';
+import { getStoredDate } from './presence-prefill';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -47,11 +48,23 @@ class MatrixReveal extends HTMLElement {
 
   connectedCallback() { this.renderIntro(); }
 
+  /** The shared birth date as an ISO string for the native date input, or the
+   *  existing sample date if the site does not know the visitor yet. The date
+   *  is the same person's birth date across systems; only interpretation is
+   *  firewalled between Pythagorean and Matrix, not the input itself. */
+  private initialDob(): string {
+    const s = getStoredDate();
+    if (!s) return '1987-01-07';
+    const mm = String(s.month).padStart(2, '0');
+    const dd = String(s.day).padStart(2, '0');
+    return `${s.year}-${mm}-${dd}`;
+  }
+
   private renderIntro() {
     this.innerHTML = `
       <div class="mx-intro">
         <div class="mx-inline">
-          <input class="mx-dob" type="date" value="1987-01-07" aria-label="Your date of birth" />
+          <input class="mx-dob" type="date" value="${this.initialDob()}" aria-label="Your date of birth" />
           <button class="mx-go" type="button">Reveal the center &rarr;</button>
         </div>
         <p class="mx-hint">Nothing is stored or sent. Your date is read here, in your browser, and nowhere else.</p>

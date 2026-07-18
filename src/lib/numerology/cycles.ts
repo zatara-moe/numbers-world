@@ -1,5 +1,5 @@
 /**
- * cycles.ts — the "where am I now" numbers: Personal Year, Personal Day, Universal Day.
+ * cycles.ts: the "where am I now" numbers: Personal Year, Personal Day, Universal Day.
  *
  * Personal Year = month + day of birth + current calendar year, reduced.
  * (We use the calendar-year convention; the birthday-transition convention is
@@ -9,7 +9,7 @@
 import { base } from './core';
 
 /**
- * dayWord — a short, descriptive phrase for the Universal Day, shown in the nav
+ * dayWord, a short, descriptive phrase for the Universal Day, shown in the nav
  * strip as "a day for ___". Drawn from each number's keyword but phrased as a
  * day, and kept descriptive ("a day for", never "favours"/"expect") to stay in
  * the mirror-not-oracle register. Master days reduce to their root here, since

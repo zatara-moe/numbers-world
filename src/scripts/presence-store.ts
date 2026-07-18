@@ -1,5 +1,5 @@
 /**
- * presence-store.ts — the shared identity for the site.
+ * presence-store.ts: the shared identity for the site.
  *
  * Holds the visitor's birth date in localStorage (their browser only, nothing
  * sent anywhere) and derives their Life Path and today's Personal Day from it.
@@ -53,7 +53,7 @@ export function setStoredDate(month: number, day: number, year: number): void {
     localStorage.setItem(KEY, JSON.stringify({ month, day, year }));
     window.dispatchEvent(new CustomEvent('nw-presence-change'));
   } catch {
-    // Storage unavailable (private mode, etc.) — fail quietly; the site still works.
+    // Storage unavailable (private mode, etc.), fail quietly; the site still works.
   }
 }
 

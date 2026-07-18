@@ -1,5 +1,5 @@
 /**
- * core.ts — the arithmetic primitives.
+ * core.ts: the arithmetic primitives.
  *
  * Ported verbatim in behaviour from the original numbersworld.org inline engine.
  * These functions are the single source of truth for every reduction on the site.

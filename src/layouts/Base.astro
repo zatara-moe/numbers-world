@@ -1,6 +1,6 @@
 ---
 /**
- * Base.astro — the shell every page uses.
+ * Base.astro: the shell every page uses.
  * Handles: fonts, dual-theme (no flash), sticky nav with mobile drawer,
  * active-page indicator, per-page SEO meta and JSON-LD.
  */
@@ -223,12 +223,12 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       </div>
     </header>
 
-    <!-- Mobile drawer (portal — sits outside the sticky header) -->
+    <!-- Mobile drawer (portal, sits outside the sticky header) -->
     <div id="mobile-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Navigation menu">
       <nav class="drawer-nav" aria-label="Mobile primary">
         <a href="/today/" class="drawer-today">
           <span class="drawer-today-num">{todayNum}</span>
-          <span>Today is a {todayNum} — a day for {todayWord}</span>
+          <span>Today is a {todayNum}, a day for {todayWord}</span>
         </a>
         {navGroups.map((group) => (
           <div class="drawer-group">

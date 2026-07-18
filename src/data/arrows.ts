@@ -1,4 +1,4 @@
-// arrows.ts — the complete arrow system, grounded in Phillips (The Complete
+// arrows.ts: the complete arrow system, grounded in Phillips (The Complete
 // Book of Numerology, Ch. 5-6). Every line on the 3x3 grid has a FILLED form
 // (three numbers present = strength) and an EMPTY form (three spaces = the
 // weakness twin). Both are canonical Phillips.

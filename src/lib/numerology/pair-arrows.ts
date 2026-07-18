@@ -1,5 +1,5 @@
 /**
- * pair-arrows.ts — compute the arrow reading for a pair of birth charts.
+ * pair-arrows.ts: compute the arrow reading for a pair of birth charts.
  *
  * For each of Phillips' eight lines, decide its status across two grids:
  *   'a'          the line is complete in A's chart alone

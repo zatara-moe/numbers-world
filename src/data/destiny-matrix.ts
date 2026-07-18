@@ -1,9 +1,9 @@
 /**
- * destiny-matrix.ts — the Destiny Matrix engine and its arcana corpus.
+ * destiny-matrix.ts: the Destiny Matrix engine and its arcana corpus.
  *
  * FIREWALL NOTE. This system is NOT Pythagorean. It is a separate, syncretic
  * tradition (tarot + kabbalah + numerology, arranged by Natalia Ladini in 2006).
- * Its register — Major Arcana, karmic tail, shadow work — must never be
+ * Its register, Major Arcana, karmic tail, shadow work, must never be
  * cross-wired onto the site's Pythagorean pages, exactly as Cheiro's compound
  * meanings are kept off angel-number moment-readings. It lives only under
  * /matrix/*, with its own disclaimer frame and its own voice.
@@ -12,7 +12,7 @@
  * = A+B+C+D). We implement the eight-point method from destiny-matrix.cc, which
  * ships working code and a validated worked example (07.01.1987). Reduction:
  * any value > 22 reduces by repeated digit-sum until <= 22; 22 is preserved.
- * This choice is stated openly on the page — the transparency is the point.
+ * This choice is stated openly on the page, the transparency is the point.
  */
 
 export interface Matrix {

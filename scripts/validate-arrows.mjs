@@ -1,4 +1,4 @@
-/** validate-arrows.mjs — stop-gate for the trait-words + arrows content batch.
+/** validate-arrows.mjs: stop-gate for the trait-words + arrows content batch.
  *  Checks: fixed engine values (plane assignments, arrow cell-lines), register
  *  rules (no em dash glyph or escaped u2014, no predictive/hype), and the
  *  canonical/extension sourcing distinction. Run: node scripts/validate-arrows.mjs
@@ -41,7 +41,7 @@ const CANON_EMPTY = {
   intellect: 'Poor Memory', balance: 'Hypersensitivity', practicality: 'Disorder',
   will: 'Frustration', determination: 'Procrastination', spirituality: 'Scepticism',
 };
-// Each number's Phillips essence keyword(s) — a ratified trait word must be
+// Each number's Phillips essence keyword(s), a ratified trait word must be
 // semantically consistent with its number's plane and meaning. We can't judge
 // synonyms mechanically, so we assert the word is NOT one that belongs to a
 // DIFFERENT number's canonical meaning (the plane-error class we caught).

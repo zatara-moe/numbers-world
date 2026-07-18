@@ -1,4 +1,4 @@
-/** validate-matrix-lines.mjs — stop-gate for the line overlay batch. */
+/** validate-matrix-lines.mjs: stop-gate for the line overlay batch. */
 import { readFileSync } from 'fs';
 const raw0 = readFileSync('src/data/matrix-line-deepdive.ts', 'utf8');
 const s = raw0.indexOf('matrixLineDeepDive: Record');

@@ -1,9 +1,9 @@
 /**
- * isolation.ts — detects isolated corner numbers and the pivot-5.
+ * isolation.ts: detects isolated corner numbers and the pivot-5.
  *
  * Phillips: a corner number (1, 3, 7, 9) is "isolated" when all its adjacent
  * cells are empty, cutting it off from the rest of the chart. The 5 at the
- * centre is the only number with direct contact to every other cell — its
+ * centre is the only number with direct contact to every other cell, its
  * presence or absence determines whether corners can isolate at all.
  *
  * Isolation conditions (from Phillips, Chapter 5):
@@ -90,7 +90,7 @@ export interface PivotFiveReading {
 }
 
 /**
- * The 5 as the chart's pivot — Phillips gives it unique treatment as the only
+ * The 5 as the chart's pivot, Phillips gives it unique treatment as the only
  * number with direct contact to every other. Its presence or absence is the
  * first thing a practitioner checks.
  */

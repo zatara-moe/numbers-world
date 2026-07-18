@@ -1,9 +1,9 @@
 /**
- * facets.ts — three-lens content for every number.
+ * facets.ts: three-lens content for every number.
  *
  * Each number gets a Mind (structure / why it works), Physical (practical /
  * what to do), and Soul (feeling / how it feels) facet. These are not three
- * phrasings of one idea — they are three genuinely different readings of the
+ * phrasings of one idea, they are three genuinely different readings of the
  * same energy, grounded in Phillips' three-fold framework (Conscious Self,
  * Basic Self, High Self).
  *

@@ -1,5 +1,5 @@
 /**
- * compatibility.ts (island) — read two people's Life Paths together.
+ * compatibility.ts (island), read two people's Life Paths together.
  *
  * Two birth dates in, both Life Paths computed (master-preserving), the plane
  * relationship read, and love/work/friendship tabs to switch context. No score.
@@ -19,6 +19,8 @@ import { TRAIT_WORDS, PLANE_TRAIT } from '../data/trait-words';
 import { computePairArrows, isUniversalShare, type ArrowStatus } from '../lib/numerology/pair-arrows';
 import { DIRECTION_FRAME } from '../data/arrows';
 import { enhanceArrows } from './arrow-overlay';
+import { setStoredDate } from './presence-store';
+import { buildRecognitionChip, getStoredDate, onPresenceChange } from './presence-prefill';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -188,10 +190,13 @@ function dateInputs(who: string, n: number): string {
 
 class CompatTool extends HTMLElement {
   connectedCallback() {
+    const stored = getStoredDate();
+    const firstLabel = stored ? 'You' : 'First person';
     this.innerHTML = `
       <div class="cm">
+        <div class="cm-chip-slot"></div>
         <form class="cm-form" id="cm-form">
-          ${dateInputs('First person', 1)}
+          ${dateInputs(firstLabel, 1)}
           ${dateInputs('Second person', 2)}
           <button type="submit" class="cm-go">Read the pairing</button>
         </form>
@@ -200,6 +205,15 @@ class CompatTool extends HTMLElement {
 
     const form = this.querySelector('#cm-form') as HTMLFormElement;
     const result = this.querySelector('#cm-result') as HTMLElement;
+
+    // Prefill the first person from the shared date; the second stays manual.
+    if (stored) {
+      (this.querySelector('#cm-month-1') as HTMLSelectElement).value = String(stored.month);
+      (this.querySelector('#cm-day-1') as HTMLInputElement).value = String(stored.day);
+      (this.querySelector('#cm-year-1') as HTMLInputElement).value = String(stored.year);
+    }
+    this.refreshChip();
+    onPresenceChange(() => this.refreshChip());
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -212,8 +226,27 @@ class CompatTool extends HTMLElement {
         result.innerHTML = `<p class="cm-error">Enter both full birth dates.</p>`;
         return;
       }
+      // The first person is "you": keep the site in sync if it changed here.
+      if (d1 >= 1 && d1 <= 31 && y1 >= 1900 && y1 <= 2025) setStoredDate(m1, d1, y1);
       this.render(result, m1, d1, y1, m2, d2, y2);
     });
+  }
+
+  private refreshChip() {
+    const slot = this.querySelector('.cm-chip-slot') as HTMLElement;
+    if (!slot) return;
+    slot.innerHTML = '';
+    const chip = buildRecognitionChip({
+      prefix: 'You',
+      onChange: () => {
+        (this.querySelector('#cm-day-1') as HTMLInputElement).value = '';
+        (this.querySelector('#cm-year-1') as HTMLInputElement).value = '';
+        (this.querySelector('#cm-month-1') as HTMLSelectElement).selectedIndex = 0;
+        slot.innerHTML = '';
+        (this.querySelector('#cm-day-1') as HTMLInputElement).focus();
+      },
+    });
+    if (chip) slot.appendChild(chip);
   }
 
   render(el: HTMLElement, m1: number, d1: number, y1: number, m2: number, d2: number, y2: number) {
@@ -240,7 +273,7 @@ class CompatTool extends HTMLElement {
         }).join('')}</div>`
       ).join('')}</div>`;
 
-    // Overlay grid — one 3x3 coloured by who fills each cell:
+    // Overlay grid, one 3x3 coloured by who fills each cell:
     //   A only, B only, both (the blend), or neither. The "both" and pairing
     //   reading is OUR EXTENSION (see mutual-filling.ts), flagged in the UI.
     const owner = (n: number): 'a' | 'b' | 'ab' | null => {

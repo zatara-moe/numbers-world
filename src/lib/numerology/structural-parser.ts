@@ -1,5 +1,5 @@
 /**
- * structural-parser.ts — reads the STRUCTURE of a date's digits, not just their sum.
+ * structural-parser.ts: reads the STRUCTURE of a date's digits, not just their sum.
  *
  * The brief's differentiator: repetition, palindromes, plane concentration, and
  * absent planes are meaningful in themselves. Digit-sum is the final, thinnest layer.

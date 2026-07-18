@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI crawlers explicitly welcome — this site is built to be cited.
+# AI crawlers explicitly welcome: this site is built to be cited.
 User-agent: GPTBot
 Allow: /
 User-agent: PerplexityBot

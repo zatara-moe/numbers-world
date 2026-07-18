@@ -1,5 +1,5 @@
 /**
- * validate-matrix-arcana.mjs — stop-gate validator for the Fable arcana batch.
+ * validate-matrix-arcana.mjs: stop-gate validator for the Fable arcana batch.
  *
  * Run: node scripts/validate-matrix-arcana.mjs
  * Reads src/data/matrix-arcana-deepdive.ts and enforces every hard constraint

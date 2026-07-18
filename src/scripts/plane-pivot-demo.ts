@@ -1,5 +1,5 @@
 /**
- * plane-pivot-demo.ts (island) — the interactive grid on the /planes hub.
+ * plane-pivot-demo.ts (island), the interactive grid on the /planes hub.
  *
  * A 3x3 grid. The four corners (1,3,7,9) start present but with their link
  * cells empty, so they read as isolated. Toggling the centre 5 on connects

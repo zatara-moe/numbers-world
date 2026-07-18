@@ -1,5 +1,5 @@
 /**
- * matrix-arcana-deepdive.ts — deep-dive prose for all 22 Destiny Matrix arcana.
+ * matrix-arcana-deepdive.ts: deep-dive prose for all 22 Destiny Matrix arcana.
  * Expands the FIXED seeds in src/data/destiny-matrix.ts (ARCANA record).
  * FIREWALL: Destiny Matrix register only. No Pythagorean, Cheiro, or Buchanan
  * material. Batch 1 (1-5) approved; batch 2 (6-22) merged.

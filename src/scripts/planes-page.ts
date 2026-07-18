@@ -1,9 +1,9 @@
 /**
- * planes-page.ts (island) — the personal-first planes hub.
+ * planes-page.ts (island), the personal-first planes hub.
  *
  * Two states:
- *   A. empty  — date form, skip link to the generic explainer below
- *   B. filled — your reading grid, contextual tabs teaching on YOUR grid,
+ *   A. empty , date form, skip link to the generic explainer below
+ *   B. filled, your reading grid, contextual tabs teaching on YOUR grid,
  *               contextual doors surfacing what is interesting about YOUR chart
  *
  * All computation comes from the existing engine (parse, planeWeights,
@@ -24,6 +24,8 @@ import {
 } from '../lib/numerology/planes';
 import { findIsolated, CORNER_LINKS } from '../lib/numerology/isolation';
 import { planesDeepDive } from '../data/planes-deep-dive';
+import { setStoredDate } from './presence-store';
+import { getStoredDate, onPresenceChange } from './presence-prefill';
 
 const LAYOUT = [
   [3, 6, 9],
@@ -107,7 +109,7 @@ function contextDoors(counts: Counts): Door[] {
   const weights = planeWeights(counts);
   const isolated = findIsolated(counts);
 
-  // Isolated corners (highest priority — most actionable).
+  // Isolated corners (highest priority, most actionable).
   for (const iso of isolated) {
     doors.push({
       text: `Your ${iso.digit} is isolated`,
@@ -172,7 +174,26 @@ class PlanesPage extends HTMLElement {
   private dateLabel = '';
 
   connectedCallback() {
-    this.renderEmpty();
+    const stored = getStoredDate();
+    if (stored) {
+      this.counts = parse(stored.month, stored.day, stored.year).counts;
+      this.dateLabel = `${MONTHS[stored.month - 1]} ${stored.day}, ${stored.year}`;
+      this.filled = true;
+      this.tab = 'planes';
+      this.renderFilled();
+    } else {
+      this.renderEmpty();
+    }
+    // Re-render if the date changes elsewhere (marker, another tool).
+    onPresenceChange(() => {
+      const s = getStoredDate();
+      if (s) {
+        this.counts = parse(s.month, s.day, s.year).counts;
+        this.dateLabel = `${MONTHS[s.month - 1]} ${s.day}, ${s.year}`;
+        this.filled = true;
+        this.renderFilled();
+      }
+    });
   }
 
   private renderEmpty() {
@@ -194,6 +215,7 @@ class PlanesPage extends HTMLElement {
       const data = new FormData(form);
       const m = Number(data.get('m')), d = Number(data.get('d')), y = Number(data.get('y'));
       if (!d || !y || d < 1 || d > 31 || y < 1000) return;
+      setStoredDate(m, d, y);
       this.counts = parse(m, d, y).counts;
       this.dateLabel = `${MONTHS[m - 1]} ${d}, ${y}`;
       this.filled = true;
