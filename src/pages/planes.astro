@@ -249,5 +249,23 @@ const jsonLd = [
       .pl-planes-row { grid-template-columns: 1fr; }
       .pl-secondary-row { flex-direction: column; }
     }
+    /* Encyclopedia reading: flat sections, visible citation, scannable hierarchy. */
+    :global(.pp-read) { max-width: 640px; margin: 28px auto 0; }
+    :global(.pp-read-lead) { font-size: 16px; line-height: 1.7; color: var(--text); margin: 0 0 24px; }
+    :global(.pp-read-lead b) { font-weight: 500; }
+    :global(.pp-read-sec) { margin: 0 0 28px; }
+    :global(.pp-read-h) { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--text); margin: 0 0 2px; }
+    :global(.pp-read-sub) { font-size: 13px; color: var(--text-muted); margin: 0 0 12px; }
+    :global(.pp-read-p) { font-size: 15px; line-height: 1.75; color: var(--text-secondary); margin: 0 0 12px; }
+    :global(.pp-read-cite) { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 4px 0 0; border-left: 2px solid var(--border); padding-left: 12px; }
+    :global(.pp-read-cite .pp-cite-title) { font-style: italic; }
+    :global(.pp-read-link) { margin: 14px 0 0; }
+    :global(.pp-read-link a) { font-size: 14px; color: var(--accent); text-decoration: none; }
+    :global(.pp-read-link a:hover) { text-decoration: underline; }
+
+    @media (min-width: 860px) {
+      /* On desktop the exploration grid and the reading can breathe side by side. */
+      :global(.pp-read) { margin-top: 32px; }
+    }
   </style>
 </Base>
