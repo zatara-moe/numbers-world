@@ -20,15 +20,11 @@ import { nameGrid } from '../data/name-grid';
 import { mutualFilling } from '../data/mutual-filling';
 import { setStoredDate } from './presence-store';
 import { buildRecognitionChip, getStoredDate, onPresenceChange } from './presence-prefill';
+import { buildPlaneGrid, type PlaneGridController } from './plane-grid-core';
 
 type Counts = Record<number, number>;
 type Mode = 'solo' | 'name' | 'pair';
 
-const LAYOUT = [
-  [3, 6, 9],
-  [2, 5, 8],
-  [1, 4, 7],
-];
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
@@ -134,6 +130,8 @@ class YourGrid extends HTMLElement {
     return (this.birth[n] || 0) > 0 || (this.added[n] || 0) > 0;
   }
 
+  private grid: PlaneGridController | null = null;
+
   private render() {
     if (!this.hasChart) return;
     const result = this.querySelector('.yg-result') as HTMLElement;
@@ -146,43 +144,60 @@ class YourGrid extends HTMLElement {
         ).join('')}
       </div>
       <div class="yg-cols">
-        <div class="yg-grid" role="grid" aria-label="Your birth chart grid">
-          ${LAYOUT.map((row) => `<div class="yg-row" role="row">${row.map((n) => this.cell(n)).join('')}</div>`).join('')}
-        </div>
+        <div class="yg-grid-mount"></div>
         <div class="yg-panel">${this.panel()}</div>
       </div>
       ${this.modePanel()}
       <p class="yg-honest">The solid cells are your actual birth chart. Overlays and filled cells are hypothetical, showing what a name, a developed quality, or another person would supply. Your birth date does not change.</p>`;
 
+    // Mount the shared grid component with this chart's counts + overlay.
+    const mount = result.querySelector('.yg-grid-mount') as HTMLElement;
+    const counts = this.combinedCounts();
+    const isolated = findIsolated(counts).map((i) => i.digit);
+    const overlay = this.overlayCounts();
+
+    this.grid = buildPlaneGrid({
+      counts,
+      overlay,
+      isolated,
+      overlayKind: this.mode,
+      interactive: true,
+      onSelect: (n) => { this.selected = n; this.refreshPanel(); },
+      // Solo mode: tapping an empty cell fills it hypothetically.
+      onEmptyTap: this.mode === 'solo'
+        ? (n) => { this.added[n] = 1; this.selected = null; this.render(); }
+        : undefined,
+    });
+    mount.appendChild(this.grid.el);
+    if (this.selected !== null) this.grid.select(this.selected);
+
     this.bind(result);
   }
 
-  private cell(n: number): string {
-    const birthCount = this.birth[n] || 0;
-    const isAdded = (this.added[n] || 0) > 0;
-    const nameCount = this.mode === 'name' ? (this.name[n] || 0) : 0;
-    const partnerCount = this.mode === 'pair' ? (this.partner[n] || 0) : 0;
-    const present = birthCount > 0 || isAdded;
-    const counts: Counts = {};
-    for (let k = 1; k <= 9; k++) counts[k] = (this.birth[k] || 0) + (this.added[k] || 0);
-    const isIso = findIsolated(counts).some((i) => i.digit === n);
-    const plane = PLANE_OF[n];
+  /** Birth chart plus any hypothetically-added cells. */
+  private combinedCounts(): Counts {
+    const c: Counts = {};
+    for (let n = 1; n <= 9; n++) c[n] = (this.birth[n] || 0) + (this.added[n] || 0);
+    return c;
+  }
 
-    const overlayCount = nameCount || partnerCount;
-    const overlayFillsEmpty = overlayCount > 0 && !present;
+  /** Overlay counts for the active mode (name or partner), else empty. */
+  private overlayCounts(): Counts {
+    if (this.mode === 'name') return { ...this.name };
+    if (this.mode === 'pair') return { ...this.partner };
+    return {};
+  }
 
-    let cls = 'yg-empty';
-    if (isIso) cls = 'yg-iso';
-    else if (isAdded) cls = 'yg-added';
-    else if (present) cls = 'yg-on';
-    else if (overlayFillsEmpty) cls = this.mode === 'name' ? 'yg-name-fill' : 'yg-pair-fill';
-    if (this.selected === n) cls += ' yg-sel';
-
-    const total = birthCount + (isAdded ? 1 : 0);
-    const badge = total > 1 ? `<sub class="yg-count">${total}</sub>` : '';
-    const overlayBadge = overlayCount > 0 ? `<sup class="yg-ov-badge yg-ov-${this.mode}">+${overlayCount}</sup>` : '';
-
-    return `<span class="yg-cell ${cls} yg-p-${plane}" data-n="${n}" role="gridcell" tabindex="0" title="${PLANE_NAME[plane]} plane">${n}${badge}${overlayBadge}</span>`;
+  /** Re-render only the detail panel after a selection, leaving the grid intact. */
+  private refreshPanel() {
+    const panel = this.querySelector('.yg-panel') as HTMLElement;
+    if (panel) panel.innerHTML = this.panel();
+    const close = panel?.querySelector('.yg-close');
+    if (close) close.addEventListener('click', () => {
+      this.selected = null;
+      this.grid?.select(null);
+      this.refreshPanel();
+    });
   }
 
   private panel(): string {
@@ -303,22 +318,9 @@ class YourGrid extends HTMLElement {
     result.querySelectorAll('.yg-mode').forEach((el) => {
       el.addEventListener('click', () => { this.mode = (el as HTMLElement).dataset.mode as Mode; this.selected = null; this.render(); });
     });
-    result.querySelectorAll('.yg-cell').forEach((el) => {
-      const n = Number((el as HTMLElement).dataset.n);
-      const activate = () => {
-        // In solo mode an empty cell fills; otherwise a tap inspects. A filled
-        // hypothetical cell always clears on tap. Inspector toggles off on re-tap.
-        const present = this.has(n);
-        if (this.mode === 'solo' && !present && this.selected === null) { this.added[n] = 1; this.render(); return; }
-        if ((this.added[n] || 0) > 0 && this.selected === null) { delete this.added[n]; this.render(); return; }
-        this.selected = this.selected === n ? null : n;
-        this.render();
-      };
-      el.addEventListener('click', activate);
-      el.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); activate(); } });
-    });
+
     const close = result.querySelector('.yg-close');
-    if (close) close.addEventListener('click', () => { this.selected = null; this.render(); });
+    if (close) close.addEventListener('click', () => { this.selected = null; this.grid?.select(null); this.refreshPanel(); });
 
     const nameInput = result.querySelector('.yg-name-input') as HTMLInputElement;
     if (nameInput) nameInput.addEventListener('input', () => {

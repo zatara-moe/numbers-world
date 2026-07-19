@@ -21,6 +21,7 @@ import { DIRECTION_FRAME } from '../data/arrows';
 import { enhanceArrows } from './arrow-overlay';
 import { setStoredDate } from './presence-store';
 import { buildRecognitionChip, getStoredDate, onPresenceChange } from './presence-prefill';
+import { buildPlaneGrid } from './plane-grid-core';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -264,14 +265,6 @@ class CompatTool extends HTMLElement {
     const bGivesA = classifyNameGrid(gridA, gridB);
     const aGivesB = classifyNameGrid(gridB, gridA);
     const isoPair = readIsolationPair(isoA.length > 0, isoB.length > 0);
-    const miniGrid = (counts: Record<number, number>, iso: number[]) =>
-      `<div class="cm-grid">${[[3,6,9],[2,5,8],[1,4,7]].map(
-        (row) => `<div class="cm-grid-row">${row.map((n) => {
-          const c = counts[n] || 0;
-          const cls = c > 0 ? (n === 5 ? ' cm-cell-five' : iso.includes(n) ? ' cm-cell-iso' : ' cm-cell-on') : ' cm-cell-off';
-          return `<span class="cm-cell${cls}">${c > 1 ? String(n).repeat(Math.min(c, 3)) : n}</span>`;
-        }).join('')}</div>`
-      ).join('')}</div>`;
 
     // Overlay grid, one 3x3 coloured by who fills each cell:
     //   A only, B only, both (the blend), or neither. The "both" and pairing
@@ -367,8 +360,8 @@ class CompatTool extends HTMLElement {
           <summary class="cm-behind-sum">Behind the reading</summary>
           <div class="cm-behind-body">
             <div class="cm-grids">
-              <div class="cm-grid-col">${miniGrid(gridA, isoA)}<span class="cm-grid-lab">Person A</span></div>
-              <div class="cm-grid-col">${miniGrid(gridB, isoB)}<span class="cm-grid-lab">Person B</span></div>
+              <div class="cm-grid-col"><div class="cm-grid-mount" data-who="a"></div><span class="cm-grid-lab">Person A</span></div>
+              <div class="cm-grid-col"><div class="cm-grid-mount" data-who="b"></div><span class="cm-grid-lab">Person B</span></div>
             </div>
             <div class="cm-signal-cards">
               <div class="cm-signal cm-signal-pivot">
@@ -412,6 +405,14 @@ class CompatTool extends HTMLElement {
       const p = (n as HTMLElement).dataset.plane;
       (n as HTMLElement).style.color = `var(--plane-${p === 'phys' ? 'physical' : p})`;
     });
+
+    // Standardized single grids for the two people (Behind the reading).
+    // Read-only, no modes, isolation marked; the three-colour overlay above is a
+    // separate, deliberately distinct visualization and stays as-is.
+    const mountA = el.querySelector('.cm-grid-mount[data-who="a"]') as HTMLElement;
+    const mountB = el.querySelector('.cm-grid-mount[data-who="b"]') as HTMLElement;
+    if (mountA) mountA.appendChild(buildPlaneGrid({ counts: gridA, isolated: isoA, showModes: false, interactive: false }).el);
+    if (mountB) mountB.appendChild(buildPlaneGrid({ counts: gridB, isolated: isoB, showModes: false, interactive: false }).el);
 
     // Progressive enhancement: draw interactive arrow overlay over the grid.
     // Deferred to next frame so the grid has laid out and cells can be measured.

@@ -26,12 +26,8 @@ import { findIsolated, CORNER_LINKS } from '../lib/numerology/isolation';
 import { planesDeepDive } from '../data/planes-deep-dive';
 import { setStoredDate } from './presence-store';
 import { getStoredDate, onPresenceChange } from './presence-prefill';
+import { buildPlaneGrid, type PlaneGridController } from './plane-grid-core';
 
-const LAYOUT = [
-  [3, 6, 9],
-  [2, 5, 8],
-  [1, 4, 7],
-];
 const MONTHS = [
   'January','February','March','April','May','June',
   'July','August','September','October','November','December',
@@ -241,12 +237,7 @@ class PlanesPage extends HTMLElement {
           <button class="pp-tab ${this.tab === 'arrows' ? 'is-on' : ''}" data-t="arrows" role="tab">Arrows</button>
         </div>
         <div class="pp-grid-wrap">
-          <div class="pp-stage">
-            <div class="pp-grid-slot">
-              ${this.gridHTML(this.tab)}
-            </div>
-            <svg class="pp-arrows" aria-hidden="true"></svg>
-          </div>
+          <div class="pp-grid-mount"></div>
           <p class="pp-summary">${summary}</p>
           <p class="pp-cap">${contextCaption(this.tab, this.counts)}</p>
           <div class="pp-legend" ${this.tab !== 'arrows' ? 'hidden' : ''}>
@@ -268,51 +259,21 @@ class PlanesPage extends HTMLElement {
         <span>Add a name, a second person, or tap any cell to inspect it.</span>
       </div>`;
 
+    // Mount the shared grid (read-only tour; planes-page's own tabs drive mode).
+    const mount = this.querySelector('.pp-grid-mount') as HTMLElement;
+    this.grid = buildPlaneGrid({
+      counts: this.counts,
+      showLabels: true,
+      showModes: false,
+      interactive: false,
+      mode: this.tab === 'arrows' ? 'arrows' : 'numbers',
+    });
+    mount.appendChild(this.grid.el);
+
     this.bind();
-    if (this.tab === 'arrows') this.drawArrows();
   }
 
-  private gridHTML(mode: 'plain' | 'planes' | 'pivot' | 'arrows'): string {
-    const c = this.counts;
-    const has5 = (c[5] || 0) > 0;
-    const ROW_LABELS: Record<number, { label: string; plane: Plane }> = {
-      0: { label: 'Mind', plane: 'mind' },
-      1: { label: 'Soul', plane: 'soul' },
-      2: { label: 'Body', plane: 'phys' },
-    };
-    return `<div class="pp-grid" role="img" aria-label="Your birth chart grid">${LAYOUT.map(
-      (row, ri) => {
-        const { label, plane: rowPlane } = ROW_LABELS[ri];
-        const labelHTML = `<div class="pp-label pp-label-${rowPlane}">${label}</div>`;
-        const cellsHTML = row
-          .map((n) => {
-            const present = (c[n] || 0) > 0;
-            const plane = PLANE_OF[n];
-            const count = c[n] || 0;
-            let cls = present ? 'pp-cell pp-on' : 'pp-cell pp-empty';
-
-            if (mode === 'plain' || mode === 'planes') {
-              if (present) cls += ` pp-p-${plane}`;
-            } else if (mode === 'pivot') {
-              if (n === 5 && present) cls += ' pp-pivot-on';
-              else if ([1, 3, 7, 9].includes(n) && present && !has5) cls += ' pp-corner-loose';
-              else if (present) cls += ` pp-p-${plane}`;
-            } else if (mode === 'arrows') {
-              const onAnyComplete = ARROW_LINES.some(
-                (l) => l.n.includes(n) && l.n.every((nn) => (c[nn] || 0) > 0),
-              );
-              if (onAnyComplete && present) cls += ' pp-arrow-on';
-              else cls += present ? ' pp-arrow-dim' : '';
-            }
-
-            const badge = count > 1 ? `<sub class="pp-count">\u00d7${count}</sub>` : '';
-            return `<div class="${cls}" data-n="${n}">${n}${badge}</div>`;
-          })
-          .join('');
-        return labelHTML + cellsHTML;
-      },
-    ).join('')}</div>`;
-  }
+  private grid: PlaneGridController | null = null;
 
   private bind() {
     this.querySelector('.pp-bar-edit')?.addEventListener('click', () => {
@@ -327,60 +288,13 @@ class PlanesPage extends HTMLElement {
           t.classList.toggle('is-on', t === el);
           t.setAttribute('aria-selected', String(t === el));
         });
-        const gridSlot = this.querySelector('.pp-grid-slot') as HTMLElement;
-        gridSlot.innerHTML = this.gridHTML(this.tab);
         (this.querySelector('.pp-cap') as HTMLElement).textContent = contextCaption(this.tab, this.counts);
-
-        const svg = this.querySelector('.pp-arrows') as SVGElement;
+        // Planes and pivot are number views; arrows switches the overlay on.
+        this.grid?.setMode(this.tab === 'arrows' ? 'arrows' : 'numbers');
         const legend = this.querySelector('.pp-legend') as HTMLElement;
-        if (this.tab === 'arrows') {
-          this.drawArrows();
-          legend.hidden = false;
-        } else {
-          svg.innerHTML = '';
-          svg.style.display = 'none';
-          legend.hidden = true;
-        }
+        legend.hidden = this.tab !== 'arrows';
       });
     });
-  }
-
-  private drawArrows() {
-    const svg = this.querySelector('.pp-arrows') as SVGElement;
-    const stage = this.querySelector('.pp-stage') as HTMLElement;
-    if (!svg || !stage) return;
-
-    svg.innerHTML = '';
-    svg.style.display = 'block';
-    const stageRect = stage.getBoundingClientRect();
-    svg.setAttribute('width', String(stage.offsetWidth));
-    svg.setAttribute('height', String(stage.offsetHeight));
-
-    const cells = this.querySelectorAll('.pp-cell[data-n]');
-    const cellMap = new Map<number, HTMLElement>();
-    cells.forEach((c) => cellMap.set(Number((c as HTMLElement).dataset.n), c as HTMLElement));
-
-    for (const line of ARROW_LINES) {
-      const first = cellMap.get(line.n[0]);
-      const last = cellMap.get(line.n[line.n.length - 1]);
-      if (!first || !last) continue;
-
-      const r1 = first.getBoundingClientRect();
-      const r2 = last.getBoundingClientRect();
-      const x1 = r1.left - stageRect.left + r1.width / 2;
-      const y1 = r1.top - stageRect.top + r1.height / 2;
-      const x2 = r2.left - stageRect.left + r2.width / 2;
-      const y2 = r2.top - stageRect.top + r2.height / 2;
-
-      const complete = line.n.every((nn) => (this.counts[nn] || 0) > 0);
-      const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      el.setAttribute('x1', String(x1));
-      el.setAttribute('y1', String(y1));
-      el.setAttribute('x2', String(x2));
-      el.setAttribute('y2', String(y2));
-      el.setAttribute('class', complete ? 'pp-arrow-complete' : 'pp-arrow-incomplete');
-      svg.appendChild(el);
-    }
   }
 
   private esc(s: string): string {
