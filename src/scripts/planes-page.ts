@@ -212,15 +212,14 @@ class PlanesPage extends HTMLElement {
         <button class="pp-bar-edit" type="button">Change date</button>
       </div>
 
-      <div class="pp-reading">
-        <div class="pp-grid-wrap">
+      <div class="pp-cols">
+        <div class="pp-col-grid">
           <div class="pp-grid-mount"></div>
         </div>
+        <article class="pp-read">
+          ${buildReading(this.counts)}
+        </article>
       </div>
-
-      <article class="pp-read">
-        ${buildReading(this.counts)}
-      </article>
 
       <div class="pp-doors">
         <p class="pp-doors-h">Go deeper</p>
@@ -230,7 +229,6 @@ class PlanesPage extends HTMLElement {
         </div>
       </div>`;
 
-    // Interactive exploration grid on top: numbers / keywords / arrows modes.
     const mount = this.querySelector('.pp-grid-mount') as HTMLElement;
     this.grid = buildPlaneGrid({
       counts: this.counts,
