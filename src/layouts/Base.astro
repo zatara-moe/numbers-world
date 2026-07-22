@@ -30,9 +30,13 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
 // Live daily number + word for the top strip.
-import { universalDay, dayWord } from '../lib/numerology/cycles';
+import { universalDay, dayWord, season } from '../lib/numerology/cycles';
 const todayNum = universalDay();
 const todayWord = dayWord();
+// Season-phase for the strip. Northern at build time; a client script can
+// shift it for southern visitors and correct to local time, the same way the
+// day number is client-corrected. Synthesis, not sourced (see cycles.ts).
+const todaySeason = season();
 
 // Grouped navigation: three menus + one solo link. Every page has a home here,
 // sorted by the four intents (tools / meanings / a second system / meta).
@@ -140,6 +144,11 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
           </span>
         </a>
         <span class="strip-sep" aria-hidden="true"></span>
+        <a href="/calendar/" class="strip-season strip-hide-sm" data-season>
+          <span class="strip-season-lab">The year is in</span>
+          <span class="strip-season-name" data-season-name>{todaySeason.name}</span>
+        </a>
+        <span class="strip-sep strip-hide-sm" aria-hidden="true"></span>
         <a href="/angel-numbers/" class="strip-link strip-hide-sm">Angel numbers <span class="strip-hot">popular</span></a>
         <span class="strip-sep strip-hide-sm" aria-hidden="true"></span>
         <a href="/blueprint/" class="strip-link strip-hide-sm">Your blueprint</a>
@@ -487,6 +496,16 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       }
       .strip-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.2); }
       .strip-right { margin-left: auto; display: flex; gap: 14px; }
+      .strip-season {
+        display: inline-flex; flex-direction: column; line-height: 1.15;
+        text-decoration: none; white-space: nowrap;
+      }
+      .strip-season-lab { font-size: 12px; color: rgba(255, 255, 255, 0.62); }
+      .strip-season-name {
+        font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.92);
+        font-family: var(--font-display);
+      }
+      .strip-season:hover .strip-season-name { color: #fff; }
       @media (max-width: 720px) { .strip-hide-sm { display: none !important; } }
 
       /* ── Grouped dropdown nav ── */

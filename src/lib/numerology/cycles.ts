@@ -65,3 +65,53 @@ export function personalYearArc(month: number, day: number, centerYear = new Dat
   }
   return arc;
 }
+
+/**
+ * season: the almanac's six named stretches of the year.
+ *
+ * SYNTHESIS, NOT SOURCED. The six season-phases (Waking up, Full steam,
+ * The lull, Second wind, Bringing in, Rest) and their month boundaries are
+ * the site's own way of naming the year's shape. They are not drawn from
+ * Phillips, Cheiro, Johari, or any tradition. They mirror the six day-phases
+ * of the clock so a day and a year read as the same shape. Hemisphere
+ * dependent: the boundaries below are northern; the south is shifted six
+ * months so the felt season matches the reader's actual sky.
+ *
+ * Kept descriptive, never predictive, in the mirror-not-oracle register.
+ * A phase describes a background tone, the way a season has a feel without
+ * deciding what happens in it.
+ */
+export type Hemisphere = 'north' | 'south';
+
+export interface Season {
+  key: string;
+  name: string;
+  line: string;
+}
+
+/** The six phases in year order, north-canonical. index 0 = January. */
+const SEASONS: Season[] = [
+  { key: 'rest',       name: 'Rest',        line: 'The quiet middle of winter. The year is pulled in.' },
+  { key: 'rest',       name: 'Rest',        line: 'Still winter. The year is holding, not yet moving.' },
+  { key: 'waking',     name: 'Waking up',   line: 'Early spring. The year is starting to stir.' },
+  { key: 'waking',     name: 'Waking up',   line: 'Spring proper. Things are getting going again.' },
+  { key: 'fullsteam',  name: 'Full steam',  line: 'Late spring into summer. The year is running at full pace.' },
+  { key: 'fullsteam',  name: 'Full steam',  line: 'Early summer. Everything is growing at once.' },
+  { key: 'lull',       name: 'The lull',    line: 'The middle of summer. The year is coasting.' },
+  { key: 'lull',       name: 'The lull',    line: 'High summer still. A slow, warm holding pattern.' },
+  { key: 'secondwind', name: 'Second wind', line: 'Early autumn. A cooler, sharper energy returns.' },
+  { key: 'bringingin', name: 'Bringing in', line: 'Harvest time. The year is being gathered and stored.' },
+  { key: 'bringingin', name: 'Bringing in', line: 'Late autumn. The last of the year is brought in.' },
+  { key: 'rest',       name: 'Rest',        line: 'Early winter. The year settles down to rest.' },
+];
+
+/**
+ * The season-phase for a given date and hemisphere. Northern is the stored
+ * order; southern reads the month six positions away, so July (northern lull)
+ * becomes the southern rest, and the felt season matches the reader's sky.
+ */
+export function season(date = new Date(), hemisphere: Hemisphere = 'north'): Season {
+  const monthIndex = date.getMonth();
+  const shifted = hemisphere === 'south' ? (monthIndex + 6) % 12 : monthIndex;
+  return SEASONS[shifted];
+}
