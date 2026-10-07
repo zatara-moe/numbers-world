@@ -2,8 +2,10 @@
  * cycles.ts: the "where am I now" numbers: Personal Year, Personal Day, Universal Day.
  *
  * Personal Year = month + day of birth + current calendar year, reduced.
- * (We use the calendar-year convention; the birthday-transition convention is
- * noted on the page, per the site's dual-lens honesty about timing.)
+ * The year runs January 1 to December 31 for everyone, per Phillips: "our
+ * Personal Year Numbers are functions of the calendar year, irrespective of
+ * how far into the year our birth date might fall." The birthday convention
+ * other writers use is noted on the page as a real disagreement.
  */
 
 import { base } from './core';
@@ -11,7 +13,7 @@ import { base } from './core';
 /**
  * dayWord, a short, descriptive phrase for the Universal Day, shown in the nav
  * strip as "a day for ___". Drawn from each number's keyword but phrased as a
- * day, and kept descriptive ("a day for", never "favours"/"expect") to stay in
+ * day, and kept descriptive ("a day for", never "favors"/"expect") to stay in
  * the mirror-not-oracle register. Master days reduce to their root here, since
  * the strip shows a single digit.
  */
@@ -55,6 +57,32 @@ export function personalYear(month: number, day: number, year = new Date().getFu
 
 export function personalDay(month: number, day: number, date = new Date()): number {
   return base(sumDigits(month, day, date.getMonth() + 1, date.getDate(), date.getFullYear()));
+}
+
+/**
+ * Phillips's cusp table: the month (1 to 12) in which next year's number starts
+ * to rise while the current one fades, keyed by the current Personal Year.
+ * Fixed source values from The Complete Book of Numerology, ch. 9 ("PY9 to PY1,
+ * October 1 ... PY7 to PY8, August 1"). Never recompute these.
+ */
+export const CUSP_START_MONTH: Record<number, number> = {
+  1: 11, 2: 9, 3: 10, 4: 11, 5: 9, 6: 10, 7: 8, 8: 9, 9: 10,
+};
+
+export interface PersonalYearCusp {
+  py: number;
+  nextPy: number;
+  /** 1-12, the month the changeover begins. */
+  startMonth: number;
+}
+
+/** The changeover into next year's number, when today falls inside it; else null. */
+export function personalYearCusp(month: number, day: number, date = new Date()): PersonalYearCusp | null {
+  const year = date.getFullYear();
+  const py = personalYear(month, day, year);
+  const startMonth = CUSP_START_MONTH[py];
+  if (!startMonth || date.getMonth() + 1 < startMonth) return null;
+  return { py, nextPy: personalYear(month, day, year + 1), startMonth };
 }
 
 /** The nine-year arc, for the timeline UI. Returns [{ year, personalYear }]. */

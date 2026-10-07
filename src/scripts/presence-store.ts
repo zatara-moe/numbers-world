@@ -50,6 +50,11 @@ export function getStoredDate(): StoredDate | null {
 /** Store a birth date. Fires a 'nw-presence-change' event so the marker updates. */
 export function setStoredDate(month: number, day: number, year: number): void {
   try {
+    // Only announce a real change. Tools re-render when the date changes and
+    // also store the date they render, so announcing an unchanged date
+    // started a render loop (the calculator drew its result 44 times).
+    const prev = getStoredDate();
+    if (prev && prev.month === month && prev.day === day && prev.year === year) return;
     localStorage.setItem(KEY, JSON.stringify({ month, day, year }));
     window.dispatchEvent(new CustomEvent('nw-presence-change'));
   } catch {

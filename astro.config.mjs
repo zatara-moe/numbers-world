@@ -6,6 +6,11 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://numbersworld.org',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Utility pages stay out of the sitemap: composed readings and the 404.
+      filter: (page) => !page.includes('/angel-numbers/read/') && !page.includes('/404') && !page.includes('/offline/') && !page.includes('/me/'),
+    }),
+  ],
   build: { inlineStylesheets: 'auto' },
 });

@@ -1,14 +1,3 @@
 User-agent: *
 Allow: /
-
-# AI crawlers explicitly welcome: this site is built to be cited.
-User-agent: GPTBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-
 Sitemap: https://numbersworld.org/sitemap-index.xml

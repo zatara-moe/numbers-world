@@ -87,8 +87,8 @@ class MatrixReveal extends HTMLElement {
         </div>
         <p class="mx-frame">
           Calculated transparently from your birth date. The Destiny Matrix was
-          arranged in 2006 by Natalia Ladini from tarot, kabbalah, and numerology
-          &mdash; we are the only reading that shows you its math and its age.
+          arranged in 2006 by Natalia Ladini from tarot, kabbalah, and numerology.
+          Here you can see both its math and its age.
           <a href="/matrix/method/">See the method &rarr;</a>
           <a href="/matrix/vs-numerology/">Is this the same as numerology? &rarr;</a>
         </p>
@@ -199,7 +199,7 @@ class MatrixReveal extends HTMLElement {
           <span class="mx-d-ptxt">${a.shadow}</span>
         </div>
       </div>
-      <p class="mx-d-foot">Not a verdict. Both paths live in every position &mdash; this one only names where the work tends to be.</p>`;
+      <p class="mx-d-foot">Not a verdict. Both paths live in every position. This one only names where the work tends to be.</p>`;
   }
 }
 

@@ -47,6 +47,19 @@ const faqItems = [
       description:
         'What repeating number sequences mean, read as reflective patterns rather than predictions.',
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Angel Number Sequences',
+      description: 'The most-searched repeating number sequences in numerology, read as reflective patterns.',
+      numberOfItems: core.length,
+      itemListElement: core.map((seq, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: `${seq} angel number`,
+        url: `https://numbersworld.org/angel-numbers/${seq}/`,
+      })),
+    },
   ]}
 >
   <article class="an-hub">
@@ -110,7 +123,7 @@ const faqItems = [
           in your birth date describes your fixed nature, the part that does not
           change. If the mirror is interesting, that is the deeper one.
         </p>
-        <a href="/" class="an-bridge-cta">Calculate your Life Path number &rarr;</a>
+        <a href="/calculator/" class="an-bridge-cta">Calculate your Life Path number &rarr;</a>
       </div>
     </section>
   </article>

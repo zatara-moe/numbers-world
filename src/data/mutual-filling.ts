@@ -1,6 +1,6 @@
 // Numbers World : mutual-filling content data (Phase 3 of the living matrix).
 // Two birth charts on one grid, read in each direction. The two-chart
-// comparison is sourced (Phillips compared complete charts in his counselling
+// comparison is sourced (Phillips compared complete charts in his counseling
 // work); the cell-filling mechanic between two people is OUR EXTENSION and is
 // flagged in every reading. The four outcomes reference the shipped classifier
 // (name-grid-classify.ts) applied chart-to-chart; nothing here redefines them.
@@ -10,7 +10,7 @@
 
 export const mutualFilling = {
   intro:
-    "Two birth charts can be laid on the same grid and read together. Comparing charts this way is Phillips's own practice; he set two complete charts side by side in his counselling work and read their differences. This view goes a step further, and the step is ours: we read whether one chart's numbers land in the cells the other chart leaves empty, the way a name chart can. Phillips makes no such claim about pairs, so hold these readings more lightly than the rest of the site. The reading also runs in both directions, and the two directions are rarely alike.",
+    "Two birth charts can be laid on the same grid and read together. Comparing charts this way is Phillips's own practice; he set two complete charts side by side in his counseling work and read their differences. This view goes a step further, and the step is ours: we read whether one chart's numbers land in the cells the other chart leaves empty, the way a name chart can. Phillips makes no such claim about pairs, so hold these readings more lightly than the rest of the site. The reading also runs in both directions, and the two directions are rarely alike.",
 
   relationships: {
     reconnects:

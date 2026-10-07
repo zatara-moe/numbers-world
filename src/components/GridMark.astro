@@ -8,7 +8,7 @@
  *   Canonical (straight from the system):
  *     grid   , all nine lit; the page is the whole grid
  *     plane  , one full row lit; a plane is a row
- *     pivot  , centre (5) lit; the cell every chart turns on
+ *     pivot  , center (5) lit; the cell every chart turns on
  *     arrow  , a diagonal lit; an arrow is a line through the grid
  *   Interpretive (defensible visual metaphors, not sourced claims):
  *     pair   , two opposite corners; two people meeting on one grid
@@ -21,7 +21,7 @@
  *   3 4 5   ← Soul   (2 5 8)
  *   6 7 8   ← Physical (1 4 7)
  *
- * Colour comes from `tint` (a plane var or accent). Size defaults to 26px to
+ * Color comes from `tint` (a plane var or accent). Size defaults to 26px to
  * match the nav dropdown; pass a larger `size` for homepage shortcuts.
  */
 
@@ -31,7 +31,7 @@ export type MarkPattern =
 
 export interface Props {
   pattern: MarkPattern;
-  /** A CSS colour, usually a plane var e.g. 'var(--plane-mind)' or 'var(--accent)'. */
+  /** A CSS color, usually a plane var e.g. 'var(--plane-mind)' or 'var(--accent)'. */
   tint?: string;
   /** Pixel size of the square mark. */
   size?: number;
@@ -50,7 +50,7 @@ function litCells(): number[] {
     case 'plane':  return rows[plane];
     case 'column': return cols[plane];
     case 'pivot':  return [4];
-    case 'arrow':  return [2, 4, 6];        // anti-diagonal, a line through centre
+    case 'arrow':  return [2, 4, 6];        // anti-diagonal, a line through center
     case 'pair':   return [0, 8];           // two opposite corners
     case 'seq':    return [0, 4, 8];         // a repeating beat down the grid
     case 'name':   return [0, 1, 2];         // top (mind/expression) row

@@ -128,7 +128,7 @@ class NameTool extends HTMLElement {
         </div>
       </details>
       <div class="nm-doors">
-        <a href="/" class="nm-door">Calculate your Life Path from your birth date &rarr;</a>
+        <a href="/calculator/" class="nm-door">Calculate your Life Path from your birth date &rarr;</a>
         <a href="/methodology/" class="nm-door nm-door-quiet">Where these values come from &rarr;</a>
       </div>`;
 

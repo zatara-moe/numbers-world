@@ -1,0 +1,181 @@
+---
+/**
+ * /why-it-feels-true: the psychology behind a reading that fits.
+ *
+ * Plain and respectful, never sneering. The site's own readings work partly
+ * this way, and the page says so. Every claim names its source once.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const effects = [
+  {
+    id: 'barnum',
+    name: 'The Barnum effect',
+    plain: 'A general description feels personal.',
+    body: [
+      'In 1948 the psychologist Bertram Forer gave his students a personality test. A week later each student got a "personal" description and rated how well it fit, from 0 to 5.',
+      'The average rating was 4.26. Every student had been given the same text, and Forer had put it together mostly from a newsstand astrology book.',
+      'Lines like "You have a great deal of unused capacity" fit almost anyone. They feel aimed at you because you fill in the details from your own life.',
+    ],
+    source: 'Forer, B. R. (1949). Journal of Abnormal and Social Psychology, 44, 118 to 123.',
+  },
+  {
+    id: 'frequency',
+    name: 'The frequency illusion',
+    plain: 'Once you notice something, it seems to be everywhere.',
+    body: [
+      'After you learn a new word or buy a new car, you start seeing it all over. It was always there. Your attention changed.',
+      'The linguist Arnold Zwicky named this in 2005. It is also called the Baader-Meinhof effect, a name from a 1994 newspaper letter.',
+      'This is a large part of why 11:11 or 444 can seem to follow you. Clocks show 11:11 twice a day. Once it means something to you, you notice it, and you forget the many times you looked at 10:52.',
+    ],
+    source: 'Zwicky, A. (2005), Language Log; the "Baader-Meinhof" name traces to a 1994 letter in the St. Paul Pioneer Press.',
+  },
+  {
+    id: 'confirmation',
+    name: 'Confirmation bias',
+    plain: 'We remember the hits and forget the misses.',
+    body: [
+      'If a reading says ten things and three fit well, those three stay with you. The seven that missed fade quickly.',
+      'This is not a flaw in you. It is how memory works for everyone, and it is one of the best-studied findings in psychology.',
+    ],
+    source: 'Nickerson, R. S. (1998). Review of General Psychology, 2(2), 175 to 220.',
+  },
+  {
+    id: 'synchronicity',
+    name: "Jung's synchronicity",
+    plain: 'A meaningful coincidence, with no cause linking the two events.',
+    body: [
+      'The psychiatrist Carl Jung used the word "synchronicity" for coincidences that feel full of meaning. His best-known example: a patient was describing a dream about a golden scarab when a beetle much like one tapped at his window.',
+      'Jung developed the idea from the 1920s and published it in 1952, in a book with the physicist Wolfgang Pauli.',
+      'Scientists have not accepted synchronicity as a real force. It is still a useful word for the experience itself: the meaning is real to the person, even when the cause is chance.',
+    ],
+    source: 'Jung, C. G. (1952). Synchronicity: An Acausal Connecting Principle. Published with Pauli in Naturerklärung und Psyche; in English as The Interpretation of Nature and the Psyche (1955).',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Why a numerology reading can feel true',
+    description:
+      'The Barnum effect, the frequency illusion, confirmation bias, and synchronicity, explained plainly, including how they apply to this site.',
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    mainEntityOfPage: 'https://numbersworld.org/why-it-feels-true/',
+  },
+];
+---
+
+<Base
+  title="Why a Numerology Reading Can Feel True"
+  description="Why readings fit and why 11:11 seems to follow you: the Barnum effect, the frequency illusion, confirmation bias, and synchronicity, explained plainly and honestly."
+  path="/why-it-feels-true/"
+  jsonLd={jsonLd}
+>
+  <article class="wt">
+    <PageHeader
+      eyebrow="The psychology"
+      title="Why it can <b>feel true</b>"
+      lede="A reading can feel like it was written just for you. That feeling is real, and it is worth understanding. Psychology has names for most of what is going on, and none of them mean you were foolish for feeling it."
+    />
+
+    <section id="short-version" class="wt-section wrap">
+      <h2>The short version</h2>
+      <ul class="wt-points">
+        {effects.map((e) => (
+          <li><a href={`#${e.id}`}><b>{e.name}:</b></a> {e.plain}</li>
+        ))}
+      </ul>
+    </section>
+
+    {effects.map((e) => (
+      <section id={e.id} class="wt-section wrap">
+        <h2>{e.name}</h2>
+        <p class="wt-plain">{e.plain}</p>
+        {e.body.map((p) => <p class="prose">{p}</p>)}
+        <p class="wt-src">Source: {e.source}</p>
+      </section>
+    ))}
+
+    <section id="this-site" class="wt-section wrap">
+      <h2>What this means for this site</h2>
+      <p class="prose">
+        Our readings work partly this way too. A Life Path description is written to fit many
+        people, and some of it will fit you for the reasons above. We do not hide that.
+      </p>
+      <p class="prose">What we do about it:</p>
+      <ul class="wt-points">
+        <li>We show the math, so you can see where every number came from.</li>
+        <li>We name the source of each reading, so you know whose interpretation it is.</li>
+        <li>We describe, and never predict. Nothing here says what will happen to you.</li>
+        <li>We end on a question, because the useful part is what you notice, not what the number says.</li>
+      </ul>
+    </section>
+
+    <section id="try-it" class="wt-section wrap">
+      <div class="wt-test">
+        <span class="wt-test-lab">A quick test, if you are curious</span>
+        <p class="wt-test-q">
+          If you read the page for a Life Path that is not yours, how much of it fits you too?
+        </p>
+        <div class="wt-test-links">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+            <a href={`/life-path/${n}/`} class="wt-chip">{n}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="still-useful" class="wt-section wrap">
+      <h2>So why use it at all?</h2>
+      <p class="prose">
+        A mirror does not need to know you to be useful. A reading can still help you put words to
+        something, or ask yourself a question you had not thought to ask. That is how this site is
+        meant to be used: as a prompt for reflection, not as proof of anything.
+      </p>
+    </section>
+
+    <section class="wt-section wrap wt-next">
+      <div class="wt-next-grid">
+        <a href="/history/" class="card-door"><strong>An honest history</strong><span>Where numerology actually comes from.</span></a>
+        <a href="/methodology/" class="card-door"><strong>Our methodology</strong><span>Sources, systems, and honest limits.</span></a>
+        <a href="/angel-numbers/" class="card-door"><strong>Repeating numbers</strong><span>Read as a mirror, not a message.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .wt-section { padding: 30px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .wt-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .wt-plain { margin: 0; max-width: var(--measure); font-size: 18px; font-weight: 500; color: var(--accent-tx); }
+    .wt-src { margin: 0; max-width: var(--measure); font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+    .wt-points { max-width: var(--measure); margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.65; }
+    .wt-points a { color: inherit; }
+    .wt-points b { font-weight: 500; color: var(--accent-tx); }
+    .wt-test {
+      max-width: var(--measure);
+      padding: 20px 24px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .wt-test-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-tx); margin-bottom: 8px; }
+    .wt-test-q { font-family: var(--font-display); font-size: 19px; line-height: 1.5; margin: 0 0 14px; }
+    .wt-test-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wt-chip {
+      font-family: var(--font-numeric); font-size: 16px; min-width: 40px; height: 40px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+      color: var(--text); text-decoration: none;
+    }
+    .wt-chip:hover { border-color: var(--accent); }
+    .wt-next { padding-bottom: 40px; }
+    .wt-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .wt-next-grid { grid-template-columns: 1fr; } }
+  </style>
+</Base>

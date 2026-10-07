@@ -14,7 +14,7 @@
  * blended with the guidance-card life-season framing (Buchanan, themes only,
  * fully reworded). No fatalism, no prophecy. Descriptive, mirror-not-oracle.
  *
- * Voice: humanised, no em dashes, short sentences, contractions where natural.
+ * Voice: humanized, no em dashes, short sentences, contractions where natural.
  */
 
 export interface AngelNumber {
@@ -128,7 +128,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
     structure:
       'The 4 is structure, discipline, the work of building something that lasts. Three of them is that solidity at its strongest. And 444 reduces through 12 to 3, expression, which is the surprise: all this foundation is quietly in service of something creative. The ground is being laid for something to be made on it.',
     season:
-      'People notice 444 in demanding, effortful stretches, the kind that feel more like labour than magic. The tradition reads it as reassurance that the effort is not wasted and the ground is holding. The reduction adds the why: you are building a base for something expressive, not just building for its own sake.',
+      'People notice 444 in demanding, effortful stretches, the kind that feel more like labor than magic. The tradition reads it as reassurance that the effort is not wasted and the ground is holding. The reduction adds the why: you are building a base for something expressive, not just building for its own sake.',
     question:
       'If 444 keeps finding you: what are you working so hard to build, and do you still remember what you meant to make on it?',
   },
@@ -217,7 +217,7 @@ export const ANGEL_NUMBERS: Record<string, AngelNumber> = {
       'What 999 means: completion, endings, and the clearing that comes before what is next. Read as a reflective pattern, sourced and explained.',
     answer: '999 is about completion and endings.',
     structure:
-      'The 9 is the last single digit, the number of completion, wisdom, and letting go. Three of them is completion at its most saturated. And here the reduction folds back on itself: 999 reduces through 27 to 9 again. There is no second energy underneath this one. It is 9 all the way down, an ending that is fully an ending, asking to be honoured rather than rushed past.',
+      'The 9 is the last single digit, the number of completion, wisdom, and letting go. Three of them is completion at its most saturated. And here the reduction folds back on itself: 999 reduces through 27 to 9 again. There is no second energy underneath this one. It is 9 all the way down, an ending that is fully an ending, asking to be honored rather than rushed past.',
     season:
       'This sequence tends to show up as something genuinely closes, a chapter, a role, a version of yourself you have outgrown. The tradition reads it not as loss but as clearing, the necessary ending that makes room. The saturation is the point: this is not a partial goodbye.',
     question:

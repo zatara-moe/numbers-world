@@ -2,7 +2,7 @@
  * plane-pivot-demo.ts (island), the interactive grid on the /planes hub.
  *
  * A 3x3 grid. The four corners (1,3,7,9) start present but with their link
- * cells empty, so they read as isolated. Toggling the centre 5 on connects
+ * cells empty, so they read as isolated. Toggling the center 5 on connects
  * every corner (no corner can isolate when the 5 is present); toggling it off
  * isolates them again. This demonstrates the pivot mechanic from isolation.ts
  * without recomputing it: the isolation rule (present 5 => no isolation) is the
@@ -23,7 +23,7 @@ class PlanePivotDemo extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <div class="pd">
-        <div class="pd-grid" role="img" aria-label="A three by three numerology grid with a togglable centre 5.">
+        <div class="pd-grid" role="img" aria-label="A three by three numerology grid with a togglable center 5.">
           ${LAYOUT.map(
             (row) =>
               `<div class="pd-row">${row
@@ -38,7 +38,7 @@ class PlanePivotDemo extends HTMLElement {
         <div class="pd-controls">
           <button class="pd-toggle" type="button" aria-pressed="false">
             <span class="pd-toggle-track"><span class="pd-toggle-knob"></span></span>
-            <span class="pd-toggle-lab">Place a 5 at the centre</span>
+            <span class="pd-toggle-lab">Place a 5 at the center</span>
           </button>
           <p class="pd-status" aria-live="polite"></p>
         </div>
@@ -74,7 +74,7 @@ class PlanePivotDemo extends HTMLElement {
       status.textContent =
         'With the 5 present, no corner can isolate. Every corner is in reach of the rest of the grid.';
     } else {
-      lab.textContent = 'Place a 5 at the centre';
+      lab.textContent = 'Place a 5 at the center';
       status.textContent =
         'With no 5, the corners can cut off from the chart. Each is left on its own.';
     }

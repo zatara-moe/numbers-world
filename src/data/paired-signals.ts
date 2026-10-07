@@ -36,7 +36,7 @@ export const pairedSignals = {
 
   pivot: {
     intro:
-      'The 5 is the centre of the grid and the one cell that touches all four corners, so a present 5 means no corner can isolate. That is the whole of what it guarantees. It does not make a chart balanced, and in a pair it does not decide who bridges; it is one kind of connection among three.',
+      'The 5 is the center of the grid and the one cell that touches all four corners, so a present 5 means no corner can isolate. That is the whole of what it guarantees. It does not make a chart balanced, and in a pair it does not decide who bridges; it is one kind of connection among three.',
   },
 
   needsFeature: null,

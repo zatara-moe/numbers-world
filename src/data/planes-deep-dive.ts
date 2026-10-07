@@ -70,7 +70,7 @@ export const planesDeepDive = {
         {
           n: 5,
           keyword: 'Freedom',
-          line: 'The 5 sits at the centre of the row, and of the whole grid. Freedom on this plane is emotional freedom, feeling that moves rather than clings.',
+          line: 'The 5 sits at the center of the row, and of the whole grid. Freedom on this plane is emotional freedom, feeling that moves rather than clings.',
         },
         {
           n: 8,
@@ -113,7 +113,7 @@ export const planesDeepDive = {
         {
           n: 6,
           keyword: 'Responsibility',
-          line: 'The 6 sits at the centre of the row, where analysis and imagination meet. Responsibility here is thinking in service of what is close: home, the people nearby, the creative work in front of you.',
+          line: 'The 6 sits at the center of the row, where analysis and imagination meet. Responsibility here is thinking in service of what is close: home, the people nearby, the creative work in front of you.',
         },
         {
           n: 9,
@@ -140,15 +140,15 @@ export const planesDeepDive = {
 
   pivotFive: {
     essence:
-      "The 5 is the only number at the centre of the grid, and the only cell in direct contact with every other. Phillips treats it as the chart's pivot: the first thing a practitioner checks, because its presence or absence changes how everything else connects.",
+      "The 5 is the only number at the center of the grid, and the only cell in direct contact with every other. Phillips treats it as the chart's pivot: the first thing a practitioner checks, because its presence or absence changes how everything else connects.",
     activation:
-      'The mechanic is simple. Each corner of the grid, the 1, 3, 7, and 9, stays connected to the chart through its neighbouring cells. When those links are empty, a corner can become isolated, cut off from the rest of the chart. The 5 touches all four corners at once, so when a 5 is present, no corner can isolate. One filled cell at the centre keeps every corner in reach of the rest of the chart.',
+      'The mechanic is simple. Each corner of the grid, the 1, 3, 7, and 9, stays connected to the chart through its neighboring cells. When those links are empty, a corner can become isolated, cut off from the rest of the chart. The 5 touches all four corners at once, so when a 5 is present, no corner can isolate. One filled cell at the center keeps every corner in reach of the rest of the chart.',
     onTheArrows:
-      'The centre is also load-bearing for the arrow system. Four of the eight arrows pass through the 5: the Soul row (2-5-8), the middle column (4-5-6), and both diagonals (1-5-9 and 3-5-7). Half of the arrows the grid can form depend on that one cell being filled.',
+      'The center is also load-bearing for the arrow system. Four of the eight arrows pass through the 5: the Soul row (2-5-8), the middle column (4-5-6), and both diagonals (1-5-9 and 3-5-7). Half of the arrows the grid can form depend on that one cell being filled.',
     present:
-      "With a 5 in the chart, the corners stay connected, the centre holds, and four arrows remain possible. Phillips reads the structural effect as balance: no corner is left stranded from the rest.",
+      "With a 5 in the chart, the corners stay connected, the center holds, and four arrows remain possible. Phillips reads the structural effect as balance: no corner is left stranded from the rest.",
     absent:
-      'Without a 5, the corners can isolate if their other links are also empty, and the four centre arrows are off the table. Phillips reads this as emotional freedom that has to be consciously developed rather than drawn on as a given. It is a different starting geometry, not a worse chart.',
+      'Without a 5, the corners can isolate if their other links are also empty, and the four center arrows are off the table. Phillips reads this as emotional freedom that has to be consciously developed rather than drawn on as a given. It is a different starting geometry, not a worse chart.',
     mirror:
       'Where in your life do the separate parts connect, and where does something sit off on its own, waiting for a link?',
     needsFeature: null,
@@ -174,7 +174,7 @@ export const planesDeepDive = {
       {
         n: 7,
         isolatedWhenEmpty: [4, 5, 8],
-        line: "A 7 with the 4, 5, and 8 all empty is isolated: lessons that repeat until recognised, because the learning cannot cross to the rest of the chart. Linked, the 7's depth circulates.",
+        line: "A 7 with the 4, 5, and 8 all empty is isolated: lessons that repeat until recognized, because the learning cannot cross to the rest of the chart. Linked, the 7's depth circulates.",
       },
       {
         n: 9,

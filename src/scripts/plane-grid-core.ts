@@ -28,6 +28,7 @@
 
 import { MEANINGS } from '../data/meanings';
 import { PLANE_OF, PLANE_NAME, type Plane } from '../lib/numerology/planes';
+import { ARROWS } from '../data/arrows';
 
 export type DisplayMode = 'numbers' | 'keywords' | 'arrows';
 
@@ -38,18 +39,13 @@ const LAYOUT: number[][] = [
   [1, 4, 7],
 ];
 
-/** Lines through the grid, mirroring the planes engine's arrow set.
+/** Lines through the grid, from data/arrows.ts (verified against Phillips).
  *  present label when all three are filled; absent label when all three empty. */
-const LINES: { cells: number[]; present: string; absent: string }[] = [
-  { cells: [3, 6, 9], present: 'Intellect', absent: 'Practicality' },
-  { cells: [2, 5, 8], present: 'Emotional balance', absent: 'Sensitivity gap' },
-  { cells: [1, 4, 7], present: 'The physical', absent: 'Wandering focus' },
-  { cells: [3, 2, 1], present: 'Planner', absent: 'Poor memory' },
-  { cells: [6, 5, 4], present: 'Will', absent: 'Frustration' },
-  { cells: [9, 8, 7], present: 'Activity', absent: 'Hesitancy' },
-  { cells: [1, 5, 9], present: 'Determination', absent: 'Hesitancy' },
-  { cells: [3, 5, 7], present: 'Spirituality', absent: 'Scepticism' },
-];
+const LINES: { cells: number[]; present: string; absent: string }[] = ARROWS.map((a) => ({
+  cells: a.cells,
+  present: a.filledName,
+  absent: a.emptyName,
+}));
 
 export interface CellData {
   /** Times this number appears in the birth chart. */
@@ -266,7 +262,7 @@ export function buildPlaneGrid(opts: PlaneGridOptions): PlaneGridController {
       // Match SVG user space to the stage pixel box so 1 unit = 1px.
       arrowSvg.setAttribute('viewBox', `0 0 ${stageBox.width} ${stageBox.height}`);
 
-      const centre = (n: number): [number, number] | null => {
+      const center = (n: number): [number, number] | null => {
         const el = gridEl.querySelector(`.pg-cell[data-n="${n}"]`) as HTMLElement | null;
         if (!el) return null;
         const b = el.getBoundingClientRect();
@@ -276,8 +272,8 @@ export function buildPlaneGrid(opts: PlaneGridOptions): PlaneGridController {
       LINES.forEach((line) => {
         const allPresent = line.cells.every((c) => (counts[c] || 0) > 0);
         if (!allPresent) return;
-        const a = centre(line.cells[0]);
-        const z = centre(line.cells[line.cells.length - 1]);
+        const a = center(line.cells[0]);
+        const z = center(line.cells[line.cells.length - 1]);
         if (!a || !z) return;
         const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         ln.setAttribute('x1', String(a[0]));

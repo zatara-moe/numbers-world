@@ -59,7 +59,7 @@ function mutualCard(title: string, res: { relation: 'reconnects' | 'balance' | '
     </div>`;
 }
 
-// Status -> display label + colour class for the arrow section.
+// Status -> display label + color class for the arrow section.
 const ARROW_STATUS_META: Record<ArrowStatus, { label: string; cls: string; ours: boolean }> = {
   partnership: { label: 'forms together', cls: 'cm-arw-partnership', ours: true },
   shared: { label: 'you both carry', cls: 'cm-arw-shared', ours: true },
@@ -184,7 +184,7 @@ function dateInputs(who: string, n: number): string {
           ${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}
         </select>
         <input id="cm-day-${n}" type="number" min="1" max="31" placeholder="Day" aria-label="${who} day" />
-        <input id="cm-year-${n}" type="number" min="1900" max="2025" placeholder="Year" aria-label="${who} year" />
+        <input id="cm-year-${n}" type="number" min="1900" max="${new Date().getFullYear()}" placeholder="Year" aria-label="${who} year" />
       </div>
     </div>`;
 }
@@ -228,7 +228,7 @@ class CompatTool extends HTMLElement {
         return;
       }
       // The first person is "you": keep the site in sync if it changed here.
-      if (d1 >= 1 && d1 <= 31 && y1 >= 1900 && y1 <= 2025) setStoredDate(m1, d1, y1);
+      if (d1 >= 1 && d1 <= 31 && y1 >= 1900 && y1 <= new Date().getFullYear()) setStoredDate(m1, d1, y1);
       this.render(result, m1, d1, y1, m2, d2, y2);
     });
   }
@@ -266,7 +266,7 @@ class CompatTool extends HTMLElement {
     const aGivesB = classifyNameGrid(gridB, gridA);
     const isoPair = readIsolationPair(isoA.length > 0, isoB.length > 0);
 
-    // Overlay grid, one 3x3 coloured by who fills each cell:
+    // Overlay grid, one 3x3 colored by who fills each cell:
     //   A only, B only, both (the blend), or neither. The "both" and pairing
     //   reading is OUR EXTENSION (see mutual-filling.ts), flagged in the UI.
     const owner = (n: number): 'a' | 'b' | 'ab' | null => {
@@ -407,7 +407,7 @@ class CompatTool extends HTMLElement {
     });
 
     // Standardized single grids for the two people (Behind the reading).
-    // Read-only, no modes, isolation marked; the three-colour overlay above is a
+    // Read-only, no modes, isolation marked; the three-color overlay above is a
     // separate, deliberately distinct visualization and stays as-is.
     const mountA = el.querySelector('.cm-grid-mount[data-who="a"]') as HTMLElement;
     const mountB = el.querySelector('.cm-grid-mount[data-who="b"]') as HTMLElement;

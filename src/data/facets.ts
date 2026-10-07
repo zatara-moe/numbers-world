@@ -30,7 +30,7 @@ export const FACETS: Record<number, NumberFacets> = {
     },
     phys: {
       lead: 'The practical work of a 1 is learning to say what you actually mean.',
-      body: 'Phillips observes that a single 1 often signals difficulty putting inner feelings into words, not inability to speak, but a gap between what is felt and what comes out. The concrete practice he recommends: write your thoughts at the end of each day, then read them aloud to yourself the next morning. Over time, the confidence in self-expression grows measurably. The 1 develops through doing, not thinking about doing.',
+      body: 'Where that work shows up depends on how many 1s a chart holds. With a single 1, Phillips describes a gap between what is felt and what gets said, and gives a plain practice for it: write the day\'s thoughts down at night, then read the entry aloud the next morning. With two 1s he describes the opposite, an easy balance with words. A chart\'s own count of 1s shows which applies. Either way, the 1 develops through doing, not thinking about doing.',
     },
     soul: {
       lead: 'A 1 feels like standing at the edge of something, the impulse to step forward before permission is given.',
@@ -40,7 +40,7 @@ export const FACETS: Record<number, NumberFacets> = {
   2: {
     mind: {
       lead: 'The 2 is the first Soul Plane number, duality and the gateway to sensitivity.',
-      body: 'Phillips places it as the symbol of intuition: the capacity to perceive before logic confirms. On the grid it sits at the gateway of the Soul Plane, opposite the 1\'s position on the Physical. Where the 1 expresses outward, the 2 receives inward. Understanding the 2 structurally means recognising that sensitivity is not a liability to manage but the primary instrument of perception.',
+      body: 'Phillips places it as the symbol of intuition: the capacity to perceive before logic confirms. On the grid it sits at the gateway of the Soul Plane, opposite the 1\'s position on the Physical. Where the 1 expresses outward, the 2 receives inward. Understanding the 2 structurally means recognizing that sensitivity is not a liability to manage but the primary instrument of perception.',
     },
     phys: {
       lead: 'The practical need of a 2 is time in nature and away from competitive intensity.',
@@ -67,12 +67,12 @@ export const FACETS: Record<number, NumberFacets> = {
   },
   4: {
     mind: {
-      lead: 'The 4 is the centre of the Physical Plane, containment, regularity, the square.',
-      body: 'Phillips calls it the key to orderliness, practicality, and organising. It sits at the structural heart of doing: not the impulse to act (that is the 1) but the discipline to sustain. Understanding the 4 means recognising that structure is not rigidity, it is the frame that allows complex things to stand. Every building, every system, every reliable habit is a 4 at work.',
+      lead: 'The 4 is the center of the Physical Plane, containment, regularity, the square.',
+      body: 'Phillips calls it the key to orderliness, practicality, and organizing. It sits at the structural heart of doing: not the impulse to act (that is the 1) but the discipline to sustain. Understanding the 4 means recognizing that structure is not rigidity, it is the frame that allows complex things to stand. Every building, every system, every reliable habit is a 4 at work.',
     },
     phys: {
       lead: 'The practical gift of a 4 is a natural ease with the concrete and material.',
-      body: 'Phillips notes that people with the 4 prefer practice to principles and become impatient with unwarranted delay. They want to get on with the task. The practical advice: the 4 thrives when given a domain to organise, but must guard against becoming so identified with material output that the mental and spiritual go undeveloped. Phillips specifically warns that too much emphasis on the physical leads to a materialism that crowds out care and compassion.',
+      body: 'Phillips notes that people with the 4 prefer practice to principles and become impatient with unwarranted delay. They want to get on with the task. The practical advice: the 4 thrives when given a domain to organize, but must guard against becoming so identified with material output that the mental and spiritual go undeveloped. Phillips specifically warns that too much emphasis on the physical leads to a materialism that crowds out care and compassion.',
     },
     soul: {
       lead: 'A 4 feels like knowing that effort, patiently applied, will eventually hold.',
@@ -82,7 +82,7 @@ export const FACETS: Record<number, NumberFacets> = {
   5: {
     mind: {
       lead: 'The 5 is the only number that touches every other cell on the grid.',
-      body: 'Phillips gives it a unique structural role: the centre of the entire Birth Chart and the centre of the Soul Plane. It is completely surrounded, every adjacent number connects to it, which makes it paradoxically the number of freedom. The structural insight is that freedom is not about being uncontained; it is about being connected to everything and bound to nothing. That is why the 5\'s presence or absence governs whether corner numbers become isolated.',
+      body: 'Phillips gives it a unique structural role: the center of the entire Birth Chart and the center of the Soul Plane. It is completely surrounded, every adjacent number connects to it, which makes it paradoxically the number of freedom. The structural insight is that freedom is not about being uncontained; it is about being connected to everything and bound to nothing. That is why the 5\'s presence or absence governs whether corner numbers become isolated.',
     },
     phys: {
       lead: 'The practical need of a 5 is variety, a life built with room to move.',
@@ -95,8 +95,8 @@ export const FACETS: Record<number, NumberFacets> = {
   },
   6: {
     mind: {
-      lead: 'The 6 sits at the centre of the Mind Plane, creativity as the integration of left and right brain.',
-      body: 'Phillips defines the 6 as the point where analysis and imagination meet. It is responsible for creativity in its constructive form and worry in its destructive form, the same mental engine pointed in opposite directions. Understanding the 6 structurally means recognising that anxiety and creativity are the same capacity: intense mental focus. The difference is whether it is pointed at something being built or something being feared.',
+      lead: 'The 6 sits at the center of the Mind Plane, creativity as the integration of left and right brain.',
+      body: 'Phillips defines the 6 as the point where analysis and imagination meet. It is responsible for creativity in its constructive form and worry in its destructive form, the same mental engine pointed in opposite directions. Understanding the 6 structurally means recognizing that anxiety and creativity are the same capacity: intense mental focus. The difference is whether it is pointed at something being built or something being feared.',
     },
     phys: {
       lead: 'The practical work of a 6 is caring without depleting.',
@@ -110,10 +110,10 @@ export const FACETS: Record<number, NumberFacets> = {
   7: {
     mind: {
       lead: 'The 7 is the temple, the human body and its seven chakras.',
-      body: 'Phillips calls it the teaching-learning number: practical philosophical experience acquired through sacrifice. On the grid it sits at the action end of the Physical Plane, which is why its lessons are physical, health, money, love lost and recovered. Understanding the 7 structurally means recognising that it is not an intellectual number despite appearances. It learns by living, not by reading, and the depth it reaches is a product of what it has been through, not what it has studied.',
+      body: 'Phillips calls it the teaching-learning number: practical philosophical experience acquired through sacrifice. On the grid it sits at the action end of the Physical Plane, which is why its lessons are physical, health, money, love lost and recovered. Understanding the 7 structurally means recognizing that it is not an intellectual number despite appearances. It learns by living, not by reading, and the depth it reaches is a product of what it has been through, not what it has studied.',
     },
     phys: {
-      lead: 'The practical reality of a 7 is that lessons repeat until they are recognised.',
+      lead: 'The practical reality of a 7 is that lessons repeat until they are recognized.',
       body: 'Phillips is direct: when the 7 is isolated on the chart (no 4, 5, or 8 in contact), the same sacrifices recur, in health, in love, in material life, until the lesson lands. The practical work is developing the qualities of the missing connections: the patience of the 4, the emotional freedom of the 5, the active wisdom of the 8. These are not abstract goals; they are concrete skills that, once built, break the repetition.',
     },
     soul: {
@@ -124,10 +124,10 @@ export const FACETS: Record<number, NumberFacets> = {
   8: {
     mind: {
       lead: 'The 8 is the most active Soul Plane number, wisdom expressed through loving action.',
-      body: 'Phillips places it at the action end of the Soul Plane, where intuition becomes executive. It is the bridge between feeling and doing at scale: not just sensing what is right but organising resources to make it happen. Understanding the 8 structurally means recognising that its commercial and material drive is not separate from its spiritual position, it is the mechanism by which soul-level understanding gets into the world.',
+      body: 'Phillips places it at the action end of the Soul Plane, where intuition becomes executive. It is the bridge between feeling and doing at scale: not just sensing what is right but organizing resources to make it happen. Understanding the 8 structurally means recognizing that its commercial and material drive is not separate from its spiritual position, it is the mechanism by which soul-level understanding gets into the world.',
     },
     phys: {
-      lead: 'The practical expression of an 8 is organising at scale, systems, resources, people.',
+      lead: 'The practical expression of an 8 is organizing at scale, systems, resources, people.',
       body: 'Phillips reads the 8 as independence and material competence: the capacity to take charge and produce results. Practically, the 8 needs a domain large enough to exercise its executive energy, small tasks frustrate it. The risk is that the drive becomes its own purpose: achievement for achievement\'s sake, detached from the compassion that gives it meaning. The practical discipline is ensuring the ambition serves something beyond itself.',
     },
     soul: {
@@ -138,7 +138,7 @@ export const FACETS: Record<number, NumberFacets> = {
   9: {
     mind: {
       lead: 'The 9 is the three-fold number at the action end of the Mind Plane, ambition, responsibility, and idealism combined.',
-      body: 'Phillips describes it as mind in action, combining the physical aspect (ambition), the thinking aspect (responsibility), and the spiritual aspect (idealism). On the grid it absorbs the qualities of every preceding number, the widest view, the broadest scope. Understanding the 9 structurally means recognising that its breadth is both its gift and its burden: it sees everything, which makes letting go of anything feel like abandonment.',
+      body: 'Phillips describes it as mind in action, combining the physical aspect (ambition), the thinking aspect (responsibility), and the spiritual aspect (idealism). On the grid it absorbs the qualities of every preceding number, the widest view, the broadest scope. Understanding the 9 structurally means recognizing that its breadth is both its gift and its burden: it sees everything, which makes letting go of anything feel like abandonment.',
     },
     phys: {
       lead: 'The practical work of a 9 is grounding the ideal in the specific.',
@@ -152,7 +152,7 @@ export const FACETS: Record<number, NumberFacets> = {
   11: {
     mind: {
       lead: 'The 11 is the highest spiritual number, a doubled 1 held unreduced.',
-      body: 'Phillips identifies it as carrying unique metaphysical significance. Structurally, the 11 doubles the ego-expression of the 1 but holds it at a higher octave rather than reducing it to 2. This means the 11 processes self-expression through a spiritual filter, the drive is not just to speak but to channel. Understanding the 11 means recognising that the intuition it carries is not a talent but a frequency: constant, demanding, and difficult to turn off.',
+      body: 'Phillips identifies it as carrying unique metaphysical significance. Structurally, the 11 doubles the ego-expression of the 1 but holds it at a higher octave rather than reducing it to 2. This means the 11 processes self-expression through a spiritual filter, the drive is not just to speak but to channel. Understanding the 11 means recognizing that the intuition it carries is not a talent but a frequency: constant, demanding, and difficult to turn off.',
     },
     phys: {
       lead: 'The practical challenge of an 11 is managing the intensity without burning out.',
@@ -166,15 +166,15 @@ export const FACETS: Record<number, NumberFacets> = {
   22: {
     mind: {
       lead: 'The 22 is the double 11 grounded by the practical 4, vision made structural.',
-      body: 'Phillips recognises it as a master number with unique significance: mathematically, 22 is the lowest whole number expressing the ratio of circumference to diameter (22:7, pi), symbolising the circle and eternal life. Structurally, the 22 combines the 11\'s spiritual frequency with the 4\'s capacity to build lasting form. Understanding the 22 means recognising that its power is architectural: not just seeing what could be, but knowing how to make it stand.',
+      body: 'Phillips recognizes it as a master number with unique significance: mathematically, 22 is the lowest whole number expressing the ratio of circumference to diameter (22:7, pi), symbolizing the circle and eternal life. Structurally, the 22 combines the 11\'s spiritual frequency with the 4\'s capacity to build lasting form. Understanding the 22 means recognizing that its power is architectural: not just seeing what could be, but knowing how to make it stand.',
     },
     phys: {
       lead: 'The practical expression of a 22 is building at a scale most people only imagine.',
-      body: 'Phillips\' 22 is a master builder in the literal sense: the vision is large, the execution is patient, and the result is meant to outlast the builder. Practically, the 22 needs a project worthy of the capacity, and anything too small produces frustration proportional to the gap. The risk is that the scale of the vision paralyses rather than motivates. The practical discipline is starting before the plan is perfect.',
+      body: 'Phillips\' 22 is a master builder in the literal sense: the vision is large, the execution is patient, and the result is meant to outlast the builder. Practically, the 22 needs a project worthy of the capacity, and anything too small produces frustration proportional to the gap. The risk is that the scale of the vision paralyzes rather than motivates. The practical discipline is starting before the plan is perfect.',
     },
     soul: {
       lead: 'A 22 feels like carrying a blueprint for something that does not yet exist.',
-      body: 'The felt experience is a persistent awareness of what could be built, a structure, a system, an institution, paired with the weight of knowing it will take sustained effort to realise. The difficulty is the pressure of the vision itself: the 22 can feel that anything less than the full expression is failure. The discovery, over time, is that the blueprint is not a demand but an invitation, and the building happens one piece at a time.',
+      body: 'The felt experience is a persistent awareness of what could be built, a structure, a system, an institution, paired with the weight of knowing it will take sustained effort to realize. The difficulty is the pressure of the vision itself: the 22 can feel that anything less than the full expression is failure. The discovery, over time, is that the blueprint is not a demand but an invitation, and the building happens one piece at a time.',
     },
   },
   33: {
@@ -184,7 +184,7 @@ export const FACETS: Record<number, NumberFacets> = {
     },
     phys: {
       lead: 'The practical expression of a 33 is the 6\'s care expanded beyond the immediate circle.',
-      body: 'Whether read as a master or a powerful 6, the practical reality is the same: a deep pull toward service, teaching, and tending. The scale may differ, the 6 tends the home, the 33 (in systems that recognise it) tends the community, but the work is the same. Care without depletion, responsibility without martyrdom, and a structure of giving that refills what it spends.',
+      body: 'Whether read as a master or a powerful 6, the practical reality is the same: a deep pull toward service, teaching, and tending. The scale may differ, the 6 tends the home, the 33 (in systems that recognize it) tends the community, but the work is the same. Care without depletion, responsibility without martyrdom, and a structure of giving that refills what it spends.',
     },
     soul: {
       lead: 'A 33 feels like the 6\'s devotion amplified to the point where it becomes a vocation.',

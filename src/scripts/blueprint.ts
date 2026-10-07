@@ -10,7 +10,8 @@
  */
 
 import { masterReveal } from '../lib/numerology/master-reveal';
-import { personalYear, universalYear } from '../lib/numerology/cycles';
+import { personalYear, universalYear, personalYearCusp } from '../lib/numerology/cycles';
+import { YEAR_SHORT } from '../data/headline-clauses';
 import { planeChemistry } from '../data/plane-chemistry';
 import { PLANE_NAME, PLANE_VERB } from '../lib/numerology/planes';
 import { meaningFor } from '../data/meanings';
@@ -34,7 +35,7 @@ class BlueprintTool extends HTMLElement {
               ${MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}
             </select>
             <input id="bp-day" type="number" min="1" max="31" placeholder="Day" aria-label="Day" />
-            <input id="bp-year" type="number" min="1900" max="2025" placeholder="Year" aria-label="Year" />
+            <input id="bp-year" type="number" min="1900" max="${new Date().getFullYear()}" placeholder="Year" aria-label="Year" />
             <button type="submit" class="bp-go">Read the year</button>
           </div>
         </form>
@@ -50,7 +51,7 @@ class BlueprintTool extends HTMLElement {
       const day = parseInt((this.querySelector('#bp-day') as HTMLInputElement).value, 10);
       const year = parseInt((this.querySelector('#bp-year') as HTMLInputElement).value, 10);
 
-      if (!day || !year || day < 1 || day > 31 || year < 1900 || year > 2025) {
+      if (!day || !year || day < 1 || day > 31 || year < 1900 || year > new Date().getFullYear()) {
         result.hidden = false;
         result.innerHTML = `<p class="bp-error">Please enter a full, valid birth date.</p>`;
         return;
@@ -111,6 +112,8 @@ class BlueprintTool extends HTMLElement {
     const uy = universalYear(thisYear);
 
     const chem = planeChemistry(lpForChem, py);
+    const cusp = personalYearCusp(month, day);
+    const nextMeaning = cusp ? meaningFor(cusp.nextPy) : null;
     const lpMeaning = meaningFor(lp);
     const pyMeaning = meaningFor(py);
 
@@ -146,6 +149,19 @@ class BlueprintTool extends HTMLElement {
       <div class="bp-reading ${relClass}">
         <p>${chem.reading}</p>
       </div>
+${cusp && nextMeaning ? `
+      <p class="bp-cusp"><span class="bp-cusp-lab">The changeover</span>Since ${MONTHS[cusp.startMonth - 1]} 1, the ${thisYear + 1} number, ${cusp.nextPy === 8 ? 'an' : 'a'} ${cusp.nextPy} (${nextMeaning.title}), has been rising while the ${py} fades. Phillips calls this stretch the cusp, and reads the two years as overlapping until January.</p>` : ''}
+
+      <div class="bp-cycle">
+        <p class="bp-cycle-h">Your nine-year cycle</p>
+        <p class="bp-cycle-sub">The numbers repeat every nine years. This list shows what each year is for, not how good it will be.</p>
+        <ol class="bp-cycle-list">${Array.from({ length: 9 }, (_, i) => thisYear - (py - 1) + i)
+          .map((Y) => {
+            const n = personalYear(month, day, Y);
+            return `<li class="${Y === thisYear ? 'now' : Y < thisYear ? 'past' : ''}"><span class="bp-cy-y">${Y}</span><span class="bp-cy-n">${n}</span><span>${YEAR_SHORT[n]}${Y === thisYear ? ' · <b>you are here</b>' : ''}</span></li>`;
+          })
+          .join('')}</ol>
+      </div>
 
       <details class="bp-math">
         <summary>See the math</summary>
@@ -153,7 +169,7 @@ class BlueprintTool extends HTMLElement {
           <p><strong>Life Path ${lp}</strong> comes from your full birth date reduced to a single number${lp === 11 || lp === 22 || lp === 33 ? ', held as a master number rather than reduced further' : ''}.</p>
           <p><strong>Personal Year ${py}</strong> comes from your month and day of birth (${MONTHS[month - 1]} ${day}) added to the current year (${thisYear}), then reduced. It shifts each January.</p>
           <p>The ${thisYear} <strong>Universal Year is ${uy}</strong>, the background tone everyone shares. Your Personal Year is your own current thread inside it.</p>
-          <p class="bp-math-note">Numerologists differ on whether the Personal Year turns on January 1st or on your birthday. We use the calendar-year convention. Near your birthday, read both.</p>
+          <p class="bp-math-note">Phillips ties the Personal Year to the calendar year, January 1 to December 31, whatever day you were born. Some later writers turn it on the birthday instead. This site follows Phillips.</p>
         </div>
       </details>
 

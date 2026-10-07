@@ -21,8 +21,20 @@ const m = meaningFor(n);
 const facet = facetsFor(n);
 const plane = PLANE_OF[n];
 const lensOrder: LensKey[] = ['mind', 'phys', 'soul'];
+// The continuous "book" reading. Falls back to the lens panels when absent.
+import { readingFor } from '../../data/number-readings';
+const reading = readingFor(n);
 
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Numbers World', item: 'https://numbersworld.org/' },
+      { '@type': 'ListItem', position: 2, name: 'The numbers, 1–9', item: 'https://numbersworld.org/numbers/' },
+      { '@type': 'ListItem', position: 3, name: `The number ${n}`, item: `https://numbersworld.org/numbers/${n}/` },
+    ],
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
@@ -71,20 +83,32 @@ const jsonLd = [
     </section>
 
     <section id="three-lenses" class="nb-section wrap">
-      <h2>The {n} through three lenses</h2>
-      <p class="prose nb-lenses-intro">
-        The same number reads differently depending on which plane you meet it
-        through. Here is the {n} in all three registers.
-      </p>
-      <div class="nb-lens-grid">
-        {lensOrder.map((k) => (
-          <div class={`nb-lens nb-lens-${k}`} id={`lens-${k}`}>
-            <span class="nb-lens-label">{LENS_META[k].label} · {LENS_META[k].verb}</span>
-            <p class="nb-lens-lead">{facet[k].lead}</p>
-            <p class="nb-lens-body">{facet[k].body}</p>
+      {reading ? (
+        <div class="nb-reading">
+          <h2>Reading the {n}</h2>
+          <p class="nb-reading-open">{reading.paragraphs[0]}</p>
+          <p class="nb-reading-p">{reading.paragraphs[1]}</p>
+          <p class="nb-reading-p">{reading.paragraphs[2]}</p>
+          <p class="nb-reading-p nb-reading-close">{reading.paragraphs[3]}</p>
+        </div>
+      ) : (
+        <Fragment>
+          <h2>The {n} through three lenses</h2>
+          <p class="prose nb-lenses-intro">
+            The same number reads differently depending on which plane you meet it
+            through. Here is the {n} in all three registers.
+          </p>
+          <div class="nb-lens-grid">
+            {lensOrder.map((k) => (
+              <div class={`nb-lens nb-lens-${k}`} id={`lens-${k}`}>
+                <span class="nb-lens-label">{LENS_META[k].label} · {LENS_META[k].verb}</span>
+                <p class="nb-lens-lead">{facet[k].lead}</p>
+                <p class="nb-lens-body">{facet[k].body}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </Fragment>
+      )}
     </section>
 
     <section id="teaches" class="nb-section wrap">
@@ -104,7 +128,7 @@ const jsonLd = [
           <strong>Life Path {n}</strong>
           <span>The {n} as a life path, read in full.</span>
         </a>
-        <a href="/" class="card-door">
+        <a href="/calculator/" class="card-door">
           <strong>Find your numbers</strong>
           <span>See where the {n} appears in your own chart.</span>
         </a>
@@ -141,6 +165,25 @@ const jsonLd = [
       font-size: 16px;
     }
     .nb-lenses-intro { color: var(--text-muted); margin-bottom: 18px; }
+    .nb-reading { max-width: var(--measure); }
+    .nb-reading-open {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .nb-reading-p {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .nb-reading-close {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
     .nb-lens-grid { display: grid; gap: 16px; }
     .nb-lens {
       padding: 18px 20px; border-radius: var(--radius-md);

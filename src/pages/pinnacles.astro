@@ -1,0 +1,392 @@
+---
+/**
+ * /pinnacles: the four Life Pinnacles as a timeline of your life.
+ *
+ * Built for looking back: someone at 40 sees the chapters already lived, with
+ * a question for each, and the chapter they are in now. Chapters still ahead
+ * get their theme only, never a forecast or a question. The math is shown,
+ * Phillips's peak years are marked at the turning points, and the page says
+ * plainly why looking back feels so convincing.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { pinnacleTimeline } from '../lib/numerology/pinnacles';
+import { PINNACLE_READING } from '../data/pinnacle-readings';
+
+const ex = pinnacleTimeline(11, 29, 1985);
+const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Life Pinnacles: your life in four chapters',
+    description:
+      'Your four Life Pinnacles laid out as a timeline: the chapters you have lived, the one you are in, and the math behind each. For reflection, not prediction.',
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    mainEntityOfPage: 'https://numbersworld.org/pinnacles/',
+  },
+];
+---
+
+<Base
+  title="Life Pinnacles: Your Life in Four Chapters, on a Timeline"
+  description="See your four Life Pinnacles on a timeline: the chapters you have lived, the one you are in now, the math behind each, and a question to reflect on. Free, with the work shown."
+  path="/pinnacles/"
+  jsonLd={jsonLd}
+>
+  <article class="pn">
+    <PageHeader
+      eyebrow="Life Pinnacles"
+      title="Your life in four <b>chapters</b>"
+      lede="Numerology divides a life into four long chapters, each with its own number, called a Pinnacle. Laid out on a timeline, they let you look back at the chapters you have lived and see the one you are in. It is a way to reflect, not a forecast."
+    />
+
+    <section id="yours" class="pn-section wrap">
+      <form class="pn-form" data-pn-form>
+        <label for="pn-date">Your birth date</label>
+        <div class="pn-form-row">
+          <input id="pn-date" name="date" type="date" min="1900-01-01" max="2030-12-31" required />
+          <button type="submit">Show my timeline</button>
+        </div>
+      </form>
+
+      <div class="pn-out" data-pn-out hidden>
+        <p class="pn-where" data-pn-where></p>
+        <div class="pn-band" data-pn-band aria-hidden="true"></div>
+        <div class="pn-travel">
+          <label class="pn-travel-l" for="pn-year">Move through your life, one year at a time</label>
+          <input id="pn-year" type="range" step="1" data-pn-year />
+          <p class="pn-travel-out" data-pn-travel aria-live="polite"></p>
+        </div>
+        <ol class="pn-chapters" id="chapters" data-pn-chapters></ol>
+        <div class="pn-honest">
+          <p><b>A note on looking back.</b> Looking back is where this feels most true, and also where memory does the most work. It is natural to notice what fits and pass over what does not. One way to check: read the chapter before or after yours and see how much of it fits too. <a href="/why-it-feels-true/">Why a reading can feel true</a></p>
+        </div>
+        <details class="pn-how" data-pn-how></details>
+      </div>
+    </section>
+
+    <section id="how" class="pn-section wrap">
+      <h2>How the chapters are worked out</h2>
+      <p class="prose">Example: November 29, 1985.</p>
+      <ol class="pn-steps">
+        <li><b>Reduce each part on its own.</b> Month 11 becomes 1 + 1 = 2. Day 29 becomes 2 + 9 = 11, then 2. Year 1985 becomes 1 + 9 + 8 + 5 = 23, then 5. The base is <span class="num">2 2 5</span>.</li>
+        <li><b>The four Pinnacles.</b> Month + day: 2 + 2 = <span class="num">{ex.chapters[0].pinnacle}</span>. Day + year: 2 + 5 = <span class="num">{ex.chapters[1].pinnacle}</span>. The first two added: 4 + 7 = <span class="num">{ex.chapters[2].pinnacle}</span>, kept as a master number. Month + year: 2 + 5 = <span class="num">{ex.chapters[3].pinnacle}</span>.</li>
+        <li><b>When each chapter turns.</b> The first chapter ends at 36 minus the Life Path. This date's Life Path is 9, so it ends at <span class="num">{ex.firstEnd}</span>. The next two last nine years each, ending at {ex.chapters[1].endAge} and {ex.chapters[2].endAge}. The fourth runs for the rest of life.</li>
+        <li><b>The Challenges.</b> The same base numbers, subtracted: month and day, day and year, the gap between those two, and month and year. Always the larger minus the smaller.</li>
+      </ol>
+      <p class="pn-small">For the turning ages, a master Life Path counts as its single digit: 11 as 2, 22 as 4, 33 as 6. A Pinnacle of 11 is kept by some books and read as 2 by others; both are shown.</p>
+    </section>
+
+    <section id="meanings" class="pn-section wrap">
+      <h2>What each Pinnacle number is about</h2>
+      <ul class="pn-meanings">
+        {nums.map((n) => (
+          <li id={`pinnacle-${n}`}>
+            <span class="pn-num num">{n}</span>
+            <p>{PINNACLE_READING[n].plain}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="two-traditions" class="pn-section wrap">
+      <h2>Pinnacles and Phillips's peak years</h2>
+      <p class="prose">
+        Phillips, this site's main source, uses the same four numbers but places them differently. Pinnacle
+        books give each number to a whole chapter of years. Phillips gives each one to a single peak year at
+        a turning point, and the years just after it. For most dates the turning ages are the same. For a
+        Life Path that adds up through 10 or 11, his ages come nine years earlier. The timeline marks his
+        peak years at the turning points so you can see both. <a href="/peak-years/">See Phillips's peak years &rarr;</a>
+      </p>
+    </section>
+
+    <section id="sources" class="pn-section wrap">
+      <h2>Where this comes from</h2>
+      <p class="pn-small">
+        The Pinnacle and Challenge method appears across modern American numerology books. Phillips is not
+        a source for Pinnacles. The Challenge readings follow Matthew Oliver Goodwin, <i>Numerology: The
+        Complete Guide</i>, Vol. 1 (1981), Chart 9. No single book owns the Pinnacle readings; the ones here
+        are written by Numbers World from the themes the books share, as descriptions, never forecasts.
+        Personal Years follow Phillips.
+      </p>
+    </section>
+
+    <section class="pn-section wrap pn-next">
+      <div class="pn-next-grid">
+        <a href="/peak-years/" class="card-door"><strong>Peak years</strong><span>Phillips's four Pyramids and three phases.</span></a>
+        <a href="/calculator/" class="card-door"><strong>Your full chart</strong><span>Life Path, grid, patterns, and this year.</span></a>
+        <a href="/why-it-feels-true/" class="card-door"><strong>Why it can feel true</strong><span>The psychology of a reading that fits.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
+    import { personalYear } from '../lib/numerology/cycles';
+    import { PINNACLE_READING, CHALLENGE_SHORT, CHAPTER_NAME } from '../data/pinnacle-readings';
+    import { YEAR_SHORT } from '../data/headline-clauses';
+    import { getStoredDate, setStoredDate } from '../scripts/presence-store';
+    import { getNotes, setNote, dateKey, type ChapterKey } from '../scripts/notes-store';
+    const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+
+    const out = document.querySelector<HTMLElement>('[data-pn-out]');
+    const input = document.querySelector<HTMLInputElement>('#pn-date');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const an = (n: number) => (n === 8 || n === 11 ? `an ${n}` : `a ${n}`);
+    const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+
+    function render(m: number, d: number, y: number) {
+      if (!out) return;
+      const t = pinnacleTimeline(m, d, y);
+      const now = new Date();
+      const yr = now.getFullYear();
+      const age = ageOn(m, d, y, now);
+      const cur = age >= 0 ? chapterAt(t, age) : null;
+      const span = (c: (typeof t.chapters)[number]) =>
+        c.endAge === null ? `age ${c.startAge} on, from ${c.startYear}` : `${c.startAge === 0 ? 'birth' : `age ${c.startAge}`} to ${c.endAge}, ${c.startYear} to ${c.endYear}`;
+
+      // Where you are.
+      const where = out.querySelector('[data-pn-where]') as HTMLElement;
+      where.innerHTML = cur
+        ? `You are ${age}, in your <b>${CHAPTER_NAME[cur.n - 1].toLowerCase()}</b> (${span(cur)}), ${an(cur.pinnacle)}: ${PINNACLE_READING[cur.pinnacle].short}. ${cur.n > 1 ? `${NUMW[cur.n - 1].charAt(0).toUpperCase() + NUMW[cur.n - 1].slice(1)} chapter${cur.n > 2 ? 's are' : ' is'} behind you to look back on.` : ''}`
+        : 'This date is in the future.';
+
+      // The band.
+      const max = Math.max((t.chapters[3].startAge as number) + 27, age + 6);
+      const pct = (a: number) => `${Math.min(100, Math.max(0, (a / max) * 100)).toFixed(2)}%`;
+      const seg = t.chapters
+        .map((c) => {
+          const w = ((c.endAge ?? max) - c.startAge) / max * 100;
+          const st = !cur ? 'ahead' : c.n < cur.n ? 'past' : c.n === cur.n ? 'now' : 'ahead';
+          return `<span class="pn-seg pn-seg-${c.n} pn-st-${st}" style="width:${w.toFixed(2)}%"><span class="pn-seg-n">${c.pinnacle}</span></span>`;
+        })
+        .join('');
+      const ticks = t.chapters
+        .slice(1)
+        .map((c) => `<span class="pn-tick" style="left:${pct(c.startAge)}"><span>${c.startAge}</span></span>`)
+        .join('');
+      (out.querySelector('[data-pn-band]') as HTMLElement).innerHTML = `
+        <div class="pn-bar">${seg}${age >= 0 && age <= max ? `<span class="pn-now" style="left:${pct(age)}"></span>` : ''}</div>
+        <div class="pn-ticks"><span class="pn-tick" style="left:0"><span>0</span></span>${ticks}${age >= 0 && age <= max ? `<span class="pn-tick pn-tick-now" style="left:${pct(age)}"><span>you, ${age}</span></span>` : ''}</div>`;
+
+      // Private notes, one per chapter, saved on this device only.
+      const nkey = dateKey(m, d, y);
+      const saved = getNotes(nkey);
+      const noteBlock = (n: number) => {
+        const text = saved[`c${n}` as ChapterKey] ?? '';
+        return `<details class="pn-note"${text.trim() ? ' open' : ''}><summary>${text.trim() ? 'Your note' : 'Add a note'}, private to this device</summary>
+          <label class="pn-note-l" for="pn-note-${n}">Anything you want to remember about this chapter</label>
+          <textarea id="pn-note-${n}" rows="4" data-note="c${n}">${esc(text)}</textarea>
+          <p class="pn-note-s" data-note-s="c${n}" aria-live="polite"></p></details>`;
+      };
+
+      // The chapters.
+      const list = out.querySelector('[data-pn-chapters]') as HTMLElement;
+      list.innerHTML = t.chapters
+        .map((c, i) => {
+          const r = PINNACLE_READING[c.pinnacle];
+          const st = !cur ? 'ahead' : c.n < cur.n ? 'past' : c.n === cur.n ? 'now' : 'ahead';
+          const pill = st === 'past' ? 'Looking back' : st === 'now' ? 'You are here' : 'Ahead';
+          const lastYear = st === 'now' ? yr : (c.endYear ?? yr) - 1;
+          const years =
+            st === 'ahead'
+              ? ''
+              : `<details class="pn-years"><summary>Year by year</summary><ol>${Array.from({ length: Math.max(0, lastYear - c.startYear + 1) }, (_, k) => c.startYear + k)
+                  .map((Y) => {
+                    const py = personalYear(m, d, Y);
+                    return `<li${Y === yr ? ' class="pn-y-now"' : ''}><span class="num">${Y}</span><span>age ${Y - y}</span><span>Personal Year ${py}: ${YEAR_SHORT[py]}</span></li>`;
+                  })
+                  .join('')}</ol></details>`;
+          const q =
+            st === 'past'
+              ? `<p class="pn-q"><span>To look back on, if it helps</span>${r.lookBack}</p>`
+              : st === 'now'
+                ? `<p class="pn-q"><span>For right now, if it helps</span>${r.now}</p>`
+                : `<p class="pn-ahead">Named here so you can recognize it when you get there. It is not a forecast.</p>`;
+          const next = t.chapters[i + 1];
+          const turn = next
+            ? `<li class="pn-turn"><span>Turning point: ${next.startYear}, age ${next.startAge}.</span> ${t.phillipsAges[i] === next.startAge ? 'Phillips calls this a peak year, a Personal Year 9.' : `Phillips places his peak year at age ${t.phillipsAges[i]} (${y + t.phillipsAges[i]}).`}</li>`
+            : '';
+          return `<li class="pn-ch pn-${st}">
+              <div class="pn-ch-head"><span class="pn-ch-name">${CHAPTER_NAME[c.n - 1]}</span><span class="pn-pill">${pill}</span></div>
+              <p class="pn-span">${span(c)}</p>
+              <p class="pn-big"><span class="num">${c.pinnacle}</span>${r.short}${c.pinnacleAlt ? ` <span class="pn-alt">(some books read it as ${c.pinnacleAlt})</span>` : ''}</p>
+              <p class="pn-plain">${r.plain}</p>
+              <p class="pn-chal">Challenge ${c.challenge}: ${CHALLENGE_SHORT[c.challenge]}. <a href="/other-numbers/#challenge-${c.challenge}">What Goodwin says</a></p>
+              ${q}${years}${st === 'ahead' ? '' : noteBlock(c.n)}
+            </li>${turn}`;
+        })
+        .join('');
+
+      list.querySelectorAll<HTMLTextAreaElement>('[data-note]').forEach((ta) => {
+        let timer = 0;
+        ta.addEventListener('input', () => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            setNote(nkey, ta.dataset.note as ChapterKey, ta.value);
+            const s = list.querySelector<HTMLElement>(`[data-note-s="${ta.dataset.note}"]`);
+            if (s) s.textContent = 'Saved on this device.';
+          }, 500);
+        });
+      });
+
+      // Move through the years: any year from birth on, with its age, chapter and Personal Year.
+      const slider = out.querySelector('[data-pn-year]') as HTMLInputElement;
+      const travel = out.querySelector('[data-pn-travel]') as HTMLElement;
+      const bar = out.querySelector('.pn-bar') as HTMLElement;
+      const peakYears = new Set(t.phillipsAges.map((a) => y + a));
+      slider.min = String(y);
+      slider.max = String(y + max);
+      slider.value = String(Math.min(Math.max(yr, y), y + max));
+      const showYear = () => {
+        const Y = Number(slider.value);
+        const a = Y - y;
+        const c = chapterAt(t, a);
+        const py = personalYear(m, d, Y);
+        const turning = t.chapters.some((k) => k.n > 1 && k.startYear === Y);
+        const when = Y < yr ? 'past' : Y === yr ? 'now' : 'ahead';
+        const extra = [
+          turning ? 'A turning point between chapters.' : '',
+          peakYears.has(Y) ? 'One of Phillips\'s peak years.' : '',
+          when === 'past' ? `What was happening for you around ${Y}?` : when === 'now' ? 'This is now.' : 'Ahead. Named here, not forecast.',
+        ].filter(Boolean).join(' ');
+        travel.innerHTML = `<b>${Y}</b>, ${a === 0 ? 'the year you were born' : `the year you turn ${a}`}. ${CHAPTER_NAME[c.n - 1]}, ${an(c.pinnacle)}: ${PINNACLE_READING[c.pinnacle].short}. Personal Year ${py}: ${YEAR_SHORT[py]}. <span>${extra}</span>`;
+        slider.setAttribute('aria-valuetext', `${Y}, the year you turn ${a}`);
+        let pick = bar.querySelector<HTMLElement>('.pn-pick');
+        if (!pick) { pick = document.createElement('span'); pick.className = 'pn-pick'; bar.appendChild(pick); }
+        pick.style.left = pct(a);
+      };
+      slider.oninput = showYear;
+      showYear();
+
+      // Your math.
+      const b = t.base;
+      (out.querySelector('[data-pn-how]') as HTMLElement).innerHTML = `
+        <summary>How we got your numbers</summary>
+        <ul class="pn-math">
+          <li>Base: month ${b.month}, day ${b.day}, year ${b.year}.</li>
+          ${t.chapters.map((c) => `<li>Pinnacle ${c.n}: ${c.pinnacleFrom[0]} + ${c.pinnacleFrom[1]} = ${c.pinnacleTotal}${c.pinnacleTotal !== c.pinnacle ? `, which becomes ${c.pinnacle}` : ''}. Challenge ${c.n}: ${Math.max(...c.challengeFrom)} &minus; ${Math.min(...c.challengeFrom)} = ${c.challenge}.</li>`).join('')}
+          <li>Life Path reduced to one digit: ${t.lifePathSingle}. First chapter ends at 36 &minus; ${t.lifePathSingle} = ${t.firstEnd}.</li>
+        </ul>`;
+
+      out.hidden = false;
+    }
+
+    const q = new URLSearchParams(location.search);
+    const qm = Number(q.get('m')), qd = Number(q.get('d')), qy = Number(q.get('y'));
+    const start = qm && qd && qy ? { month: qm, day: qd, year: qy } : getStoredDate();
+    if (start && input) {
+      input.value = `${start.year}-${pad(start.month)}-${pad(start.day)}`;
+      render(start.month, start.day, start.year);
+    }
+    document.querySelector<HTMLFormElement>('[data-pn-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input?.value;
+      if (!v) return;
+      const [yy, mm, dd] = v.split('-').map(Number);
+      if (!yy || !mm || !dd) return;
+      setStoredDate(mm, dd, yy);
+      render(mm, dd, yy);
+    });
+  </script>
+
+  <style>
+    .pn-section { padding: 30px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+    .pn-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .pn-small { max-width: var(--measure); margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+    .num { font-family: var(--font-numeric); font-weight: 500; }
+
+    .pn-form { display: flex; flex-direction: column; gap: 8px; max-width: 30rem; }
+    .pn-form label { font-size: 15px; color: var(--text-muted); }
+    .pn-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pn-form input { min-width: 0; flex: 1 1 12rem; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+    .pn-form button { font: inherit; font-size: 16px; padding: 10px 18px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: #fff; cursor: pointer; }
+
+    .pn-out { display: flex; flex-direction: column; gap: 20px; max-width: 44rem; margin-top: 8px; }
+    .pn-where { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.45; }
+    .pn-where :global(b) { font-weight: 500; color: var(--accent-tx); }
+
+    .pn-band :global(.pn-bar) { position: relative; display: flex; height: 34px; border-radius: 8px; overflow: visible; }
+    .pn-band :global(.pn-seg) { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; border-right: 2px solid var(--bg, #fff); }
+    .pn-band :global(.pn-seg:first-child) { border-radius: 8px 0 0 8px; }
+    .pn-band :global(.pn-seg:last-child) { border-radius: 0 8px 8px 0; border-right: 0; }
+    .pn-band :global(.pn-seg-1) { background: var(--plane-physical); }
+    .pn-band :global(.pn-seg-2) { background: var(--plane-soul); }
+    .pn-band :global(.pn-seg-3) { background: var(--plane-mind); }
+    .pn-band :global(.pn-seg-4) { background: var(--accent); }
+    .pn-band :global(.pn-st-ahead) { opacity: 0.45; }
+    .pn-band :global(.pn-st-now) { box-shadow: inset 0 0 0 2px var(--text); }
+    .pn-band :global(.pn-seg-n) { font-family: var(--font-numeric); font-weight: 500; font-size: 16px; color: #fff; }
+    .pn-band :global(.pn-now) { position: absolute; top: 38px; width: 0; height: 0; margin-left: -7px; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 9px solid var(--text); }
+    .pn-band :global(.pn-ticks) { position: relative; height: 30px; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+    .pn-band :global(.pn-tick) { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .pn-band :global(.pn-tick:first-child) { transform: none; }
+    .pn-band :global(.pn-tick-now) { top: 16px; color: var(--text); font-weight: 500; }
+
+    .pn-chapters { list-style: none; margin: 8px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+    .pn-chapters :global(.pn-ch) { position: relative; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+    .pn-chapters :global(.pn-ch::before) { content: ''; position: absolute; left: -26px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg, #fff); }
+    .pn-chapters :global(.pn-now::before) { background: var(--accent); }
+    .pn-chapters :global(.pn-now) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .pn-chapters :global(.pn-ahead) { background: transparent; }
+    .pn-chapters :global(.pn-ch p) { margin: 0; }
+    .pn-chapters :global(.pn-ch-head) { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pn-chapters :global(.pn-ch-name) { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 500; }
+    .pn-chapters :global(.pn-pill) { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; }
+    .pn-chapters :global(.pn-now .pn-pill) { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pn-chapters :global(.pn-span) { font-size: 15px; color: var(--text-muted); }
+    .pn-chapters :global(.pn-big) { font-family: var(--font-display); font-size: 22px; line-height: 1.3; }
+    .pn-chapters :global(.pn-big .num) { font-size: 30px; color: var(--accent-tx); margin-right: 10px; }
+    .pn-chapters :global(.pn-alt) { font-family: var(--font-body, inherit); font-size: 14px; color: var(--text-muted); }
+    .pn-chapters :global(.pn-plain) { font-size: 16px; line-height: 1.65; }
+    .pn-chapters :global(.pn-chal) { font-size: 14px; color: var(--text-muted); }
+    .pn-chapters :global(.pn-q) { padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-family: var(--font-display); font-size: 18px; line-height: 1.45; }
+    .pn-chapters :global(.pn-q span) { display: block; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-tx); margin-bottom: 4px; font-family: var(--font-body, system-ui); }
+    .pn-chapters :global(.pn-ahead p.pn-ahead), .pn-chapters :global(p.pn-ahead) { font-size: 14px; color: var(--text-muted); }
+    .pn-chapters :global(.pn-years summary) { cursor: pointer; font-size: 14px; color: var(--accent-tx); }
+    .pn-chapters :global(.pn-years ol) { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+    .pn-chapters :global(.pn-years li) { display: grid; grid-template-columns: 3.4rem 4.2rem 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+    .pn-chapters :global(.pn-y-now) { font-weight: 500; color: var(--accent-tx); }
+    .pn-chapters :global(.pn-turn) { font-size: 14px; color: var(--text-muted); padding: 0 4px; }
+    .pn-chapters :global(.pn-turn span) { color: var(--text); font-weight: 500; }
+
+    .pn-travel { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .pn-travel-l { font-size: 14px; font-weight: 500; color: var(--text-muted); }
+    .pn-travel input[type='range'] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+    .pn-travel-out { margin: 0; font-size: 16px; line-height: 1.55; min-height: 3.1em; }
+    .pn-travel-out :global(b) { font-family: var(--font-numeric); font-weight: 500; color: var(--accent-tx); }
+    .pn-travel-out :global(span) { color: var(--text-muted); }
+    .pn-band :global(.pn-pick) { position: absolute; top: -4px; width: 2px; height: 42px; margin-left: -1px; background: var(--accent); border-radius: 1px; pointer-events: none; }
+    .pn-chapters :global(.pn-note summary) { cursor: pointer; font-size: 14px; color: var(--accent-tx); }
+    .pn-chapters :global(.pn-note-l) { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--text-muted); }
+    .pn-chapters :global(.pn-note textarea) { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); resize: vertical; }
+    .pn-chapters :global(.pn-note textarea:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .pn-chapters :global(.pn-note-s) { margin: 4px 0 0; font-size: 13px; color: var(--soul-tx); min-height: 1em; }
+    .pn-honest { max-width: var(--measure); padding: 14px 16px; border: 1px dashed var(--border); border-radius: var(--radius-md); }
+    .pn-honest p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-muted); }
+    .pn-honest b { color: var(--text); font-weight: 500; }
+    .pn-how summary { cursor: pointer; font-size: 15px; color: var(--accent-tx); }
+    .pn-how :global(.pn-math) { margin: 8px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+
+    .pn-steps { max-width: var(--measure); margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.65; }
+    .pn-steps b { font-weight: 500; }
+    .pn-meanings { list-style: none; margin: 0; padding: 0; max-width: var(--measure); display: flex; flex-direction: column; }
+    .pn-meanings li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
+    .pn-meanings p { margin: 0; font-size: 17px; line-height: 1.6; }
+    .pn-num { font-size: 22px; color: var(--accent-tx); }
+    .pn-next { padding-bottom: 40px; }
+    .pn-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) {
+      .pn-next-grid { grid-template-columns: 1fr; }
+      .pn-where { font-size: 19px; }
+      .pn-chapters :global(.pn-years li) { grid-template-columns: 3.2rem 1fr; }
+      .pn-chapters :global(.pn-years li span:nth-child(2)) { display: none; }
+    }
+  </style>
+</Base>

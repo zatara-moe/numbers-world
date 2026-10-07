@@ -51,7 +51,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     atWork:
       'The 1 does its best work where it can initiate rather than maintain, whether founding, launching, or leading. Structure that requires waiting for consensus tends to frustrate it.',
     inRelationships:
-      'The 1 brings loyalty and drive, but its difficulty verbalising feelings can read as distance. The growth is in learning that expressing need is not weakness.',
+      'The 1 brings loyalty and drive, but its difficulty verbalizing feelings can read as distance. The growth is in learning that expressing need is not weakness.',
     essence: 'Beginnings, independence, the courage to go first.',
   },
   2: {
@@ -83,7 +83,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     seoDescription:
       'What Life Path 3 means: expression, creativity, and communication. See how the number is calculated and read through three lenses, with sources shown.',
     portrait:
-      'Life Path 3 is the number of expression and joy. As the first Mind Plane number it is the gateway to the conscious mind, the seat of memory, imagination, and communication. The 3 makes meaning by putting the inner world into words, colour, or play, and it needs that outlet the way lungs need air.',
+      'Life Path 3 is the number of expression and joy. As the first Mind Plane number it is the gateway to the conscious mind, the seat of memory, imagination, and communication. The 3 makes meaning by putting the inner world into words, color, or play, and it needs that outlet the way lungs need air.',
     howCalculated:
       'A birth date summing to 12, 21, 30, or 39 reduces to 3.',
     strengths: [
@@ -107,12 +107,12 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     seoDescription:
       'What Life Path 4 means: structure, discipline, and reliability. See how the number is calculated and read through three lenses, with sources shown.',
     portrait:
-      'Life Path 4 is the number of foundation and discipline. It sits at the centre of the Physical Plane, drawn as the square, the basis of all practical construction. The 4 turns effort into structure that lasts, and its lifelong work is leaving a door in the structure for itself.',
+      'Life Path 4 is the number of foundation and discipline. It sits at the center of the Physical Plane, drawn as the square, the basis of all practical construction. The 4 turns effort into structure that lasts, and its lifelong work is leaving a door in the structure for itself.',
     howCalculated:
       'A birth date summing to 13, 22, 31, or 40 reduces to 4. (A date summing to 22 is held as the master 22 rather than reduced to 4, the key fork every calculator handles differently.)',
     strengths: [
       'Reliability and the patience to build things that endure.',
-      'A natural ease with the concrete, organisational, and material.',
+      'A natural ease with the concrete, organizational, and material.',
       'The discipline to finish what others abandon.',
     ],
     growthEdges: [
@@ -131,7 +131,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     seoDescription:
       'What Life Path 5 means: freedom, change, and versatility. See how the number is calculated and read through three lenses, with sources shown.',
     portrait:
-      'Life Path 5 is the number of freedom and change. It sits at the exact centre of the chart, the only number touching every other. That is why it reads as freedom, connected to everything and bound to nothing. The 5 needs variety and direct experience, and its discovery is that real freedom is the presence of choice, not the absence of commitment.',
+      'Life Path 5 is the number of freedom and change. It sits at the exact center of the chart, the only number touching every other. That is why it reads as freedom, connected to everything and bound to nothing. The 5 needs variety and direct experience, and its discovery is that real freedom is the presence of choice, not the absence of commitment.',
     howCalculated:
       'A birth date summing to 14, 23, 32, or 41 reduces to 5.',
     strengths: [
@@ -155,13 +155,13 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     seoDescription:
       'What Life Path 6 means: responsibility, care, and creativity. See how the number is calculated and read through three lenses, with sources shown.',
     portrait:
-      'Life Path 6 is the number of responsibility and care. At the centre of the Mind Plane it is where creativity and analysis meet, and where, pointed the other way, worry lives. The 6 is pulled toward home, family, and the people nearby, and its work is learning that care given from an empty tank is a pattern, not devotion.',
+      'Life Path 6 is the number of responsibility and care. At the center of the Mind Plane it is where creativity and analysis meet, and where, pointed the other way, worry lives. The 6 is pulled toward home, family, and the people nearby, and its work is learning that care given from an empty tank is a pattern, not devotion.',
     howCalculated:
       'A birth date summing to 15, 24, 33, or 42 reduces to 6. (Some systems hold 33 as a master number; Phillips reads it as a powerful 6.)',
     strengths: [
       'A deep, natural capacity for care and responsibility.',
       'Creativity that integrates the analytical and the imaginative.',
-      'The instinct to balance and harmonise what is out of alignment.',
+      'The instinct to balance and harmonize what is out of alignment.',
     ],
     growthEdges: [
       'Care can become martyrdom, over-giving until depleted.',
@@ -179,7 +179,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     seoDescription:
       'What Life Path 7 means: analysis, depth, and wisdom. See how the number is calculated and read through three lenses, with sources shown.',
     portrait:
-      'Life Path 7 is the number of analysis and depth. In the tradition it is the temple, the body and its seven centres, and the teaching-learning number whose lessons come through direct experience, often through loss. The 7 processes everything through a filter first, and its work is trusting intuitive knowing as much as what can be proven.',
+      'Life Path 7 is the number of analysis and depth. In the tradition it is the temple, the body and its seven centers, and the teaching-learning number whose lessons come through direct experience, often through loss. The 7 processes everything through a filter first, and its work is trusting intuitive knowing as much as what can be proven.',
     howCalculated:
       'A birth date summing to 16, 25, 34, or 43 reduces to 7.',
     strengths: [
@@ -189,7 +189,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     ],
     growthEdges: [
       'The inner world can become isolating.',
-      'Lessons tend to repeat until they are consciously recognised.',
+      'Lessons tend to repeat until they are consciously recognized.',
       'The thread back to other people needs deliberate maintenance.',
     ],
     atWork:
@@ -233,7 +233,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
     strengths: [
       'A wide, humanitarian view and genuine compassion.',
       'The ability to see the whole where others see parts.',
-      'Idealism that can inspire and mobilise.',
+      'Idealism that can inspire and mobilize.',
     ],
     growthEdges: [
       'Idealism can run ahead of the practical.',
@@ -265,7 +265,7 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
       'The intensity needs deliberate grounding to be sustainable.',
     ],
     atWork:
-      'The 11 thrives where insight and perception matter, whether counselling, the arts, or teaching, any work that translates the felt into the shared.',
+      'The 11 thrives where insight and perception matter, whether counseling, the arts, or teaching, any work that translates the felt into the shared.',
     inRelationships:
       'The 11 needs a partner who understands its sensitivity and helps it stay grounded rather than overwhelmed.',
     essence: 'Intuition, sensitivity, heightened perception.',
@@ -284,8 +284,8 @@ export const LIFE_PATH_CONTENT: Record<number, LifePathContent> = {
       'The ability to create things meant to outlast the builder.',
     ],
     growthEdges: [
-      'The scale of the vision can paralyse rather than motivate.',
-      'The pressure to fully realise the blueprint can feel like constant failure.',
+      'The scale of the vision can paralyze rather than motivate.',
+      'The pressure to fully realize the blueprint can feel like constant failure.',
       'The 22 carries the nervous intensity of the 11 alongside its power.',
     ],
     atWork:

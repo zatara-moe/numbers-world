@@ -121,7 +121,23 @@ export function buildPlaneGrid(
 
   const fills: { digit: SVGTextElement; extras: SVGElement[] }[] = [];
 
-  // --- LAYER 1: cell background rects (painted first, sit at the back). ---
+  // --- LAYER 0: complete lines, drawn BEHIND the cells so they show in the
+  // gaps and never strike through a digit (reader testing, Phase 2). ---
+  for (const a of present) {
+    const [x1, y1] = cellCenter(a.line[0]);
+    const [x2, y2] = cellCenter(a.line[2]);
+    const line = svgEl('line', {
+      x1, y1, x2, y2,
+      stroke: ARROW_COLOR, 'stroke-width': 7, 'stroke-linecap': 'round',
+      opacity: opts.instant ? 0.85 : 0,
+      class: 'pg-arrow', 'data-arrow': a.label, style: 'cursor:pointer',
+    }) as SVGLineElement;
+    if (opts.onArrowTap) line.addEventListener('click', () => opts.onArrowTap!(a.label));
+    svg.appendChild(line);
+    arrowEls.push({ el: line, label: a.label });
+  }
+
+  // --- LAYER 1: cell background rects (opaque, over the lines). ---
   // Three states: a real digit present (solid plane fill), a master placed but
   // no real digit (dashed outline, no fill, it does NOT count toward arrows),
   // or empty (faint). Keeping master-only cells visually distinct means the
@@ -156,21 +172,6 @@ export function buildPlaneGrid(
       svg.appendChild(svgEl('rect', attrs));
     });
   });
-
-  // --- LAYER 2: arrow lines (on top of cells, visible across the grid). ---
-  for (const a of present) {
-    const [x1, y1] = cellCenter(a.line[0]);
-    const [x2, y2] = cellCenter(a.line[2]);
-    const line = svgEl('line', {
-      x1, y1, x2, y2,
-      stroke: ARROW_COLOR, 'stroke-width': 5, 'stroke-linecap': 'round',
-      opacity: opts.instant ? 0.85 : 0,
-      class: 'pg-arrow', 'data-arrow': a.label, style: 'cursor:pointer',
-    }) as SVGLineElement;
-    if (opts.onArrowTap) line.addEventListener('click', () => opts.onArrowTap!(a.label));
-    svg.appendChild(line);
-    arrowEls.push({ el: line, label: a.label });
-  }
 
   // --- LAYER 3: digits, intensity labels, master badges, ghost numbers (on top of everything). ---
   rows.forEach((row, r) => {

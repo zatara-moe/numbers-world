@@ -1,0 +1,201 @@
+---
+/**
+ * /history: where numerology actually comes from.
+ *
+ * The honest origin story is the site's best credibility asset: the idea that
+ * numbers describe things is ancient; the system people use today was put
+ * together in the early 1900s. Every date here was checked against a named
+ * source (listed at the bottom). Where our own main source, Phillips, says
+ * more than the history supports, the page says so plainly.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const timeline = [
+  {
+    when: 'About 570 BC',
+    what: 'Pythagoras is born on the Greek island of Samos.',
+    note: 'His exact dates are not known. Historians usually give a range of about 570 to 490 BC.',
+  },
+  {
+    when: 'About 530 BC',
+    what: 'He settles in Croton, in southern Italy, and gathers a community of followers.',
+    note: 'Sources differ on the year; some give about 518 BC. The group mixed philosophy, religion, and politics, and was later driven out of the city.',
+  },
+  {
+    when: 'The next 150 years',
+    what: 'Nothing written by Pythagoras survives, and most ancient sources say he wrote nothing.',
+    note: 'His teaching passed on by word of mouth. Later Pythagoreans, such as Philolaus, wrote books that survive only in fragments.',
+  },
+  {
+    when: 'About 350 BC',
+    what: 'Aristotle describes "the so-called Pythagoreans" as people who thought numbers were the basic stuff of the world.',
+    note: 'This is the idea later summed up as "all is number." It is a description of the group, written about 150 years after Pythagoras died.',
+  },
+  {
+    when: 'About AD 300',
+    what: 'Iamblichus writes On the Pythagorean Life, one of the main ancient accounts.',
+    note: 'It was written roughly 800 years after Pythagoras lived, rarely names its sources, and mixes history with legend.',
+  },
+  {
+    when: '1905 to 1908',
+    what: 'In the United States, L. Dow Balliett publishes books that lay out a system of numbers for names and birth dates.',
+    note: 'Her system uses the English alphabet and keeps 11 and 22 as master numbers. Much of modern numerology starts here.',
+  },
+  {
+    when: '1910s',
+    what: 'Julia Seton, a friend of Balliett, teaches and popularizes the system in New York.',
+    note: 'She is often said to have coined the word "numerology." That claim is repeated widely but is hard to pin to a date.',
+  },
+  {
+    when: '1926',
+    what: 'Cheiro publishes his Book of Numbers in London.',
+    note: 'It follows a different letter table, the Chaldean one. This site keeps that tradition separate.',
+  },
+  {
+    when: '1930s',
+    what: 'Florence Campbell (1931) and Juno Jordan (1936) publish popular guides. Jordan also runs a numerology study group in California for about 25 years.',
+    note: 'Their books spread the Balliett system to a wide audience.',
+  },
+  {
+    when: '1954',
+    what: 'In Australia, David A. Phillips meets his teacher, Hettie Templeton.',
+    note: 'Phillips says Templeton taught him the Arrows, the named lines on the grid. She had learned of them in the early 1900s, then changed and expanded them.',
+  },
+  {
+    when: '1980',
+    what: "Phillips publishes the book that became The Complete Book of Numerology, this site's main source for the grid, the rows, and the Arrows.",
+    note: 'It was later revised and reissued by Hay House in 2005.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Where numerology comes from: an honest history',
+    description:
+      'The idea that numbers describe the world is ancient. The numerology people use today was put together in the early 1900s. A dated, sourced history.',
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    mainEntityOfPage: 'https://numbersworld.org/history/',
+  },
+];
+---
+
+<Base
+  title="Where Numerology Comes From, an Honest History"
+  description="The idea that numbers describe the world is ancient. The numerology used today was put together in the early 1900s. A dated, sourced history, including where our own source overstates it."
+  path="/history/"
+  jsonLd={jsonLd}
+>
+  <article class="hi">
+    <PageHeader
+      eyebrow="Where it comes from"
+      title="An honest <b>history</b>"
+      lede="The idea is ancient. The system is modern. Numerology is usually sold as 2,500 years old, and part of that is true: people have thought about the meaning of numbers since at least the time of Pythagoras. But the method this site uses, with its letter values, Life Paths, and master numbers, was put together in the early 1900s."
+    />
+
+    <section id="short-version" class="hi-section wrap">
+      <h2>The short version</h2>
+      <ul class="hi-points">
+        <li><b>Old:</b> the belief that numbers describe the world, which goes back to Pythagoras and his followers in ancient Greece.</li>
+        <li><b>Modern:</b> the system itself. Adding up a birth date, giving each English letter a number, and keeping 11 and 22 as master numbers all come from American writers in the early 1900s.</li>
+        <li><b>Newer still:</b> the Arrows on the grid, which came from Phillips's teacher in the 20th century.</li>
+      </ul>
+    </section>
+
+    <section id="timeline" class="hi-section wrap">
+      <h2>A timeline</h2>
+      <ol class="hi-timeline">
+        {timeline.map((t) => (
+          <li>
+            <span class="hi-when">{t.when}</span>
+            <div class="hi-body">
+              <p class="hi-what">{t.what}</p>
+              <p class="hi-note">{t.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="our-source" class="hi-section wrap">
+      <h2>Where our own source goes too far</h2>
+      <p class="prose">
+        David A. Phillips is this site's main guide to the grid, and his book is careful and useful.
+        On history, though, it says more than the evidence supports. Phillips writes that
+        Pythagoras was born in 608 BC and founded a "university" at Croton whose second stage
+        taught the "Science of Numbers, more commonly known today as numerology."
+      </p>
+      <p class="prose">
+        Historians give Pythagoras a later birth, around 570 BC. More importantly, most of what we
+        know about him was written 700 to 800 years after he died, by writers who mixed history
+        with legend. Nothing ties him to adding up birth dates. And the letter table numerology uses,
+        A is 1, B is 2, and so on, is built on the modern English alphabet, which did not exist in
+        his time.
+      </p>
+      <p class="prose">
+        Phillips is honest about one part himself. Of the Arrows, he writes: "It is uncertain whether
+        Pythagoras ever used this pertinent aspect of numerology." He learned them from his teacher.
+      </p>
+    </section>
+
+    <section id="why-it-matters" class="hi-section wrap">
+      <h2>Why this matters to you</h2>
+      <p class="prose">
+        A method does not need to be ancient to be worth using. It does need to be described
+        truthfully. Numbers World uses this system the way you might use a well-made set of
+        questions: as a mirror for noticing what you already carry, not as old secret knowledge,
+        and not as a forecast.
+      </p>
+      <p class="prose">
+        If a reading here ever feels uncannily accurate, there are good reasons for that which
+        have nothing to do with the numbers being magic. <a href="/why-it-feels-true/">Read why it can feel true &rarr;</a>
+      </p>
+    </section>
+
+    <section id="sources" class="hi-section wrap">
+      <h2>Sources</h2>
+      <ul class="hi-sources">
+        <li>David A. Phillips, <i>The Complete Book of Numerology</i>, Angus &amp; Robertson, 1980; Hay House edition, 2005. Chapter 1 (Pythagoras, Templeton) and Chapter 6 (the Arrows).</li>
+        <li>Dictionary of Scientific Biography, "Pythagoras of Samos," via the MacTutor History of Mathematics archive, University of St Andrews.</li>
+        <li>Iamblichus, <i>On the Pythagorean Life</i>, translated with notes by Gillian Clark, Liverpool University Press (Translated Texts for Historians).</li>
+        <li>Catherine Yronwode, "Numerology Bibliography," for the publication dates of Balliett, Seton, Cheiro, Campbell, and Jordan.</li>
+      </ul>
+      <p class="prose hi-muted">Last checked October 2026. If you find an error, the methodology page explains how we correct things.</p>
+    </section>
+
+    <section class="hi-section wrap hi-next">
+      <div class="hi-next-grid">
+        <a href="/why-it-feels-true/" class="card-door"><strong>Why it can feel true</strong><span>The psychology behind a reading that fits.</span></a>
+        <a href="/methodology/" class="card-door"><strong>Our methodology</strong><span>Sources, systems, and honest limits.</span></a>
+        <a href="/bibliography/" class="card-door"><strong>Bibliography</strong><span>Every source the site draws on.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .hi-section { padding: 30px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+    .hi-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; }
+    .hi-muted { color: var(--text-muted); font-size: 15px; }
+    .hi-points { max-width: var(--measure); margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.65; }
+    .hi-points b { font-weight: 500; color: var(--accent-tx); }
+    .hi-timeline { list-style: none; margin: 0; padding: 0; max-width: 46rem; display: flex; flex-direction: column; }
+    .hi-timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .hi-when { font-family: var(--font-numeric); font-weight: 500; color: var(--accent-tx); font-size: 15px; padding-top: 2px; }
+    .hi-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .hi-what { margin: 0; font-size: 17px; line-height: 1.6; }
+    .hi-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+    .hi-sources { max-width: var(--measure); margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+    .hi-next { padding-bottom: 40px; }
+    .hi-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) {
+      .hi-timeline li { grid-template-columns: 1fr; gap: 4px; }
+      .hi-next-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

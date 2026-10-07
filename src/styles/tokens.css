@@ -396,7 +396,7 @@ ul {
   transform: none;
 }
 
-/* Lit-cell, a filled grid cell reads as "lit" rather than merely coloured.
+/* Lit-cell, a filled grid cell reads as "lit" rather than merely colored.
    Applies to the existing cell-on / cell-off convention. */
 .cell-on,
 .cell-off {

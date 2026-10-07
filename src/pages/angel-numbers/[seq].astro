@@ -40,12 +40,23 @@ const hasLifeAreas = !!(a.inLove || a.inWork || a.inMoney);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Numbers World', item: 'https://numbersworld.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Angel Numbers', item: 'https://numbersworld.org/angel-numbers/' },
+      { '@type': 'ListItem', position: 3, name: `${seq} Angel Number`, item: `https://numbersworld.org/angel-numbers/${seq}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'Article',
     headline: a.seoTitle,
     description: a.seoDescription,
     about: { '@type': 'Thing', name: `${seq} angel number` },
-    author: { '@type': 'Organization', name: 'Numbers World' },
-    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
     mainEntityOfPage: `https://numbersworld.org/angel-numbers/${seq}/`,
   },
   {
@@ -172,11 +183,10 @@ const jsonLd = [
 
     <section id="honest-note" class="an-section wrap">
       <p class="an-honest prose">
-        A note on how to hold this. A repeated sequence catches the eye, and when
-        it does, it tends to surface a question you were already carrying. That is
-        the honest mechanism here. The number is not a message being sent to you.
-        It is a prompt that returns your attention to what part of you already
-        knows. Read it as a mirror, not a forecast.
+        A note on how to hold this. Some people read a repeating number as a
+        message. Here it is read as a mirror: a sequence that keeps catching your
+        eye tends to surface a question you were already carrying, and that
+        question is the useful part.
       </p>
     </section>
 
@@ -188,10 +198,10 @@ const jsonLd = [
 
     <section class="an-section wrap an-next">
       <div class="an-next-grid">
-        <a href="/" class="card-door">
-          <strong>Calculate your full chart</strong>
-          <span>The numbers that are actually yours, from your birth date.</span>
-        </a>
+        <a href="/pinnacles/" class="card-door">
+            <strong>See the bigger picture</strong>
+            <span>Which chapter of life you are in, from your birth date.</span>
+          </a>
         <a href={a.root && a.root > 9 ? '/master-numbers/' : `/numbers/${a.root ?? 1}/`} class="card-door">
           <strong>The number {a.root ?? seq} in depth</strong>
           <span>What this sequence reduces to.</span>

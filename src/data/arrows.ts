@@ -63,7 +63,7 @@ export const ARROWS: ArrowDef[] = [
     kind: 'row',
     geometry: 'The whole Soul row. A complete plane of feeling.',
     filled:
-      'A natural balance in the emotional life and a readiness to perceive what other people feel, a quality Phillips ties to counselling, healing, and acting. Its caution is staying in charge of the emotions rather than letting them take control.',
+      'A natural balance in the emotional life and a readiness to perceive what other people feel, a quality Phillips ties to counseling, healing, and acting. Its caution is staying in charge of the emotions rather than letting them take control.',
     empty:
       'With no numbers on the Soul row, Phillips reads a sensitivity left unguarded rather than a lack of feeling. These people are easily hurt young, may turn inward or mask their feelings, and their central lesson is to move from reaction into chosen action.',
     source: 'Phillips: Arrow of Emotional Balance (2-5-8 present) / Arrow of Hypersensitivity (Soul row empty).',
@@ -82,7 +82,7 @@ export const ARROWS: ArrowDef[] = [
     source: 'Phillips: Arrow of Practicality (1-4-7 present) / Arrow of Disorder (Physical row empty).',
   },
 
-  // ── COLUMNS: a drive moving gateway -> centre -> action ──────────
+  // ── COLUMNS: a drive moving gateway -> center -> action ──────────
   {
     id: 'planner',
     filledName: 'The Planner',
@@ -92,7 +92,7 @@ export const ARROWS: ArrowDef[] = [
     kind: 'column',
     geometry: 'The left column: the three gateway numbers, ego to intuition to analysis.',
     filled:
-      'Phillips links the three gateway numbers, ego (1), intuition (2), and analytical memory (3), into an inherent love of order and method. These people are drawn to organising more than to the practical detail, and the caution is a subtle laziness of leaving others to carry out the plan.',
+      'Phillips links the three gateway numbers, ego (1), intuition (2), and analytical memory (3), into an inherent love of order and method. These people are drawn to organizing more than to the practical detail, and the caution is a subtle laziness of leaving others to carry out the plan.',
     empty:
       'When the left column stands empty, the gateway numbers that begin planning are absent, so structure and method must be built deliberately rather than come by instinct. Phillips does not name this form; it cannot occur in a 20th-century birth date, which always carries the 1.',
     source: 'Phillips: Arrow of the Planner (1-2-3 present). Empty form unnamed by Phillips; label is ours.',
@@ -103,9 +103,9 @@ export const ARROWS: ArrowDef[] = [
     emptyName: 'Frustration',
     cells: [4, 5, 6],
     kind: 'column',
-    geometry: 'The middle column: the three centre numbers, the spine of the chart.',
+    geometry: 'The middle column: the three center numbers, the spine of the chart.',
     filled:
-      'Phillips joins the three centre numbers, order (4), freedom (5), and creativity (6), into what he calls the Arrow of the Will, the human spine and the life force through it. Its power can tip into forcefully overriding others and ignoring both advice and intuition.',
+      'Phillips joins the three center numbers, order (4), freedom (5), and creativity (6), into what he calls the Arrow of the Will, the human spine and the life force through it. Its power can tip into forcefully overriding others and ignoring both advice and intuition.',
     empty:
       'With 4, 5, and 6 all absent, Phillips reads the Arrow of Frustration: a divided chart and, in his words, all too often a weak will. He defines frustration as unfulfilled expectation, the habit of expecting more from others than one is prepared to give, and its lesson as learning to prefer rather than to expect, so no emotional demand is tied to the outcome.',
     source: 'Phillips: Arrow of the Will (4-5-6 present) / Arrow of Frustration (4-5-6 empty), "frustration ... is unfulfilled expectation".',
@@ -132,7 +132,7 @@ export const ARROWS: ArrowDef[] = [
     emptyName: 'Procrastination',
     cells: [1, 5, 9],
     kind: 'diagonal',
-    geometry: 'The rising diagonal, crossing all three planes through the centre 5.',
+    geometry: 'The rising diagonal, crossing all three planes through the center 5.',
     filled:
       'Phillips reads this as persistence underlying almost everything the person undertakes, a decisiveness that becomes dogged stubbornness at its extreme. With single numbers the arrow points toward the idealism or ambition of the 9 at its head. Its lesson is telling a real obstacle from one meant to redirect you.',
     empty:
@@ -145,7 +145,7 @@ export const ARROWS: ArrowDef[] = [
     emptyName: 'Scepticism',
     cells: [3, 5, 7],
     kind: 'diagonal',
-    geometry: 'The falling diagonal, crossing all three planes through the centre 5.',
+    geometry: 'The falling diagonal, crossing all three planes through the center 5.',
     filled:
       'Phillips links the three most symbolic numbers of each plane, understanding (3), compassion (5), and philosophic experience (7), into a deep awareness that grows through living rather than through advice. People with it generally prefer practice to theory, and earlier hardship often deepens it.',
     empty:
@@ -158,15 +158,15 @@ export const ARROWS: ArrowDef[] = [
 export const DIAGONAL_PAIR_NOTE =
   'In any 20th-century birth date, these two diagonals appear together, and Phillips reads them as a pair rather than separately.';
 
-// ── Finding 3: the centre 5 anchors four arrows ──
+// ── Finding 3: the center 5 anchors four arrows ──
 export const PIVOT_FIVE_NOTE =
-  'The 5 sits at the centre of four arrows: both diagonals, the Soul row, and the middle column. Phillips reads it as the one number that keeps any corner from being cut off.';
+  'The 5 sits at the center of four arrows: both diagonals, the Soul row, and the middle column. Phillips reads it as the one number that keeps any corner from being cut off.';
 
 // ── Finding 4: what each direction means as a reading ──
 export const DIRECTION_FRAME: Record<ArrowKind, string> = {
   row: 'Rows are whole planes. A full row means one mode of being, thinking, feeling, or doing, is intact across the chart.',
-  column: 'Columns follow a single drive from its gateway through its centre to its action end.',
-  diagonal: 'Diagonals link the most symbolic number of each plane, crossing thinking, feeling, and doing through the centre.',
+  column: 'Columns follow a single drive from its gateway through its center to its action end.',
+  diagonal: 'Diagonals link the most symbolic number of each plane, crossing thinking, feeling, and doing through the center.',
 };
 
 // ── A note on universality (epistemic honesty for the pair overlay) ──

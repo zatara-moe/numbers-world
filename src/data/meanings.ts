@@ -26,7 +26,7 @@ export const MEANINGS: Record<number, Meaning> = {
     reflective:
       'In the Pythagorean tradition the 1 carries initiation and courage: the impulse to lead, and the long lesson of leading without needing the credit.',
     teaches: 'Leading without ego',
-    watch: 'Self-centredness, going it alone',
+    watch: 'Self-centeredness, going it alone',
     rarity: 'Common',
   },
   2: {
@@ -42,7 +42,7 @@ export const MEANINGS: Record<number, Meaning> = {
   3: {
     title: 'The Storyteller',
     keyword: 'Expression',
-    plain: 'The 3 is read as expression and joy, meaning made by putting the inner world into words, colour, or play.',
+    plain: 'The 3 is read as expression and joy, meaning made by putting the inner world into words, color, or play.',
     reflective:
       'In tradition the 3 carries creativity and communication; the pattern often described is a need to express in order to feel real.',
     teaches: 'Expressing without fear',

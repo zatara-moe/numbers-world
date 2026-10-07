@@ -2,11 +2,11 @@
  * life-path-essay.ts: the lens-essay content for each Life Path.
  *
  * Direction 2: a quiet opener, then a short flowing essay. Each paragraph reads
- * the same for everyone, but a lens toggle re-emphasises different phrases
+ * the same for everyone, but a lens toggle re-emphasizes different phrases
  * depending on which plane the reader chooses. The emphasis is the interactive
  * layer; the prose underneath stays constant so nothing is hidden from crawlers.
  *
- * Voice: humanised, no em dashes, short sentences, contractions where natural.
+ * Voice: humanized, no em dashes, short sentences, contractions where natural.
  * Claims attributed to the tradition, not asserted. Descriptive, never "you are".
  */
 
@@ -95,10 +95,10 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
         },
       },
       {
-        text: 'A 3 makes meaning by putting the inner world out into the open, in words or colour or play. The tradition says it needs that outlet the way lungs need air. Without one, the mind runs unsupervised and tends toward overthinking.',
+        text: 'A 3 makes meaning by putting the inner world out into the open, in words or color or play. The tradition says it needs that outlet the way lungs need air. Without one, the mind runs unsupervised and tends toward overthinking.',
         emphasis: {
           mind: 'the mind runs unsupervised and tends toward overthinking',
-          phys: 'putting the inner world out into the open, in words or colour or play',
+          phys: 'putting the inner world out into the open, in words or color or play',
           soul: 'it needs that outlet the way lungs need air',
         },
       },
@@ -116,7 +116,7 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
     opener: 'Life Path 4 is the number of foundation.',
     paragraphs: [
       {
-        text: 'The old charts put the 4 at the centre of the Physical plane and drew it as a square, the shape everything practical is built on. It is the number of structure, the discipline that turns effort into something that lasts.',
+        text: 'The old charts put the 4 at the center of the Physical plane and drew it as a square, the shape everything practical is built on. It is the number of structure, the discipline that turns effort into something that lasts.',
         emphasis: {
           mind: 'drew it as a square, the shape everything practical is built on',
           phys: 'the discipline that turns effort into something that lasts',
@@ -145,7 +145,7 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
     opener: 'Life Path 5 is the number of freedom and change.',
     paragraphs: [
       {
-        text: 'It sits at the exact centre of the chart, the only number that touches every other one. A 5 is connected to everything and tied to nothing, and the old numerologists read the whole personality out of that single fact.',
+        text: 'It sits at the exact center of the chart, the only number that touches every other one. A 5 is connected to everything and tied to nothing, and the old numerologists read the whole personality out of that single fact.',
         emphasis: {
           mind: 'the only number that touches every other one',
           phys: 'connected to everything and tied to nothing',
@@ -174,7 +174,7 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
     opener: 'Life Path 6 is the number of care.',
     paragraphs: [
       {
-        text: 'The 6 sits at the centre of the Mind plane, where the old charts placed creativity. Pointed one way it builds and imagines. Pointed the other way, the same engine becomes worry. Anxiety and creativity, in this tradition, are the same intense focus aimed differently.',
+        text: 'The 6 sits at the center of the Mind plane, where the old charts placed creativity. Pointed one way it builds and imagines. Pointed the other way, the same engine becomes worry. Anxiety and creativity, in this tradition, are the same intense focus aimed differently.',
         emphasis: {
           mind: 'the same engine becomes worry',
           phys: 'Pointed one way it builds and imagines',
@@ -203,7 +203,7 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
     opener: 'Life Path 7 is the number of depth.',
     paragraphs: [
       {
-        text: 'The old numerologists called it the temple, the body and its seven centres, and they meant something specific. This is the number that learns the hard way. Its lessons arrive through living, not through reading, and often through loss.',
+        text: 'The old numerologists called it the temple, the body and its seven centers, and they meant something specific. This is the number that learns the hard way. Its lessons arrive through living, not through reading, and often through loss.',
         emphasis: {
           mind: 'they meant something specific',
           phys: 'Its lessons arrive through living, not through reading',
@@ -356,9 +356,9 @@ export const LIFE_PATH_ESSAY: Record<number, LifePathEssay> = {
         },
       },
       {
-        text: 'Whatever label you use, the pull is the same. A deep drive toward service, teaching, and tending, aimed past the immediate circle. The 6 tends the home. The 33, in the systems that recognise it, tends the community.',
+        text: 'Whatever label you use, the pull is the same. A deep drive toward service, teaching, and tending, aimed past the immediate circle. The 6 tends the home. The 33, in the systems that recognize it, tends the community.',
         emphasis: {
-          mind: 'in the systems that recognise it',
+          mind: 'in the systems that recognize it',
           phys: 'service, teaching, and tending',
           soul: 'A deep drive toward service',
         },

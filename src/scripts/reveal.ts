@@ -6,7 +6,9 @@
  *   2. Transform it into its digits, caption "every number in your date, nothing added."
  *   3. Show the reduction as steps (28 -> 10 -> 1).
  *   4. Land on the result, the number, large, in Fraunces, with name + one line.
- * Only AFTER the number lands do patterns/planes appear, below, as optional depth.
+ * Only AFTER the number lands does the reading appear: a this-year tile, a short
+ * summary, four plain sections, and Phillips's own words folded under Go deeper
+ * (Phase 2, shaped by four rounds of neurodivergent reader testing).
  *
  * Ships as ONE island (client:visible). No framework runtime. Respects reduced motion.
  * All copy is descriptive: no "you will / you are / you must".
@@ -14,14 +16,24 @@
 
 import { masterReveal } from '../lib/numerology/master-reveal';
 import { parse } from '../lib/numerology/structural-parser';
-import { planeWeights, arrows as computeArrows, PLANE_NAME, PLANE_VERB, type Plane } from '../lib/numerology/planes';
+import { type Plane } from '../lib/numerology/planes';
+import { chartHeadline, patternEntries, middleBoxNote } from '../lib/numerology/chart-headline';
+import { personalYear, personalYearCusp } from '../lib/numerology/cycles';
+import { YEAR_PLAIN, YEAR_TRADITION, YEAR_SHORT, YEAR_HEADING, REPEAT_NOUN } from '../data/headline-clauses';
+import { ARROWS } from '../data/arrows';
+import { planeChemistry } from '../data/plane-chemistry';
 import { meaningFor } from '../data/meanings';
 import { facetsFor, LENS_META, type LensKey } from '../data/facets';
-import { base } from '../lib/numerology/core';
 import { buildPlaneGrid } from './plane-grid';
 import { findIsolated, pivotFive } from '../lib/numerology/isolation';
 import { notableCountReadings } from '../lib/numerology/count-readings';
 import { setStoredDate, getStoredDate } from './presence-store';
+import { pyramids } from '../lib/numerology/pyramids';
+import { karmicDebts } from '../lib/numerology/other-numbers';
+import { phillipsDayNumber, DAY_READING } from '../data/day-readings';
+import { PEAK_READING } from '../data/peak-readings';
+import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
+import { PINNACLE_READING, CHAPTER_NAME } from '../data/pinnacle-readings';
 import { buildRecognitionChip, onPresenceChange } from './presence-prefill';
 
 const MONTHS = [
@@ -54,9 +66,48 @@ class NumberReveal extends HTMLElement {
   private goBtn!: HTMLButtonElement;
   private chipSlot!: HTMLDivElement;
   private quiet = false;
+  /** Each run takes a ticket; an older run stops at its next pause. */
+  private runId = 0;
+  /** The date this element is showing, so a store event for it is ignored. */
+  private shownKey = '';
+  private formEl!: HTMLElement;
+  private chipsEl!: HTMLElement;
+
+  /** Arriving with a date already entered (from the homepage): fold the form
+   *  to one line, so the page does not look like it started over. */
+  private collapseForm(m: number, d: number, y: number) {
+    const line = el('p', 'reveal-dateline');
+    line.innerHTML = `<span>Your numbers for ${MONTHS[m - 1]} ${d}, ${y}</span>`;
+    const change = el('button', 'reveal-change', 'Change date');
+    change.type = 'button';
+    change.addEventListener('click', () => {
+      this.formEl.hidden = false;
+      this.chipsEl.hidden = false;
+      line.remove();
+      this.dayInput.focus();
+    });
+    line.appendChild(change);
+    this.formEl.hidden = true;
+    this.chipsEl.hidden = true;
+    this.formEl.before(line);
+  }
 
   connectedCallback() {
     this.render();
+    // Arriving from the homepage birth-date door (/calculator/?m=7&d=14&y=1988):
+    // fill the fields and play the full reveal, then tidy the address bar.
+    const qs = new URLSearchParams(location.search);
+    const qm = +(qs.get('m') || 0), qd = +(qs.get('d') || 0), qy = +(qs.get('y') || 0);
+    if (qm >= 1 && qm <= 12 && qd >= 1 && qd <= 31 && qy >= 1000 && qy <= 9999) {
+      this.monthSel.value = String(qm);
+      this.dayInput.value = String(qd);
+      this.yearInput.value = String(qy);
+      history.replaceState(null, '', location.pathname);
+      this.collapseForm(qm, qd, qy);
+      void this.run();
+      onPresenceChange(() => this.prefillFromStore());
+      return;
+    }
     this.prefillFromStore();
     // If the date changes elsewhere (marker, another tool), refresh in place.
     onPresenceChange(() => this.prefillFromStore());
@@ -71,6 +122,8 @@ class NumberReveal extends HTMLElement {
       this.chipSlot.innerHTML = '';
       return;
     }
+    // Already showing this date (we stored it ourselves): nothing to redo.
+    if (`${stored.month}-${stored.day}-${stored.year}` === this.shownKey) return;
     this.monthSel.value = String(stored.month);
     this.dayInput.value = String(stored.day);
     this.yearInput.value = String(stored.year);
@@ -84,6 +137,7 @@ class NumberReveal extends HTMLElement {
         this.monthSel.selectedIndex = 0;
         this.stage.innerHTML = '';
         this.chipSlot.innerHTML = '';
+        this.shownKey = '';
         this.dayInput.focus();
       },
     });
@@ -175,6 +229,8 @@ class NumberReveal extends HTMLElement {
       })
     );
 
+    this.formEl = form;
+    this.chipsEl = chips;
     this.append(form, chips, this.stage);
   }
 
@@ -182,6 +238,8 @@ class NumberReveal extends HTMLElement {
     // On a quiet auto-render (returning visitor), collapse every beat delay to
     // zero so the numbers are simply present, not performed. Active entries
     // still get the full signature reveal.
+    const id = ++this.runId;
+    const stale = () => id !== this.runId;
     const beat = (ms: number) => (quiet ? Promise.resolve() : wait(ms));
     const m = +this.monthSel.value;
     const d = +this.dayInput.value;
@@ -196,6 +254,7 @@ class NumberReveal extends HTMLElement {
     const pr = parse(m, d, y);
     // Remember this date so the site carries it: the presence marker and every
     // tool read from here. Browser-only; the visitor can clear it any time.
+    this.shownKey = `${m}-${d}-${y}`;
     setStoredDate(m, d, y);
     this.stage.innerHTML = '';
 
@@ -203,7 +262,15 @@ class NumberReveal extends HTMLElement {
     const line1 = el('div', 'beat beat-input');
     line1.textContent = `${MONTHS[m - 1]} ${d}, ${y}`;
     this.stage.appendChild(line1);
+    // Active entry: bring the reveal into view so the beats play on screen.
+    // On a phone the stage starts below the fold, and without this the tap
+    // looks like it did nothing.
+    if (!quiet) {
+      this.stage.style.scrollMarginTop = '84px';
+      this.stage.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
     await this.appear(line1);
+    if (stale()) return;
 
     // BEAT 2, digits, nothing added.
     const digWrap = el('div', 'beat beat-digits');
@@ -212,11 +279,13 @@ class NumberReveal extends HTMLElement {
       const s = el('span', 'digit', ch);
       digWrap.appendChild(s);
       await beat(60);
+      if (stale()) return;
       s.classList.add('in');
     }
     const cap = el('div', 'beat-cap', 'every number in your date, nothing added');
     this.stage.append(digWrap, cap);
     await this.appear(cap);
+    if (stale()) return;
 
     // BEAT 3, the reduction ladder.
     const ladder = mr.trace.finalTrace; // e.g. [28, 10, 1] or [17, 8]
@@ -225,6 +294,7 @@ class NumberReveal extends HTMLElement {
     const sumEl = el('span', 'ladder-sum', `${sumParts} = ${ladder[0]}`);
     ladWrap.appendChild(sumEl);
     await beat(120);
+    if (stale()) return;
     sumEl.classList.add('in');
     for (let i = 1; i < ladder.length; i++) {
       const arrow = el('span', 'ladder-arrow', '\u2192');
@@ -235,6 +305,7 @@ class NumberReveal extends HTMLElement {
       );
       ladWrap.append(arrow, step);
       await beat(220);
+      if (stale()) return;
       arrow.classList.add('in');
       step.classList.add('in');
     }
@@ -256,257 +327,223 @@ class NumberReveal extends HTMLElement {
       </div>`;
     this.stage.appendChild(result);
     await this.appear(result);
+    if (stale()) return;
 
-    // Birthday number, the second table-stakes number, stated plainly.
-    const bday = el('div', 'result-sub');
+    // ---- THE READING (Phase 2, shaped by four rounds of reader testing) ----
+    // Order: this-year tile, a short summary (list or paragraph, reader's
+    // choice), then four plain sections, then everything Phillips says, folded
+    // under "Go deeper". Plain wording lives in data/headline-clauses.ts.
+    const now = new Date();
+    const yr = now.getFullYear();
+    const py = personalYear(m, d, yr);
+    const cusp = personalYearCusp(m, d, now);
+    const head = chartHeadline(m, d, y, now);
+    const patterns = patternEntries(m, d, y);
+    const isMaster = lp === 11 || lp === 22 || lp === 33;
+    const depth = el('div', 'reveal-depth rv');
+
+    // Summary card.
+    const sumBody = head.sentences.filter((s) => s.ref !== 'question');
+    const q = head.sentences.find((s) => s.ref === 'question');
+    let mode: 'list' | 'para' = 'list';
+    try { if (localStorage.getItem('nw-summary-mode') === 'para') mode = 'para'; } catch { /* default list */ }
+    const summaryHTML = (md: 'list' | 'para') =>
+      md === 'list'
+        ? `<dl class="rv-lines">${sumBody.map((s) => `<div><dt>${s.lead}</dt><dd>${s.text}</dd></div>`).join('')}</dl>`
+        : `<p class="rv-para">${sumBody.map((s) => s.text).join(' ')}</p>`;
+    const tlTop = pinnacleTimeline(m, d, y);
+    const ageTop = ageOn(m, d, y, now);
+    const chTop = ageTop >= 0 ? chapterAt(tlTop, ageTop) : null;
+    const chTile = chTop
+      ? { n: chTop.pinnacle, short: PINNACLE_READING[chTop.pinnacle].short, span: chTop.endYear === null ? `since ${chTop.startYear}` : `${chTop.startYear} to ${chTop.endYear}` }
+      : null;
+    const card = el('section', 'rv-card');
+    card.setAttribute('aria-label', 'Your chart, in short');
+    card.innerHTML = `
+      <div class="rv-tiles">${chTile ? `<a class="rv-year-tile" href="#rv-chapter"><span class="rv-k">Chapter of life · ${chTile.span}</span><span class="rv-n">${chTile.n}</span><span class="rv-t">${chTile.short}</span></a>` : ''}<a class="rv-year-tile" href="#rv-year"><span class="rv-k">This year · ${yr}</span><span class="rv-n">${py}</span><span class="rv-t">${YEAR_SHORT[py]}</span></a></div>
+      <div class="rv-card-head"><span class="rv-eyebrow">Your chart, in short</span>
+        <div class="rv-mode" role="group" aria-label="Show the summary as">
+          <button type="button" data-md="list" aria-pressed="${mode === 'list'}">List</button>
+          <button type="button" data-md="para" aria-pressed="${mode === 'para'}">Paragraph</button>
+        </div></div>
+      <div class="rv-summary">${summaryHTML(mode)}</div>
+      ${q ? `<div class="rv-q"><span>${q.lead}</span><p>${q.text}</p></div>` : ''}
+      <p class="rv-src">Based on Pythagorean numerology as written by David A. Phillips in <i>The Complete Book of Numerology</i>. It is a tradition, not a science, and it does not predict anything.</p>
+      <nav class="rv-chaps" aria-label="Sections">
+        <a href="#rv-number">Your number</a><a href="#rv-chapter">Your chapter</a><a href="#rv-year">This year</a><a href="#rv-grid">Your grid</a><a href="#rv-patterns">Your patterns</a>
+      </nav>`;
+    card.querySelectorAll<HTMLButtonElement>('[data-md]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const md = b.dataset.md as 'list' | 'para';
+        (card.querySelector('.rv-summary') as HTMLElement).innerHTML = summaryHTML(md);
+        card.querySelectorAll('[data-md]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        try { localStorage.setItem('nw-summary-mode', md); } catch { /* fine */ }
+      }),
+    );
+    depth.appendChild(card);
+
+    // 1. Your number.
     const bdayNum = pr.dayNum;
-    const bdayMeaning = meaningFor(bdayNum);
-    bday.innerHTML = `<span class="sub-lab">Birthday number</span>
-      <span class="sub-num num-hero" style="color:var(--plane-${planeCss(mr.plane)})">${bdayNum}</span>
-      <span class="sub-txt">${bdayMeaning.title}, from the day you were born${
-        bdayNum === base(d) ? '' : `, written ${d} \u2192 ${bdayNum}`
-      }.</span>`;
-    this.stage.appendChild(bday);
-    await this.appear(bday);
+    const dayN = phillipsDayNumber(d);
+    const secNum = el('section', 'rv-sec');
+    secNum.id = 'rv-number';
+    secNum.innerHTML = `
+      <h3>Your number</h3>
+      <p><b>Life Path ${lp}, ${meaning.title}.</b> ${meaning.plain}</p>
+      ${isMaster ? `<p class="rv-small">${lp} is a master number (11, 22, or 33), so it is kept as it is. Some numerologists reduce it to ${mr.lifePathStrict}. This site keeps ${lp}.</p>` : ''}
+      <p class="rv-small"><b>Your Birthday number is ${bdayNum}</b> (${meaningFor(bdayNum).title}). It is a second, separate number. It comes only from the day of the month you were born, and it is not part of the grid below.</p>
+      <p class="rv-small">${DAY_READING[dayN]} Phillips calls it your Day Number, a lighter, supporting side of you, with your Life Path as the main one.</p>`;
+    depth.appendChild(secNum);
 
-    // ---- OPTIONAL DEPTH (below the number, never above it) ----
-    const depth = el('div', 'reveal-depth');
-
-    // Divergence / hidden masters callout (dual-lens honesty).
-    if (mr.diverges) {
-      const div = el('div', 'callout callout-lens');
-      div.innerHTML = `<span class="callout-lab">Two readings</span>${mr.divergenceReason}`;
-      depth.appendChild(div);
-    }
-    if (mr.hiddenMasters.length) {
-      const hm = el('div', 'callout callout-master');
-      const items = mr.hiddenMasters
-        .map((h) => `<li>${h.note}</li>`)
-        .join('');
-      hm.innerHTML = `<span class="callout-lab">Master numbers in your date</span><ul>${items}</ul>`;
-      depth.appendChild(hm);
-    }
-
-    // Structural findings, stated in words first.
-    if (pr.structure.length) {
-      const st = el('div', 'findings');
-      st.innerHTML =
-        `<h3 class="findings-h">What the structure shows</h3>` +
-        pr.structure
-          .map((s) => `<p class="finding">${s.detail}</p>`)
-          .join('');
-      depth.appendChild(st);
-    }
-
-    // ---- THREE-LENS MOMENT ----
-    // Same number, three framings, all shown at once (no toggle). The three
-    // planes are the teaching point, so we render all three rather than hide
-    // two behind a tap. The fitting lens is marked from real grid weighting.
-    const facet = facetsFor(lp);
-    const lensKeys: LensKey[] = ['mind', 'phys', 'soul'];
-    const planeToLens: Record<Plane, LensKey> = { mind: 'mind', phys: 'phys', soul: 'soul' };
-
-    const weightsEarly = planeWeights(pr.counts);
-    const dominantEarly = [...weightsEarly].sort((a, b) => b.count - a.count)[0];
-    const fittingKey = planeToLens[dominantEarly.plane];
-
-    const lens = el('div', 'three-lens-section');
-    lens.innerHTML = `
-      <div class="tl-eyebrow">Your ${meaning.title.replace(/^The /, '')} number, three ways</div>
-      <h3 class="tl-h">The same number reads differently by plane</h3>
-      <p class="tl-sub">Numerology sorts numbers across three planes: Mind, Soul, and Physical. Most people lean toward one. Here is your ${lp} in all three registers, with the one your chart leans toward marked.</p>
-      <div class="tl-grid">
-        ${lensKeys
-          .map((k) => {
-            const m = LENS_META[k];
-            const fits = k === fittingKey;
-            return `<div class="tl-card tl-card-${k}${fits ? ' tl-card-fits' : ''}">
-              <span class="tl-card-label">${m.label} \u00B7 ${m.verb}${fits ? '<span class="tl-card-flag">Likely your lens</span>' : ''}</span>
-              <p class="tl-card-lead">${facet[k].lead}</p>
-              <p class="tl-card-body">${facet[k].body}</p>
-            </div>`;
-          })
-          .join('')}
-      </div>
-      <p class="tl-note"><span class="tl-note-mark">\u25C6</span><span>Your chart leans ${PLANE_NAME[dominantEarly.plane]}, so the <strong>${LENS_META[fittingKey].label}</strong> lens is the one that likely fits you. Not a guess from anything you tapped; it is in your numbers.</span></p>`;
-    depth.appendChild(lens);
-    await this.appear(lens);
-
-    // ---- THE GRID ----
-    // Phillips' reading order: compounding first, then isolation, then arrows.
-    // The 5-as-pivot is checked first since it governs isolation.
-    const weights = planeWeights(pr.counts);
-    const dominant = [...weights].sort((a, b) => b.count - a.count)[0];
-    const filledCount = Object.values(pr.counts).filter((c) => c > 0).length;
+    // 2. Your grid.
     const masters = mr.hiddenMasters
       .filter((h) => h.location !== 'total')
       .map((h) => ({ value: h.value, cell: h.value === 11 ? 2 : h.value === 22 ? 4 : 6 }));
+    const { svg: gridSvg, animate: animateGrid } = buildPlaneGrid(pr.counts, {
+      instant: reducedMotion(),
+      masters,
+      onArrowTap: () => (depth.querySelector('#rv-patterns') as HTMLElement | null)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    });
+    const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+    const repeats = Object.entries(pr.counts)
+      .map(([k, v]) => ({ digit: +k, count: v as number }))
+      .filter((r) => r.count >= 2)
+      .sort((a, b) => b.count - a.count || a.digit - b.digit);
+    const secGrid = el('section', 'rv-sec');
+    secGrid.id = 'rv-grid';
+    secGrid.innerHTML = `
+      <h3>Your grid</h3>
+      <p class="rv-small">Your grid has three rows: the Mind row (thinking) on top, the Soul row (feeling) in the middle, and the Physical row (doing) at the bottom. A filled box is a digit in your birth date. A faint box is a digit your date does not have. A bar joining boxes shows a complete line of three. Zeros are left out, because the grid only has the digits 1 to 9.</p>
+      <div class="rv-grid"><div class="rv-grid-svg"></div>
+        <p class="rv-small">${repeats.length ? `<b>Repeated digits:</b> ${repeats.map((r) => `${NUMW[r.count] ?? r.count} ${r.digit}s (${REPEAT_NOUN[r.digit]})`).join(', ')}.` : 'No digit repeats in your date.'}</p></div>`;
+    (secGrid.querySelector('.rv-grid-svg') as HTMLElement).appendChild(gridSvg);
+    const gridMore = el('p', 'rv-small');
+    gridMore.innerHTML = '<a href="/planes/your-grid/">See your grid, and what completes it &rarr;</a>';
+    secGrid.appendChild(gridMore);
+    depth.appendChild(secGrid);
 
-    // Compute all the readings before building the HTML.
-    const allArrowFindings = computeArrows(pr.counts);
-    const strengthArrows = allArrowFindings.filter((a) => a.kind === 'present');
-    const weaknessArrows = allArrowFindings.filter((a) => a.kind === 'absent');
+    // 3. Your patterns.
+    const secPat = el('section', 'rv-sec');
+    secPat.id = 'rv-patterns';
+    const filledP = patterns.filter((p) => p.kind === 'filled');
+    const emptyP = patterns.filter((p) => p.kind === 'empty');
+    const patHTML = (p: (typeof patterns)[number]) => `
+      <div class="rv-pat"><p><b>${p.name ?? 'Unnamed pattern'}</b> <span class="rv-cells">${p.row ? `${p.row} (${p.cells.join(', ')})` : p.cells.join(', ')}</span></p>
+      <p class="rv-small">${p.reading}${p.note ? ` ${p.note}` : ''}</p></div>`;
+    secPat.innerHTML = `
+      <h3>Your patterns</h3>
+      <p class="rv-small">Phillips gives a name to each line of three boxes. He calls them patterns.</p>
+      ${filledP.length ? `<p class="rv-sub">Lines your date completes</p>${filledP.map(patHTML).join('')}` : ''}
+      ${emptyP.length ? `<p class="rv-sub">Lines your date leaves open</p>${emptyP.map(patHTML).join('')}` : ''}
+      ${!patterns.length ? '<p class="rv-small">Your date has no complete or fully open lines, so no named pattern applies.</p>' : ''}
+      <p class="rv-sub">The middle box</p><p class="rv-small">${middleBoxNote(m, d, y)}</p>`;
+    depth.appendChild(secPat);
+
+    // 4. This year.
+    const pyDigits = `${m}${d}${yr}`.split('');
+    const pySum = pyDigits.reduce((a, b) => a + +b, 0);
+    const pySteps = [`${pyDigits.join(' + ')} = ${pySum}`];
+    for (let cur = pySum; cur > 9; ) {
+      const nx = String(cur).split('').reduce((a, b) => a + +b, 0);
+      pySteps.push(`${String(cur).split('').join(' + ')} = ${nx}`);
+      cur = nx;
+    }
+    const start = yr - (py - 1);
+    const cycle = Array.from({ length: 9 }, (_, i) => start + i)
+      .map((Y) => {
+        const n = personalYear(m, d, Y);
+        return `<li class="${Y === yr ? 'now' : Y < yr ? 'past' : ''}"><span class="rv-cy-y">${Y}</span><span class="rv-cy-n">${n}</span><span>${YEAR_SHORT[n]}${Y === yr ? ' · <b>you are here</b>' : ''}</span></li>`;
+      })
+      .join('');
+    const pk = pyramids(m, d, y);
+    const an = (n: number) => (n === 8 || n === 11 ? `an ${n}` : `a ${n}`);
+    const nextPk = pk.peaks.find((k) => k.year + 3 >= yr);
+    const peakLine =
+      `Phillips marks four peak years, nine years apart, each in a Personal Year 9: ${pk.peaks.map((k) => `${k.year} (age ${k.age}, ${an(k.peak)})`).join(', ')}. ` +
+      (nextPk
+        ? nextPk.year - 1 <= yr
+          ? `${yr} sits inside the years he links with your ${nextPk.year} peak, ${an(nextPk.peak)}: ${PEAK_READING[nextPk.peak].short}. `
+          : `Your next one is ${nextPk.year}, ${an(nextPk.peak)}: ${PEAK_READING[nextPk.peak].short}. `
+        : '') +
+      `<a href="/peak-years/?m=${m}&d=${d}&y=${y}">See your peak years &rarr;</a>`;
+    const tl = pinnacleTimeline(m, d, y);
+    const ageNow = ageOn(m, d, y);
+    const chNow = ageNow >= 0 ? chapterAt(tl, ageNow) : null;
+    const chapterLine = chNow
+      ? `Numerology divides life into four long chapters, each with a number called a Pinnacle. At ${ageNow} you are in your ${CHAPTER_NAME[chNow.n - 1].toLowerCase()} (${chNow.startYear} to ${chNow.endYear ?? 'on'}), ${an(chNow.pinnacle)}: ${PINNACLE_READING[chNow.pinnacle].short}. <a href="/pinnacles/?m=${m}&d=${d}&y=${y}">See your life as a timeline &rarr;</a>`
+      : '';
+    const secYear = el('section', 'rv-sec');
+    secYear.id = 'rv-year';
+    secYear.innerHTML = `
+      <h3>This year</h3>
+      <p><b>${yr} is your Personal Year ${py}</b>: ${YEAR_PLAIN[py]}.</p>
+      <p class="rv-small">${YEAR_TRADITION[py]} That describes the year. It does not decide anything for you.</p>
+      ${cusp ? `<p class="rv-small">In the last months of a year, some people notice a little of the next one. Phillips dates this from ${MONTHS[cusp.startMonth - 1]} 1 in a Personal Year ${py}, so next year's ${cusp.nextPy} (${YEAR_SHORT[cusp.nextPy]}) may already show a little.</p>` : ''}
+      <details class="rv-how"><summary>How we got this</summary>
+        <p class="rv-small">Add the digits of your birth month, your birth day, and this year, then keep adding until one digit is left.</p>
+        <ul class="rv-math">${pySteps.map((t) => `<li>${t}</li>`).join('')}</ul></details>
+      <p class="rv-sub">Your nine-year cycle</p>
+      <p class="rv-small">The numbers repeat every nine years. This list shows what each year is for, not how good it will be.</p>
+      <ol class="rv-cycle">${cycle}</ol>`;
+    // The chapter comes before the year: big picture first.
+    const secChapter = el('section', 'rv-sec');
+    secChapter.id = 'rv-chapter';
+    secChapter.innerHTML = `
+      <h3>Your chapter of life</h3>
+      <p>${chapterLine}</p>
+      <p class="rv-sub">Your peak years</p>
+      <p class="rv-small">${peakLine}</p>`;
+    depth.insertBefore(secChapter, depth.querySelector('#rv-grid'));
+    depth.insertBefore(secYear, depth.querySelector('#rv-grid'));
+
+    // Go deeper: everything Phillips says, unchanged, folded by default.
     const compounded = notableCountReadings(pr.counts);
     const isolated = findIsolated(pr.counts);
     const pivot = pivotFive(pr.counts);
-
-    const pw = el('div', 'planes');
-
-    // Lead-in sentence.
-    const { svg: gridSvg, presentArrows, animate: animateGrid, highlightArrow } =
-      buildPlaneGrid(pr.counts, {
-        instant: reducedMotion(),
-        masters,
-        onArrowTap: (label) => showArrowDetail(label),
-      });
-
-    const leadParts: string[] = [];
-    leadParts.push(
-      `Your date fills ${filledCount} of nine cells, mostly on the ${PLANE_NAME[dominant.plane]} row.`
-    );
-    if (strengthArrows.length === 1) leadParts.push('One line of strength runs through the grid.');
-    else if (strengthArrows.length > 1) leadParts.push(`${strengthArrows.length} lines of strength run through the grid.`);
-    if (weaknessArrows.length === 1) leadParts.push('One line of weakness is also present.');
-    else if (weaknessArrows.length > 1) leadParts.push(`${weaknessArrows.length} lines of weakness are also present.`);
-    if (!strengthArrows.length && !weaknessArrows.length) leadParts.push('No complete lines in either direction, which reads as adaptable rather than fixed.');
-
-    const lead = el('p', 'pg-lead');
-    lead.textContent = leadParts.join(' ');
-    pw.appendChild(lead);
-
-    // Context line above the grid.
-    const context = el('p', 'pg-context');
-    context.textContent =
-      'Each row is a plane, a kind of energy. A lit cell is a number you carry. ' +
-      'A \u00d72 means it appears that many times. Faint cells are empty on your chart, ' +
-      'Phillips treats them as qualities to develop, not flaws, though he does call them weaknesses to acknowledge.';
-    pw.appendChild(context);
-
-    // Grid + reading, side by side.
-    const gridBlock = el('div', 'plane-grid-block');
-    const gridWrap = el('div', 'plane-grid-wrap');
-    gridWrap.appendChild(gridSvg);
-    const reading = el('div', 'plane-grid-reading');
-
-    // ---- READING, in Phillips' order ----
-
-    // 1. COMPOUNDING (repeated numbers), the personality, first and loudest.
-    let readHTML = '';
-    if (compounded.length) {
-      readHTML += `<div class="pg-read-block">
-        <h4 class="pg-read-h">Repeated numbers</h4>
-        ${compounded.map((c) => `<p class="pg-read-p"><span class="pg-read-num" style="color:var(--plane-${planeCss(planeOfDigit(c.digit))})">${c.digit}\u00d7${c.count}</span> ${c.reading}</p>`).join('')}
+    const chem = planeChemistry(lp, py);
+    const facet = facetsFor(lp);
+    const lensKeys: LensKey[] = ['mind', 'phys', 'soul'];
+    const filledA = ARROWS.filter((a) => a.cells.every((n) => pr.counts[n] > 0));
+    const emptyA = ARROWS.filter((a) => a.cells.every((n) => !pr.counts[n]));
+    const karmic = karmicDebts(m, d, y);
+    const deeper = el('details', 'rv-deeper');
+    deeper.innerHTML = `
+      <summary>Go deeper: Phillips's own words for each part</summary>
+      <div class="rv-deep">
+        ${mr.diverges ? `<p><b>Two readings.</b> ${mr.divergenceReason}</p>` : ''}
+        ${mr.hiddenMasters.length ? `<p><b>Master numbers in your date.</b> ${mr.hiddenMasters.map((h) => h.note).join(' ')}</p>` : ''}
+        <p><b>Rows.</b> Phillips calls each row a plane: the Mind plane, the Soul plane, and the Physical plane.</p>
+        ${pr.structure.length ? `<p><b>Structure.</b> ${pr.structure.map((s) => s.detail).join(' ')}</p>` : ''}
+        ${compounded.map((c) => `<p><b>${c.count} × ${c.digit}.</b> ${c.reading.replace(/^[^:]+:\s*/, '')}</p>`).join('')}
+        ${filledA.map((a) => `<p><b>${a.filledName}.</b> ${a.filled}</p>`).join('')}
+        ${emptyA.map((a) => `<p><b>${a.emptyName}.</b> ${a.empty}</p>`).join('')}
+        <p><b>The 5.</b> ${pivot.reading}</p>
+        ${isolated.map((i) => `<p><b>${i.digit} on its own.</b> ${i.reading}</p>`).join('')}
+        <p><b>The cycle.</b> Phillips draws the nine years as a wave, with peaks in the 9 and 1 years, a smaller peak in the 6, and quieter years in the 4 and 7.</p>
+        <p><b>Phillips's heading for Personal Year ${py}.</b> ${YEAR_HEADING[py]}.</p>
+        ${chem ? `<p><b>Your Life Path and this year.</b> ${chem.reading}</p>` : ''}
+        <p><b>Your ${lp}, three ways.</b></p>
+        ${lensKeys.map((k) => `<p><i>${LENS_META[k].label}.</i> ${facet[k].lead} ${facet[k].body}</p>`).join('')}
+        ${karmic.length ? `<p><b>A number from another author.</b> Some other books would call your ${karmic.map((k) => `${k.value}/${k.over}`).join(' and ')} a Karmic Debt. Phillips does not use this idea, so it is not part of this reading. <a href="/other-numbers/?m=${m}&d=${d}&y=${y}">What it means, and why it is kept separate</a></p>` : ''}
       </div>`;
-    }
-
-    // 2. THE 5 AS PIVOT, governs isolation, checked before corners.
-    readHTML += `<div class="pg-read-block">
-      <h4 class="pg-read-h">The centre</h4>
-      <p class="pg-read-p">${pivot.reading}</p>
-    </div>`;
-
-    // 3. ISOLATED NUMBERS, corners cut off from the rest of the chart.
-    if (isolated.length) {
-      readHTML += `<div class="pg-read-block">
-        <h4 class="pg-read-h">Isolated number${isolated.length > 1 ? 's' : ''}</h4>
-        ${isolated.map((iso) => `<p class="pg-read-p"><span class="pg-read-num" style="color:var(--plane-${planeCss(planeOfDigit(iso.digit))})">${iso.digit}</span> ${iso.reading}</p>`).join('')}
-      </div>`;
-    }
-
-    // 4. ARROWS OF STRENGTH, completed lines.
-    if (strengthArrows.length) {
-      readHTML += `<div class="pg-read-block">
-        <h4 class="pg-read-h">Lines of strength</h4>
-        <p class="pg-read-p pg-read-intro">A fully lit row or diagonal. Tap one to read what it means.</p>
-        <div class="pg-arrow-chips">${strengthArrows
-          .map((a) => `<button class="pg-arrow-chip pg-chip-strength" data-arrow="${a.label}" type="button">${a.label}</button>`)
-          .join('')}</div>
-        <p class="pg-arrow-detail" id="pg-arrow-detail"></p>
-      </div>`;
-    }
-
-    // 5. ARROWS OF WEAKNESS, three empty cells in a line.
-    if (weaknessArrows.length) {
-      readHTML += `<div class="pg-read-block">
-        <h4 class="pg-read-h">Lines of weakness</h4>
-        <p class="pg-read-p pg-read-intro">A fully empty row or diagonal. Phillips reads these as areas to develop, not as fixed limitations.</p>
-        <div class="pg-arrow-chips">${weaknessArrows
-          .map((a) => `<button class="pg-arrow-chip pg-chip-weakness" data-arrow-weak="${a.label}" type="button">${a.label}</button>`)
-          .join('')}</div>
-        <p class="pg-arrow-detail-weak" id="pg-arrow-detail-weak"></p>
-      </div>`;
-    }
-
-    reading.innerHTML = readHTML;
-    gridBlock.append(gridWrap, reading);
-    pw.appendChild(gridBlock);
-    depth.appendChild(pw);
-
-    // Tap wiring, strength arrows.
-    const detailEl = reading.querySelector('#pg-arrow-detail') as HTMLElement | null;
-    const ARROW_MEANING: Record<string, string> = {
-      Practicality: 'The 1\u20114\u20117 line, all Physical. Phillips reads this as a hands-on, grounded competence, comfortable making things real and material.',
-      'Emotional balance': 'The 2\u20115\u20118 line, all Soul. Phillips reads this as balanced sensitivity, a natural talent for perceiving others\u2019 needs and a reliable intuitive guide.',
-      Intellect: 'The 3\u20116\u20119 line, all Mind. Phillips reads this as sharp mental capacity, memory, reasoning, and the ability to synthesise quickly.',
-      'The planner': 'The 1\u20112\u20113 line across the gateway numbers. Phillips reads this as a gift for order, method, and understanding, inspired planning, though sometimes preferring to organise rather than execute.',
-      Will: 'The 4\u20115\u20116 line through the centre. Phillips reads this as sustained determination, the drive to see a thing through from start to finish.',
-      Action: 'The 7\u20118\u20119 line. Phillips reads this as a bias toward doing, quick to act once a direction is set, with a natural momentum.',
-      Determination: 'The 1\u20115\u20119 diagonal. Phillips reads this as persistence and decisive purpose, with the 5 at the centre providing the compassion that keeps determination from becoming stubbornness.',
-      Spirituality: 'The 3\u20115\u20117 diagonal. Phillips reads this as a searching, questioning depth, linking understanding, compassion, and philosophic learning across the three planes.',
-    };
-    function showArrowDetail(label: string) {
-      if (detailEl) detailEl.textContent = ARROW_MEANING[label] ?? label;
-      highlightArrow(label);
-      reading.querySelectorAll('.pg-chip-strength').forEach((c) =>
-        c.classList.toggle('active', (c as HTMLElement).dataset.arrow === label)
-      );
-    }
-    reading.querySelectorAll('.pg-chip-strength').forEach((chip) =>
-      chip.addEventListener('click', () =>
-        showArrowDetail((chip as HTMLElement).dataset.arrow!)
-      )
-    );
-
-    // Tap wiring, weakness arrows.
-    const weakDetailEl = reading.querySelector('#pg-arrow-detail-weak') as HTMLElement | null;
-    const WEAK_MEANING: Record<string, string> = {
-      Frustration: 'The 1\u20114\u20117 line is empty, no numbers on the Physical plane. Phillips reads this as frustration with practical matters until patience and hands-on experience are consciously developed.',
-      Hypersensitivity: 'The 2\u20115\u20118 line is empty, no numbers on the Soul plane. Phillips reads this as exposed sensitivity, easily hurt, often masked by shyness or emotional withdrawal. Not an absence of soul, but a lack of its natural protection.',
-      'Poor memory': 'The 3\u20116\u20119 line is empty, no numbers on the Mind plane. Phillips reads this as a need to develop memory, analytical skill, and the capacity for sustained thought.',
-      'Scattered focus': 'The 1\u20112\u20113 line is empty. Phillips reads this as a tendency toward disorder, life becomes theory without physical follow-through. Developing practical habits from an early age is the correction.',
-      'Frustrated will': 'The 4\u20115\u20116 line is empty. Phillips reads this as procrastination, the chart is divided, separating the analytical from the practical, and things get delayed or not executed.',
-      Inactivity: 'The 7\u20118\u20119 line is empty. Phillips reads this as a tendency toward physical inertia, the person may not recognise that their purpose is to learn through experience and physical engagement.',
-      Hesitancy: 'The 1\u20115\u20119 diagonal is empty. Phillips reads this as indecision and a reluctance to commit, the opposite of the determination this line carries when filled.',
-      Scepticism: 'The 3\u20115\u20117 diagonal is empty. Phillips reads this as a lack of spiritual or philosophic grounding, the questioning depth this line provides when filled is absent, sometimes replaced by rigid materialism.',
-    };
-    reading.querySelectorAll('.pg-chip-weakness').forEach((chip) =>
-      chip.addEventListener('click', () => {
-        const label = (chip as HTMLElement).dataset.arrowWeak!;
-        if (weakDetailEl) weakDetailEl.textContent = WEAK_MEANING[label] ?? label;
-        reading.querySelectorAll('.pg-chip-weakness').forEach((c) =>
-          c.classList.toggle('active', (c as HTMLElement).dataset.arrowWeak === label)
-        );
-      })
-    );
+    depth.appendChild(deeper);
 
     // What next, no dead ends, all free.
     const next = el('div', 'reveal-next');
     next.innerHTML = `
+      <a class="next-link" href="/pinnacles/?m=${m}&d=${d}&y=${y}">See your life in four chapters &rarr;</a>
       <a class="next-link" href="/life-path/${lp}/">Read Life Path ${lp} in full &rarr;</a>
-      <a class="next-link" href="/#your-chart">See your full chart &rarr;</a>
       <a class="next-link" href="/name-numerology/">Add your name for more numbers &rarr;</a>`;
     depth.appendChild(next);
 
     this.stage.appendChild(depth);
     await this.appear(depth);
+    if (stale()) return;
 
     // Drop the grid digits in one at a time (instant grid already shown if reduced motion).
     if (!reducedMotion()) await animateGrid(140);
-
-    if (!quiet) {
-      result.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
-    }
   }
+
 
   private async appear(node: HTMLElement) {
     if (this.quiet) {
@@ -524,27 +561,6 @@ class NumberReveal extends HTMLElement {
 
 function planeCss(p: Plane): string {
   return p === 'phys' ? 'physical' : p === 'soul' ? 'soul' : 'mind';
-}
-
-function planeOfDigit(d: number): Plane {
-  if (d === 1 || d === 4 || d === 7) return 'phys';
-  if (d === 2 || d === 5 || d === 8) return 'soul';
-  return 'mind';
-}
-
-function planeSentence(
-  weights: ReturnType<typeof planeWeights>,
-  dominant: Plane
-): string {
-  const empty = weights.filter((w) => w.count === 0);
-  let s = `Most of your digits fall on the ${PLANE_NAME[dominant]} plane, the plane of ${PLANE_VERB[dominant]}.`;
-  if (empty.length === 1) {
-    s += ` Nothing lands on the ${PLANE_NAME[empty[0].plane]} plane; in this tradition that reads as a quality to grow into, not a lack.`;
-  } else if (empty.length === 2) {
-    const names = empty.map((e) => PLANE_NAME[e.plane]).join(' and ');
-    s += ` The ${names} planes are unfilled here; in this tradition empty planes read as qualities to grow into, not as lacks.`;
-  }
-  return s;
 }
 
 customElements.define('number-reveal', NumberReveal);

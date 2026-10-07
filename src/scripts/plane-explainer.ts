@@ -1,7 +1,7 @@
 /**
  * plane-explainer.ts (island), the calm, static explainer on the /planes hub.
  *
- * One 3x3 grid, centred, with three tab buttons above it (planes, pivot,
+ * One 3x3 grid, centered, with three tab buttons above it (planes, pivot,
  * arrows) and a caption below. No scroll driving, no sticky positioning: the
  * reader taps a tab, the grid re-annotates, the caption changes. The pivot tab
  * carries a live toggle so the one genuinely interactive beat (breaking the

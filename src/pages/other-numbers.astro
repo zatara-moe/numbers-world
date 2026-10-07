@@ -1,0 +1,233 @@
+---
+/**
+ * /other-numbers: Karmic Debt, the Challenge, and Pinnacles.
+ *
+ * Phillips, the site's main source, does not use the first two. Readers meet
+ * them on other sites and in other books, so leaving them out left a hole.
+ * They are shown here, attributed to Goodwin, kept out of the main reading,
+ * and said in the same descriptive voice as the rest of the site.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { KARMIC_READING, CHALLENGE_READING } from '../data/other-numbers';
+
+const karmic = [13, 14, 16, 19] as const;
+const challenges = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Karmic Debt, Challenge numbers, and Pinnacles, explained',
+    description:
+      'Numbers from other numerology authors: Karmic Debt (13, 14, 16, 19), the Challenge, and Pinnacles. How each is worked out, what its author says, and why we keep them separate.',
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    mainEntityOfPage: 'https://numbersworld.org/other-numbers/',
+  },
+];
+---
+
+<Base
+  title="Karmic Debt, Challenges, and Pinnacles: Numbers From Other Authors"
+  description="Karmic Debt numbers 13, 14, 16, and 19, the Challenge number, and Pinnacles. How each is worked out, what its author says, and why we keep them separate from your main reading."
+  path="/other-numbers/"
+  jsonLd={jsonLd}
+>
+  <article class="on">
+    <PageHeader
+      eyebrow="From other authors"
+      title="Numbers you may <b>see elsewhere</b>"
+      lede="Phillips, this site's main source, does not use Karmic Debt or Challenge numbers. Other popular books do, so you may meet them on other sites. Here is what they are, how they are worked out, and what their author says. They are kept apart from your main reading on purpose."
+    />
+
+    <section id="yours" class="on-section wrap">
+      <h2>Check your date</h2>
+      <form class="on-form" data-on-form>
+        <label for="on-date">Your birth date</label>
+        <div class="on-form-row">
+          <input id="on-date" name="date" type="date" min="1900-01-01" max="2030-12-31" required />
+          <button type="submit">Check</button>
+        </div>
+      </form>
+      <div class="on-out" data-on-out hidden aria-live="polite"></div>
+    </section>
+
+    <section id="karmic-debt" class="on-section wrap">
+      <h2>Karmic Debt: 13, 14, 16, and 19</h2>
+      <p class="prose">
+        <b>What it is.</b> In some books, if a 13, 14, 16, or 19 shows up on the way to your Life Path or
+        Birthday number, it is called a Karmic Debt. It is written with the final number after it: 13/4, 14/5, 16/7, or 19/1. Goodwin also looks for it in name numbers; this page checks only the Life Path and Birthday number.
+      </p>
+      <p class="prose">
+        <b>The idea behind it.</b> Matthew Oliver Goodwin, whose book is the main source for these numbers,
+        explains a Karmic Debt as a difficulty carried over from a past life. That rests on a belief in
+        reincarnation. It is not something the numbers themselves can show.
+      </p>
+      <p class="prose">
+        <b>Why the answer can differ between sites.</b> There are two common ways to add up a Life Path.
+        This site adds every digit of your birth date at once. Goodwin reduces the month, day, and year first,
+        then adds them. The two can pass through different numbers on the way, so one may show a 16 and the
+        other not. We check both and say which one found it.
+      </p>
+      <ul class="on-cards">
+        {karmic.map((k) => (
+          <li id={`karmic-${k}`}>
+            <p class="on-card-h"><span class="num">{k}/{String(k).split('').reduce((a, b) => a + Number(b), 0) % 9 || 9}</span> {KARMIC_READING[k].theme}</p>
+            <p>{KARMIC_READING[k].hard}</p>
+            <p>{KARMIC_READING[k].grows}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="on-small">
+        Why we keep it out of your main reading: a name that says you owe something can weigh more than it
+        should, and Phillips, whose system the rest of the site follows, does not use it.
+      </p>
+    </section>
+
+    <section id="challenge" class="on-section wrap">
+      <h2>The Challenge number</h2>
+      <p class="prose">
+        <b>What it is.</b> Goodwin's Challenge describes a difficulty that tends to show up early in life
+        and can turn into a strength later. It is the one number in Goodwin's book worked out by subtracting.
+      </p>
+      <p class="prose"><b>How it is worked out.</b> Example: April 16, 1958.</p>
+      <ol class="on-steps">
+        <li>Reduce each part to one digit, master numbers included. Month 4, day 1 + 6 = 7, year 1 + 9 + 5 + 8 = 23, then 5.</li>
+        <li>Month and day: 7 &minus; 4 = 3.</li>
+        <li>Day and year: 7 &minus; 5 = 2.</li>
+        <li>The Challenge is the gap between those two: 3 &minus; 2 = <span class="num">1</span>.</li>
+      </ol>
+      <p class="on-small">Always take the smaller number from the larger. Goodwin says this is the only place in numerology a 0 appears. A 9 is not possible.</p>
+      <ul class="on-cards">
+        {challenges.map((c) => (
+          <li id={`challenge-${c}`}>
+            <p class="on-card-h"><span class="num">{c}</span> Challenge</p>
+            <p>{CHALLENGE_READING[c].hard}</p>
+            <p>{CHALLENGE_READING[c].grows}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="pinnacles" class="on-section wrap">
+      <h2>Pinnacles</h2>
+      <p class="prose">
+        Pinnacles are four numbers for four stretches of adult life. Phillips has a similar set, added up
+        the same way, which he calls Pyramids, or peak years. He reads them as single peak years, and his ages
+        can differ by a year or more. Because they are part of his system, they have their own page. <a href="/pinnacles/">See your Pinnacles as a timeline &rarr;</a> <a href="/peak-years/">See Phillips's peak years &rarr;</a>
+      </p>
+    </section>
+
+    <section id="sources" class="on-section wrap">
+      <h2>Source</h2>
+      <p class="on-small">
+        Matthew Oliver Goodwin, <i>Numerology: The Complete Guide</i>, Volume 1, Newcastle Publishing, 1981.
+        Chapter 11 and Chart 7 (the Karmic Debt), Chapter 14 and Chart 9 (the Challenge). Goodwin writes
+        these in strong, negative terms; here each is retold as what he describes and what he says it can become.
+      </p>
+    </section>
+
+    <section class="on-section wrap on-next">
+      <div class="on-next-grid">
+        <a href="/calculator/" class="card-door"><strong>Your main reading</strong><span>Life Path, grid, patterns, and this year.</span></a>
+        <a href="/peak-years/" class="card-door"><strong>Peak years</strong><span>Phillips's four Pyramids and three phases.</span></a>
+        <a href="/methodology/" class="card-door"><strong>Our methodology</strong><span>Which sources we follow, and why.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import { karmicDebts, challenge } from '../lib/numerology/other-numbers';
+    import { KARMIC_READING, CHALLENGE_READING } from '../data/other-numbers';
+    import { getStoredDate, setStoredDate } from '../scripts/presence-store';
+
+    const out = document.querySelector<HTMLElement>('[data-on-out]');
+    const input = document.querySelector<HTMLInputElement>('#on-date');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const METHOD: Record<string, string> = {
+      'all-digits': 'adding every digit at once, the way this site does',
+      parts: "reducing the month, day, and year first, Goodwin's way",
+      day: 'your day of birth',
+    };
+
+    function render(m: number, d: number, y: number) {
+      if (!out) return;
+      const ks = karmicDebts(m, d, y);
+      const c = challenge(m, d, y);
+      const values = [...new Set(ks.map((k) => k.value))];
+      const kHtml = ks.length
+        ? values
+            .map((v) => {
+              const r = KARMIC_READING[v];
+              const found = ks
+                .filter((k) => k.value === v)
+                .map((k) => `in your ${k.where === 'birthday' ? 'Birthday number' : 'Life Path'}, ${k.method === 'day' ? `because you were born on the ${v}th` : `found by ${METHOD[k.method]} (${k.steps.join(' &rarr; ')})`}`)
+                .join(', and ');
+              return `<p><b>${v}/${ks.find((k) => k.value === v)!.over}</b> ${found}.</p><p>${r.hard} ${r.grows}</p>`;
+            })
+            .join('')
+        : '<p><b>No Karmic Debt.</b> Neither way of adding up your date passes through 13, 14, 16, or 19, and you were not born on one of those days.</p>';
+      const cr = CHALLENGE_READING[c.main];
+      out.innerHTML = `
+        <div class="on-res">
+          <p class="on-res-h">Karmic Debt</p>${kHtml}
+        </div>
+        <div class="on-res">
+          <p class="on-res-h">Challenge</p>
+          <p><b>Your Challenge is ${c.main}.</b> Month ${c.month} and day ${c.day} give ${c.first}. Day ${c.day} and year ${c.year} give ${c.second}. The gap between ${c.first} and ${c.second} is ${c.main}. ${cr.hard} ${cr.grows}</p>
+        </div>
+        <p class="on-small">These come from Goodwin, not Phillips, and are not part of your main reading.</p>`;
+      out.hidden = false;
+    }
+
+    const q = new URLSearchParams(location.search);
+    const qm = Number(q.get('m')), qd = Number(q.get('d')), qy = Number(q.get('y'));
+    const start = qm && qd && qy ? { month: qm, day: qd, year: qy } : getStoredDate();
+    if (start && input) {
+      input.value = `${start.year}-${pad(start.month)}-${pad(start.day)}`;
+      render(start.month, start.day, start.year);
+    }
+    document.querySelector<HTMLFormElement>('[data-on-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input?.value;
+      if (!v) return;
+      const [y, m, d] = v.split('-').map(Number);
+      if (!y || !m || !d) return;
+      setStoredDate(m, d, y);
+      render(m, d, y);
+    });
+  </script>
+
+  <style>
+    .on-section { padding: 30px 20px 0; display: flex; flex-direction: column; gap: 14px; }
+    .on-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .prose b { font-weight: 500; }
+    .on-small, .on-out :global(.on-small) { max-width: var(--measure); margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+    .num { font-family: var(--font-numeric); font-weight: 500; }
+    .on-form { display: flex; flex-direction: column; gap: 8px; max-width: 30rem; }
+    .on-form label { font-size: 15px; color: var(--text-muted); }
+    .on-form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .on-form input { min-width: 0; flex: 1 1 12rem; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+    .on-form button { font: inherit; font-size: 16px; padding: 10px 18px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: #fff; cursor: pointer; }
+    .on-out { display: flex; flex-direction: column; gap: 14px; max-width: var(--measure); }
+    .on-out :global(.on-res) { padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .on-out :global(.on-res p) { margin: 0 0 8px; font-size: 16px; line-height: 1.65; }
+    .on-out :global(.on-res p:last-child) { margin-bottom: 0; }
+    .on-out :global(.on-res-h) { font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-tx); font-weight: 500; }
+    .on-out :global(b) { font-weight: 500; }
+    .on-steps { max-width: var(--measure); margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.6; }
+    .on-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 12px; max-width: 52rem; }
+    .on-cards li { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); scroll-margin-top: 80px; }
+    .on-cards p { margin: 0 0 6px; font-size: 15px; line-height: 1.6; }
+    .on-cards p:last-child { margin: 0; color: var(--text-muted); }
+    .on-card-h { font-weight: 500; font-size: 16px !important; }
+    .on-card-h .num { color: var(--accent-tx); font-size: 18px; margin-right: 6px; }
+    .on-next { padding-bottom: 40px; }
+    .on-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .on-next-grid { grid-template-columns: 1fr; } }
+  </style>
+</Base>

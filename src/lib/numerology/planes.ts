@@ -7,6 +7,7 @@
  */
 
 import { base } from './core';
+import { ARROWS } from '../../data/arrows';
 
 export type Plane = 'phys' | 'soul' | 'mind';
 
@@ -40,17 +41,14 @@ export function planeOf(n: number): Plane {
   return PLANE_OF[base(n)];
 }
 
-/** The eight arrow lines. `s` = strength when present, `g` = the quality when absent. */
-export const ARROW_LINES: { n: [number, number, number]; s: string; g: string }[] = [
-  { n: [1, 4, 7], s: 'Practicality', g: 'Frustration' },
-  { n: [2, 5, 8], s: 'Emotional balance', g: 'Hypersensitivity' },
-  { n: [3, 6, 9], s: 'Intellect', g: 'Poor memory' },
-  { n: [1, 2, 3], s: 'The planner', g: 'Scattered focus' },
-  { n: [4, 5, 6], s: 'Will', g: 'Frustrated will' },
-  { n: [7, 8, 9], s: 'Action', g: 'Inactivity' },
-  { n: [1, 5, 9], s: 'Determination', g: 'Hesitancy' },
-  { n: [3, 5, 7], s: 'Spirituality', g: 'Scepticism' },
-];
+/** The eight arrow lines. `s` = name when all three are present, `g` = name
+ *  when all three are empty. Derived from data/arrows.ts, the single list
+ *  verified against Phillips, so no tool can show a different name. */
+export const ARROW_LINES: { n: [number, number, number]; s: string; g: string }[] = ARROWS.map((a) => ({
+  n: a.cells,
+  s: a.filledName,
+  g: a.emptyName,
+}));
 
 export interface Counts {
   [digit: number]: number;

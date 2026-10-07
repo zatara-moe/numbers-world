@@ -27,6 +27,19 @@ const jsonLd = [
       { '@type': 'HowToStep', text: 'Reduce to a single digit, preserving master numbers 11 and 22.' },
     ],
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Life Path Numbers',
+    description: 'The twelve Life Path numbers in Pythagorean numerology: 1 through 9, plus master numbers 11, 22, and 33.',
+    numberOfItems: 12,
+    itemListElement: numbers.map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `Life Path ${n}: ${meaningFor(n).title}`,
+      url: `https://numbersworld.org/life-path/${n}/`,
+    })),
+  },
 ];
 ---
 
@@ -42,7 +55,7 @@ const jsonLd = [
     lede="Your Life Path is the single number your full birth date reduces to. It is the most-read number in numerology, the closest thing to a through-line the tradition offers. Here is what each one means, how it is calculated, and where the traditions genuinely disagree."
   />
   <div class="wrap hub-cta-wrap">
-    <a href="/" class="hub-cta">Calculate yours &rarr;</a>
+    <a href="/calculator/" class="hub-cta">Calculate yours &rarr;</a>
   </div>
 
   <section class="hub-grid-wrap wrap">

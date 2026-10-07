@@ -28,12 +28,23 @@ const arrowFrame = (plane as any).arrowFrame as string | undefined;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Numbers World', item: 'https://numbersworld.org/' },
+      { '@type': 'ListItem', position: 2, name: 'The Planes', item: 'https://numbersworld.org/planes/' },
+      { '@type': 'ListItem', position: 3, name: `The ${plane.name} Plane`, item: `https://numbersworld.org/planes/${plane.plane}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `The ${plane.name} plane in numerology`,
     description: plane.essence,
     about: { '@type': 'Thing', name: `${plane.name} plane` },
-    author: { '@type': 'Organization', name: 'Numbers World' },
-    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
     mainEntityOfPage: `https://numbersworld.org/planes/${plane.plane}/`,
   },
 ];
@@ -113,13 +124,13 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
 
     <section class="pl-section wrap pl-next">
       <div class="pl-next-grid">
-        <a href="/" class="card-door">
+        <a href="/planes/" class="card-door">
           <strong>Find your weighting</strong>
           <span>Calculate your chart and see which plane you lean toward.</span>
         </a>
         <a href="/planes/the-five/" class="card-door">
           <strong>The pivot 5</strong>
-          <span>The centre cell that keeps the grid connected.</span>
+          <span>The center cell that keeps the grid connected.</span>
         </a>
         <a href="/arrows/" class="card-door">
           <strong>The arrows</strong>

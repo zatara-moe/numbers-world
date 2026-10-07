@@ -6,7 +6,7 @@
  * Uses cycles.ts. Descriptive, mirror-not-oracle.
  */
 
-import { universalDay, universalYear, personalDay, personalYear } from '../lib/numerology/cycles';
+import { universalDay, universalYear, personalDay, personalYear, personalYearCusp } from '../lib/numerology/cycles';
 import { meaningFor } from '../data/meanings';
 import { PLANE_OF } from '../lib/numerology/planes';
 import { base } from '../lib/numerology/core';
@@ -19,15 +19,15 @@ const MONTHS = [
 
 /** A short, descriptive gloss for each day number, in the site's register. */
 const DAY_GLOSS: Record<number, string> = {
-  1: 'a day that tends to favour starting, initiative, the first move.',
-  2: 'a day that tends to favour patience, cooperation, and letting things settle.',
-  3: 'a day that tends to favour expression, connection, and lighter creative work.',
-  4: 'a day that tends to favour focus, structure, and steady practical work.',
-  5: 'a day that tends to favour change, movement, and staying open to the unexpected.',
-  6: 'a day that tends to favour home, care, and tending the people close to you.',
-  7: 'a day that tends to favour reflection, depth, and time on your own.',
-  8: 'a day that tends to favour capability, decisions, and matters of work and worth.',
-  9: 'a day that tends to favour finishing, releasing, and the wider view.',
+  1: 'a day that tends to favor starting, initiative, the first move.',
+  2: 'a day that tends to favor patience, cooperation, and letting things settle.',
+  3: 'a day that tends to favor expression, connection, and lighter creative work.',
+  4: 'a day that tends to favor focus, structure, and steady practical work.',
+  5: 'a day that tends to favor change, movement, and staying open to the unexpected.',
+  6: 'a day that tends to favor home, care, and tending the people close to you.',
+  7: 'a day that tends to favor reflection, depth, and time on your own.',
+  8: 'a day that tends to favor capability, decisions, and matters of work and worth.',
+  9: 'a day that tends to favor finishing, releasing, and the wider view.',
 };
 
 class TodayTool extends HTMLElement {
@@ -73,6 +73,10 @@ class TodayTool extends HTMLElement {
       if (stored) {
         const pd = personalDay(stored.month, stored.day, new Date());
         const py = personalYear(stored.month, stored.day);
+        const cusp = personalYearCusp(stored.month, stored.day);
+        const cuspLine = cusp
+          ? ` Next year's ${cusp.nextPy} has been rising since ${MONTHS[cusp.startMonth - 1]} 1, the changeover Phillips calls the cusp.`
+          : '';
         const planeName = PLANE_OF[base(pd)] === 'phys' ? 'physical' : PLANE_OF[base(pd)];
         personal.innerHTML = `
           <div class="td-personal-result td-personal-known">
@@ -80,7 +84,7 @@ class TodayTool extends HTMLElement {
             <div>
               <span class="td-pname">Your Personal Day is ${pd}</span>
               <p class="td-pgloss">For you today, this reads as ${DAY_GLOSS[pd] || 'a day of its own texture.'}</p>
-              <p class="td-pnote">Your Personal Year is ${py}, your own current thread inside the ${uy} everyone shares. Your Personal Day turns over at midnight.</p>
+              <p class="td-pnote">Your Personal Year is ${py}, your own current thread inside the ${uy} everyone shares.${cuspLine} Your Personal Day turns over at midnight.</p>
               <button type="button" class="td-change" id="td-change">Not you? Change date</button>
             </div>
           </div>`;

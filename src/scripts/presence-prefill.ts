@@ -52,7 +52,7 @@ export interface ChipOptions {
 /**
  * Build the recognition chip element. First call in a session reads
  * "Using the date you entered - change"; later calls read "March 4, 1990 - change".
- * Returns null if no date is stored (nothing to recognise).
+ * Returns null if no date is stored (nothing to recognize).
  */
 export function buildRecognitionChip(opts: ChipOptions): HTMLElement | null {
   const date = getStoredDate();

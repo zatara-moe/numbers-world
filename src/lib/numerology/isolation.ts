@@ -3,7 +3,7 @@
  *
  * Phillips: a corner number (1, 3, 7, 9) is "isolated" when all its adjacent
  * cells are empty, cutting it off from the rest of the chart. The 5 at the
- * centre is the only number with direct contact to every other cell, its
+ * center is the only number with direct contact to every other cell, its
  * presence or absence determines whether corners can isolate at all.
  *
  * Isolation conditions (from Phillips, Chapter 5):
@@ -42,7 +42,7 @@ const ISOLATION_RULES: { digit: number; requires: number[]; reading: string }[] 
     digit: 7,
     requires: [4, 5, 8],
     reading:
-      'The 7 is isolated. Phillips reads this as lessons that must be repeated, in health, love, or material life, until recognised, because learning cannot translate to the mind when cut off. Developing the 4, 5, and 8 reconnects it.',
+      'The 7 is isolated. Phillips reads this as lessons that must be repeated, in health, love, or material life, until recognized, because learning cannot translate to the mind when cut off. Developing the 4, 5, and 8 reconnects it.',
   },
   {
     digit: 9,
@@ -109,7 +109,7 @@ export function pivotFive(counts: Counts): PivotFiveReading {
       present: true,
       count: 1,
       reading:
-        'A single 5 sits at the centre. Phillips reads this as the best chance of achieving a balanced personality, it ensures no corner number is isolated, strengthens fortitude and compassion, and acts as a reliable intuitive guide.',
+        'A single 5 sits at the center. Phillips reads this as the best chance of achieving a balanced personality, it ensures no corner number is isolated, strengthens fortitude and compassion, and acts as a reliable intuitive guide.',
     };
   }
   if (c === 2) {
@@ -117,13 +117,13 @@ export function pivotFive(counts: Counts): PivotFiveReading {
       present: true,
       count: 2,
       reading:
-        'Two 5s at the centre. Phillips reads this as driving intensity, powerful determination with an air of great confidence. The emotional freedom doubles, but it demands greater intuitive guidance before leaping into action.',
+        'Two 5s at the center. Phillips reads this as driving intensity, powerful determination with an air of great confidence. The emotional freedom doubles, but it demands greater intuitive guidance before leaping into action.',
     };
   }
   // 3+
   return {
     present: true,
     count: c,
-    reading: `${c} fives at the centre. Phillips reads this as an intense emotional drive that needs conscious channelling, the freedom impulse is strong enough to scatter if not given a deliberate direction.`,
+    reading: `${c} fives at the center. Phillips reads this as an intense emotional drive that needs conscious channeling, the freedom impulse is strong enough to scatter if not given a deliberate direction.`,
   };
 }

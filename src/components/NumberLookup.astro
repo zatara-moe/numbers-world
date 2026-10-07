@@ -8,11 +8,16 @@
  * commitment, meet the curiosity where it is.
  */
 
+import { ALL_SEQUENCES } from '../lib/numerology/decoder';
+
 const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
+// Every sequence with its own static page, handed to the client script so it
+// can route known ones straight there and compose the rest on the spot.
+const known = JSON.stringify(ALL_SEQUENCES);
 ---
 
 <div class="lookup">
-  <form class="lookup-form" action="/angel-numbers/" method="get" data-lookup>
+  <form class="lookup-form" action="/angel-numbers/" method="get" data-lookup data-known={known}>
     <label class="lookup-lab" for="lookup-input">A repeating number, a clock time, a sequence</label>
     <div class="lookup-row">
       <input
@@ -20,8 +25,8 @@ const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
         class="lookup-input"
         type="text"
         inputmode="numeric"
-        maxlength="7"
-        placeholder="111  ·  11:11  ·  444"
+        maxlength="9"
+        placeholder="111 or 11:11"
         autocomplete="off"
         data-lookup-input
       />
@@ -37,22 +42,21 @@ const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
 </div>
 
 <script>
-  // Route the input to the matching angel-number page. If the sequence has a
-  // page we go straight to it; otherwise we fall back to the hub, which can
-  // guide them. Kept tiny and dependency-free.
-  const form = document.querySelector('[data-lookup]') as HTMLFormElement | null;
-  const input = document.querySelector('[data-lookup-input]') as HTMLInputElement | null;
-  if (form && input) {
+  // Route the input: a sequence with its own page goes there, any other
+  // 3 to 6 digit sequence is composed on the reading page, and anything else
+  // falls back to the hub. Nobody lands on a dead page.
+  import { normalizeSequence, routeForSequence } from '../lib/numerology/sequence-input';
+
+  document.querySelectorAll<HTMLFormElement>('[data-lookup]').forEach((form) => {
+    const input = form.querySelector('[data-lookup-input]') as HTMLInputElement | null;
+    let known = new Set<string>();
+    try { known = new Set(JSON.parse(form.dataset.known || '[]')); } catch { /* hub fallback still works */ }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const val = input.value.replace(/\D/g, '').slice(0, 4);
-      if (val.length >= 3) {
-        window.location.href = `/angel-numbers/${val}/`;
-      } else {
-        window.location.href = '/angel-numbers/';
-      }
+      const seq = normalizeSequence(input?.value ?? '');
+      window.location.href = seq ? routeForSequence(seq, known) : '/angel-numbers/';
     });
-  }
+  });
 </script>
 
 <style>
@@ -77,6 +81,7 @@ const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
   }
   .lookup-input {
     flex: 1;
+    min-width: 0; /* lets the field shrink on phones instead of pushing the button off-screen */
     height: 52px;
     padding: 0 16px;
     font-family: var(--font-numeric);
@@ -93,6 +98,7 @@ const common = ['111', '222', '333', '444', '555', '777', '888', '1111'];
     outline-offset: 1px;
   }
   .lookup-go {
+    flex-shrink: 0;
     height: 52px;
     padding: 0 22px;
     font-family: var(--font-body);

@@ -1,10 +1,10 @@
 /**
  * core.ts: the arithmetic primitives.
  *
- * Ported verbatim in behaviour from the original numbersworld.org inline engine.
+ * Ported verbatim in behavior from the original numbersworld.org inline engine.
  * These functions are the single source of truth for every reduction on the site.
  * Every calculated number on every page traces back through here, so the "show
- * the work" promise (reveal steps) is honoured by returning ladders, not just
+ * the work" promise (reveal steps) is honored by returning ladders, not just
  * final values.
  */
 

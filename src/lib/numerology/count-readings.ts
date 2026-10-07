@@ -32,11 +32,11 @@ const READINGS: Record<number, Record<number, string>> = {
   3: {
     1: 'A single 3: a natural feel for imagination, mental alertness, and a reliable memory. The gateway to the conscious mind.',
     2: 'Two 3s: heightened imaginative and intellectual power. Strong literary or artistic leanings, and a capacity for sustained mental focus.',
-    3: 'Three 3s: a vivid imagination that can run to overthinking or fantasy. Phillips reads this as needing to be channelled into hands-on activity rather than left to spiral.',
+    3: 'Three 3s: a vivid imagination that can run to overthinking or fantasy. Phillips reads this as needing to be channeled into hands-on activity rather than left to spiral.',
     4: 'Four 3s: an intense inner world that needs deliberate grounding in practical, physical activity. The imagination, unchecked, can detach from reality.',
   },
   4: {
-    1: 'A single 4: practical, organised, and comfortable with the concrete and material. A natural capacity for patience and hands-on work.',
+    1: 'A single 4: practical, organized, and comfortable with the concrete and material. A natural capacity for patience and hands-on work.',
     2: 'Two 4s: strongly utilitarian. The physical and material dominate, benefits from consciously developing the mental and spiritual to balance.',
     3: 'Three 4s: an intense practicality that tends to relate everything to the material. Phillips notes particular attention to physical health is needed.',
     4: 'Four 4s: a heavily physical emphasis that demands widening toward feeling and thought. Extremely rare, last occurred 4/24/1944.',
@@ -60,7 +60,7 @@ const READINGS: Record<number, Record<number, string>> = {
     4: 'Four 7s: intense solitude and repeated sacrifice. Phillips reads this as asking for deliberate, conscious connection with others.',
   },
   8: {
-    1: 'A single 8: a natural capacity for organisation, drive, and material competence. Comfortable with responsibility and independent action.',
+    1: 'A single 8: a natural capacity for organization, drive, and material competence. Comfortable with responsibility and independent action.',
     2: 'Two 8s: strong executive energy, restless and driven. Comfortable with authority and scale, but the ambition needs a cause beyond itself.',
     3: 'Three 8s: powerful drive that can over-identify with achievement and control. The question becomes whether the ambition serves something or just feeds itself.',
     4: 'Four 8s: an intense commercial and material will. The executive power is enormous, but it must learn to serve something beyond acquisition.',

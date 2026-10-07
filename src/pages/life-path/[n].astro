@@ -4,13 +4,16 @@
  *
  * Quiet opener (number + essence), then a flowing essay whose emphasis shifts
  * by lens (interactive island), then supporting sections. All prose is present
- * in the HTML for crawlers; the lens only re-emphasises, never hides.
+ * in the HTML for crawlers; the lens only re-emphasizes, never hides.
  */
 import Base from '../../layouts/Base.astro';
 import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
 import { LIFE_PATH_ESSAY } from '../../data/life-path-essay';
 import { meaningFor } from '../../data/meanings';
 import { LENS_META } from '../../data/facets';
+import { masterReveal } from '../../lib/numerology/master-reveal';
+import { planeChemistry } from '../../data/plane-chemistry';
+import { YEAR_SHORT, LIFE_PATH_QUESTION } from '../../data/headline-clauses';
 
 export function getStaticPaths() {
   return [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33].map((n) => ({
@@ -25,6 +28,32 @@ const essay = LIFE_PATH_ESSAY[n];
 const meaning = meaningFor(n);
 const isMaster = n === 11 || n === 22 || n === 33;
 
+// A worked example: the most recent date (searching back from 2010) whose
+// digits add up to this Life Path. 33 is kept as 6 by the calculator, so its
+// example is a date that totals 33 and the page says so.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function findExample(target: number) {
+  for (let yy = 2010; yy >= 1950; yy--)
+    for (let mm = 1; mm <= 12; mm++)
+      for (let dd = 1; dd <= 28; dd++) {
+        const r = masterReveal(mm, dd, yy);
+        if (target === 33 ? r.trace.total === 33 : r.lifePath === target) return { mm, dd, yy, r };
+      }
+  return null;
+}
+const ex = findExample(n);
+const exSteps: string[] = [];
+if (ex) {
+  const digits = `${ex.mm}${ex.dd}${ex.yy}`.split('');
+  const ladder = ex.r.trace.finalTrace;
+  exSteps.push(`${digits.join(' + ')} = ${ladder[0]}`);
+  if (n !== 33) for (let i = 1; i < ladder.length; i++) exSteps.push(`${String(ladder[i - 1]).split('').join(' + ')} = ${ladder[i]}`);
+}
+
+// Life Path n across the nine Personal Years: a plain line for each, with the
+// existing year-pairing reading folded underneath.
+const years = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => ({ k, chem: planeChemistry(n, k) }));
+
 /** Pre-split each paragraph around its per-lens emphasis so the client can
  *  wrap the right span without re-parsing. We emit data-attributes. */
 const paras = essay.paragraphs.map((p) => ({
@@ -37,12 +66,23 @@ const paras = essay.paragraphs.map((p) => ({
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Numbers World', item: 'https://numbersworld.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Life Path Numbers', item: 'https://numbersworld.org/life-path/' },
+      { '@type': 'ListItem', position: 3, name: `Life Path ${n}`, item: `https://numbersworld.org/life-path/${n}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'Article',
     headline: content.seoTitle,
     description: content.seoDescription,
     about: { '@type': 'Thing', name: `Life Path ${n}` },
-    author: { '@type': 'Organization', name: 'Numbers World' },
-    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    datePublished: '2024-01-01',
+    dateModified: '2026-10-07',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
     mainEntityOfPage: `https://numbersworld.org/life-path/${n}/`,
   },
   {
@@ -115,6 +155,19 @@ const jsonLd = [
       )}
     </section>
 
+    {ex && (
+      <section id="worked-example" class="lp-section wrap">
+        <h2>A worked example</h2>
+        <p class="prose">Take someone born on {MONTHS[ex.mm - 1]} {ex.dd}, {ex.yy}. Add every digit of the date, then add the digits of the answer until {n === 33 ? 'you reach 33' : isMaster ? 'a single digit or a master number is left' : 'one digit is left'}:</p>
+        <ul class="lp-math">{exSteps.map((t) => <li>{t}</li>)}</ul>
+        {n === 33 ? (
+          <p class="prose lp-muted">This site's calculator shows a total of 33 as Life Path 6 and notes the 33, because Phillips reads 33 as a powerful 6. Other writers keep 33. Both are shown.</p>
+        ) : isMaster ? (
+          <p class="prose lp-muted">{n} is a master number, so it is kept as it is rather than reduced to {n === 11 ? 2 : 4}.</p>
+        ) : null}
+      </section>
+    )}
+
     <section id="strengths" class="lp-section wrap">
       <h2>What tends to come naturally</h2>
       <ul class="lp-list">
@@ -144,10 +197,37 @@ const jsonLd = [
       </div>
     </section>
 
+    <section id="across-the-years" class="lp-section wrap">
+      <h2>Life Path {n} across the nine years</h2>
+      <p class="prose">Your Life Path stays the same. Your Personal Year changes every January and repeats every nine years. Here is how each year tends to meet a Life Path {n}. It describes the year; it does not decide anything for you.</p>
+      <ol class="lp-years">
+        {years.map(({ k, chem }) => (
+          <li>
+            <p class="lp-y-head"><span class="lp-y-n">{k}</span> <b>Personal Year {k}</b>: {YEAR_SHORT[k]}.{' '}
+              {chem && (chem.relationship === 'reinforcement'
+                ? `Same row as Life Path ${n}, so the year tends to suit it.`
+                : `A different row from Life Path ${n}, so the year may draw on another side of it.`)}
+            </p>
+            {chem && (
+              <details class="lp-y-more"><summary>Read more</summary><p class="prose">{chem.reading}</p></details>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p class="prose"><a href="/blueprint/">Find your own Personal Year &rarr;</a></p>
+    </section>
+
+    <section id="a-question" class="lp-section wrap">
+      <div class="lp-q">
+        <span class="lp-q-lab">Something to think about, if it helps</span>
+        <p class="lp-q-text">{LIFE_PATH_QUESTION[n]}</p>
+      </div>
+    </section>
+
     <section class="lp-section wrap lp-next">
       <h2>Keep going</h2>
       <div class="lp-next-grid">
-        <a href="/" class="card-door">
+        <a href="/calculator/" class="card-door">
           <strong>Calculate your full chart</strong>
           <span>Your grid, planes, and every number.</span>
         </a>
@@ -270,6 +350,17 @@ const jsonLd = [
     }
 
     /* Supporting sections */
+    .lp-math { list-style: none; margin: 12px 0; padding: 0; font-family: var(--font-numeric); font-size: 16px; display: flex; flex-direction: column; gap: 4px; }
+    .lp-years { list-style: none; margin: 14px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-width: var(--measure); }
+    .lp-years li { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+    .lp-y-head { margin: 0; font-size: 16px; line-height: 1.6; }
+    .lp-y-n { display: inline-block; min-width: 1.4em; font-family: var(--font-display); font-size: 20px; color: var(--accent-tx); }
+    .lp-y-more summary { cursor: pointer; font-size: 15px; color: var(--accent-tx); margin-top: 6px; min-height: 32px; display: flex; align-items: center; }
+    .lp-y-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .lp-y-more p { margin-top: 6px; font-size: 15px; color: var(--text-muted); }
+    .lp-q { max-width: var(--measure); padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; display: flex; flex-direction: column; gap: 6px; }
+    .lp-q-lab { font-size: 14px; color: var(--accent-tx); }
+    .lp-q-text { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.5; }
     .lp-section {
       padding: 30px 20px 0;
     }
@@ -378,7 +469,7 @@ const jsonLd = [
   </style>
 
   <script>
-    // Lens essay: re-emphasise the right phrase per lens, recolour the numeral,
+    // Lens essay: re-emphasize the right phrase per lens, recolor the numeral,
     // and swap the note. No content is hidden; only emphasis changes.
     const PLANE_HEX: Record<string, string> = {
       mind: 'var(--plane-mind)',

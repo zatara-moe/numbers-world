@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Master Numbers 11, 22, and 33',description:'What master numbers are, why they are not reduced, and why calculators disagree about them.',author:{'@type':'Organization',name:'Numbers World'},publisher:{'@type':'Organization',name:'Numbers World'}},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Why do numerology calculators give different results?',acceptedAnswer:{'@type':'Answer',text:'Because they handle master numbers differently. Some preserve 11, 22, and 33; others reduce them to 2, 4, and 6.'}}]}];
+const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Master Numbers 11, 22, and 33',description:'What master numbers are, why they are not reduced, and why calculators disagree about them.',datePublished:'2024-01-01',dateModified:'2026-10-07',author:{'@type':'Organization',name:'Numbers World',url:'https://numbersworld.org/'},publisher:{'@type':'Organization',name:'Numbers World',url:'https://numbersworld.org/'}},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Why do numerology calculators give different results?',acceptedAnswer:{'@type':'Answer',text:'Because they handle master numbers differently. Some preserve 11, 22, and 33; others reduce them to 2, 4, and 6.'}}]}];
 ---
 <Base title="Master Numbers 11, 22, 33, and why calculators disagree" description="What master numbers are, why they are held rather than reduced, and why two calculators can give different results from the same birth date." path="/master-numbers/" jsonLd={jsonLd}>
   <article class="doc">
@@ -11,7 +11,7 @@ const jsonLd=[{'@context':'https://schema.org','@type':'Article',headline:'Maste
     <section id="the-33-question" class="doc-section wrap"><h2>The special case of 33</h2><p class="prose">The number 33 is contested even among people who accept master numbers. Many modern systems read it as the master teacher. But David Phillips, one of our main sources, holds that 33 is not a true master number at all, only a powerful 6. We treat this as a genuine open question rather than settling it, and the Life Path 33 page shows both readings side by side.</p></section>
     <section id="how-to-tell" class="doc-section wrap"><h2>How to tell which you are</h2><p class="prose">If your birth date sums to 11, 22, or 33 before the final reduction, you have a master number sitting in your chart, whether or not a given calculator preserves it. The honest answer is that you carry both readings: the intensity of the master number and the steadiness of its reduced root. Our calculator surfaces every master hiding in your date and shows you both, rather than choosing for you.</p></section>
     <section class="doc-section wrap doc-next"><h2>Related</h2><div class="doc-next-grid">
-      <a href="/" class="card-door"><strong>Find your numbers</strong><span>See any master numbers in your chart, both ways.</span></a>
+      <a href="/calculator/" class="card-door"><strong>Find your numbers</strong><span>See any master numbers in your chart, both ways.</span></a>
       <a href="/life-path/11/" class="card-door"><strong>Life Path 11</strong><span>The master number read in full.</span></a>
     </div></section>
   </article>

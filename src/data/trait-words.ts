@@ -29,17 +29,17 @@ export const TRAIT_WORDS: Record<number, string> = {
   //    (old "expressive" rejected: plane error, belonged to the 1)
   3: 'sharp',
 
-  // 4 · Physical centre · orderliness, practicality, organising (the square)
+  // 4 · Physical center · orderliness, practicality, organizing (the square)
   //    RATIFIED: methodical | alts: orderly, practical
   4: 'methodical',
 
-  // 5 · Soul centre (and centre of the whole chart) · love and freedom, compassion
+  // 5 · Soul center (and center of the whole chart) · love and freedom, compassion
   //    RATIFIED: freedom-loving | alts: compassionate, open
   //    DECISION: confirmed over "free-spirited" (hype drift). "freedom-loving"
   //    holds Phillips' "love and freedom of expression" without the drift.
   5: 'freedom-loving',
 
-  // 6 · Mind centre · creativity (brain-lobe integration); shadow = worry/stress
+  // 6 · Mind center · creativity (brain-lobe integration); shadow = worry/stress
   //    RATIFIED: creative | alts: imaginative, inventive
   //    (old "caring" rejected: not in Phillips' meaning of 6)
   6: 'creative',
@@ -64,9 +64,9 @@ export const TRAIT_WORDS: Record<number, string> = {
 
 // Plane-level trait, used when a pair shares two or more cells on one plane.
 // Grounded in Phillips' plane meanings (Ch. "The Meaning of Each Plane"):
-//   Physical = human activity, verbal expression, organisation, learning by doing
+//   Physical = human activity, verbal expression, organization, learning by doing
 //   Soul     = the heart, sensitivity, intuition, feeling, wisdom
-//   Mind     = the head, memory, thinking, analysing, idealism
+//   Mind     = the head, memory, thinking, analyzing, idealism
 // RATIFIED as-is; alternates documented.
 export const PLANE_TRAIT: Record<string, string> = {
   phys: 'hands-on',       // alts: practical, active
