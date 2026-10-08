@@ -88,7 +88,7 @@ const jsonLd = [
         {nums.map((n) => (
           <li id={`pinnacle-${n}`}>
             <span class="pn-num num">{n}</span>
-            <p>{PINNACLE_READING[n].plain}</p>
+            <p>{PINNACLE_READING[n].summary}</p>
           </li>
         ))}
       </ul>
@@ -202,11 +202,15 @@ const jsonLd = [
                     return `<li${Y === yr ? ' class="pn-y-now"' : ''}><span class="num">${Y}</span><span>age ${Y - y}</span><span>Personal Year ${py}: ${YEAR_SHORT[py]}</span></li>`;
                   })
                   .join('')}</ol></details>`;
+          const sameAsPrev = i > 0 && c.pinnacle === t.chapters[i - 1].pinnacle;
+          const repeatNote = sameAsPrev
+            ? `<p class="pn-repeat">The same number as your ${CHAPTER_NAME[i - 1].toLowerCase()}. Meeting it a second time is often about going deeper, not starting over.</p>`
+            : '';
           const q =
             st === 'past'
-              ? `<p class="pn-q"><span>To look back on, if it helps</span>${r.lookBack}</p>`
+              ? `<p class="pn-q"><span>To look back on, if it helps</span>${r.lookBack[i]}</p>`
               : st === 'now'
-                ? `<p class="pn-q"><span>For right now, if it helps</span>${r.now}</p>`
+                ? `<p class="pn-q"><span>For right now, if it helps</span>${r.now[i]}</p>`
                 : `<p class="pn-ahead">Named here so you can recognize it when you get there. It is not a forecast.</p>`;
           const next = t.chapters[i + 1];
           const turn = next
@@ -216,7 +220,7 @@ const jsonLd = [
               <div class="pn-ch-head"><span class="pn-ch-name">${CHAPTER_NAME[c.n - 1]}</span><span class="pn-pill">${pill}</span></div>
               <p class="pn-span">${span(c)}</p>
               <p class="pn-big"><span class="num">${c.pinnacle}</span>${r.short}${c.pinnacleAlt ? ` <span class="pn-alt">(some books read it as ${c.pinnacleAlt})</span>` : ''}</p>
-              <p class="pn-plain">${r.plain}</p>
+              ${repeatNote}<p class="pn-plain">${r.plain[i]}</p>
               <p class="pn-chal">Challenge ${c.challenge}: ${CHALLENGE_SHORT[c.challenge]}. <a href="/other-numbers/#challenge-${c.challenge}">What Goodwin says</a></p>
               ${q}${years}${st === 'ahead' ? '' : noteBlock(c.n)}
             </li>${turn}`;
@@ -309,6 +313,7 @@ const jsonLd = [
     .pn-form button { font: inherit; font-size: 16px; padding: 10px 18px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: #fff; cursor: pointer; }
 
     .pn-out { display: flex; flex-direction: column; gap: 20px; max-width: 44rem; margin-top: 8px; }
+    .pn-out[hidden] { display: none; }
     .pn-where { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.45; }
     .pn-where :global(b) { font-weight: 500; color: var(--accent-tx); }
 
@@ -345,6 +350,7 @@ const jsonLd = [
     .pn-chapters :global(.pn-big .num) { font-size: 30px; color: var(--accent-tx); margin-right: 10px; }
     .pn-chapters :global(.pn-alt) { font-family: var(--font-body, inherit); font-size: 14px; color: var(--text-muted); }
     .pn-chapters :global(.pn-plain) { font-size: 16px; line-height: 1.65; }
+    .pn-chapters :global(.pn-repeat) { font-size: 14px; color: var(--text-muted); font-style: italic; margin-bottom: -2px; }
     .pn-chapters :global(.pn-chal) { font-size: 14px; color: var(--text-muted); }
     .pn-chapters :global(.pn-q) { padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-family: var(--font-display); font-size: 18px; line-height: 1.45; }
     .pn-chapters :global(.pn-q span) { display: block; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-tx); margin-bottom: 4px; font-family: var(--font-body, system-ui); }

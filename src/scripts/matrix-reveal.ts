@@ -80,6 +80,7 @@ class MatrixReveal extends HTMLElement {
   private renderIntro() {
     this.innerHTML = `
       <div class="mx-intro">
+        <p class="mx-intro-lede">Most calculators hand you forty numbers at once, then sell you the meaning. We start where the chart actually begins, at the center, and let you open outward when you are ready. Every position is named. Every arcana is shown as a pair, a conscious path and a shadow path, because none of them is a verdict.</p>
         <div class="mx-inline">
           <label class="mx-dob-label" for="mx-dob-input">Your date of birth</label>
           <input class="mx-dob" id="mx-dob-input" type="date" value="${this.initialDob()}" aria-label="Your date of birth" />
@@ -120,20 +121,26 @@ class MatrixReveal extends HTMLElement {
         <span class="mx-datechip-txt">Reading for ${dateLabel}</span>
         <button class="mx-datechip-change" type="button">change date</button>
       </div>
-      <div class="mx-chart">
-        <svg class="mx-lines" viewBox="0 0 420 420" aria-hidden="true"></svg>
-        <div class="mx-nodes"></div>
-      </div>
-      <div class="mx-ringctl">
-        <button class="mx-expand" type="button">Reveal the four directions &darr;</button>
-        <p class="mx-ringlabel">Next: your four life directions</p>
-      </div>
-      <div class="mx-detail" role="status" aria-live="polite"></div>
-      <div class="mx-overlays" hidden>
-        <span class="mx-ov-lab">Overlays</span>
-        <button class="mx-ov" data-o="love" type="button">love line</button>
-        <button class="mx-ov" data-o="money" type="button">money line</button>
-        <button class="mx-ov" data-o="tail" type="button">karmic tail</button>
+      <div class="mx-cols">
+        <div class="mx-col-left">
+          <div class="mx-chart">
+            <svg class="mx-lines" viewBox="0 0 420 420" aria-hidden="true"></svg>
+            <div class="mx-nodes"></div>
+          </div>
+          <div class="mx-ringctl">
+            <button class="mx-expand" type="button">Reveal the four directions &darr;</button>
+            <p class="mx-ringlabel">Next: your four life directions</p>
+          </div>
+          <div class="mx-overlays" hidden>
+            <span class="mx-ov-lab">Overlays</span>
+            <button class="mx-ov" data-o="love" type="button">love line</button>
+            <button class="mx-ov" data-o="money" type="button">money line</button>
+            <button class="mx-ov" data-o="tail" type="button">karmic tail</button>
+          </div>
+        </div>
+        <div class="mx-col-right">
+          <div class="mx-detail" role="status" aria-live="polite"></div>
+        </div>
       </div>
       <p class="mx-frame">
         Calculated transparently from your birth date. The Destiny Matrix was

@@ -54,7 +54,6 @@ const jsonLd = [
   <PageHeader
     eyebrow="The Destiny Matrix"
     title="Your matrix, <b>one ring at a time</b>"
-    lede="Most calculators hand you forty numbers at once, then sell you the meaning. We start where the chart actually begins, at the center, and let you open outward when you are ready. Every position is named. Every arcana is shown as a pair, a conscious path and a shadow path, because none of them is a verdict."
     tight
   />
 
@@ -70,6 +69,7 @@ const jsonLd = [
     .mx-wrap { padding: 16px 20px 40px; }
 
     :global(.mx-intro) { max-width: var(--measure); }
+    :global(.mx-intro-lede) { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 22px; }
     :global(.mx-inline) { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     :global(.mx-dob-label) {
       font-size: 14px; font-weight: 500; color: var(--text-muted);
@@ -100,7 +100,7 @@ const jsonLd = [
     }
     :global(.mx-datechip-change:hover) { color: var(--accent); }
 
-    :global(.mx-chart) { position: relative; width: 100%; max-width: 420px; height: 420px; margin: 0 auto; }
+    :global(.mx-chart) { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto; }
     :global(.mx-lines) { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
     :global(.mx-nodes) { position: absolute; inset: 0; }
 
@@ -137,9 +137,13 @@ const jsonLd = [
     :global(.mx-expand:hover) { border-color: var(--text-muted); }
     :global(.mx-ringlabel) { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
 
+    :global(.mx-cols) { display: flex; gap: 28px; align-items: flex-start; }
+    :global(.mx-col-left) { flex: 0 0 auto; width: 100%; max-width: 420px; }
+    :global(.mx-col-right) { flex: 1 1 0; min-width: 0; padding-top: 8px; }
+
     :global(.mx-detail) {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      padding: 18px 20px; min-height: 150px; max-width: var(--measure); margin: 0 auto;
+      padding: 18px 20px; min-height: 150px;
     }
     :global(.mx-d-head) { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     :global(.mx-d-num) {
@@ -151,7 +155,7 @@ const jsonLd = [
     :global(.mx-d-name) { font-family: var(--font-display); font-size: 18px; }
     :global(.mx-d-label) { font-size: 12px; color: var(--text-muted); }
     :global(.mx-d-blurb) { font-size: 14px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
-    :global(.mx-d-paths) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    :global(.mx-d-paths) { display: grid; grid-template-columns: 1fr; gap: 10px; }
     :global(.mx-d-path) { padding: 10px 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--border-strong); }
     :global(.mx-d-conscious) { border-left-color: var(--soul); background: var(--soul-bg); }
     :global(.mx-d-shadow) { border-left-color: var(--border-strong); background: var(--bg); }
@@ -163,7 +167,7 @@ const jsonLd = [
     :global(.mx-d-conscious .mx-d-ptxt) { color: var(--soul-tx); }
     :global(.mx-d-foot) { font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic; }
 
-    :global(.mx-overlays) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 16px auto 0; max-width: var(--measure); }
+    :global(.mx-overlays) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
     :global(.mx-ov-lab) { font-size: 12px; color: var(--text-muted); }
     :global(.mx-ov) {
       padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border);
@@ -179,6 +183,10 @@ const jsonLd = [
     }
     :global(.mx-frame a) { color: var(--accent-tx); font-weight: 500; text-decoration: underline; white-space: nowrap; }
 
+    @media (max-width: 660px) {
+      :global(.mx-cols) { flex-direction: column; }
+      :global(.mx-col-right) { width: 100%; }
+    }
     @media (max-width: 560px) {
       :global(.mx-d-paths) { grid-template-columns: 1fr; }
     }
