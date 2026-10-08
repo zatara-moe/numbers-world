@@ -21,7 +21,6 @@ import { setStoredDate } from './presence-store';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const CX = 210, CY = 210, R = 155;
-const PLUM = 'var(--accent)';
 const HUE: Record<string, string> = {
   E: 'var(--accent)',
   A: 'var(--soul)', C: 'var(--phys)', B: 'var(--mind)', D: 'var(--mind)',
@@ -47,18 +46,35 @@ class MatrixReveal extends HTMLElement {
   private sel: string = 'E';
   private overlays = { love:false, money:false, tail:false };
 
-  connectedCallback() { this.renderIntro(); }
+  connectedCallback() {
+    const stored = getStoredDate();
+    if (stored) {
+      this.launchReveal(stored.day, stored.month, stored.year);
+    } else {
+      this.renderIntro();
+    }
+  }
 
-  /** The shared birth date as an ISO string for the native date input, or the
-   *  an empty field if the site does not know the visitor yet. The date
-   *  is the same person's birth date across systems; only interpretation is
-   *  firewalled between Pythagorean and Matrix, not the input itself. */
+  private formatDate(d: number, mo: number, y: number): string {
+    return `${MONTHS[mo - 1]} ${d}, ${y}`;
+  }
+
   private initialDob(): string {
     const s = getStoredDate();
     if (!s) return '';
     const mm = String(s.month).padStart(2, '0');
     const dd = String(s.day).padStart(2, '0');
     return `${s.year}-${mm}-${dd}`;
+  }
+
+  /** Skip the form, compute immediately, go straight to the chart. */
+  private launchReveal(d: number, mo: number, y: number) {
+    this.m = computeMatrix(d, mo, y);
+    this.ring = 0; this.sel = 'E';
+    this.renderStage(this.formatDate(d, mo, y));
+    this.bindStage();
+    this.render();
+    this.showDetail('E');
   }
 
   private renderIntro() {
@@ -71,30 +87,6 @@ class MatrixReveal extends HTMLElement {
         </div>
         <p class="mx-err" hidden aria-live="polite">Please enter your date of birth to continue.</p>
         <p class="mx-hint">Nothing is stored or sent. Your date is read here, in your browser, and nowhere else.</p>
-      </div>
-      <div class="mx-stage" hidden>
-        <div class="mx-chart">
-          <svg class="mx-lines" viewBox="0 0 420 420" aria-hidden="true"></svg>
-          <div class="mx-nodes"></div>
-        </div>
-        <div class="mx-ringctl">
-          <button class="mx-expand" type="button">Open next ring &darr;</button>
-          <p class="mx-ringlabel">Ring 1 of 3 &middot; the center</p>
-        </div>
-        <div class="mx-detail" role="status" aria-live="polite"></div>
-        <div class="mx-overlays" hidden>
-          <span class="mx-ov-lab">Overlays</span>
-          <button class="mx-ov" data-o="love" type="button">love line</button>
-          <button class="mx-ov" data-o="money" type="button">money line</button>
-          <button class="mx-ov" data-o="tail" type="button">karmic tail</button>
-        </div>
-        <p class="mx-frame">
-          Calculated transparently from your birth date. The Destiny Matrix was
-          arranged in 2006 by Natalia Ladini from tarot, kabbalah, and numerology.
-          Here you can see both its math and its age.
-          <a href="/matrix/method/">See the method &rarr;</a>
-          <a href="/matrix/vs-numerology/">Is this the same as numerology? &rarr;</a>
-        </p>
       </div>`;
 
     const go = this.querySelector<HTMLButtonElement>('.mx-go')!;
@@ -111,15 +103,8 @@ class MatrixReveal extends HTMLElement {
       err.setAttribute('hidden', '');
       const [y, mo, d] = dob.value.split('-').map(Number);
       setStoredDate(mo, d, y);
-      this.m = computeMatrix(d, mo, y);
-      this.ring = 0; this.sel = 'E';
-      this.querySelector('.mx-intro')!.setAttribute('hidden', '');
-      this.querySelector('.mx-stage')!.removeAttribute('hidden');
-      this.bindStage();
-      this.render();
-      this.showDetail('E');
+      this.launchReveal(d, mo, y);
     });
-    // Clear error state as soon as a date is chosen
     dob.addEventListener('change', () => {
       if (dob.value) {
         dob.classList.remove('mx-dob--err');
@@ -128,14 +113,49 @@ class MatrixReveal extends HTMLElement {
     });
   }
 
+  /** Build the stage HTML. dateLabel is the formatted birth date shown in the chip. */
+  private renderStage(dateLabel: string) {
+    this.innerHTML = `
+      <div class="mx-datechip">
+        <span class="mx-datechip-txt">Reading for ${dateLabel}</span>
+        <button class="mx-datechip-change" type="button">change date</button>
+      </div>
+      <div class="mx-chart">
+        <svg class="mx-lines" viewBox="0 0 420 420" aria-hidden="true"></svg>
+        <div class="mx-nodes"></div>
+      </div>
+      <div class="mx-ringctl">
+        <button class="mx-expand" type="button">Reveal the four directions &darr;</button>
+        <p class="mx-ringlabel">Next: your four life directions</p>
+      </div>
+      <div class="mx-detail" role="status" aria-live="polite"></div>
+      <div class="mx-overlays" hidden>
+        <span class="mx-ov-lab">Overlays</span>
+        <button class="mx-ov" data-o="love" type="button">love line</button>
+        <button class="mx-ov" data-o="money" type="button">money line</button>
+        <button class="mx-ov" data-o="tail" type="button">karmic tail</button>
+      </div>
+      <p class="mx-frame">
+        Calculated transparently from your birth date. The Destiny Matrix was
+        arranged in 2006 by Natalia Ladini from tarot, kabbalah, and numerology.
+        Here you can see both its math and its age.
+        <a href="/matrix/method/">See the method &rarr;</a>
+        <a href="/matrix/vs-numerology/">Is this the same as numerology? &rarr;</a>
+      </p>`;
+
+    this.querySelector('.mx-datechip-change')!.addEventListener('click', () => this.renderIntro());
+  }
+
   private bindStage() {
     this.querySelector('.mx-expand')!.addEventListener('click', () => {
       if (this.ring < 2) { this.ring++; this.render(); }
-      const label = this.ring === 1 ? 'Ring 2 of 3 &middot; the four directions'
-                  : 'Ring 3 of 3 &middot; the integration points';
-      this.querySelector('.mx-ringlabel')!.innerHTML = label;
+      if (this.ring === 1) {
+        (this.querySelector<HTMLButtonElement>('.mx-expand'))!.innerHTML = 'Reveal the bridge points &darr;';
+        this.querySelector('.mx-ringlabel')!.textContent = 'Next: the integration points';
+      }
       if (this.ring === 2) {
         this.querySelector<HTMLButtonElement>('.mx-expand')!.hidden = true;
+        this.querySelector('.mx-ringlabel')!.textContent = '';
         this.querySelector<HTMLDivElement>('.mx-overlays')!.removeAttribute('hidden');
       }
     });
@@ -153,7 +173,17 @@ class MatrixReveal extends HTMLElement {
     if (!this.m) return;
     const nodesEl = this.querySelector('.mx-nodes')!;
     const linesEl = this.querySelector('.mx-lines')!;
+    const chartEl = this.querySelector('.mx-chart')!;
+    chartEl.setAttribute('data-ring', String(this.ring));
+
     let lines = '';
+
+    // At ring 0, ghost dashed circles hint at where the outer rings will appear.
+    if (this.ring === 0) {
+      lines += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="var(--border-strong)" stroke-dasharray="5 7" stroke-width="1.5" opacity="0.45"/>`;
+      lines += `<circle cx="${CX}" cy="${CY}" r="${R * 0.62}" fill="none" stroke="var(--border)" stroke-dasharray="3 5" stroke-width="1" opacity="0.3"/>`;
+    }
+
     if (this.ring >= 1) {
       lines += `<path d="M${CX},${CY-R} L${CX-R},${CY} L${CX},${CY+R} L${CX+R},${CY} Z" fill="none" stroke="var(--border-strong)" stroke-width="1"/>`;
     }
@@ -165,9 +195,6 @@ class MatrixReveal extends HTMLElement {
     }
     linesEl.innerHTML = lines;
 
-    const chartEl = this.querySelector('.mx-chart')!;
-    chartEl.setAttribute('data-ring', String(this.ring));
-
     let html = '';
     for (const n of LAYOUT) {
       const visible = n.ring <= this.ring;
@@ -175,14 +202,13 @@ class MatrixReveal extends HTMLElement {
       const val = this.m[n.id] as number;
       const sz = n.ring === 0 ? 58 : n.ring === 1 ? 46 : 38;
       const hue = HUE[n.id];
-      // At ring 0 the chart is a compact box; center the lone node in it.
-      const topPct = (this.ring === 0 && n.ring === 0) ? 44 : (n.y / 420 * 100);
+      const topPct = n.y / 420 * 100;
       html += `<button class="mx-node${visible ? '' : ' is-hidden'}${n.id === this.sel ? ' is-sel' : ''}"
         data-id="${n.id}" type="button"
         style="left:${(n.x/420*100).toFixed(2)}%;top:${topPct.toFixed(2)}%;width:${sz}px;height:${sz}px;--h:${hue};font-size:${n.ring===0?18:15}px;">${val}</button>`;
       if (visible && n.ring <= 1) {
         const baseLy = n.ring === 0 ? n.y + 44 : (n.y < CY ? n.y - 40 : n.y + 40);
-        const lyPct = (this.ring === 0 && n.ring === 0) ? 66 : (baseLy / 420 * 100);
+        const lyPct = baseLy / 420 * 100;
         html += `<span class="mx-nlabel" style="left:${(n.x/420*100).toFixed(2)}%;top:${lyPct.toFixed(2)}%;">${meta.label}</span>`;
       }
     }
