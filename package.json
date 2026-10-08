@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "og": "node scripts/generate-og.mjs && node scripts/rasterize-og.mjs",
-    "build": "npm run og && node scripts/validate-astrology-firewall.mjs && astro build",
+    "build": "npm run og && node scripts/validate-astrology-firewall.mjs && astro build && node scripts/validate-card-copy.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

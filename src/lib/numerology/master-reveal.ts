@@ -7,8 +7,15 @@
  *  - returning the full reduction trace (the reveal data),
  *  - listing every 11/22/33 hiding in month, day, year, or total, with location.
  *
+ * It also works the Life Path the other common way (month, day, and year each
+ * reduced first, then added), because about 1 birth date in 7 lands on a
+ * different number that way. Phillips adds every digit at once ("totals of 29,
+ * 38 and 47 result in Ruling Number 11's"), and so does this site, but a reader
+ * who used the other method elsewhere deserves to see why the numbers differ.
+ *
  * masterReveal(m,d,y) => {
  *   lifePath, lifePathStrict, diverges, divergenceReason,
+ *   lifePathByParts, methodNote,
  *   trace{ units:{month,day,year}, finalTrace }, hiddenMasters[], plane
  * }
  */
@@ -41,6 +48,10 @@ export interface MasterRevealResult {
   };
   hiddenMasters: HiddenMaster[];
   plane: Plane;
+  /** The Life Path worked the other common way: each part reduced, then added. */
+  lifePathByParts: number;
+  /** Plain-language note when the two adding methods disagree; null when they agree. */
+  methodNote: string | null;
 }
 
 function unitTrace(raw: number): UnitTrace {
@@ -123,6 +134,13 @@ export function masterReveal(m: number, d: number, y: number): MasterRevealResul
         ? `Your date sums to 33, a contested master. We follow Phillips in reading the Life Path as 6, but many systems read a 33 here. Both readings are shown.`
         : null;
 
+  const partSum = units.month.reduced + units.day.reduced + units.year.reduced;
+  const lifePathByParts = reduce(partSum);
+  const methodNote =
+    lifePathByParts !== lifePath
+      ? `Some books, Goodwin's among them, reduce the month, day, and year separately first: ${units.month.reduced} + ${units.day.reduced} + ${units.year.reduced} = ${partSum}, which gives ${lifePathByParts}. David Phillips adds every digit at once, and this site follows him, so your Life Path here is ${lifePath}. If another calculator showed you ${lifePathByParts}, this is why.`
+      : null;
+
   return {
     lifePath,
     lifePathStrict,
@@ -131,5 +149,7 @@ export function masterReveal(m: number, d: number, y: number): MasterRevealResul
     trace: { units, finalTrace, total },
     hiddenMasters,
     plane: planeOf(lifePath),
+    lifePathByParts,
+    methodNote,
   };
 }

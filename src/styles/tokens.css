@@ -79,6 +79,7 @@
   --mind-bg: #f6f5f9;
   --accent-bg: #f0ebf2;
   --accent-tx: #5a3f63;
+  --on-accent: #ffffff;  /* text on a filled accent button or chip */
   --border-accent: #c9b3d0;
 
   /* An empty plane cell reads as "unfilled," never deficient. */
@@ -100,8 +101,8 @@
 /* Dark theme, first-class, not bolted-on. Muted hues lifted for legibility. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0c0e;
-  --surface: #151517;
+  --bg: #111019;        /* deep violet-ink, so plane glows read as night sky */
+  --surface: #1c1a22;
   --text: #ececee;
   --text-muted: #9a9aa2;
   --border: rgba(255, 255, 255, 0.1);
@@ -122,9 +123,10 @@
   --accent-hover: #b89ac1;
   --accent-bg: rgba(124, 90, 134, 0.18);
   --accent-tx: #bfa3c8;
+  --on-accent: #17121b;  /* deep ink: white on the lifted dark plum fails contrast */
   --border-accent: rgba(169, 139, 179, 0.4);
 
-  --cell-empty: #1a1a1c;
+  --cell-empty: #1a1820;
   --cell-empty-border: rgba(255, 255, 255, 0.1);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
@@ -457,7 +459,7 @@ select:focus-visible {
   cursor: pointer;
   transition: background 120ms var(--ease), color 120ms var(--ease);
 }
-.nw-recog-change:hover { background: var(--accent); color: #fff; }
+.nw-recog-change:hover { background: var(--accent); color: var(--on-accent); }
 .nw-recog-change:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bp-chip-slot:empty, .yg-chip-slot:empty, .reveal-chip-slot:empty, .cm-chip-slot:empty { display: none; }
 

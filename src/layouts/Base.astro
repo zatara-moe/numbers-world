@@ -139,7 +139,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#111019" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Numbers World" />
@@ -221,7 +221,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         <a href="/today/" class="today-pill">
           <span class="today-num" data-ud-num>{todayNum}</span>
           <span class="today-txt">
-            <span class="today-l1">Today is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span></span>
+            <span class="today-l1">Everyone's day is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span></span>
             <span class="today-l2">a day for <span class="today-word" data-ud-word>{todayWord}</span></span>
           </span>
         </a>
@@ -343,7 +343,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       <nav class="drawer-nav" aria-label="Mobile primary">
         <a href="/today/" class="drawer-today">
           <span class="drawer-today-num" data-ud-num>{todayNum}</span>
-          <span>Today is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span>, a day for <span data-ud-word>{todayWord}</span></span>
+          <span>Everyone's day is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span>, a day for <span data-ud-word>{todayWord}</span></span>
         </a>
         {navGroups.map((group) => (
           <div class="drawer-group">
@@ -658,7 +658,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       .strip-dim { color: rgba(255, 255, 255, 0.58); font-size: 12.5px; }
       .strip-hot {
         font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-        background: var(--accent); color: #fff; border-radius: 4px; padding: 1px 5px; font-weight: 600;
+        background: var(--accent); color: var(--on-accent); border-radius: 4px; padding: 1px 5px; font-weight: 600;
       }
       .strip-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.2); }
       .strip-right { margin-left: auto; display: flex; gap: 14px; }

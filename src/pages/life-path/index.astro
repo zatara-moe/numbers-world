@@ -6,15 +6,11 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import HubCard from '../../components/HubCard.astro';
-import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
 import { meaningFor } from '../../data/meanings';
+import { planeOf, PLANE_NAME } from '../../lib/numerology/planes';
+import { lifePathCardLine } from '../../lib/card-copy';
 
 const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33];
-
-const PHYSICAL = [1, 4, 7, 22];
-const SOUL = [2, 5, 8, 11];
-const planeOf = (n: number) =>
-  PHYSICAL.includes(n) ? 'physical' : SOUL.includes(n) ? 'soul' : 'mind';
 
 const jsonLd = [
   {
@@ -52,7 +48,7 @@ const jsonLd = [
   <PageHeader
     eyebrow="The meanings"
     title="The <b>Life Path</b>, one to thirty-three"
-    lede="Your Life Path is the single number your full birth date reduces to. It is the most-read number in numerology, the closest thing to a through-line the tradition offers. Here is what each one means, how it is calculated, and where the traditions genuinely disagree."
+    lede="Your Life Path is the single number your full birth date reduces to. It is the most-read number in numerology, the closest thing to a through-line the tradition offers. Here is what each one means, how it is calculated, and where the traditions genuinely disagree. Each card also names the number's plane: the row it sits in on the birth-date grid, Mind, Soul, or Physical."
   />
   <div class="wrap hub-cta-wrap">
     <a href="/calculator/" class="hub-cta">Calculate yours &rarr;</a>
@@ -62,18 +58,17 @@ const jsonLd = [
     <div class="hub-grid">
       {numbers.map((n) => {
         const m = meaningFor(n);
-        const c = LIFE_PATH_CONTENT[n];
         const master = n === 11 || n === 22 || n === 33;
         const plane = planeOf(n);
-        const planeShort = plane === 'physical' ? 'phys' : plane;
         return (
           <HubCard
             href={`/life-path/${n}/`}
             num={n}
             title={m.title}
-            essence={c.essence}
-            plane={planeShort}
-            master={master}
+            essence={lifePathCardLine(n)}
+            tag={`${PLANE_NAME[plane]} plane · ${master ? 'Master number' : m.keyword}`}
+            action={`Read Life Path ${n}`}
+            plane={plane}
           />
         );
       })}
@@ -99,16 +94,14 @@ const jsonLd = [
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
-
-
-
-    @media (max-width: 640px) {
-      .hub-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 900px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .hub-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </Base>

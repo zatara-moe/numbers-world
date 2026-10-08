@@ -83,6 +83,12 @@ const jsonLd = [
             <p class="app-err" data-df-err hidden style="margin-top:8px"></p>
           </form>
           <p class="app-small">Your date stays on this device. <a class="app-link" href="#sample">See a sample story first</a></p>
+          <div class="hp-next">
+            <p class="app-label">What we will read together</p>
+            {STORY_PARTS.map((p, i) => (
+              <div class="app-row"><span class="app-chip app-chip--sm">{i + 1}</span><span class="app-row-txt"><span class="app-row-main">{p.title}</span><span class="app-row-sub">{p.sub}</span></span></div>
+            ))}
+          </div>
         </div>
 
         <div class="app-card app-card--pad">
@@ -91,12 +97,6 @@ const jsonLd = [
           <NumberLookup />
         </div>
 
-        <div class="app-card">
-          <p class="app-label">What we will read together</p>
-          {STORY_PARTS.map((p, i) => (
-            <div class="app-row"><span class="app-chip app-chip--sm">{i + 1}</span><span class="app-row-txt"><span class="app-row-main">{p.title}</span><span class="app-row-sub">{p.sub}</span></span></div>
-          ))}
-        </div>
       </div>
 
       <aside class="app-card app-card--pad hp-sample" id="sample" aria-label="A sample story">
@@ -126,6 +126,26 @@ const jsonLd = [
   </div>
 
   <style>
+    /* Soft atmosphere behind the welcome area, built only from the plane tints,
+       so it is a faint wash in light mode and a night-sky glow in dark mode. */
+    .hp { position: relative; isolation: isolate; }
+    .hp::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: 620px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, var(--mind-bg), transparent 55%),
+        radial-gradient(circle at 88% 70%, var(--phys-bg), transparent 55%),
+        radial-gradient(circle at 55% 0%, var(--accent-bg), transparent 45%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 35%, transparent 80%);
+      mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 35%, transparent 80%);
+    }
+    .hp-next { display: flex; flex-direction: column; border-top: 1px solid var(--border); padding-top: 4px; }
+    .hp-next > .app-label { padding: 12px 0 2px; }
+    .hp-next > .app-label + .app-row { border-top: 0; }
     .hp-cols { display: grid; gap: 24px; }
     .hp-lead { margin-top: 12px; }
     .hp-gap { margin-top: 16px; }

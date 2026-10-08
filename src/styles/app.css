@@ -64,7 +64,7 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 
 .app-chip { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--accent-bg); color: var(--accent-tx); display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-weight: 500; font-size: 18px; }
 .app-chip--sm { flex-basis: 32px; height: 32px; font-size: 14px; border-radius: 50%; }
-.app-chip--on { background: var(--accent); color: #fff; }
+.app-chip--on { background: var(--accent); color: var(--on-accent); }
 .app-chip svg { width: 20px; height: 20px; }
 
 .app-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -90,8 +90,8 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 .app-math { font-family: var(--font-numeric); font-size: 18px; opacity: 1; }
 
 /* Buttons */
-.app-btn { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-size: var(--app-body); font-weight: 500; text-decoration: none; cursor: pointer; }
-.app-btn:hover { background: var(--accent-hover); color: #fff; }
+.app-btn { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font: inherit; font-size: var(--app-body); font-weight: 500; text-decoration: none; cursor: pointer; }
+.app-btn:hover { background: var(--accent-hover); color: var(--on-accent); }
 @media (min-width: 900px) { .app-btn--auto { width: auto; align-self: flex-start; } }
 .app-link { font-size: var(--app-small); font-weight: 500; color: var(--accent-tx); background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .app-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
@@ -110,7 +110,7 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 .tl-seg { display: grid; grid-template-columns: 60px 16px minmax(0, 1fr); gap: 12px; }
 .tl-when { position: relative; display: flex; flex-direction: column; align-items: flex-end; padding-right: 8px; }
 .tl-year { font-family: var(--font-numeric); font-weight: 500; font-size: 15px; line-height: 16px; }
-.tl-age { font-size: 13px; color: var(--text-muted); }
+.tl-age { font-size: 14px; color: var(--text-muted); }
 .tl-rail { position: relative; }
 .tl-rail::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 6px; background: var(--seg); }
 .tl-seg:first-child .tl-rail::before { border-radius: 4px 4px 0 0; }
@@ -129,15 +129,16 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 .tl-card-more { display: none; padding-top: 8px; font-size: 15px; line-height: 1.5; }
 .tl-card[aria-expanded='true'] .tl-card-more { display: block; }
 .tl-card-more .app-small { display: block; margin-top: 6px; }
-.tl-here { display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 500; width: max-content; }
+.tl-card-more .tl-repeat { margin: 0 0 8px; }
+.tl-here { display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 500; width: max-content; }
 
 /* ---------- Cycle strip: nine years ---------- */
 .cy { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
 .cy span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .cy b { width: 100%; height: 44px; border-radius: 10px; background: var(--accent-bg); color: var(--accent-tx); font-family: var(--font-numeric); font-weight: 500; font-size: 17px; display: flex; align-items: center; justify-content: center; }
 .cy .is-future b { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
-.cy .is-now b { background: var(--accent); color: #fff; }
-.cy i { font-style: normal; font-family: var(--font-numeric); font-size: 11px; color: var(--text-muted); }
+.cy .is-now b { background: var(--accent); color: var(--on-accent); }
+.cy i { font-style: normal; font-family: var(--font-numeric); font-size: 12px; color: var(--text-muted); }
 .cy .is-now i { color: var(--text); font-weight: 500; }
 .cy-wrap { padding: 4px 0 12px 54px; display: flex; flex-direction: column; gap: 8px; }
 
@@ -146,7 +147,17 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 @media (min-width: 900px) { .gr { --gr: 330px; } }
 .gr span { border-radius: 14px; background: var(--accent-bg); color: var(--accent-tx); display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-weight: 500; font-size: calc(var(--gr, 264px) * 0.09); }
 .gr span.is-empty { background: transparent; border: 1.5px dashed var(--border-strong); }
-.gr svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gr svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+/* The digit sits above the pattern lines on a backing the same color as its
+   cell, so a line passes behind the number instead of through it. */
+.gr span b { position: relative; z-index: 2; display: inline-flex; align-items: baseline; gap: 2px; padding: 2px 8px; border-radius: 10px; font-weight: 500; background: linear-gradient(var(--accent-bg), var(--accent-bg)), var(--bg); }
+.gr span b small { font-size: 0.5em; font-weight: 500; color: var(--text-muted); }
+/* Row names beside the grid: Mind on top, Soul in the middle, Physical below. */
+.gr-wrap { display: flex; justify-content: center; align-items: stretch; gap: 12px; }
+.gr-wrap .gr { margin: 0; }
+.gr-rows { display: grid; grid-template-rows: repeat(3, 1fr); gap: 8px; height: var(--gr, 264px); }
+.gr-rows span { display: flex; align-items: center; justify-content: flex-end; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+@media (min-width: 900px) { .gr-rows { --gr: 330px; } }
 .gr line { stroke-width: 6; stroke-linecap: round; opacity: 0.55; }
 .gr line.is-open { stroke-dasharray: 2 10; opacity: 0.6; }
 .app-swatch { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; }

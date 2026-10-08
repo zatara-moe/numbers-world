@@ -79,7 +79,7 @@ class NwToday extends HTMLElement {
           <a class="app-tile" href="/story/#3"><span class="app-label">Year</span><span class="app-tile-n">${py}</span><span class="app-tile-t">${YEAR_SHORT[py]}</span></a>
           ${ch ? `<a class="app-tile" href="/story/#2"><span class="app-label">Chapter</span><span class="app-tile-n">${ch.pinnacle}</span><span class="app-tile-t">${chShort}</span></a>` : ''}
         </div>
-        <p class="app-small">The universal day is ${aN(ud)}: ${DAY_RICH[ud].toLowerCase()} Yours is your own thread inside it.</p>
+        <p class="app-small">${ud === pd ? `Everyone's day today is also ${aN(ud)}, so your own day and the shared one line up.` : `Everyone's day today is ${aN(ud)}, a day for ${DAY_WORDS[ud]}. Yours is ${aN(pd)}, your own thread inside it.`}</p>
         <div class="app-card"><p class="app-label">Coming up for you</p>${coming}</div>
         ${seasonCard}
         <div class="app-card" id="how">

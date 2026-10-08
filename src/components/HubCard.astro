@@ -1,20 +1,29 @@
 ---
 /**
- * HubCard.astro: the single grid-card used by every hub page.
+ * HubCard.astro: the single grid card used by every hub page
+ * (/numbers/, /life-path/, /angel-numbers/).
  *
- * Replaces three near-identical systems (hub-card on /numbers and /life-path,
- * an-tile on /angel-numbers). Same anatomy everywhere: a big numeral or
- * sequence, a title, and one essence line, optionally plane-tinted with a
- * master-number badge. This is what stops the three hub pages from each having
- * their own card styling that drifts apart.
+ * One anatomy everywhere, five slots, always in this order:
+ *   1. tag      , where the item sits plus one keyword, plain text with a dot
+ *   2. num      , the big numeral or sequence
+ *   3. title    , the archetype or sequence name, exactly as in the data
+ *   4. essence  , one or two real sentences pulled from the data (never a
+ *                 keyword list; scripts/validate-card-copy.mjs fails the build
+ *                 if a card description is under 8 words or reads as a list)
+ *   5. action   , the footer, pinned to the bottom so it lines up across a row,
+ *                 saying exactly where the tap goes
+ *
+ * Alignment: the hub grid must be a CSS grid. Cards use subgrid to share five
+ * row lines with their neighbors, so every slot lines up across a row.
+ *
+ * The card never writes its own words. Every string arrives through props
+ * from a data file, so one correction in the data fixes every card.
  *
  * Props:
- *   href    , where the card links
- *   num     , the big display value (a number 1-9, a Life Path, or a sequence like '111')
- *   title   , the card's name (e.g. 'The Pioneer')
- *   essence , one short line under the title
- *   plane   , optional 'phys' | 'soul' | 'mind' to tint the numeral
- *   master  , optional; shows a small 'Master number' badge
+ *   href, num, title, essence, tag, action
+ *   plane , optional 'phys' | 'soul' | 'mind'; tints the surface, dot and
+ *           numeral. Angel numbers pass no plane (they stay outside the
+ *           birth-number plane system), so they use the plum accent.
  */
 
 export interface Props {
@@ -22,29 +31,41 @@ export interface Props {
   num: string | number;
   title: string;
   essence: string;
+  tag: string;
+  action: string;
   plane?: 'phys' | 'soul' | 'mind';
-  master?: boolean;
 }
 
-const { href, num, title, essence, plane, master = false } = Astro.props;
+const { href, num, title, essence, tag, action, plane } = Astro.props;
 const planeClass = plane ? `hubcard--${plane}` : '';
+const isSeq = String(num).length >= 3;
 ---
 
 <a href={href} class:list={['hubcard', planeClass]}>
-  <span class="hubcard-num">{num}</span>
+  <span class="hubcard-tag"><span class="hubcard-dot" aria-hidden="true"></span>{tag}</span>
+  <span class:list={['hubcard-num', { 'hubcard-num--seq': isSeq }]}>{num}</span>
   <span class="hubcard-title">{title}</span>
-  <span class="hubcard-essence">{essence}</span>
-  {master && <span class="hubcard-master">Master number</span>}
+  <span class="hubcard-sent">{essence}</span>
+  <span class="hubcard-foot">
+    {action}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+  </span>
 </a>
 
 <style>
   .hubcard {
+    --hc-tint: var(--accent-bg);
+    --hc-line: var(--border);
+    --hc-ink: var(--accent-tx);
+    --hc-dot: var(--accent);
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--border);
+    min-width: 0;
+    padding: 20px 20px 0;
+    border: 1px solid var(--hc-line);
     border-radius: var(--radius-md);
-    background: var(--surface);
+    background: linear-gradient(160deg, var(--hc-tint), transparent 75%), var(--surface);
     box-shadow: var(--shadow-sm);
     text-decoration: none;
     color: var(--text);
@@ -55,40 +76,100 @@ const planeClass = plane ? `hubcard--${plane}` : '';
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
   }
-  .hubcard-num {
-    font-family: var(--font-numeric);
-    font-weight: 500;
-    font-size: 40px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--accent-tx);
-    margin-bottom: 10px;
+  .hubcard:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
-  /* Plane tints for the numeral, matching the site's plane colors. */
-  .hubcard--phys .hubcard-num { color: var(--plane-physical); }
-  .hubcard--soul .hubcard-num { color: var(--plane-soul); }
-  .hubcard--mind .hubcard-num { color: var(--plane-mind); }
-  .hubcard-title {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 18px;
-    margin-bottom: 3px;
-  }
-  .hubcard-essence {
+
+  /* Plane tints: surface wash, edge, dot and numeral share one hue. */
+  .hubcard--phys { --hc-tint: var(--phys-bg); --hc-line: color-mix(in srgb, var(--plane-physical) 30%, transparent); --hc-ink: var(--phys-tx); --hc-dot: var(--plane-physical); }
+  .hubcard--soul { --hc-tint: var(--soul-bg); --hc-line: color-mix(in srgb, var(--plane-soul) 30%, transparent); --hc-ink: var(--soul-tx); --hc-dot: var(--plane-soul); }
+  .hubcard--mind { --hc-tint: var(--mind-bg); --hc-line: color-mix(in srgb, var(--plane-mind) 30%, transparent); --hc-ink: var(--mind-tx); --hc-dot: var(--plane-mind); }
+
+  /* 1. Tag: plain text, never pill-shaped, so it never looks tappable. */
+  .hubcard-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 20px;
     font-size: 14px;
-    line-height: 1.5;
+    font-weight: 500;
+    line-height: 1.35;
     color: var(--text-muted);
   }
-  .hubcard-master {
-    margin-top: 10px;
-    align-self: flex-start;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .hubcard-dot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hc-dot);
+  }
+
+  /* 2. Number */
+  .hubcard-num {
+    margin: 14px 0 10px;
+    font-family: var(--font-numeric);
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--hc-ink);
+  }
+  .hubcard-num--seq { font-size: 40px; }
+
+  /* 3. Title */
+  .hubcard-title {
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  /* 4. One real sentence */
+  .hubcard-sent {
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  /* 5. Footer action, pinned to the bottom so every card in a row lines up. */
+  .hubcard-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 500;
     color: var(--accent-tx);
-    background: var(--accent-bg);
-    padding: 3px 8px;
-    border-radius: 6px;
+  }
+  .hubcard-foot svg { flex: 0 0 auto; width: 18px; height: 18px; transition: transform 0.15s var(--ease); }
+  .hubcard:hover .hubcard-foot svg { transform: translateX(3px); }
+
+  /* Row alignment: where supported, each card borrows five shared rows from
+     the hub grid, so tags, numbers, titles, sentences and footers sit on the
+     same lines across a row even when one tag or sentence wraps longer. */
+  @supports (grid-template-rows: subgrid) {
+    .hubcard {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-content: start;
+    }
+    .hubcard-tag { align-self: start; }
+    .hubcard-num { align-self: end; }
+    .hubcard-foot { align-self: end; margin-top: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hubcard, .hubcard-foot svg { transition: none; }
+    .hubcard:hover { transform: none; }
+    .hubcard:hover .hubcard-foot svg { transform: none; }
   }
 </style>

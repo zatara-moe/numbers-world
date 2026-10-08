@@ -398,6 +398,7 @@ class NumberReveal extends HTMLElement {
       <h3>Your number</h3>
       <p><b>Life Path ${lp}, ${meaning.title}.</b> ${meaning.plain}</p>
       ${isMaster ? `<p class="rv-small">${lp} is a master number (11, 22, or 33), so it is kept as it is. Some numerologists reduce it to ${mr.lifePathStrict}. This site keeps ${lp}.</p>` : ''}
+      ${mr.methodNote ? `<p class="rv-small">${mr.methodNote}</p>` : ''}
       <p class="rv-small"><b>Your Birthday number is ${bdayNum}</b> (${meaningFor(bdayNum).title}). It is a second, separate number. It comes only from the day of the month you were born, and it is not part of the grid below.</p>
       <p class="rv-small">${DAY_READING[dayN]} Phillips calls it your Day Number, a lighter, supporting side of you, with your Life Path as the main one.</p>`;
     depth.appendChild(secNum);

@@ -17,6 +17,7 @@
       <span class="presence-day" data-presence-day></span>
       <span class="presence-lp" data-presence-lp></span>
     </span>
+    <span class="presence-short" aria-hidden="true">Life Path</span>
   </button>
 
   <div class="presence-panel" data-presence-panel hidden>
@@ -54,7 +55,8 @@
       var num = root.querySelector('[data-presence-num]');
       num.textContent = String(v.lp);
       num.style.color = 'var(--plane-' + v.plane + ')';
-      root.querySelector('[data-presence-day]').textContent = 'Personal Day ' + v.pd;
+      root.querySelector('[data-presence-day]').textContent = 'Your day: ' + v.pd;
+      root.querySelector('[data-presence-toggle]').setAttribute('aria-label', 'Your Life Path ' + v.lp + ', your day ' + v.pd);
       root.querySelector('[data-presence-lp]').textContent = 'Life Path ' + v.lp;
       root.hidden = false;
     } catch (e) {}
@@ -124,14 +126,15 @@
       panelNum.textContent = String(p.lifePath);
       panelNum.style.color = planeVar;
 
-      dayEl.textContent = `Personal Day ${p.personalDay}`;
+      dayEl.textContent = `Your day: ${p.personalDay}`;
+      toggle.setAttribute('aria-label', `Your Life Path ${p.lifePath}, your day ${p.personalDay}`);
       lpEl.textContent = `Life Path ${p.lifePath}`;
 
       nameEl.textContent = p.lifePathTitle;
       roleEl.textContent = `Life Path ${p.lifePath} · your fixed nature`;
 
       const feeling = DAY_FEELING[p.personalDay] ?? 'a day of its own texture';
-      almanacEl.textContent = `Personal Day ${p.personalDay}, ${feeling}. It passes at midnight.`;
+      almanacEl.textContent = `Your day is ${p.personalDay === 8 ? 'an' : 'a'} ${p.personalDay}, ${feeling}. It passes at midnight.`;
     }
 
     function setOpen(open: boolean) {
@@ -307,13 +310,28 @@
     margin-left: auto;
   }
 
-  /* On narrow screens the marker collapses to just the numeral. */
+  /* Phones: the numeral plus a short "Life Path" label, so the badge is never
+     an unexplained number. The very narrowest screens keep the numeral only;
+     the button's accessible name still says what it is. */
+  .presence-short { display: none; }
   @media (max-width: 560px) {
     .presence-txt {
       display: none;
     }
     .presence-marker {
-      padding: 4px;
+      padding: 4px 10px 4px 4px;
+      gap: 6px;
     }
+    .presence-short {
+      display: inline;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 374px) {
+    .presence-short { display: none; }
+    .presence-marker { padding: 4px; }
   }
 </style>

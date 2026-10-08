@@ -10,7 +10,7 @@ import { personalYear, personalDay, DAY_WORDS } from '../lib/numerology/cycles';
 import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
 import { tally, GRID_POS } from '../lib/numerology/planes';
 import { ARROWS } from '../data/arrows';
-import { PINNACLE_READING, CHALLENGE_SHORT } from '../data/pinnacle-readings';
+import { PINNACLE_READING, CHALLENGE_SHORT, CHAPTER_NAME } from '../data/pinnacle-readings';
 import { YEAR_SHORT } from '../data/headline-clauses';
 import { meaningFor } from '../data/meanings';
 import { LIFE_PATH_CONTENT } from '../data/life-path-content';
@@ -52,13 +52,13 @@ function actions(part: number) {
   return `<div class="app-actions"><a class="app-btn app-btn--auto" href="${href}" data-next>${next}</a>${back}</div>`;
 }
 
-function rail(part: number) {
+function rail(part: number, dt: StoredDate) {
   const rows = STORY_PARTS.map((p, i) => {
     const on = i + 1 === part;
     return `<a class="app-row" href="#${i + 1}"${on ? ' aria-current="step"' : ''}><span class="app-chip app-chip--sm${on ? ' app-chip--on' : ''}">${i + 1}</span><span class="app-row-txt"><span class="app-row-main">${p.title}</span><span class="app-row-sub">${p.sub}</span></span></a>`;
   }).join('');
   return `<div class="app-card app-outline"><p class="app-label">Your story</p>${rows}</div>
-    <div class="app-card">${row('Your date', '', '', '<a class="app-link" href="/me/">Change</a>')}</div>`;
+    <div class="app-card">${row('Your date', `${MONTHS[dt.month - 1]} ${dt.day}, ${dt.year}`, '', '<a class="app-link" href="/me/">Change</a>')}</div>`;
 }
 
 // ---------- Part 1: who you are ----------
@@ -83,7 +83,7 @@ function part1(dt: StoredDate) {
     </div>
     <div class="app-card">
       ${disc(`Read more about the ${lp}`, `<p class="app-body">${portrait}</p><a class="app-link" href="/life-path/${lp}/">The full Life Path ${lp} page</a>`)}
-      ${disc(`How we found your ${lp}`, `<p class="app-body">Every digit of ${MONTHS[dt.month - 1]} ${dt.day}, ${dt.year}, added until one digit is left${lp > 9 ? `, keeping the master number ${lp}` : ''}.</p><p class="app-math">${digits.join(' + ')} = ${total}${steps ? `, then ${steps}` : ''}</p>`)}
+      ${disc(`How we found your ${lp}`, `<p class="app-body">Every digit of ${MONTHS[dt.month - 1]} ${dt.day}, ${dt.year}, added until one digit is left${lp > 9 ? `, keeping the master number ${lp}` : ''}.</p><p class="app-math">${digits.join(' + ')} = ${total}${steps ? `, then ${steps}` : ''}</p>${mr.methodNote ? `<p class="app-small">${mr.methodNote}</p>` : ''}`)}
       ${disc('Where this comes from', `<p class="app-body">David A. Phillips, <i>The Complete Book of Numerology</i>, chapter 7, where this is called the Ruling Number.</p><a class="app-link" href="/history/">Where numerology comes from</a>`)}
     </div>
     ${actions(1)}`;
@@ -108,12 +108,15 @@ function part2(dt: StoredDate, now: Date) {
     }
     const nowLab = isCur ? `<span class="tl-now-lab" style="top:calc(${(Math.min(0.85, Math.max(0.12, (age - c.startAge) / (c.endAge === null ? 20 : len))) * 100).toFixed(0)}% - 10px)"><b>Now</b><span class="tl-age">${now.getFullYear()}</span></span>` : '';
     const lead = isCur ? 'You are in this chapter now. ' : future ? 'This chapter is still ahead. ' : '';
+    const repeat = i > 0 && c.pinnacle === tl.chapters[i - 1].pinnacle
+      ? `<span class="app-small tl-repeat">The same number as your ${CHAPTER_NAME[i - 1].toLowerCase()}. Meeting it a second time is often about going deeper, not starting over.</span>`
+      : '';
     return `<div class="tl-seg${future ? ' is-future' : ''}" style="--seg:${SEG[i]};min-height:${h}px">
       <div class="tl-when"><span class="tl-year">${c.startYear}</span><span class="tl-age">age ${c.startAge}</span>${nowLab}</div>
       <div class="tl-rail">${nowMark}</div>
       <div class="tl-body"><button type="button" class="tl-card" aria-expanded="${isCur}" data-tl>
         <span class="tl-card-top"><span class="tl-card-txt"><span class="app-label">Ages ${ages}</span><span class="tl-card-name">${cap(r.short)}</span>${isCur ? '<span class="tl-here">You are here</span>' : ''}</span><span class="app-chip">${c.pinnacle}</span></span>
-        <span class="tl-card-more">${lead}${r.plain}<span class="app-small">The challenge that runs through it: ${CHALLENGE_SHORT[c.challenge]}.</span></span>
+        <span class="tl-card-more">${repeat}${lead}${r.plain[i]}<span class="app-small">The challenge that runs through it: ${CHALLENGE_SHORT[c.challenge]}.</span></span>
       </button></div>
     </div>`;
   }).join('');
@@ -157,7 +160,7 @@ function part3(dt: StoredDate, now: Date) {
     const peak = tl.phillipsAges.includes(next.startAge);
     ahead = `In ${next.startYear}, the year you turn ${next.startAge}, your ${ORDINAL[next.n - 1]} chapter opens: ${aN(next.pinnacle)}, ${PINNACLE_READING[next.pinnacle].short}.`;
     if (pyNext === 9) ahead += ` That year is also a Personal Year 9, the last year of a cycle, so one chapter ends at the same moment another begins.`;
-    if (peak) ahead += ' Phillips calls it a Peak year.';
+    if (peak) ahead += ' David Phillips, the numerologist this site follows, calls it a Peak year.';
   } else {
     const nine = start + 8;
     ahead = `Your current 9-year cycle closes in ${nine} with a 9 year, a completion before the next cycle begins.`;
@@ -171,7 +174,7 @@ function part3(dt: StoredDate, now: Date) {
     <p class="app-lead">You are in year ${py} of a 9-year cycle, inside your ${ORDINAL[cur.n - 1]} chapter. Three circles, one inside the next: the long chapter, the nine-year cycle, and the single day.</p>
     <div class="app-card">
       <p class="app-label">Your three circles</p>
-      ${row(`Chapter ${cur.pinnacle}`, `${cap(r.short)}, ${range}`, `<span class="app-chip">${cur.pinnacle}</span>`)}
+      ${row(`${CHAPTER_NAME[cur.n - 1]} · ${aN(cur.pinnacle)}`, `${cap(r.short)}, ${range}`, `<span class="app-chip">${cur.pinnacle}</span>`)}
       <div class="cy-wrap"><p class="app-small">Your 9-year cycle runs from ${start} to ${start + 8}. This is year ${py}.</p><div class="cy">${strip}</div></div>
       ${row(`Year ${py}`, YEAR_RICH[py], `<span class="app-chip">${py}</span>`)}
       ${row(`Day ${pd}`, DAY_RICH[base(pd)], `<span class="app-chip">${pd}</span>`, '', '/today/')}
@@ -192,8 +195,11 @@ function part4(dt: StoredDate) {
   const cells: string[] = Array(9).fill('');
   for (let n = 1; n <= 9; n++) {
     const [r, c] = pos(n);
-    const v = counts[n] > 0 ? String(n).repeat(Math.min(counts[n], 4)) : '';
-    cells[r * 3 + c] = `<span class="${v ? '' : 'is-empty'}" aria-label="${v ? `${counts[n]} × ${n}` : `no ${n}`}">${v}</span>`;
+    // One digit per cell, with a small count for repeats, so two 1s read as
+    // "1 ×2" rather than as the number eleven.
+    const k = counts[n];
+    const v = k > 0 ? `<b>${n}${k > 1 ? `<small>×${k}</small>` : ''}</b>` : '';
+    cells[r * 3 + c] = `<span class="${k ? '' : 'is-empty'}" aria-label="${k ? `${k} × ${n}` : `no ${n}`}">${v}</span>`;
   }
   const center = (n: number) => { const [r, c] = pos(n); return [((c + 0.5) / 3) * 100, ((r + 0.5) / 3) * 100]; };
   const COL = ['var(--accent)', 'var(--plane-soul)', 'var(--plane-physical)', 'var(--plane-mind)'];
@@ -223,11 +229,11 @@ function part4(dt: StoredDate) {
   return `
     ${top(4)}
     <h1 class="app-title">What you work with</h1>
-    <p class="app-lead">Every digit of your birth date has a place on this grid. When three cells in a row, column, or diagonal are all filled or all empty, that pattern has a name and a meaning Phillips reads as a characteristic you carry.</p>
-    <div class="gr" role="img" aria-label="Your birth date grid">${cells.join('')}<svg aria-hidden="true">${lines}</svg></div>
+    <p class="app-lead">Every digit of your birth date has a place on this grid. When three cells in a row, column, or diagonal are all filled or all empty, that pattern has a name and a meaning. David Phillips, the numerologist this site follows, reads each one as a characteristic you carry.</p>
+    <div class="gr-wrap"><div class="gr-rows" aria-hidden="true"><span>Mind</span><span>Soul</span><span>Physical</span></div><div class="gr" role="img" aria-label="Your birth date grid">${cells.join('')}<svg aria-hidden="true">${lines}</svg></div></div>
     <div class="app-card"><p class="app-label">What your patterns mean</p>${rows.length ? rows.join('') : row('Each number is its own quality', 'Your grid has no complete lines and no repeats. Each number present in your date stands on its own, distinct rather than amplified.')}</div>
     <div class="app-card">
-      ${disc('How we made your grid', `<p class="app-body">Each digit of ${dt.month}/${dt.day}/${dt.year} goes in its own square: 3 6 9 on top, 2 5 8 in the middle, 1 4 7 on the bottom. Zeros are left out.${empty.length ? ` Your empty squares: ${empty.join(', ')}.` : ''}</p>`)}
+      ${disc('How we made your grid', `<p class="app-body">Each digit of ${dt.month}/${dt.day}/${dt.year} goes in its own square: 3 6 9 on top (the Mind row), 2 5 8 in the middle (the Soul row), 1 4 7 on the bottom (the Physical row). Phillips calls each row a plane. A digit that appears more than once shows a small count. Zeros are left out.${empty.length ? ` Your empty squares: ${empty.join(', ')}.` : ''}</p>`)}
       ${disc('Where this comes from', `<p class="app-body">David A. Phillips, <i>The Complete Book of Numerology</i>, chapter 5 (the grid) and chapter 6 (the arrows).</p><a class="app-link" href="/planes/">Explore your grid in depth</a>`)}
     </div>
     ${actions(4)}`;
@@ -253,7 +259,7 @@ class NwStory extends HTMLElement {
       const part = Math.min(4, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
       const now = new Date();
       main.innerHTML = [part1, part2, part3, part4][part - 1](dt, now);
-      side.innerHTML = rail(part);
+      side.innerHTML = rail(part, dt);
       document.title = `${STORY_PARTS[part - 1].title} · Your story · Numbers World`;
       main.querySelectorAll<HTMLButtonElement>('[data-tl]').forEach((b) =>
         b.addEventListener('click', () => {

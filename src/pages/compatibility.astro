@@ -64,7 +64,7 @@ const jsonLd = [
     :global(.cm-go) {
       align-self: flex-start;
       padding: 11px 22px; border: none; border-radius: var(--radius-md);
-      background: var(--accent); color: #fff; font-size: 15px; font-weight: 500;
+      background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 500;
       cursor: pointer; transition: background 0.15s var(--ease);
     }
     :global(.cm-go:hover) { background: var(--accent-hover); }
@@ -102,7 +102,7 @@ const jsonLd = [
       color: var(--text); transition: background 0.15s var(--ease), color 0.15s var(--ease);
     }
     :global(.cm-tab:last-child) { border-right: none; }
-    :global(.cm-tab.active) { background: var(--accent); color: #fff; }
+    :global(.cm-tab.active) { background: var(--accent); color: var(--on-accent); }
     :global(.cm-context) {
       font-size: 16px; line-height: 1.7; max-width: var(--measure);
       padding: 18px 22px; border-left: 3px solid var(--accent);
@@ -273,7 +273,7 @@ const jsonLd = [
     }
     :global(.cm-arw-chip:hover) { border-color: var(--accent); background: var(--accent-bg); transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
     :global(.cm-arw-chip:active) { transform: translateY(0); }
-    :global(.cm-arw-chip-on) { background: var(--accent); border-color: var(--accent); color: #fff; }
+    :global(.cm-arw-chip-on) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
     /* default prompt: shown in interactive mode when nothing is focused */
     :global(.cm-arw-prompt) { display: none; }

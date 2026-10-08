@@ -176,15 +176,15 @@ export const REPEAT_STORY: Record<number, Record<2 | 3 | 4, string>> = {
 
 /** A fuller description of what each Personal Day number means in practice. */
 export const DAY_RICH: Record<number, string> = {
-  1: 'A 1 day is for initiating. If something has been waiting for a push, today is the day to give it one.',
+  1: 'A 1 day is for starting. Something that has been waiting for a first push tends to feel easier to begin on a day like this.',
   2: 'A 2 day is for listening and connecting. Things that need two people to move tend to move on days like this.',
-  3: 'A 3 day is for expressing. Ideas flow more easily today, and so do conversations that have been waiting.',
-  4: 'A 4 day is for building steadily. The work you do today may not feel dramatic, but it lasts.',
-  5: 'A 5 day brings energy and the unexpected. What seemed fixed may shift. Stay flexible.',
-  6: 'A 6 day is for tending. The people and things you care about ask for attention today.',
-  7: 'A 7 day is for stepping back from the noise. Understanding comes when you get quiet.',
-  8: 'An 8 day is for taking charge. Decisions you have been circling belong on today\'s list.',
-  9: 'A 9 day is for closing things out. What has been running its course is ready to end.',
+  3: 'A 3 day is for expressing. Ideas, and conversations that have been waiting, tend to come more easily on a day like this.',
+  4: 'A 4 day is for building steadily. The work done on a day like this rarely feels dramatic, but it tends to last.',
+  5: 'A 5 day carries energy and the unexpected. What seemed fixed can shift, and a loose plan tends to serve better than a tight one.',
+  6: 'A 6 day is for tending. The people and things you care about tend to ask for attention on a day like this.',
+  7: 'A 7 day is for stepping back from the noise. Understanding tends to arrive in the quiet.',
+  8: 'An 8 day is for taking charge. Decisions that have been circling tend to feel ready to be made.',
+  9: 'A 9 day is for closing things out. What has been running its course tends to feel ready to end.',
 };
 
 /** A fuller description of what each Personal Year means across the nine-year cycle. */
@@ -197,7 +197,7 @@ export const YEAR_RICH: Record<number, string> = {
   6: 'A 6 year is for home, care, and creativity. The people around you ask more of you, and you ask more of yourself.',
   7: 'A 7 year is for learning and reflection. It is the quietest year in the cycle, and the one that prepares everything after.',
   8: 'An 8 year is for independence and good decisions. What you take charge of now is yours to build or yours to let go.',
-  9: 'A 9 year is for completion. What has run its course finishes this year. The space that opens is the gift.',
+  9: 'A 9 year is for completion. What has run its course tends to finish this year, and the space that opens is the gift.',
 };
 
 export const STORY_PARTS = [
