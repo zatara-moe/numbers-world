@@ -1,0 +1,237 @@
+/*
+ * plane-grid.css: the one stylesheet for every 3x3 grid on the site.
+ *
+ * Consumed by plane-grid-core.ts. All grids (calculator, planes, your-grid,
+ * compatibility, blueprint) inherit this. Cell design is the locked standard:
+ * serif numeral, soft plane tint on lit cells, superscript count only when >1,
+ * quiet empties, fluid square cells. Colors come from plane tokens so light and
+ * dark mode both work with no per-grid overrides.
+ */
+
+.pg-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── mode switch ─────────────────────────────────────────────────────────── */
+.pg-modes {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  background: var(--surface-1, var(--mind-bg));
+  padding: 4px;
+  border-radius: 12px;
+}
+.pg-mode {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+.pg-mode.is-on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.pg-mode:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── stage (cells + arrow overlay) ───────────────────────────────────────── */
+.pg-stage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pg-grid.pg-has-labels {
+  grid-template-columns: auto repeat(3, 1fr);
+  align-items: center;
+}
+
+.pg-rowlab {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+.pg-rowlab span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pg-lab-mind span { color: var(--plane-mind); }
+.pg-lab-soul span { color: var(--plane-soul); }
+.pg-lab-phys span { color: var(--plane-physical); }
+
+/* ── the cell (locked standard) ──────────────────────────────────────────── */
+.pg-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-display);
+  padding: 0;
+  margin: 0;
+  color: var(--text-muted);
+}
+.pg-cell .pg-v {
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1;
+  font-weight: 400;
+  transition: opacity 250ms var(--ease), font-size 250ms var(--ease);
+}
+.pg-count {
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pg-kw {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.4vw, 12px);
+  font-weight: 500;
+  color: var(--text-secondary, var(--text-muted));
+  text-align: center;
+  line-height: 1.15;
+  padding: 0 4px;
+  max-width: 100%;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.pg-ov-badge {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* empty */
+.pg-cell.pg-empty {
+  border-style: solid;
+  opacity: 0.35;
+  background: transparent;
+  cursor: default;
+}
+.pg-cell.pg-empty.pg-tappable {
+  cursor: pointer;
+  border-style: dashed;
+}
+.pg-cell.pg-empty.pg-tappable:hover,
+.pg-cell.pg-empty.pg-tappable:focus-visible {
+  opacity: 0.6;
+  border-color: var(--border-strong);
+  outline: none;
+}
+
+/* lit: soft plane tint, no border */
+.pg-cell.pg-on {
+  cursor: pointer;
+  border-color: transparent;
+  color: var(--text);
+  transition: transform 130ms var(--ease), box-shadow 130ms var(--ease), background 130ms var(--ease);
+}
+.pg-p-mind.pg-on { background: color-mix(in srgb, var(--plane-mind) 8%, var(--surface)); }
+.pg-p-soul.pg-on { background: color-mix(in srgb, var(--plane-soul) 8%, var(--surface)); }
+.pg-p-phys.pg-on { background: color-mix(in srgb, var(--plane-physical) 8%, var(--surface)); }
+
+/* doubled: stronger tint + colored count */
+.pg-p-mind.pg-hot { background: color-mix(in srgb, var(--plane-mind) 15%, var(--surface)); }
+.pg-p-soul.pg-hot { background: color-mix(in srgb, var(--plane-soul) 15%, var(--surface)); }
+.pg-p-phys.pg-hot { background: color-mix(in srgb, var(--plane-physical) 15%, var(--surface)); }
+.pg-p-mind .pg-count { color: var(--plane-mind); }
+.pg-p-soul .pg-count { color: var(--plane-soul); }
+.pg-p-phys .pg-count { color: var(--plane-physical); }
+
+/* hover / focus / selected */
+.pg-cell.pg-on:hover,
+.pg-cell.pg-on:focus-visible {
+  transform: translateY(-2px);
+  outline: none;
+}
+.pg-p-mind.pg-on:hover, .pg-p-mind.pg-on:focus-visible { box-shadow: 0 0 0 1.5px var(--plane-mind); }
+.pg-p-soul.pg-on:hover, .pg-p-soul.pg-on:focus-visible { box-shadow: 0 0 0 1.5px var(--plane-soul); }
+.pg-p-phys.pg-on:hover, .pg-p-phys.pg-on:focus-visible { box-shadow: 0 0 0 1.5px var(--plane-physical); }
+
+.pg-cell.pg-sel { transform: none; }
+.pg-p-mind.pg-sel { box-shadow: 0 0 0 2px var(--plane-mind); background: color-mix(in srgb, var(--plane-mind) 16%, var(--surface)); }
+.pg-p-soul.pg-sel { box-shadow: 0 0 0 2px var(--plane-soul); background: color-mix(in srgb, var(--plane-soul) 16%, var(--surface)); }
+.pg-p-phys.pg-sel { box-shadow: 0 0 0 2px var(--plane-physical); background: color-mix(in srgb, var(--plane-physical) 16%, var(--surface)); }
+
+/* isolated: accent ring */
+.pg-cell.pg-iso { box-shadow: 0 0 0 1.5px var(--accent); }
+
+/* overlay-filled empty (name / partner supplies a missing number) */
+.pg-cell.pg-ov-fill {
+  opacity: 0.7;
+  border-style: dashed;
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ── keyword mode: numeral shrinks slightly, keyword expands below ───────── */
+.pg-grid.show-kw .pg-cell .pg-v { font-size: clamp(18px, 4.5vw, 24px); }
+.pg-grid.show-kw .pg-cell .pg-kw { height: auto; opacity: 1; }
+.pg-grid.show-kw .pg-cell.pg-empty .pg-kw { opacity: 0.45; }
+
+/* ── arrow mode: cells dim so the line reads ─────────────────────────────── */
+.pg-grid.show-arw .pg-cell { opacity: 0.55; }
+.pg-grid.show-arw .pg-cell.pg-empty { opacity: 0.22; }
+
+.pg-arrows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+/* when labels present, the grid area is shifted right; the overlay sits over the
+   whole stage, so lines are computed in the same 3-col coordinate space. Hosts
+   with labels can add .pg-arrows-inset to nudge if needed. */
+.pg-arrows.is-on { opacity: 1; }
+.pg-aline {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.5;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+.pg-aline.draw { animation: pg-draw 700ms var(--ease) forwards; }
+@keyframes pg-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-aline.draw { animation: none; stroke-dashoffset: 0; }
+  .pg-cell .pg-v { transition: none; }
+}

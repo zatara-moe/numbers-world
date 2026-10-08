@@ -1,0 +1,213 @@
+---
+/**
+ * /matrix/method, the Destiny Matrix "show your work" page.
+ *
+ * This is the credibility page for the matrix system, and the destination the
+ * reveal's honest frame links to. It does three things no monetized competitor
+ * will: states the system's real 2006 origin, admits that sources disagree on
+ * the derivation and names which method we chose and why, and renders a full
+ * worked calculation LIVE from the same engine that powers every reading. The
+ * transparency is the differentiator.
+ *
+ * FIREWALL: matrix system only. Tarot/kabbalah register stays under /matrix/*.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { computeMatrix, reduce } from '../../data/destiny-matrix';
+
+// Worked example, computed live at build time from the real engine.
+const D = 7, M = 1, Y = 1987;
+const ex = computeMatrix(D, M, Y);
+const yearDigits = String(Y).split('').map(Number);
+const yearSum = yearDigits.reduce((a, b) => a + b, 0);
+
+// Each derivation row: point, plain label, the formula as written, the result.
+const rows = [
+  { pt: 'A', label: 'Birth day',        formula: `day ${D}, reduced`,                    val: ex.A },
+  { pt: 'B', label: 'Birth month',      formula: `month ${M}`,                           val: ex.B },
+  { pt: 'C', label: 'Birth year',       formula: `${yearDigits.join(' + ')} = ${yearSum}${yearSum > 22 ? `, reduced to ${ex.C}` : ''}`, val: ex.C },
+  { pt: 'D', label: 'First synthesis',  formula: `A + B + C = ${ex.A + ex.B + ex.C}${ex.A + ex.B + ex.C > 22 ? `, reduced to ${ex.D}` : ''}`, val: ex.D },
+  { pt: 'E', label: 'Center',           formula: `A + B + C + D = ${ex.A + ex.B + ex.C + ex.D}${ex.A + ex.B + ex.C + ex.D > 22 ? `, reduced to ${ex.E}` : ''}`, val: ex.E },
+  { pt: 'F', label: 'Corner',           formula: `A + B = ${ex.A + ex.B > 22 ? `${ex.A + ex.B}, reduced to ${ex.F}` : ex.F}`, val: ex.F },
+  { pt: 'G', label: 'Corner',           formula: `B + C = ${ex.B + ex.C > 22 ? `${ex.B + ex.C}, reduced to ${ex.G}` : ex.G}`, val: ex.G },
+  { pt: 'H', label: 'Corner',           formula: `C + D = ${ex.C + ex.D}${ex.C + ex.D > 22 ? `, reduced to ${ex.H}` : ''}`, val: ex.H },
+  { pt: 'I', label: 'Corner',           formula: `D + A = ${ex.D + ex.A}${ex.D + ex.A > 22 ? `, reduced to ${ex.I}` : ''}`, val: ex.I },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'How the Destiny Matrix Is Calculated, and Which Method We Use',
+    description:
+      'The full Destiny Matrix calculation shown step by step, an honest account of its 2006 origin, and a clear statement of which derivation method we chose where the sources disagree.',
+    author: { '@type': 'Organization', name: 'Numbers World' },
+    publisher: { '@type': 'Organization', name: 'Numbers World' },
+    mainEntityOfPage: 'https://numbersworld.org/matrix/method/',
+  },
+];
+---
+
+<Base
+  title="How the Destiny Matrix Is Calculated"
+  description="The full Destiny Matrix calculation shown step by step, an honest account of where the system comes from, and a clear statement of which method we use where the sources disagree."
+  path="/matrix/method/"
+  jsonLd={jsonLd}
+>
+  <article class="me">
+    <PageHeader
+      eyebrow="Destiny Matrix · Method"
+      title="How it's <b>calculated</b>"
+      lede="Most Destiny Matrix sites show you a finished chart and sell you the meaning. This page does the opposite. Here is where the system actually comes from, the full calculation worked out step by step, and an honest note about the one thing the sources disagree on. If our arithmetic can't be checked, it shouldn't be here."
+    />
+
+    <section id="what-it-is" class="me-section wrap">
+      <h2>What the Destiny Matrix actually is</h2>
+      <p class="prose">
+        The Destiny Matrix is not ancient, and it is not the same thing as the
+        Pythagorean numerology the rest of this site is built on. It was arranged
+        in 2006 by Natalia Ladini, who combined the twenty-two Major Arcana of
+        the tarot, ideas drawn from kabbalah, and numerological calculation into a
+        single diagram. It spread through Russian-speaking spiritual communities
+        before reaching English-language use around 2020, and then trended widely
+        on social media.
+      </p>
+      <p class="prose">
+        We say this plainly because most sites won't. A system can be a useful
+        mirror without being old or proven. What it should never be is dressed up
+        as something it isn't. If you came here from Pythagorean numerology, treat
+        this as a separate tradition with its own logic, not a deeper version of
+        the same thing.
+      </p>
+    </section>
+
+    <section id="the-reduction-rule" class="me-section wrap">
+      <h2>The one rule everything depends on</h2>
+      <p class="prose">
+        Every value in the matrix falls between 1 and 22, matching the twenty-two
+        Major Arcana. Whenever a sum lands above 22, it is reduced by adding its
+        own digits, and that reduction repeats until the result is 22 or below.
+        The number 22 itself is kept, never reduced to zero. That single rule
+        governs every position below.
+      </p>
+    </section>
+
+    <section id="worked-example" class="me-section wrap">
+      <h2>The full calculation, worked out</h2>
+      <p class="prose">
+        Here is a complete matrix built from the birth date {D} January {Y},
+        the same worked example used to verify our engine. Every number in the
+        chart you generate is produced by exactly this arithmetic, run in your
+        browser. Nothing is fetched, and nothing is stored.
+      </p>
+
+      <div class="mm-table" role="table" aria-label="Destiny Matrix worked calculation">
+        <div class="mm-row mm-row--head" role="row">
+          <span role="columnheader">Point</span>
+          <span role="columnheader">Meaning</span>
+          <span role="columnheader">How it's derived</span>
+          <span role="columnheader">Value</span>
+        </div>
+        {rows.map((r) => (
+          <div class="mm-row" role="row">
+            <span class="mm-pt" role="cell">{r.pt}</span>
+            <span role="cell">{r.label}</span>
+            <span class="mm-formula" role="cell">{r.formula}</span>
+            <span class="mm-val" role="cell">{r.val}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="prose mm-tail-note">
+        The karmic tail is the exception: it uses the raw digits of the birth
+        year before any reduction, with any zero read as 22. For {Y} that gives
+        {' '}<strong>{ex.tail.join(', ')}</strong>. Repeated digits are read as a
+        concentration of that energy, not as a sentence passed on you.
+      </p>
+    </section>
+
+    <section id="where-sources-disagree" class="me-section wrap">
+      <h2>Where the sources disagree, and what we chose</h2>
+      <p class="prose">
+        Here is the honest part almost no calculator admits. There is no single
+        agreed method. Some sources calculate the center from the day, month, and
+        year alone. Others, including the one that publishes working code and a
+        checkable worked example, add a fourth synthesis point first and derive
+        the center from all four. A handful of quick versions just use the birth
+        day. These give different charts from the same birth date.
+      </p>
+      <p class="prose">
+        We use the four-point method, center derived from A, B, C, and D
+        together, because it is the version with a published, verifiable
+        example that our engine matches exactly. That is a choice, not a
+        universal truth, and we would rather show you the fork than pretend it
+        isn't there. If you have seen a different chart for your date elsewhere,
+        a different derivation method is almost always why.
+      </p>
+    </section>
+
+    <section id="honest-limits" class="me-section wrap">
+      <h2>The honest limit</h2>
+      <p class="prose">
+        The Destiny Matrix has never been shown, under controlled conditions, to
+        describe or predict people better than chance. Neither has any other
+        numerology system. We treat it as a structured prompt for reflection, a
+        mirror you can hold up against your own life and judge for yourself. Held
+        that way it can be useful. Sold as certainty it is not honest, and we
+        would rather keep your trust than inflate the claim.
+      </p>
+    </section>
+
+    <section class="me-section wrap me-next">
+      <h2>Keep exploring</h2>
+      <div class="me-next-grid">
+        <a href="/matrix/" class="card-door">
+          <strong>Read your matrix</strong>
+          <span>The chart, opened one ring at a time.</span>
+        </a>
+        <a href="/methodology/" class="card-door">
+          <strong>Our full methodology</strong>
+          <span>How we read every system, and what we won't pretend.</span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    
+    .me-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size);  margin-bottom: 12px; }
+    .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
+    .prose a { color: var(--accent); font-weight: 500; }
+    .prose strong { font-weight: 500; }
+
+    .mm-table {
+      max-width: var(--measure); margin: 6px 0 4px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden; font-family: var(--font-numeric);
+    }
+    .mm-row {
+      display: grid; grid-template-columns: 44px 1.1fr 2fr 52px; align-items: center;
+      gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); font-size: 14px;
+    }
+    .mm-row:first-child { border-top: none; }
+    .mm-row--head {
+      background: var(--bg); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--text-muted); font-weight: 500;
+    }
+    .mm-pt {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--accent-bg);
+      color: var(--accent-tx); font-weight: 500; font-size: 13px;
+    }
+    .mm-formula { color: var(--text-muted); font-size: 13px; }
+    .mm-val { font-weight: 500; text-align: center; color: var(--accent-tx); }
+    .mm-tail-note { margin-top: 16px; }
+
+    
+
+    @media (max-width: 640px) {
+      
+      .mm-row { grid-template-columns: 34px 1fr 44px; }
+      .mm-formula { display: none; }
+    }
+  </style>
+</Base>

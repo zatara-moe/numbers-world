@@ -1,0 +1,119 @@
+---
+/**
+ * /matrix/positions/[slug], one Destiny Matrix position explained.
+ *
+ * Works from the FIXED seeds in destiny-matrix.ts (POSITIONS) plus the slug
+ * mapping, and enriches with matrix-position-deepdive.ts WHEN present. Ships
+ * functional immediately, upgrades as the Fable batch lands.
+ *
+ * FIREWALL: matrix register only.
+ */
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { POSITIONS } from '../../../data/destiny-matrix';
+import { POSITION_SLUGS, matrixPositionDeepDive } from '../../../data/matrix-position-deepdive';
+
+export function getStaticPaths() {
+  return Object.keys(POSITION_SLUGS).map((slug) => ({ params: { slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const map = POSITION_SLUGS[slug];
+const meta = POSITIONS.find((p) => p.id === map.id)!;
+const deep = matrixPositionDeepDive[slug]; // may be undefined until Fable lands
+
+const whatItIs = deep?.whatItIs ?? `In a Destiny Matrix chart, the ${meta.label.toLowerCase()} position holds one of the twenty-two arcana. ${meta.blurb}`;
+const howDerived = deep?.howDerived ?? `This position is ${map.derivation}.`;
+const oneLine = deep?.oneLine ?? `${meta.label}: ${meta.blurb}`;
+
+const ringName = meta.ring === 0 ? 'the center' : meta.ring === 1 ? 'the four directions' : 'the integration bridges';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: `The ${meta.label} position in the Destiny Matrix`,
+    description: oneLine,
+    inDefinedTermSet: 'https://numbersworld.org/matrix/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: `What does the ${meta.label.toLowerCase()} position mean in the Destiny Matrix?`,
+        acceptedAnswer: { '@type': 'Answer', text: whatItIs },
+      },
+      {
+        '@type': 'Question',
+        name: `How is the ${meta.label.toLowerCase()} position calculated?`,
+        acceptedAnswer: { '@type': 'Answer', text: howDerived },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title={`The ${meta.label} Position in the Destiny Matrix`}
+  description={`What the ${meta.label.toLowerCase()} position means in a Destiny Matrix chart, how it is derived, and how to read it honestly. Part of ${ringName}.`}
+  path={`/matrix/positions/${slug}/`}
+  jsonLd={jsonLd}
+>
+  <article class="mp">
+    <PageHeader
+      eyebrow={`Destiny Matrix · Ring ${meta.ring + 1}`}
+      title={meta.label}
+      lede={whatItIs}
+    />
+
+    <section id="how-derived" class="mp-section wrap">
+      <h2>How it's derived</h2>
+      <p class="prose">{howDerived} Every value reduces to fall between 1 and 22, matching the twenty-two arcana. The full arithmetic, with a worked example, is on the <a href="/matrix/method/">method page</a>.</p>
+    </section>
+
+    {deep && (
+      <section id="how-to-read" class="mp-section wrap">
+        <h2>How to read it</h2>
+        <p class="prose">{deep.howToRead}</p>
+        <div class="mp-misread">
+          <span class="mp-misread-lab">Common misreading</span>
+          <p>{deep.commonMisread}</p>
+        </div>
+      </section>
+    )}
+
+    <section class="mp-section wrap">
+      <p class="mp-frame">
+        A position names where a domain of attention sits in the chart. Whichever
+        arcana lands here colors it; none of them is a verdict.
+        <a href="/matrix/">Read your own matrix</a> or
+        <a href="/matrix/vs-numerology/">see how this system differs from numerology</a>.
+      </p>
+    </section>
+  </article>
+
+  <style>
+    .mp-section { padding: 30px 20px 0; }
+    .mp-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size);  margin-bottom: 12px; }
+    .prose { max-width: var(--measure); line-height: 1.7; margin-bottom: 14px; }
+    .prose a { color: var(--accent); font-weight: 500; }
+    .mp-misread {
+      max-width: var(--measure); margin-top: 16px; padding: 12px 16px;
+      border-left: 3px solid var(--border-strong); background: var(--bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .mp-misread-lab {
+      display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;
+    }
+    .mp-misread p { font-size: 16px; line-height: 1.6; }
+    .mp-frame {
+      max-width: var(--measure); padding: 12px 14px; background: var(--accent-bg);
+      border-radius: var(--radius-md); font-size: 13px; line-height: 1.55; color: var(--accent-tx);
+      margin-top: 8px;
+    }
+    .mp-frame a { color: var(--accent-tx); font-weight: 500; text-decoration: underline; }
+  </style>
+</Base>

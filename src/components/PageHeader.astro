@@ -1,78 +1,125 @@
 ---
 /**
- * PageHeader.astro: the standard article/page header.
+ * PageHeader.astro: the single page-header used across the whole site.
  *
- * Outputs the eyebrow + title + lede block that opens every content page.
- * The title is rendered as HTML so callers can embolden a word (<b>).
- * The `tight` flag halves the bottom padding for tool pages where the
- * first interactive element follows immediately.
+ * Replaces the eight per-template header conventions (lp-open, nb-head, an-head,
+ * td-head, bp-head, me-head, cm-head, cal-head) so the title size, eyebrow
+ * style, and top/bottom rhythm are identical on every page. This is what stops
+ * pages from feeling like they shift when you navigate between them.
+ *
+ * Usage:
+ *   <PageHeader eyebrow="The method" title="Master numbers" lede="..." />
+ *
+ * For pages that need custom content beside the title (a big numeral, a date),
+ * pass it via the default slot; it renders to the right of the title block.
+ * A `lede` can be passed as a prop (plain string) or omitted and supplied as
+ * markup via the "lede" slot for richer content.
  */
+
 export interface Props {
-  /** Small uppercase label above the title. */
-  eyebrow: string;
-  /** Page title. May contain <b> for emphasis. */
+  eyebrow?: string;
+  /** The visible, editorial h1. Wrap the accent word in <b>…</b> to plum it. */
   title: string;
-  /** Opening paragraph below the title. Plain text only. */
-  lede: string;
-  /** Reduce bottom padding for tool pages. Default false. */
+  /**
+   * Optional keyword-rich string for the document <title> / SEO. When omitted,
+   * the visible title is reused. Set this in the page's Base layout, not here;
+   * PageHeader only renders the visible h1. Exposed so callers can keep the two
+   * in sync from one place.
+   */
+  seoTitle?: string;
+  lede?: string;
+  /** Optional plane/accent color for the title, e.g. 'var(--plane-soul)'. */
+  titleColor?: string;
+  /** Tighten the bottom gap when the next block is a hero/tool, not prose. */
   tight?: boolean;
 }
 
-const { eyebrow, title, lede, tight = false } = Astro.props;
+const { eyebrow, title, lede, titleColor, tight = false } = Astro.props;
+const hasAside = Astro.slots.has('default');
+const hasLedeSlot = Astro.slots.has('lede');
+// Titles may carry a single <b>accent</b> span (plum, heavier weight, no italic).
+// set:html renders that inline markup; plain titles pass through unchanged.
 ---
 
-<div class:list={['ph', { 'ph--tight': tight }]}>
-  <div class="wrap ph-inner">
-    <p class="ph-eyebrow">{eyebrow}</p>
-    <h1 class="ph-title" set:html={title} />
-    <p class="ph-lede">{lede}</p>
+<header class:list={['page-header', 'wrap', { 'page-header--tight': tight }]}>
+  <div class="page-header-main">
+    <div class="page-header-text">
+      {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+      <h1
+        class="page-title"
+        style={titleColor ? `color:${titleColor}` : undefined}
+        set:html={title}
+      />
+
+      {lede && <p class="page-lede prose">{lede}</p>}
+      {hasLedeSlot && <div class="page-lede prose"><slot name="lede" /></div>}
+    </div>
+    {hasAside && (
+      <div class="page-header-aside">
+        <slot />
+      </div>
+    )}
   </div>
-</div>
+</header>
 
 <style>
-  .ph {
-    padding: var(--page-top) 20px var(--page-head-btm);
+  .page-header {
+    padding-top: var(--page-top);
+    padding-bottom: var(--page-head-btm);
   }
-  .ph--tight {
+  .page-header--tight {
     padding-bottom: 4px;
   }
-  .ph-inner {
+  .page-header-main {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
   }
-  .ph-eyebrow {
-    margin: 0;
+  .page-header-text {
+    min-width: 0;
+  }
+  .page-eyebrow {
     font-size: var(--page-eyebrow-size);
     font-weight: 500;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-tx);
-  }
-  .ph-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: var(--page-title-size);
-    line-height: 1.2;
-    max-width: 22ch;
-  }
-  .ph-title b {
-    font-weight: 600;
-    color: var(--accent-tx);
-  }
-  .ph-lede {
-    margin: 0;
-    max-width: var(--measure);
-    font-size: 17px;
-    line-height: 1.7;
     color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 450;
+    font-size: var(--page-title-size);
+    line-height: 1.06;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 60;
+    font-optical-sizing: auto;
+  }
+  /* The single accent word: plum, a touch heavier, never italic. */
+  .page-title :global(b) {
+    color: var(--accent-tx);
+    font-weight: 600;
+    font-style: normal;
+  }
+  .page-lede {
+    margin-top: 14px;
+    max-width: var(--measure);
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page-header-aside {
+    flex-shrink: 0;
   }
 
   @media (max-width: 640px) {
-    .ph-title {
+    .page-title {
       font-size: var(--page-title-size-sm);
+    }
+    .page-header-main {
+      flex-direction: column;
+      gap: 16px;
     }
   }
 </style>

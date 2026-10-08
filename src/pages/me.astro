@@ -1,0 +1,239 @@
+---
+/**
+ * /me: the reader's own page, kept entirely on their device.
+ *
+ * Their numbers at a glance, their private chapter notes, a backup file to
+ * move to another device (no account), how to install the app, and a clear
+ * "forget everything". Built from the competitor review: free, no account,
+ * collects nothing, and the reader owns their data.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+---
+
+<Base
+  title="Me: your numbers and notes"
+  description="Your numbers, your private chapter notes, and a backup you control. Everything stays on your device. No account."
+  path="/me/"
+  noindex
+>
+  <PageHeader
+    eyebrow="Saved on this device"
+    title="Your <b>numbers</b>, your notes"
+    lede="Everything on this page lives in this browser only. There is no account, and nothing is sent anywhere."
+    tight
+  />
+
+  <section class="me wrap" data-me>
+    <div class="me-card" data-me-empty hidden>
+      <h2 class="me-h2">Start with your birth date</h2>
+      <form class="me-form" data-me-form>
+        <label class="me-f"><span>Month</span>
+          <select name="m" required><option value="" selected disabled>Select</option>{MONTHS.map((mo, i) => <option value={i + 1}>{mo}</option>)}</select>
+        </label>
+        <label class="me-f"><span>Day</span><input name="d" type="number" inputmode="numeric" min="1" max="31" placeholder="DD" required /></label>
+        <label class="me-f"><span>Year</span><input name="y" type="number" inputmode="numeric" min="1900" max="2100" placeholder="YYYY" required /></label>
+        <button type="submit" class="me-btn">Save on this device</button>
+      </form>
+    </div>
+
+    <div class="me-card" data-me-numbers hidden>
+      <div class="me-row-h"><h2 class="me-h2">Your numbers</h2><span class="me-muted" data-me-date></span></div>
+      <div class="me-tiles" data-me-tiles></div>
+      <div class="me-actions">
+        <a class="me-btn" href="/pinnacles/">Open my timeline</a>
+        <a class="me-btn me-btn-2" href="/calculator/">My full chart</a>
+      </div>
+    </div>
+
+    <div class="me-card" data-me-notes hidden>
+      <h2 class="me-h2">Your notes</h2>
+      <p class="me-p">Notes you write on your timeline, one for each chapter of life. Only you can see them.</p>
+      <ol class="me-notes" data-me-notes-list></ol>
+      <a href="/pinnacles/#chapters" class="me-link">Write or edit notes on your timeline</a>
+    </div>
+
+    <div class="me-card">
+      <h2 class="me-h2">Move to another device</h2>
+      <p class="me-p">With no account, your data stays here. To move it, save a backup file, then open it on your other phone or computer.</p>
+      <div class="me-actions">
+        <button type="button" class="me-btn" data-me-save>Save a backup file</button>
+        <label class="me-btn me-btn-2 me-file">Open a backup file<input type="file" accept="application/json,.json" data-me-open /></label>
+      </div>
+      <p class="me-msg" data-me-msg role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="me-card" data-me-install>
+      <h2 class="me-h2">Use it as an app</h2>
+      <p class="me-p" data-me-install-state>Add Numbers World to your home screen or dock. It opens like an app, and works without a connection on pages you have visited.</p>
+      <button type="button" class="me-btn" data-me-install-btn hidden>Install the app</button>
+      <ul class="me-how">
+        <li><b>iPhone or iPad:</b> in Safari, tap the Share button, then "Add to Home Screen".</li>
+        <li><b>Android:</b> in Chrome, open the menu (three dots), then "Install app" or "Add to Home screen".</li>
+        <li><b>Computer:</b> in Chrome or Edge, click the install icon at the right end of the address bar.</li>
+      </ul>
+    </div>
+
+    <div class="me-card">
+      <h2 class="me-h2">What is stored, and how to clear it</h2>
+      <p class="me-p">This browser keeps your birth date, your notes, and two display choices (summary style and light or dark). Nothing else, and none of it leaves this device.</p>
+      <button type="button" class="me-btn me-btn-danger" data-me-forget>Forget everything on this device</button>
+    </div>
+  </section>
+
+  <script>
+    import { getStoredDate, setStoredDate, clearStoredDate } from '../scripts/presence-store';
+    import { getNotes, dateKey, makeBackup, restoreBackup, forgetEverything, type ChapterKey } from '../scripts/notes-store';
+    import { masterReveal } from '../lib/numerology/master-reveal';
+    import { personalYear, personalDay } from '../lib/numerology/cycles';
+    import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
+    import { PINNACLE_READING, CHAPTER_NAME } from '../data/pinnacle-readings';
+    import { YEAR_SHORT } from '../data/headline-clauses';
+    import { meaningFor } from '../data/meanings';
+
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+    function render() {
+      const d = getStoredDate();
+      $('[data-me-empty]').hidden = !!d;
+      $('[data-me-numbers]').hidden = !d;
+      $('[data-me-notes]').hidden = !d;
+      if (!d) return;
+      const { month: m, day, year: y } = d;
+      const now = new Date();
+      const lp = masterReveal(m, day, y).lifePath;
+      const tl = pinnacleTimeline(m, day, y);
+      const age = ageOn(m, day, y, now);
+      const ch = age >= 0 ? chapterAt(tl, age) : null;
+      const py = personalYear(m, day, now.getFullYear());
+      const pd = personalDay(m, day, now);
+      $('[data-me-date]').textContent = `${MONTHS[m - 1]} ${day}, ${y}`;
+      $('[data-me-tiles]').innerHTML = `
+        <div class="me-tile me-t-mind"><span>Life Path</span><b>${lp}</b><i>${meaningFor(lp).title}</i></div>
+        ${ch ? `<div class="me-tile me-t-soul"><span>Chapter</span><b>${ch.pinnacle}</b><i>${PINNACLE_READING[ch.pinnacle].short}</i></div>` : ''}
+        <div class="me-tile me-t-phys"><span>This year</span><b>${py}</b><i>${YEAR_SHORT[py]}</i></div>
+        <div class="me-tile me-t-acc"><span>Your day</span><b>${pd}</b><i>${YEAR_SHORT[pd]}</i></div>`;
+
+      const notes = getNotes(dateKey(m, day, y));
+      const items = tl.chapters
+        .map((c) => {
+          const t = (notes[`c${c.n}` as ChapterKey] ?? '').trim();
+          const span = c.endYear === null ? `${c.startYear} on` : `${c.startYear} to ${c.endYear}`;
+          return `<li><span class="me-note-h">${CHAPTER_NAME[c.n - 1]} · ${span}</span>${t ? `<p>${esc(t).replace(/\n/g, '<br>')}</p>` : '<p class="me-muted">No note yet.</p>'}</li>`;
+        })
+        .join('');
+      $('[data-me-notes-list]').innerHTML = items;
+    }
+
+    $('[data-me-form]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target as HTMLFormElement);
+      const m = Number(f.get('m')), d = Number(f.get('d')), y = Number(f.get('y'));
+      if (m && d >= 1 && d <= 31 && y >= 1900) { setStoredDate(m, d, y); render(); }
+    });
+
+    const msg = $('[data-me-msg]');
+    $('[data-me-save]').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(makeBackup(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `numbers-world-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      msg.textContent = 'Backup saved to your downloads. Open it on your other device from this page.';
+    });
+    $<HTMLInputElement>('[data-me-open]').addEventListener('change', async (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        const r = restoreBackup(JSON.parse(await file.text()));
+        msg.textContent = r.message;
+        if (r.ok) render();
+      } catch {
+        msg.textContent = 'That file could not be read. Is it a Numbers World backup?';
+      }
+    });
+
+    $('[data-me-forget]').addEventListener('click', () => {
+      if (!confirm('Remove your birth date and all your notes from this device? This cannot be undone.')) return;
+      forgetEverything();
+      clearStoredDate();
+      msg.textContent = '';
+      render();
+    });
+
+    // Install: a real button where the browser allows it; otherwise the steps.
+    const installBtn = $<HTMLButtonElement>('[data-me-install-btn]');
+    let deferred: any = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferred = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice;
+      deferred = null;
+      installBtn.hidden = true;
+    });
+    if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone) {
+      $('[data-me-install-state]').textContent = 'You are using Numbers World as an app. Pages you have visited also work without a connection.';
+      $('[data-me-install]').querySelector('.me-how')?.setAttribute('hidden', '');
+    }
+
+    window.addEventListener('nw-presence-change', render);
+    render();
+  </script>
+
+  <style>
+    .me { padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 16px; }
+    .me-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .me-card[hidden] { display: none; }
+    .me-h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 22px; }
+    .me-p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-muted); max-width: var(--measure); }
+    .me-muted { color: var(--text-muted); font-size: 14px; }
+    .me-row-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+    .me-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+    .me-tiles :global(.me-tile) { padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; }
+    .me-tiles :global(.me-tile span) { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .me-tiles :global(.me-tile b) { font-family: var(--font-numeric); font-weight: 500; font-size: 28px; line-height: 1.1; }
+    .me-tiles :global(.me-tile i) { font-style: normal; font-size: 13px; color: var(--text-muted); }
+    .me-tiles :global(.me-t-mind) { background: var(--mind-bg); color: var(--mind-tx); }
+    .me-tiles :global(.me-t-soul) { background: var(--soul-bg); color: var(--soul-tx); }
+    .me-tiles :global(.me-t-phys) { background: var(--phys-bg); color: var(--phys-tx); }
+    .me-tiles :global(.me-t-acc) { background: var(--accent-bg); color: var(--accent-tx); }
+    .me-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .me-btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px;
+      border: 1px solid var(--accent); border-radius: 14px; background: var(--accent); color: #fff;
+      font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer;
+    }
+    .me-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .me-btn[hidden] { display: none; }
+    .me-btn-2 { background: transparent; color: var(--accent-tx); }
+    .me-btn-danger { background: transparent; color: #a3312f; border-color: #a3312f; align-self: flex-start; }
+    .me-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .me-file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .me-msg { margin: 0; font-size: 15px; color: var(--accent-tx); min-height: 1em; }
+    .me-how { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.55; }
+    .me-how[hidden] { display: none; }
+    .me-how b { font-weight: 500; }
+    .me-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .me-notes :global(li) { padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+    .me-notes :global(.me-note-h) { display: block; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .me-notes :global(p) { margin: 0; font-size: 16px; line-height: 1.55; }
+    .me-link { font-size: 15px; }
+    .me-form { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 8px; align-items: end; }
+    .me-form .me-btn { grid-column: 1 / -1; }
+    .me-f { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 13px; color: var(--text-muted); }
+    .me-f select, .me-f input { width: 100%; min-width: 0; height: 48px; padding: 0 10px; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+    [data-theme='dark'] .me-btn-danger { color: #f08a86; border-color: #f08a86; }
+  </style>
+</Base>

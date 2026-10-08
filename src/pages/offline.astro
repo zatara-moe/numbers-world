@@ -1,0 +1,24 @@
+---
+/**
+ * /offline: shown by the app when there is no connection and the page asked
+ * for was never opened on this device. Kept out of search and the sitemap.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="You are offline" description="You are offline. Pages you have opened before still work." path="/offline/" noindex>
+  <PageHeader
+    eyebrow="No connection"
+    title="You are <b>offline</b>"
+    lede="This page has not been saved on this device yet. Pages you have opened before still work, and your numbers and notes are stored on your device, so they are all here."
+  />
+  <section class="off wrap">
+    <a href="/me/" class="card-door"><strong>My numbers and notes</strong><span>Saved on this device.</span></a>
+    <a href="/pinnacles/" class="card-door"><strong>My life timeline</strong><span>Your four chapters.</span></a>
+    <a href="/calculator/" class="card-door"><strong>My chart</strong><span>Your Life Path, chapter, and year.</span></a>
+  </section>
+  <style>
+    .off { padding: 8px 20px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  </style>
+</Base>

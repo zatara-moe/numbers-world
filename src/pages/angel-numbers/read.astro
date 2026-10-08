@@ -1,0 +1,229 @@
+---
+/**
+ * /angel-numbers/read/?n=1047 : the composed reading for any sequence that has
+ * no page of its own.
+ *
+ * The homepage lookup and the 404 send visitors here, so a clock time like
+ * 10:47 gets an answer instead of a dead end. The reading is composed in the
+ * browser by the same decoder that builds the 276 static pages, so the voice
+ * and the math match exactly. Sequences that do have a page are forwarded to
+ * it. The page is kept out of search indexes and the sitemap: the static pages
+ * carry the search weight, this one only catches what they do not cover.
+ */
+import Base from '../../layouts/Base.astro';
+import NumberLookup from '../../components/NumberLookup.astro';
+import { ALL_SEQUENCES } from '../../lib/numerology/decoder';
+
+const known = JSON.stringify(ALL_SEQUENCES);
+---
+
+<Base
+  title="Read any number"
+  description="The reading for a repeating number or clock time, composed from its digits, with the math shown."
+  path="/angel-numbers/read/"
+  noindex
+>
+  <article class="an" data-read data-known={known}>
+    <header class="an-head wrap">
+      <p class="an-eyebrow" data-f="eyebrow">A number you keep seeing</p>
+      <div class="an-hero">
+        <span class="an-seq num-hero" data-f="seq"></span>
+        <div>
+          <h1 class="an-title" data-f="title">Read any number</h1>
+          <p class="an-answer" data-f="answer">Type the number you keep noticing, a clock time or a sequence, and its reading is composed from its digits.</p>
+        </div>
+      </div>
+    </header>
+
+    <div data-reading hidden>
+      <section id="structure" class="an-section wrap">
+        <h2>The structure</h2>
+        <p class="prose" data-f="structure"></p>
+        <p class="an-reduce" aria-label="the reduction">
+          <span class="an-reduce-seq" data-f="seq2"></span>
+          <span class="an-reduce-arrow">reduces</span>
+          <span class="an-reduce-trace" data-f="trace"></span>
+        </p>
+      </section>
+
+      <section id="the-season" class="an-section wrap">
+        <h2>Why you might be seeing it</h2>
+        <p class="prose" data-f="season"></p>
+      </section>
+
+      <section id="the-root" class="an-section wrap">
+        <h2>How the numbers connect</h2>
+        <p class="prose" data-f="root"></p>
+      </section>
+
+      <section id="the-question" class="an-section wrap">
+        <div class="an-mirror">
+          <span class="an-mirror-lab">The reflection</span>
+          <p class="an-mirror-q" data-f="question"></p>
+        </div>
+      </section>
+
+      <section class="an-section wrap">
+        <p class="an-honest prose">
+          This reading was composed from the digits themselves, the same way the
+          sequences in our library are. Some people read a repeating number as a
+          message. Here it is read as a mirror: it tends to surface a question you
+          were already carrying, and that question is the useful part.
+        </p>
+      </section>
+
+      <section class="an-section wrap an-next">
+        <div class="an-next-grid">
+          <a href="/pinnacles/" class="card-door">
+            <strong>See the bigger picture</strong>
+            <span>Which chapter of life you are in, from your birth date.</span>
+          </a>
+          <a href="/numbers/" class="card-door" data-f="rootdoor">
+            <strong data-f="rootdoor-title">The numbers, 1 to 9</strong>
+            <span>What this sequence reduces to.</span>
+          </a>
+          <a href="/angel-numbers/" class="card-door">
+            <strong>All sequences</strong>
+            <span>The repeating numbers people notice most.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="an-section wrap an-again">
+      <h2 class="an-again-h" data-f="again">Try another number</h2>
+      <NumberLookup />
+    </section>
+  </article>
+
+  <script>
+    import { composeSequence } from '../../lib/numerology/decoder';
+    import { meaningFor } from '../../data/meanings';
+    import { normalizeSequence, routeForSequence } from '../../lib/numerology/sequence-input';
+
+    const root = document.querySelector<HTMLElement>('[data-read]');
+    if (root) {
+      let known = new Set<string>();
+      try { known = new Set(JSON.parse(root.dataset.known || '[]')); } catch { /* compose anyway */ }
+
+      const seq = normalizeSequence(new URLSearchParams(location.search).get('n') ?? '');
+      const set = (k: string, v: string) => {
+        const el = root.querySelector<HTMLElement>(`[data-f="${k}"]`);
+        if (el) el.textContent = v;
+      };
+
+      if (seq) {
+        const dest = routeForSequence(seq, known);
+        if (!dest.startsWith('/angel-numbers/read/')) {
+          // It has its own page: go there instead of composing a duplicate.
+          location.replace(dest);
+        } else {
+          const a = composeSequence(seq);
+          document.title = `${a.seoTitle} · Numbers World`;
+          set('eyebrow', `The number ${seq}`);
+          set('seq', seq);
+          set('seq2', seq);
+          set('title', a.title.charAt(0).toUpperCase() + a.title.slice(1));
+          set('answer', a.answer);
+          set('structure', a.structure);
+          set('trace', a.rootTrace);
+          set('season', a.season);
+          set('question', a.question);
+          if (a.root) {
+            const m = meaningFor(a.root);
+            set('root', `${seq} reduces to ${a.root}, so its meaning is colored by that root. ${m ? m.plain : ''}`.trim());
+            const door = root.querySelector<HTMLAnchorElement>('[data-f="rootdoor"]');
+            if (door) door.href = a.root > 9 ? '/master-numbers/' : `/numbers/${a.root}/`;
+            set('rootdoor-title', a.root > 9 ? `The master number ${a.root}` : `The number ${a.root} in depth`);
+          }
+          set('again', 'Read another number');
+          root.querySelector<HTMLElement>('[data-reading]')!.hidden = false;
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .an-head { padding: var(--page-top) 20px var(--page-head-btm); }
+    .an-eyebrow {
+      font-size: var(--page-eyebrow-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .an-hero { display: flex; align-items: center; gap: 24px; }
+    .an-seq {
+      font-size: 68px;
+      line-height: 0.85;
+      color: var(--plane-mind);
+      letter-spacing: -0.02em;
+    }
+    .an-seq:empty { display: none; }
+    .an-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: var(--page-title-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .an-answer { font-size: 18px; line-height: 1.5; color: var(--text); }
+    .an-section { padding: 30px 20px 0; }
+    .an-section h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--h2-size);
+      margin-bottom: 12px;
+    }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+    .an-reduce {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-family: var(--font-numeric);
+    }
+    .an-reduce-seq { font-size: 18px; font-weight: 500; color: var(--plane-mind); }
+    .an-reduce-arrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .an-reduce-trace { font-size: 15px; color: var(--text); }
+    .an-mirror {
+      max-width: var(--measure);
+      padding: 20px 24px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-bg);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .an-mirror-lab {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-tx);
+      margin-bottom: 8px;
+    }
+    .an-mirror-q { font-family: var(--font-display); font-size: 19px; line-height: 1.5; color: var(--text); }
+    .an-honest { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+    .an-next { padding-top: 32px; }
+    .an-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .an-again { padding-bottom: 48px; max-width: calc(var(--measure) + 40px); }
+    .an-again-h { font-size: var(--h3-size) !important; }
+    @media (max-width: 640px) {
+      .an-next-grid { grid-template-columns: 1fr; }
+      .an-seq { font-size: 52px; }
+      .an-title { font-size: var(--page-title-size-sm); }
+    }
+  </style>
+</Base>

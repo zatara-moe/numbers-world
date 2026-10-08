@@ -75,6 +75,7 @@ const navGroups = [
       { href: '/numbers/',        label: 'The numbers, 1–9', desc: 'Every digit, described honestly',       mark: 'grid',  plane: 'phys', tint: 'var(--plane-physical)' },
       { href: '/life-path/',      label: 'Life Path',        desc: '1 to 9, 11, 22, 33',                    mark: 'pivot', plane: 'soul', tint: 'var(--plane-soul)' },
       { href: '/angel-numbers/',  label: 'Angel numbers',    desc: 'Repeating sequences you keep seeing',   mark: 'seq',   plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/name-numerology/',label: 'Name numerology',  desc: 'Expression, Soul Urge, Personality',    mark: 'name',  plane: 'mind', tint: 'var(--accent)' },
     ],
     heading2: 'The system it is built on',
     items2: [
@@ -140,7 +141,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@numbersworld" />
 
-    {/* Site-wide Organization entity — referenced by publisher on every Article. */}
+    {/* Site-wide Organization entity: referenced by publisher on every Article. */}
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',

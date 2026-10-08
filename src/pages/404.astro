@@ -1,0 +1,77 @@
+---
+/**
+ * 404 : a missing page still answers.
+ *
+ * A typed or shared URL like /angel-numbers/1047/ has no static page, so it is
+ * forwarded to the composed reading. Every other missing page keeps the
+ * number lookup and the main doors on screen, so nobody dead-ends.
+ */
+import Base from '../layouts/Base.astro';
+import NumberLookup from '../components/NumberLookup.astro';
+---
+
+<Base
+  title="Page not found"
+  description="This page does not exist. Look up a number or start from your birth date."
+  path="/404/"
+  noindex
+>
+  <section class="nf wrap">
+    <p class="nf-eyebrow">Page not found</p>
+    <h1 class="nf-title">This page isn't here.</h1>
+    <p class="nf-lede">
+      The link may be old, or the address may have a typo. If you came looking
+      for a number, type it below and its reading will be composed for you.
+    </p>
+    <NumberLookup />
+    <div class="nf-doors">
+      <a href="/calculator/" class="card-door">
+        <strong>Start with your birth date</strong>
+        <span>Your Life Path, planes, and grid, with the math shown.</span>
+      </a>
+      <a href="/numbers/" class="card-door">
+        <strong>The numbers, 1 to 9</strong>
+        <span>What each digit means, described on its own terms.</span>
+      </a>
+      <a href="/glossary/" class="card-door">
+        <strong>Glossary</strong>
+        <span>Every term on the site, in plain language.</span>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // /angel-numbers/1047/ and similar: forward to the composed reading.
+    const m = location.pathname.match(/^\/angel-numbers\/(\d{3,6})\/?$/);
+    if (m) location.replace(`/angel-numbers/read/?n=${m[1]}`);
+  </script>
+
+  <style>
+    .nf {
+      padding: var(--page-top) 20px 56px;
+      max-width: calc(var(--measure) + 40px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .nf-eyebrow {
+      font-size: var(--page-eyebrow-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .nf-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: var(--page-title-size);
+      line-height: 1.1;
+    }
+    .nf-lede { font-size: 17px; line-height: 1.7; color: var(--text); }
+    .nf-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    @media (max-width: 640px) {
+      .nf-title { font-size: var(--page-title-size-sm); }
+      .nf-doors { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>
