@@ -130,10 +130,10 @@
   --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
-/* Light is the default for everyone, regardless of OS setting, the clean
-   reference-work look is the first impression. Dark applies only when the
-   visitor explicitly toggles it (data-theme='dark' is set from their saved
-   choice by the no-flash script in the layout). */
+/* Theme: the no-flash script in the layout sets data-theme before paint.
+   A saved choice from the theme button always wins; with no saved choice the
+   site follows the device's own light or dark setting (changed 2026-10-08;
+   previously light for everyone). */
 
 * {
   box-sizing: border-box;

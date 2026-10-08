@@ -67,6 +67,8 @@ const jsonLd = [
 
   <style>
     .mx-wrap { padding: 16px 20px 40px; }
+    /* With a saved date the chart draws on load; hold its space so the footer does not jump. */
+    :global(html.has-presence) matrix-reveal { display: block; min-height: 480px; }
 
     :global(.mx-intro) { max-width: var(--measure); }
     :global(.mx-intro-lede) { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 22px; }

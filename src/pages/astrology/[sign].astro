@@ -1,0 +1,206 @@
+---
+/**
+ * /astrology/[sign]/: one sign, read through two traditions.
+ *
+ * FIREWALL: astrology only. Western lens from Forrest, Vedic lens from
+ * Parashara (Santhanam). The weeks the Sun spends in the sign are computed at
+ * build time from astronomy-engine, for both zodiacs.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import { SIGNS, MOTION_WORD, MOTION_MEANING, ELEMENT_MEANING, MODE_MEANING, type SignReading } from '../../data/astrology/signs';
+import { signSeasons, SIGN_KEYS } from '../../lib/astrology/sky';
+
+export function getStaticPaths() {
+  return SIGNS.map((s) => ({ params: { sign: s.key }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: SignReading };
+const year = new Date().getUTCFullYear();
+const seasons = signSeasons(year)[s.key];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const range = (r: [Date, Date]) => `${fmt(r[0])} to ${fmt(r[1])}`;
+
+const i = SIGN_KEYS.indexOf(s.key);
+const prev = SIGNS[(i + 11) % 12];
+const next = SIGNS[(i + 1) % 12];
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${s.name}, ${s.symbol}: the Western and Vedic readings`,
+    description: `${s.western.oneLine} ${s.name} read two ways: through Steven Forrest's The Inner Sky and through Parashara.`,
+    datePublished: '2026-10-08',
+    dateModified: '2026-10-08',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@id': 'https://numbersworld.org/#organization' },
+    mainEntityOfPage: `https://numbersworld.org/astrology/${s.key}/`,
+  },
+];
+---
+
+<Base
+  title={`${s.name} Meaning: the Western and Vedic Readings`}
+  description={`${s.western.oneLine} ${s.name} read two ways, Western and Vedic, with the dates the Sun spends in it in each zodiac. Descriptive, never predictive.`}
+  path={`/astrology/${s.key}/`}
+  jsonLd={jsonLd}
+>
+  <article class="sg">
+    <PageHeader
+      eyebrow={`Astrology · Sign ${i + 1} of 12`}
+      title={`${s.name}, <b>${s.symbol.toLowerCase()}</b>`}
+      lede={s.western.oneLine}
+    />
+
+    <section class="sg-section wrap sg-check-wrap">
+      <sign-check data-sign={s.key}></sign-check>
+    </section>
+
+    <section class="sg-section wrap">
+      <div class="sg-when">
+        <div class="sg-when-col">
+          <span class="sg-lab">Western dates</span>
+          <span class="sg-when-d">{range(seasons.western)}</span>
+          <span class="sg-when-n">Counted from the first day of spring</span>
+        </div>
+        <div class="sg-when-col">
+          <span class="sg-lab">Vedic dates</span>
+          <span class="sg-when-d">{range(seasons.vedic)}</span>
+          <span class="sg-when-n">Counted from the stars</span>
+        </div>
+      </div>
+      <p class="sg-small">Same name, different weeks. The two traditions measure the sky from different starting points, now about 24 degrees apart. Dates are for {year} and can shift by a day from year to year. <a href="/astrology/#why">Why there are two</a></p>
+    </section>
+
+    <section id="western" class="sg-section wrap">
+      <h2>The Western reading</h2>
+      <p class="sg-meta">Read through Steven Forrest, <i>The Inner Sky</i></p>
+      <dl class="sg-terms">
+        <div><dt>{s.western.element} sign</dt><dd>{cap(ELEMENT_MEANING[s.western.element])}</dd></div>
+        <div><dt>{s.western.mode} sign</dt><dd>{cap(MODE_MEANING[s.western.mode])}</dd></div>
+      </dl>
+      <ul class="sg-arch">
+        {s.western.archetypes.map((a) => <li>{a}</li>)}
+      </ul>
+      <div class="sg-three">
+        <div class="sg-block sg-block-learn">
+          <span class="sg-lab">What it is learning</span>
+          <p>{s.western.learning}</p>
+        </div>
+        <div class="sg-block">
+          <span class="sg-lab">What it brings</span>
+          <p>{s.western.brings}</p>
+        </div>
+        <div class="sg-block sg-block-stuck">
+          <span class="sg-lab">Where it gets stuck</span>
+          <p>{s.western.stuck}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vedic" class="sg-section wrap">
+      <h2>The Vedic reading</h2>
+      <p class="sg-meta">In Sanskrit, {s.vedic.sanskrit} · read through Parashara, <i>Brihat Parashara Hora Shastra</i> (trans. R. Santhanam)</p>
+      <p class="sg-small">In the Vedic tradition, a sign takes most of its meaning from the planets inside it, so this reading starts with the Sun.</p>
+      <div id="sun-vedic" class="sg-block sg-block-sun">
+        <span class="sg-lab">The Sun in {s.vedic.sanskrit}</span>
+        <p class="sg-sun-short">{s.vedic.sunShort}</p>
+        <p>{s.vedic.sunHere}</p>
+      </div>
+      <p class="prose">{s.vedic.picture}</p>
+      <dl class="sg-facts">
+        <div><dt>Ruled by</dt><dd>{cap(s.vedic.lord)}</dd></div>
+        <div><dt>Kind of sign</dt><dd>{MOTION_WORD[s.vedic.motion]}: {MOTION_MEANING[s.vedic.motion]}. The West calls this {({ movable: 'Cardinal', fixed: 'Fixed', dual: 'Mutable' })[s.vedic.motion]}.</dd></div>
+        <div><dt>Strongest</dt><dd>By {s.vedic.strong}</dd></div>
+        <div><dt>Part of the body</dt><dd>{cap(s.vedic.body)}</dd></div>
+      </dl>
+      <p class="sg-small">Parashara pictures time as one person lying across the sky, with Aries at the head and Pisces at the feet. Each sign is one part of that body. One more thing: in Vedic practice, people usually go by their Moon sign rather than their Sun sign. The Moon sign needs a birth time.</p>
+    </section>
+
+    <section class="sg-section wrap">
+      <div class="sg-mirror">
+        <span class="sg-lab">To sit with, if it helps</span>
+        <p>{s.question}</p>
+      </div>
+      <ShareLinks />
+    </section>
+
+    <nav class="sg-nav wrap" aria-label="Signs">
+      <a href={`/astrology/${prev.key}/`} class="sg-nav-link">&larr; {prev.name}</a>
+      <a href="/astrology/" class="sg-nav-link sg-nav-hub">Your sky</a>
+      <a href={`/astrology/${next.key}/`} class="sg-nav-link">{next.name} &rarr;</a>
+    </nav>
+
+    <section class="sg-section wrap sg-end">
+      <p class="sg-small">Astrology describes patterns people recognize in themselves. It has not been shown to describe people better than chance, so read it as a mirror. <a href="/astrology/vs-numerology/">How astrology differs from numerology</a></p>
+    </section>
+  </article>
+
+  <script>
+    import '../../scripts/sign-check.ts';
+  </script>
+
+  <style>
+    .sg [id] { scroll-margin-top: 84px; }
+    .sg-check-wrap { padding-top: 18px; }
+    sign-check { display: block; min-height: 62px; max-width: 44rem; }
+    :global(.sc) { padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+    :global(.sc-ask) { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    :global(.sc-ask label) { font-size: 15px; color: var(--text); }
+    :global(.sc-row) { display: flex; gap: 8px; flex: 1 1 16rem; }
+    :global(.sc-row input) { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); }
+    :global(.sc-row button) { font: inherit; font-size: 15px; padding: 7px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: #fff; cursor: pointer; }
+    :global(.sc-answer p) { margin: 0; font-size: 15px; line-height: 1.55; }
+    :global(.sc-answer a) { color: var(--accent-tx); font-weight: 500; }
+    :global(.sc-yes) { border-style: solid; border-color: var(--accent); background: var(--accent-bg); }
+    :global(.sc-sub) { margin-top: 6px !important; font-size: 14px !important; display: flex; gap: 14px; flex-wrap: wrap; }
+    :global(.sc-change) { border: 0; background: none; padding: 0; font: inherit; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .sg-terms { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 44rem; }
+    .sg-terms div { padding: 10px 14px; border-radius: var(--radius-md); background: var(--accent-bg); }
+    .sg-terms dt { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-tx); }
+    .sg-terms dd { margin: 2px 0 0; font-size: 15px; }
+    .sg-block-sun { border-left-color: var(--soul); background: var(--soul-bg); max-width: 44rem; }
+    .sg-sun-short { font-family: var(--font-display); font-size: 19px !important; margin-bottom: 6px !important; }
+    .sg-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .sg-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .sg-end { padding-bottom: 48px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .sg-small { max-width: var(--measure); margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    .sg-small a { color: var(--accent-tx); font-weight: 500; }
+    .sg-meta { margin: 0; font-size: 14px; color: var(--text-muted); }
+    .sg-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+
+    .sg-when { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 44rem; }
+    .sg-when-col { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: flex; flex-direction: column; gap: 2px; }
+    .sg-when-d { font-family: var(--font-display); font-size: 22px; color: var(--accent-tx); }
+    .sg-when-n { font-size: 13px; color: var(--text-muted); }
+
+    .sg-arch { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .sg-arch li { font-size: 14px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-accent); background: var(--accent-bg); color: var(--accent-tx); }
+
+    .sg-three { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 44rem; }
+    .sg-block { padding: 14px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--border-strong); background: var(--surface); }
+    .sg-block p { margin: 0; font-size: 16px; line-height: 1.65; }
+    .sg-block-learn { border-left-color: var(--accent); }
+    .sg-block-stuck { background: var(--bg); }
+
+    .sg-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 44rem; }
+    .sg-facts div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .sg-facts dt { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .sg-facts dd { margin: 0; font-size: 16px; line-height: 1.5; }
+
+    .sg-mirror { max-width: 44rem; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .sg-mirror p { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.45; }
+
+    .sg-nav { display: flex; justify-content: space-between; gap: 10px; padding: 28px 20px 0; max-width: 44rem; }
+    .sg-nav-link { font-size: 15px; color: var(--accent-tx); text-decoration: none; font-weight: 500; }
+    .sg-nav-hub { color: var(--text-muted); }
+
+    @media (max-width: 560px) {
+      .sg-when, .sg-facts, .sg-terms { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

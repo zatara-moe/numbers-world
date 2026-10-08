@@ -12,6 +12,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { pinnacleTimeline } from '../lib/numerology/pinnacles';
 import { PINNACLE_READING } from '../data/pinnacle-readings';
+import ShareCard from '../components/ShareCard.astro';
 
 const ex = pinnacleTimeline(11, 29, 1985);
 const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11];
@@ -63,6 +64,9 @@ const jsonLd = [
           <p class="pn-travel-out" data-pn-travel aria-live="polite"></p>
         </div>
         <ol class="pn-chapters" id="chapters" data-pn-chapters></ol>
+        <div class="pn-share" data-pn-share>
+          <ShareCard kind="timeline" alt="A card showing my four life chapters as numbered bands" note="It shows your chapter numbers only, never your birth date." />
+        </div>
         <div class="pn-honest">
           <p><b>A note on looking back.</b> Looking back is where this feels most true, and also where memory does the most work. It is natural to notice what fits and pass over what does not. One way to check: read the chapter before or after yours and see how much of it fits too. <a href="/why-it-feels-true/">Why a reading can feel true</a></p>
         </div>
@@ -155,6 +159,20 @@ const jsonLd = [
       where.innerHTML = cur
         ? `You are ${age}, in your <b>${CHAPTER_NAME[cur.n - 1].toLowerCase()}</b> (${span(cur)}), ${an(cur.pinnacle)}: ${PINNACLE_READING[cur.pinnacle].short}. ${cur.n > 1 ? `${NUMW[cur.n - 1].charAt(0).toUpperCase() + NUMW[cur.n - 1].slice(1)} chapter${cur.n > 2 ? 's are' : ' is'} behind you to look back on.` : ''}`
         : 'This date is in the future.';
+
+      // The share card: chapter numbers and where you are now, never the birth date.
+      const card = out.querySelector<HTMLElement>('[data-share-card]');
+      if (card) {
+        if (cur) {
+          const ord = ['first', 'second', 'third', 'fourth'][cur.n - 1];
+          card.dataset.widths = t.chapters.map((c) => String((c.endAge ?? (c.startAge as number) + 27) - (c.startAge as number))).join(',');
+          card.dataset.now = String(cur.n - 1);
+          card.dataset.line = `Now in my ${ord} chapter: ${an(cur.pinnacle)}, ${PINNACLE_READING[cur.pinnacle].short.replace(/\byour\b/g, 'my')}.`;
+          card.dataset.bars = t.chapters.map((c) => String(c.pinnacle)).join(',');
+        } else {
+          card.hidden = true;
+        }
+      }
 
       // The band.
       const max = Math.max((t.chapters[3].startAge as number) + 27, age + 6);

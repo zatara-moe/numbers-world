@@ -1,0 +1,114 @@
+---
+/**
+ * /astrology/vs-numerology/: the one bridge page between the two systems.
+ *
+ * FIREWALL: this is the only astrology page allowed to name numerology terms,
+ * and it compares them; it never combines them into a reading. The validator
+ * whitelists this file.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+
+const rows = [
+  { k: 'What it reads', a: 'Where the Sun, Moon and planets stood at the moment of birth.', n: 'The digits of the birth date and the letters of the name.' },
+  { k: 'What it needs', a: 'A birth date for the Sun. The time and place for the full chart.', n: 'A birth date, and a name for the name numbers.' },
+  { k: 'The math', a: 'Real astronomy. Every position can be checked against the sky.', n: 'Simple arithmetic. Anyone can check it by hand.' },
+  { k: 'How old', a: 'Babylon, more than 2,000 years ago, then Greece and India.', n: 'Ideas about numbers are ancient. The system used today took shape in the early 1900s.' },
+  { k: 'Its big split', a: 'Western and Vedic zodiacs, now about 24 degrees apart.', n: 'Pythagorean and Chaldean letter values.' },
+  { k: 'Is it proven?', a: 'No. Astrologers matched charts to people at chance level in a 1985 test.', n: 'No. No controlled test has shown it either.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Astrology and numerology, side by side',
+    description: 'Both start from a birthday, but they read it very differently. What each one looks at, where each comes from, and why this site keeps them apart.',
+    datePublished: '2026-10-08',
+    dateModified: '2026-10-08',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@id': 'https://numbersworld.org/#organization' },
+    mainEntityOfPage: 'https://numbersworld.org/astrology/vs-numerology/',
+  },
+];
+---
+
+<Base
+  title="Astrology vs Numerology: What Each One Actually Reads"
+  description="Astrology and numerology both start from a birthday but read it very differently. What each looks at, where each comes from, and why they are kept apart here."
+  path="/astrology/vs-numerology/"
+  jsonLd={jsonLd}
+>
+  <article class="vs">
+    <PageHeader
+      eyebrow="Astrology · Two different maps"
+      title="Astrology and numerology, <b>side by side</b>"
+      lede="Both start from your birthday. That is where the likeness ends. Astrology reads the sky on that day. Numerology reads the numbers in the date itself."
+    />
+
+    <section class="vs-section wrap">
+      <div class="vs-table" role="table" aria-label="Astrology compared with numerology">
+        <div class="vs-row vs-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Astrology</span>
+          <span role="columnheader">Numerology</span>
+        </div>
+        {rows.map((r) => (
+          <div class="vs-row" role="row">
+            <span class="vs-k" role="rowheader">{r.k}</span>
+            <span role="cell">{r.a}</span>
+            <span role="cell">{r.n}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="vs-section wrap">
+      <h2>Why this site keeps them apart</h2>
+      <p class="prose">
+        Each tradition has its own logic and its own books. Mixing them, say by reading a Life Path through a
+        zodiac sign, makes claims that neither tradition makes. So they live on separate pages here, each with
+        its own sources, and this page is the only place they meet.
+      </p>
+    </section>
+
+    <section class="vs-section wrap">
+      <h2>The slow drift behind astrology's two zodiacs</h2>
+      <p class="prose">
+        Julia and Derek Parker's <i>Astrology</i> (2007) describes the drift simply: the Earth's axis wobbles,
+        so the starting point of the zodiac slides backward through the stars, all the way around in about
+        25,920 years. Western astrology kept its zodiac tied to the seasons. Vedic astrology kept its zodiac
+        tied to the stars. That is why one person can have two Sun signs.
+      </p>
+    </section>
+
+    <section class="vs-section wrap vs-end">
+      <div class="vs-next">
+        <a href="/astrology/" class="card-door"><strong>Your sky</strong><span>Your Sun sign in both zodiacs, and the Moon that day.</span></a>
+        <a href="/calculator/" class="card-door"><strong>Your numbers</strong><span>The numerology chart for your birth date.</span></a>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .vs-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .vs-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .vs-end { padding-bottom: 48px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+
+    .vs-table { max-width: 52rem; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+    .vs-row { display: grid; grid-template-columns: 9rem 1fr 1fr; gap: 14px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.55; }
+    .vs-row:first-child { border-top: 0; }
+    .vs-head { background: var(--bg); font-family: var(--font-display); font-size: 18px; color: var(--accent-tx); }
+    .vs-k { font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); padding-top: 3px; }
+
+    .vs-next { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 44rem; }
+
+    @media (max-width: 620px) {
+      .vs-row { grid-template-columns: 1fr 1fr; }
+      .vs-k { grid-column: 1 / -1; padding-top: 0; }
+      .vs-head span:first-child { display: none; }
+      .vs-next { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

@@ -133,6 +133,9 @@ const SEASONS: Season[] = [
   { key: 'rest',       name: 'Rest',        line: 'Early winter. The year settles down to rest.' },
 ];
 
+/** Northern season names by month index, for the strip's in-browser correction. */
+export const SEASON_NAMES: string[] = SEASONS.map((s) => s.name);
+
 /**
  * The season-phase for a given date and hemisphere. Northern is the stored
  * order; southern reads the month six positions away, so July (northern lull)

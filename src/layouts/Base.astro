@@ -9,6 +9,13 @@ import '@fontsource-variable/inter';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '../styles/tokens.css';
+// Preload the four font files every page uses, so text paints in its real font
+// the first time instead of swapping from a fallback (the flicker on page loads).
+import fontSerif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import fontInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fontDm400 from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
+import fontDm500 from '@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2?url';
+const fontPreloads = [fontSerif, fontInter, fontDm400, fontDm500];
 import PresenceMarker from '../components/PresenceMarker.astro';
 import GridMark from '../components/GridMark.astro';
 
@@ -32,9 +39,10 @@ const fullTitle = path === '/' ? title : `${title} · Numbers World`;
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 
 // Live daily number + word for the top strip.
-import { universalDay, dayWord, season } from '../lib/numerology/cycles';
+import { universalDay, dayWord, season, DAY_WORDS, SEASON_NAMES } from '../lib/numerology/cycles';
 const todayNum = universalDay();
 const todayWord = dayWord();
+const todayArt = todayNum === 8 ? 'an' : 'a';
 // Season-phase for the strip. Northern at build time; a client script can
 // shift it for southern visitors and correct to local time, the same way the
 // day number is client-corrected. Synthesis, not sourced (see cycles.ts).
@@ -65,6 +73,7 @@ const navGroups = [
     heading2: 'Go deeper',
     items2: [
       { href: '/blueprint/',    label: 'Blueprint',     desc: 'Your Life Path meets your year',       mark: 'column', plane: 'mind', tint: 'var(--plane-mind)' },
+      { href: '/2027/',         label: 'Your 2027',     desc: 'An 11/2 year, and your year inside it', mark: 'seq',    plane: 'soul', tint: 'var(--accent)' },
       { href: '/peak-years/',   label: 'Peak years',    desc: 'Phillips\'s four Pyramids',            mark: 'column', plane: 'mind', tint: 'var(--plane-mind)' },
       { href: '/me/',           label: 'Me',            desc: 'Your numbers, notes, and backup',      mark: 'pivot',  plane: 'soul', tint: 'var(--accent)' },
     ],
@@ -87,9 +96,15 @@ const navGroups = [
     ],
   },
   {
-    label: 'Destiny Matrix',
-    heading: 'A second system',
+    label: 'Astrology',
+    heading: 'Astrology',
     items: [
+      { href: '/astrology/',               label: 'Your sky',               desc: 'Your Sun in two zodiacs, and the Moon', mark: 'pivot', plane: 'soul', tint: 'var(--accent)' },
+      { href: '/astrology/#signs',         label: 'The twelve signs',       desc: 'Each one read the Western and Vedic way', mark: 'grid', plane: 'soul', tint: 'var(--plane-soul)' },
+      { href: '/astrology/vs-numerology/', label: 'Astrology vs numerology', desc: 'Two different maps of a birthday',    mark: 'pair',  plane: 'mind', tint: 'var(--plane-mind)' },
+    ],
+    heading2: 'The Destiny Matrix',
+    items2: [
       { href: '/matrix/',              label: 'Your matrix',        desc: 'Read one ring at a time',        mark: 'grid',   plane: 'mind', tint: 'var(--accent)' },
       { href: '/matrix/method/',       label: "How it's calculated",desc: 'The method, step by step',       mark: 'column', plane: 'mind', tint: 'var(--plane-mind)' },
       { href: '/matrix/vs-numerology/',label: 'Matrix vs numerology',desc: "What you're actually looking at",mark: 'pair',   plane: 'soul', tint: 'var(--plane-soul)' },
@@ -129,6 +144,9 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Numbers World" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    {fontPreloads.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -151,6 +169,11 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       url: 'https://numbersworld.org/',
       sameAs: ['https://numbersworld.org/'],
       description: 'A free Pythagorean numerology encyclopedia. Every claim sourced, every number explained.',
+      parentOrganization: {
+        '@type': 'NGO',
+        name: 'Hope for Americans',
+        address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' },
+      },
     })} />
 
     {jsonLd.map((obj) => (
@@ -167,6 +190,22 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
           var saved = localStorage.getItem('nw-theme');
           if (saved === 'light' || saved === 'dark') {
             document.documentElement.setAttribute('data-theme', saved);
+          } else if (window.matchMedia) {
+            // No choice saved: follow the phone or computer's own light/dark setting,
+            // and keep following it if that setting changes while the page is open.
+            // The theme button saves an explicit choice, which always wins.
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
+            var follow = function () {
+              try { if (localStorage.getItem('nw-theme')) return; } catch (e) {}
+              document.documentElement.setAttribute('data-theme', mq.matches ? 'dark' : 'light');
+            };
+            follow();
+            if (mq.addEventListener) mq.addEventListener('change', follow);
+          }
+          // A stored birth date means the header marker will appear. Flag it
+          // before paint so its space is held and the nav does not jump.
+          if (localStorage.getItem('nw-birthdate')) {
+            document.documentElement.classList.add('has-presence');
           }
         } catch (e) {}
       })();
@@ -180,10 +219,10 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     {path !== '/' && (<div class="topstrip">
       <div class="topstrip-in">
         <a href="/today/" class="today-pill">
-          <span class="today-num">{todayNum}</span>
+          <span class="today-num" data-ud-num>{todayNum}</span>
           <span class="today-txt">
-            <span class="today-l1">Today is a {todayNum}</span>
-            <span class="today-l2">a day for <span class="today-word">{todayWord}</span></span>
+            <span class="today-l1">Today is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span></span>
+            <span class="today-l2">a day for <span class="today-word" data-ud-word>{todayWord}</span></span>
           </span>
         </a>
         <span class="strip-sep" aria-hidden="true"></span>
@@ -198,6 +237,29 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         <span class="strip-right"><a href="/glossary/" class="strip-link strip-dim">Glossary</a></span>
       </div>
     </div>)}
+
+    {/* The strip is built once, on deploy day. This corrects the day number,
+        its word, and the season to the reader's own local date, before the
+        strip is painted, so it is always today and never flickers. Same math
+        as universalDay() and season() in cycles.ts. */}
+    <script is:inline define:vars={{ dayWords: DAY_WORDS, seasonNames: SEASON_NAMES }}>
+      (function () {
+        var t = new Date();
+        var n = String(t.getMonth() + 1) + t.getDate() + t.getFullYear();
+        n = n.split('').reduce(function (a, d) { return a + Number(d); }, 0);
+        while (n > 9) n = String(n).split('').reduce(function (a, d) { return a + Number(d); }, 0);
+        window.__nwDay = { n: n, word: dayWords[n], art: n === 8 ? 'an' : 'a', season: seasonNames[t.getMonth()] };
+        function apply() {
+          var d = window.__nwDay;
+          document.querySelectorAll('[data-ud-num]').forEach(function (el) { el.textContent = String(d.n); });
+          document.querySelectorAll('[data-ud-word]').forEach(function (el) { el.textContent = d.word; });
+          document.querySelectorAll('[data-ud-art]').forEach(function (el) { el.textContent = d.art; });
+          document.querySelectorAll('[data-season-name]').forEach(function (el) { el.textContent = d.season; });
+        }
+        apply();
+        document.addEventListener('DOMContentLoaded', apply);
+      })();
+    </script>
 
     <!-- Tier 2: main bar -->
     <header class="nav" id="site-nav">
@@ -246,7 +308,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
 
         <!-- Right controls: presence marker + theme toggle + hamburger -->
         <div class="nav-controls">
-          <PresenceMarker />
+          {!path.startsWith('/astrology') && <PresenceMarker />}
 
           <button
             id="theme-toggle"
@@ -280,8 +342,8 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     <div id="mobile-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Navigation menu">
       <nav class="drawer-nav" aria-label="Mobile primary">
         <a href="/today/" class="drawer-today">
-          <span class="drawer-today-num">{todayNum}</span>
-          <span>Today is a {todayNum}, a day for {todayWord}</span>
+          <span class="drawer-today-num" data-ud-num>{todayNum}</span>
+          <span>Today is <span data-ud-art>{todayArt}</span> <span data-ud-num>{todayNum}</span>, a day for <span data-ud-word>{todayWord}</span></span>
         </a>
         {navGroups.map((group) => (
           <div class="drawer-group">
@@ -329,7 +391,9 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
           A mirror, not an oracle.
         </p>
         <nav class="footer-links" aria-label="Footer">
+          <a href="/about/">About</a>
           <a href="/methodology/">Methodology &amp; sources</a>
+          <a href="/astrology/">Astrology</a>
           <a href="/bibliography/">Bibliography</a>
           <a href="/history/">History</a>
           <a href="/why-it-feels-true/">Why it feels true</a>
@@ -479,6 +543,16 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
           }
         }
       })();
+    </script>
+
+    <script>
+      // Page-visit counts (Vercel Web Analytics): no cookies, nothing personal.
+      // The query string is dropped before sending, because some tools accept a
+      // birth date in the address (?m=&d=&y=) and that must never leave the browser.
+      import { inject } from '@vercel/analytics';
+      inject({
+        beforeSend: (event) => ({ ...event, url: event.url.split('?')[0].split('#')[0] }),
+      });
     </script>
 
     <!-- ─── Styles ───────────────────────────────────────────────────── -->

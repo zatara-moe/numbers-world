@@ -40,6 +40,27 @@
   </div>
 </div>
 
+<script is:inline>
+  // Paint the marker before the page shows, from the copy saved on the last
+  // visit today. The module script below then confirms or corrects it.
+  (function () {
+    try {
+      var v = JSON.parse(localStorage.getItem('nw-presence-view') || 'null');
+      var t = new Date();
+      var today = t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate();
+      if (!v || v.d !== today || !localStorage.getItem('nw-birthdate')) return;
+      var root = document.querySelector('[data-presence]');
+      if (!root) return;
+      var num = root.querySelector('[data-presence-num]');
+      num.textContent = String(v.lp);
+      num.style.color = 'var(--plane-' + v.plane + ')';
+      root.querySelector('[data-presence-day]').textContent = 'Personal Day ' + v.pd;
+      root.querySelector('[data-presence-lp]').textContent = 'Life Path ' + v.lp;
+      root.hidden = false;
+    } catch (e) {}
+  })();
+</script>
+
 <script>
   import { getPresence, clearStoredDate } from '../scripts/presence-store';
 
@@ -80,13 +101,24 @@
 
     function render() {
       const p = getPresence();
+      document.documentElement.classList.toggle('has-presence', !!p);
       if (!p) {
         root.hidden = true;
+        try { localStorage.removeItem('nw-presence-view'); } catch {}
         return;
       }
       root.hidden = false;
 
-      const planeVar = `var(--plane-${PLANE[p.lifePath] ?? 'mind'})`;
+      const plane = PLANE[p.lifePath] ?? 'mind';
+      try {
+        const t = new Date();
+        localStorage.setItem('nw-presence-view', JSON.stringify({
+          d: `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`,
+          lp: p.lifePath, pd: p.personalDay, plane,
+        }));
+      } catch {}
+
+      const planeVar = `var(--plane-${plane})`;
       numEl.textContent = String(p.lifePath);
       numEl.style.color = planeVar;
       panelNum.textContent = String(p.lifePath);
@@ -139,6 +171,11 @@
   .presence {
     position: relative;
   }
+  /* Hold the marker's space before its script fills it in (no nav jump). */
+  :global(html.has-presence) .presence[hidden] {
+    display: block;
+    visibility: hidden;
+  }
   .presence-marker {
     display: inline-flex;
     align-items: center;
@@ -171,6 +208,8 @@
     flex-direction: column;
     align-items: flex-start;
     line-height: 1.2;
+    min-width: 5.6rem;
+    min-height: 25px;
   }
   .presence-day {
     font-size: 11px;

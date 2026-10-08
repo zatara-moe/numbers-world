@@ -1,0 +1,190 @@
+---
+/**
+ * /2027/: the numerology of 2027, an 11/2 year, and your Personal Year inside it.
+ *
+ * Sources named once: Goodwin's basic operation keeps master numbers when a year
+ * is reduced (his example: 1975 = 22, "don't reduce"), so 2027 = 11. Phillips
+ * counts World Years 1 to 9 and writes master years as a pair (his 22/4 years,
+ * such as 1993), so 2027 reads 11/2. Personal Years follow Phillips ch. 9.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import { PERSONAL_YEAR } from '../../data/personal-year-readings';
+import { YEAR_SHORT, YEAR_LEVEL } from '../../data/headline-clauses';
+
+const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '2027 numerology: an 11/2 year, and your Personal Year inside it',
+    description: '2027 adds up to 11, a master number that reduces to 2. What that means, why books differ, and how to find your own Personal Year for 2027.',
+    datePublished: '2026-10-08',
+    dateModified: '2026-10-08',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@id': 'https://numbersworld.org/#organization' },
+    mainEntityOfPage: 'https://numbersworld.org/2027/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is 2027 in numerology?',
+        acceptedAnswer: { '@type': 'Answer', text: '2 + 0 + 2 + 7 = 11, a master number, which reduces to 2. Books that keep master numbers call 2027 an 11 year; books that reduce every year to one digit call it a 2 year. Written together, it is an 11/2 year: a year linked with partnership and patience, with the instincts and ideals of 11 turned up.' },
+      },
+      {
+        '@type': 'Question',
+        name: 'How do I find my Personal Year for 2027?',
+        acceptedAnswer: { '@type': 'Answer', text: 'Add the digits of your birth month, your birth day, and 2027 (2 + 0 + 2 + 7), then keep adding until you reach one digit. The year of your birth is not used. Your Personal Year runs from January 1 to December 31.' },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title="2027 Numerology: an 11/2 Year, and Your Personal Year"
+  description="2027 adds up to 11, a master number that reduces to 2. What an 11/2 year means, why books differ, and your own Personal Year for 2027, with the math shown. Free."
+  path="/2027/"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="The year ahead"
+    title="2027, an <b>11/2 year</b>"
+    lede="Add up 2027 and you get 11. Some books keep that 11. Others take it one more step, to 2. Here is what each means, and where your own year sits inside it."
+  />
+
+  <section id="your-year" class="y-section wrap">
+    <form class="y-form" data-y-form>
+      <label for="y-date">Your birth date</label>
+      <div class="y-row">
+        <input id="y-date" type="date" min="1900-01-01" max="2030-12-31" required />
+        <button type="submit">Show my 2027</button>
+      </div>
+    </form>
+    <div class="y-out" data-y-out hidden aria-live="polite"></div>
+  </section>
+
+  <section class="y-section wrap">
+    <h2>Why 11, and why 2</h2>
+    <div class="y-sum"><span>2 + 0 + 2 + 7</span><span>=</span><b>11</b><span>&rarr;</span><span>1 + 1</span><span>=</span><b>2</b></div>
+    <div class="y-two">
+      <div class="y-col">
+        <span class="y-lab">As an 11</span>
+        <p>Matthew Goodwin's basic rule keeps master numbers when a year is added up. His own example: 1975 adds to 22, and he says not to reduce it. By that rule, 2027 is an 11: a year of instincts and ideals, of sensing things before you can explain them. <a href="/master-numbers/">About master numbers</a></p>
+      </div>
+      <div class="y-col">
+        <span class="y-lab">As a 2</span>
+        <p>David Phillips counts world years from 1 to 9. When a year adds to a master number, he writes both, as he does with the 22/4 years like 1993. So 2027 reads 11/2. As a 2, it is a year linked with partnership, patience, and things growing slowly.</p>
+      </div>
+    </div>
+    <p class="prose">Put together: a year about working with other people and taking the slower road, with the volume turned up on intuition and ideals. The site shows both, the same way it shows a master number anywhere else.</p>
+  </section>
+
+  <section class="y-section wrap">
+    <h2>The nine Personal Years of 2027</h2>
+    <p class="y-small">Everyone is in one of these in 2027, set by birth month and day. Each runs January 1 to December 31.</p>
+    <ul class="y-grid">
+      {nums.map((n) => (
+        <li>
+          <a href={`/2027/personal-year-${n}/`} class="y-tile">
+            <span class="y-tile-n">{n}</span>
+            <span class="y-tile-t">{PERSONAL_YEAR[n].title}</span>
+            <span class="y-tile-s">{YEAR_SHORT[n]} · {YEAR_LEVEL[n].word}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ShareLinks />
+  </section>
+
+  <section class="y-section wrap y-end">
+    <p class="y-frame">Personal Years follow David A. Phillips, <i>The Complete Book of Numerology</i>, chapter 9. No numerology system is scientifically proven. A year number describes a pattern people use for reflection; it does not decide what happens.</p>
+  </section>
+
+  <script>
+    import { getStoredDate, setStoredDate } from '../../scripts/presence-store';
+    import { personalYear } from '../../lib/numerology/cycles';
+    import { PERSONAL_YEAR } from '../../data/personal-year-readings';
+
+    const form = document.querySelector<HTMLFormElement>('[data-y-form]')!;
+    const input = form.querySelector<HTMLInputElement>('#y-date')!;
+    const out = document.querySelector<HTMLElement>('[data-y-out]')!;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const digits = (x: number) => String(x).split('').join(' + ');
+
+    function show(m: number, d: number) {
+      const n = personalYear(m, d, 2027);
+      const r = PERSONAL_YEAR[n];
+      let total = String(m) + String(d) + '2027';
+      const chain = [total.split('').reduce((a, c) => a + Number(c), 0)];
+      while (chain[chain.length - 1] > 9) chain.push(String(chain[chain.length - 1]).split('').reduce((a, c) => a + Number(c), 0));
+      out.innerHTML = `
+        <div class="y-res">
+          <span class="y-res-n">${n}</span>
+          <div>
+            <span class="y-lab">Your 2027 is a Personal Year ${n}</span>
+            <p class="y-res-t">${r.title}. David Phillips calls it ${r.phillipsName}.</p>
+            <p class="y-math">${digits(m)} + ${digits(d)} + 2 + 0 + 2 + 7 = ${chain.join(' → ')}</p>
+            <a href="/2027/personal-year-${n}/" class="y-go">Read Personal Year ${n} &rarr;</a>
+          </div>
+        </div>`;
+      out.hidden = false;
+    }
+
+    const s = getStoredDate();
+    if (s) { input.value = `${s.year}-${pad(s.month)}-${pad(s.day)}`; show(s.month, s.day); }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input.value) return;
+      const [y, m, d] = input.value.split('-').map(Number);
+      setStoredDate(m, d, y);
+      show(m, d);
+    });
+  </script>
+
+  <style>
+    .y-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .y-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .y-end { padding-bottom: 48px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .y-small { margin: 0; font-size: 14px; color: var(--text-muted); }
+    .y-lab, :global(.y-lab) { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+
+    .y-form { display: flex; flex-direction: column; gap: 8px; max-width: 30rem; }
+    .y-form label { font-size: 15px; color: var(--text-muted); }
+    .y-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .y-form input { min-width: 0; flex: 1 1 12rem; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+    .y-form button { font: inherit; font-size: 16px; padding: 10px 18px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: #fff; cursor: pointer; }
+    .y-out[hidden] { display: none; }
+    :global(.y-res) { display: flex; gap: 18px; align-items: flex-start; max-width: 40rem; padding: 16px 18px; border: 1px solid var(--accent); border-radius: var(--radius-md); background: var(--accent-bg); }
+    :global(.y-res-n) { font-family: var(--font-numeric); font-weight: 500; font-size: 64px; line-height: 1; color: var(--accent-tx); }
+    :global(.y-res-t) { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.4; }
+    :global(.y-math) { margin: 6px 0 0; font-family: var(--font-numeric); font-size: 14px; color: var(--text-muted); }
+    :global(.y-go) { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 500; color: var(--accent-tx); text-decoration: none; }
+
+    .y-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-family: var(--font-numeric); font-size: 20px; color: var(--text-muted); }
+    .y-sum b { font-size: 34px; font-weight: 500; color: var(--accent-tx); }
+    .y-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 48rem; }
+    .y-col { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .y-col p { margin: 0; font-size: 15px; line-height: 1.6; }
+    .y-col a { color: var(--accent-tx); font-weight: 500; }
+
+    .y-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 48rem; }
+    .y-tile { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; color: var(--text); height: 100%; box-sizing: border-box; }
+    .y-tile:hover { border-color: var(--accent); }
+    .y-tile-n { grid-row: 1 / 3; font-family: var(--font-numeric); font-weight: 500; font-size: 30px; color: var(--accent-tx); align-self: center; }
+    .y-tile-t { font-family: var(--font-display); font-size: 16px; }
+    .y-tile-s { font-size: 13px; color: var(--text-muted); }
+
+    .y-frame { max-width: var(--measure); margin: 0; padding: 12px 14px; background: var(--accent-bg); border-radius: var(--radius-md); font-size: 13px; line-height: 1.6; color: var(--accent-tx); }
+
+    @media (max-width: 640px) {
+      .y-two { grid-template-columns: 1fr; }
+      .y-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

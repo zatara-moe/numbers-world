@@ -8,6 +8,7 @@
  * All prose server-rendered for crawlers. JSON-LD + stable anchors for GEO.
  */
 import Base from '../../layouts/Base.astro';
+import ShareCard from '../../components/ShareCard.astro';
 import { ANGEL_ORDER } from '../../data/angel-numbers';
 import { meaningFor } from '../../data/meanings';
 import { ALL_SEQUENCES, sequenceFor, isCurated, rootOf } from '../../lib/numerology/decoder';
@@ -36,6 +37,11 @@ const related = [
 ].slice(0, 3);
 
 const hasLifeAreas = !!(a.inLove || a.inWork || a.inMoney);
+
+// Card line: the answer without the repeated number, so the card reads big number, then meaning.
+const cardLine = a.answer.startsWith(`${seq} is about `)
+  ? (() => { const r = a.answer.slice(`${seq} is about `.length); return r.charAt(0).toUpperCase() + r.slice(1); })()
+  : a.answer;
 
 const jsonLd = [
   {
@@ -179,6 +185,10 @@ const jsonLd = [
         <span class="an-mirror-lab">The reflection</span>
         <p class="an-mirror-q">{a.question}</p>
       </div>
+    </section>
+
+    <section id="share" class="an-section wrap">
+      <ShareCard kind="number" big={seq} line={cardLine} path={`/angel-numbers/${seq}/`} alt={`A card showing ${seq}: ${cardLine}`} />
     </section>
 
     <section id="honest-note" class="an-section wrap">

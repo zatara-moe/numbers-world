@@ -1,0 +1,227 @@
+---
+/**
+ * /astrology/: the sky on the day you were born.
+ *
+ * FIREWALL: astrology only, kept apart from the numerology pages the same way
+ * the Matrix section is. Two traditions shown side by side: Western (tropical,
+ * read through Steven Forrest) and Vedic (sidereal, read through Parashara).
+ * The honest frame sits after the reveal, as with the Matrix.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SIGNS } from '../../data/astrology/signs';
+import { signSeasons } from '../../lib/astrology/sky';
+
+const year = new Date().getUTCFullYear();
+const seasons = signSeasons(year);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Your sky: Western and Vedic Sun signs',
+    applicationCategory: 'LifestyleApplication',
+    description:
+      'Enter a birth date to see where the Sun stood, its sign in both the Western and Vedic zodiacs, why they differ, and the Moon that day. Shows the math. Free, nothing stored on a server.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why is my Vedic sign different from my Western sign?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The Western zodiac is tied to the seasons and the Vedic zodiac to the stars. Because the Earth wobbles slowly as it spins, the seasons drift against the stars by about one degree every 72 years. The two zodiacs are now about 24 degrees apart, so for about four people in five the Sun falls in a different sign in each.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is astrology scientifically proven?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. In a double-blind test published in Nature in 1985, experienced astrologers matched birth charts to personality profiles no better than chance. Numbers World presents astrology as a mirror for reflection, not as a forecast.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<Base
+  title="Your Sky: Western and Vedic Sun Sign, Side by Side"
+  description="Enter your birth date to see where the Sun stood, your sign in both the Western and Vedic zodiacs, why they can differ, and the Moon that day. The math is shown. Free."
+  path="/astrology/"
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow="Astrology"
+    title="The sky on the day <b>you were born</b>"
+    lede="Pick your birthday to see where the Sun stood that day, and how two old traditions, one from the West and one from India, read the same sky."
+    tight
+  />
+
+  <section class="sk-wrap wrap">
+    <sky-reveal></sky-reveal>
+  </section>
+
+  <section id="why" class="sk-sec wrap">
+    <h2>Why there are two zodiacs</h2>
+    <div class="sk-two">
+      <div class="sk-two-col">
+        <span class="sk-lab">Western (tropical)</span>
+        <p>Tied to the seasons. Aries begins on the first day of spring, every year. This is the zodiac in most Western horoscopes. On this site it is read through Steven Forrest, <i>The Inner Sky</i>.</p>
+      </div>
+      <div class="sk-two-col">
+        <span class="sk-lab">Vedic (sidereal)</span>
+        <p>Tied to the stars. Aries begins where a fixed point among the stars says it does. This is the zodiac of India's tradition. On this site it is read through Parashara, in R. Santhanam's translation.</p>
+      </div>
+    </div>
+    <p class="prose">The Earth wobbles slowly as it spins, like a top. That wobble makes the seasons slide against the stars, about one degree every 72 years. The two zodiacs lined up about 1,700 years ago. Today they sit about 24 degrees apart, which is why most people have a different Sun sign in each.</p>
+  </section>
+
+  <section id="signs" class="sk-sec wrap">
+    <h2>The twelve signs</h2>
+    <p class="sk-small">The weeks the Sun spends in each sign in {year}, in both zodiacs.</p>
+    <ul class="sk-grid">
+      {SIGNS.map((s) => (
+        <li>
+          <a href={`/astrology/${s.key}/`} class="sk-tile">
+            <span class="sk-tile-name">{s.name}</span>
+            <span class="sk-tile-sym">{s.symbol} · {s.vedic.sanskrit}</span>
+            <span class="sk-tile-d"><b>W</b> {fmt(seasons[s.key].western[0])} to {fmt(seasons[s.key].western[1])}</span>
+            <span class="sk-tile-d"><b>V</b> {fmt(seasons[s.key].vedic[0])} to {fmt(seasons[s.key].vedic[1])}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sk-sec wrap sk-end">
+    <p class="sk-frame">
+      Worked out in your browser from your birth date. In a double-blind test published in <i>Nature</i> (Carlson, 1985),
+      experienced astrologers matched birth charts to personality profiles no better than chance. So read this as a mirror:
+      a way to look at your own life, not a forecast of it. <a href="/astrology/vs-numerology/">Is this the same as numerology? &rarr;</a>
+    </p>
+  </section>
+
+  <script>
+    import '../../scripts/sky-reveal.ts';
+  </script>
+
+  <style>
+    .sk-wrap { padding: 16px 20px 8px; }
+    :global(html.has-presence) sky-reveal { display: block; min-height: 900px; }
+    .sk-sec { padding: 30px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .sk-sec h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .sk-end { padding-bottom: 48px; }
+    .prose, :global(sky-reveal .prose) { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .sk-small { margin: 0; font-size: 14px; color: var(--text-muted); }
+    .sk-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+
+    .sk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 44rem; }
+    .sk-two-col { padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .sk-two-col p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+    .sk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 56rem; }
+    .sk-tile { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; color: var(--text); height: 100%; box-sizing: border-box; transition: border-color 0.15s var(--ease); }
+    .sk-tile:hover { border-color: var(--accent); }
+    .sk-tile-name { font-family: var(--font-display); font-size: 19px; color: var(--accent-tx); }
+    .sk-tile-sym { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+    .sk-tile-d { font-size: 13px; color: var(--text); }
+    .sk-tile-d b { display: inline-block; width: 1.1em; font-weight: 600; color: var(--text-muted); }
+
+    .sk-frame { max-width: var(--measure); margin: 0; padding: 12px 14px; background: var(--accent-bg); border-radius: var(--radius-md); font-size: 13px; line-height: 1.6; color: var(--accent-tx); }
+    .sk-frame a { color: var(--accent-tx); font-weight: 500; text-decoration: underline; }
+
+    /* ---- the reveal ---- */
+    :global(.sk-form) { display: flex; flex-direction: column; gap: 8px; max-width: 30rem; }
+    :global(.sk-form label) { font-size: 15px; color: var(--text-muted); }
+    :global(.sk-form-row) { display: flex; gap: 10px; flex-wrap: wrap; }
+    :global(.sk-form input) { min-width: 0; flex: 1 1 12rem; font: inherit; font-size: 17px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+    :global(.sk-form button) { font: inherit; font-size: 16px; padding: 10px 18px; border: 0; border-radius: var(--radius-md); background: var(--accent); color: #fff; cursor: pointer; }
+    :global(.sk-hint) { margin: 0; font-size: 14px; color: var(--text-muted); font-style: italic; }
+
+    :global(.sk-chip) { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    :global(.sk-change) { border: 0; background: none; padding: 0; font: inherit; color: var(--accent-tx); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+    :global(.sk-step) { position: relative; padding: 22px 0 6px 44px; max-width: 46rem; display: flex; flex-direction: column; gap: 12px; }
+    :global(.sk-step h2) { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    :global(.sk-n) { position: absolute; left: 0; top: 24px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-numeric); font-weight: 500; font-size: 15px; color: var(--accent-tx); border: 1.5px solid var(--border-accent); background: var(--accent-bg); }
+    :global(.sk-big) { margin: 0; font-family: var(--font-display); font-size: 22px; line-height: 1.45; }
+    :global(.sk-big b) { font-weight: 500; color: var(--accent-tx); }
+    :global(.sk-cap) { margin: 0; font-size: 13px; color: var(--text-muted); }
+    :global(.sk-step .prose b) { font-weight: 600; color: var(--accent-tx); }
+
+    :global(.sk-wheel) { width: 100%; max-width: 340px; height: auto; }
+    :global(.sk-seg) { fill: var(--surface); stroke: var(--border-strong); stroke-width: 0.8; }
+    :global(.sk-seg-v) { fill: var(--bg); }
+    :global(.sk-seg-on) { fill: var(--accent-bg); stroke: var(--accent); }
+    :global(.sk-seg-von) { fill: var(--soul-bg); stroke: var(--soul); }
+    :global(.sk-lab) { font-family: var(--font-body); font-size: 10px; fill: var(--text-muted); text-anchor: middle; dominant-baseline: middle; }
+    :global(.sk-lab-v) { font-size: 9px; }
+    :global(.sk-lab-on) { fill: var(--text); font-weight: 600; }
+    :global(.sk-sunline) { stroke: var(--accent); stroke-width: 2; }
+    :global(.sk-sun) { fill: #e0a33d; stroke: var(--bg); stroke-width: 2; }
+    :global(.sk-mid) { font-family: var(--font-display); font-size: 15px; fill: var(--text); text-anchor: middle; }
+    :global(.sk-mid-s) { font-family: var(--font-body); font-size: 12px; fill: var(--text-muted); }
+
+    :global(body.sk-revealed) #why { display: none; }
+    :global(.sk-note) { margin: 0; max-width: var(--measure); font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    :global(.sk-step), .sk-sec { scroll-margin-top: 84px; }
+    :global(.sk-time) { margin-top: 6px; max-width: 40rem; border: 1px solid var(--border-accent); border-radius: var(--radius-md); background: var(--accent-bg); }
+    :global(.sk-time summary) { cursor: pointer; padding: 12px 14px; font-size: 15px; font-weight: 500; color: var(--accent-tx); }
+    :global(.sk-time-form) { display: flex; flex-direction: column; gap: 6px; padding: 0 14px 14px; }
+    :global(.sk-time-form label) { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+    :global(.sk-time-form input) { font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+    :global(.sk-time-form > button) { margin-top: 10px; align-self: flex-start; font: inherit; font-size: 15px; padding: 9px 16px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: #fff; cursor: pointer; }
+    :global(.sk-place-list) { display: flex; flex-direction: column; border-radius: var(--radius-sm); overflow: hidden; }
+    :global(.sk-place-list button) { text-align: left; font: inherit; font-size: 15px; padding: 8px 11px; border: 0; border-bottom: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    :global(.sk-place-list button:hover), :global(.sk-place-list button:focus-visible) { background: var(--bg); color: var(--accent-tx); }
+    :global(.sk-time-err) { margin: 0; font-size: 14px; color: var(--phys-tx, #b4442f); }
+    :global(.sk-tri) { margin: 6px 0 4px; font-family: var(--font-display); font-size: 21px; line-height: 1.4; }
+    :global(.sk-trilist) { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    :global(.sk-trilist li) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 16px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    :global(.sk-trilist a) { font-family: var(--font-display); font-size: 19px; color: var(--accent-tx); text-decoration: none; }
+    :global(.sk-trilist b) { font-family: var(--font-display); font-size: 19px; font-weight: 400; color: var(--soul-tx); }
+    :global(.sk-tri-lab) { flex: 0 0 100%; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    :global(.sk-tri-sub) { font-size: 14px; color: var(--text-muted); }
+    :global(.sk-time-edit), :global(.sk-time-forget) { border: 0; background: none; padding: 0 0 0 8px; font: inherit; font-size: 13px; color: var(--accent-tx); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    :global(.sk-switch) { margin: 0; font-size: 14px; line-height: 1.55; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); max-width: var(--measure); }
+    :global(.sk-cards) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    :global(.sk-card) { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); border-top: 3px solid var(--accent); }
+    :global(.sk-card-vedic) { border-top-color: var(--soul); }
+    :global(.sk-card-lab) { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    :global(.sk-card-name) { font-family: var(--font-display); font-size: 30px; line-height: 1.15; margin-top: 4px; }
+    :global(.sk-card-sym) { font-size: 14px; color: var(--text-muted); }
+    :global(.sk-card-line) { margin: 8px 0 0; font-size: 15px; line-height: 1.55; }
+    :global(.sk-card-facts) { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    :global(.sk-card-go) { margin-top: 8px; font-size: 15px; font-weight: 500; color: var(--accent-tx); text-decoration: none; }
+    :global(.sk-pills) { display: flex; gap: 6px; margin-top: 6px; }
+    :global(.sk-pill) { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); cursor: pointer; }
+    :global(.sk-pill.is-on) { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    :global(.sk-moonrow) { display: flex; gap: 16px; align-items: center; }
+    :global(.sk-moon) { width: 72px; height: 72px; flex-shrink: 0; }
+    :global(.sk-moon-dark) { fill: var(--border); }
+    :global(.sk-moon-lit) { fill: #f1e7c8; stroke: var(--border-strong); stroke-width: 0.5; }
+
+    :global(.sk-how) { margin: 18px 0 0 44px; max-width: 44rem; }
+    :global(.sk-how summary) { cursor: pointer; font-size: 15px; color: var(--accent-tx); }
+    :global(.sk-how ul) { margin: 8px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--text); }
+
+    @media (max-width: 720px) {
+      .sk-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .sk-two, :global(.sk-cards) { grid-template-columns: 1fr; }
+      :global(.sk-step) { padding-left: 0; padding-top: 52px; }
+      :global(.sk-n) { top: 16px; }
+      :global(.sk-how) { margin-left: 0; }
+      :global(.sk-wheel) { max-width: 100%; }
+    }
+  </style>
+</Base>

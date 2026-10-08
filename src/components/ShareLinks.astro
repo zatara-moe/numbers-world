@@ -1,0 +1,41 @@
+---
+/**
+ * ShareLinks.astro: the quiet share row (option A) for reading pages.
+ * "Share" opens the phone's share sheet where there is one; "Copy link" always
+ * works. Shares the clean page address only, never a query string.
+ */
+---
+
+<div class="shl" data-share-links>
+  <button type="button" class="shl-btn" data-shl-share hidden>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+    Share
+  </button>
+  <button type="button" class="shl-btn" data-shl-copy>Copy link</button>
+  <span class="shl-status" data-shl-status aria-live="polite"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share-links]').forEach((el) => {
+    const url = location.origin + location.pathname;
+    const status = el.querySelector<HTMLElement>('[data-shl-status]')!;
+    const share = el.querySelector<HTMLButtonElement>('[data-shl-share]')!;
+    if (navigator.share) share.hidden = false;
+    share.addEventListener('click', async () => {
+      try { await navigator.share({ url, title: document.title }); } catch {}
+    });
+    el.querySelector('[data-shl-copy]')!.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; }
+      catch { status.textContent = url; }
+      window.setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+  });
+</script>
+
+<style>
+  .shl { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 12px; }
+  .shl-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 15px; font-weight: 500; color: var(--accent-tx); cursor: pointer; }
+  .shl-btn[hidden] { display: none; }
+  .shl-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .shl-status { font-size: 13px; color: var(--text-muted); }
+</style>

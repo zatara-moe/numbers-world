@@ -1,0 +1,164 @@
+---
+/**
+ * /2027/personal-year-[n]/: one Personal Year, read for 2027.
+ *
+ * The reading is timeless (Phillips ch. 9, in the site's voice); the page
+ * places it in 2027: which birthdays land in it, where it sits in Phillips's
+ * nine-year cycle, and the 11/2 world year around it.
+ */
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import { PERSONAL_YEAR } from '../../data/personal-year-readings';
+import { YEAR_SHORT, YEAR_LEVEL, YEAR_TRADITION } from '../../data/headline-clauses';
+import { personalYear } from '../../lib/numerology/cycles';
+
+export function getStaticPaths() {
+  return [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ params: { n: String(n) }, props: { n } }));
+}
+
+const { n } = Astro.props as { n: number };
+const r = PERSONAL_YEAR[n];
+const YEAR = 2027;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// A few real birthdays in this Personal Year for 2027, one from each of five spread-out months.
+const examples = [0, 2, 5, 8, 11].map((mi) => {
+  for (let d = 1; d <= 28; d++) if (personalYear(mi + 1, d, YEAR) === n) return `${MONTHS[mi]} ${d}`;
+  return null;
+}).filter(Boolean) as string[];
+const sample = examples[0] ?? 'January 1';
+const [sm, sd] = [MONTHS.indexOf(sample.split(' ')[0]) + 1, Number(sample.split(' ')[1])];
+const digits = (x: number) => String(x).split('').join(' + ');
+const sumOf = (...xs: number[]) => xs.map(String).join('').split('').reduce((a, c) => a + Number(c), 0);
+const total = sumOf(sm, sd, YEAR);
+const chain: number[] = [total];
+while (chain[chain.length - 1] > 9) chain.push(sumOf(chain[chain.length - 1]));
+
+const prev = n === 1 ? 9 : n - 1;
+const next = n === 9 ? 1 : n + 1;
+
+// Phillips's cycle shape, drawn as nine columns.
+const colH = (h: number) => 28 + h * 26;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `Personal Year ${n} in 2027: ${r.title.toLowerCase()}`,
+    description: `What a Personal Year ${n} tends to be about in 2027, who is in one, and where it sits in the nine-year cycle. From David Phillips, read as description, not forecast.`,
+    datePublished: '2026-10-08',
+    dateModified: '2026-10-08',
+    author: { '@type': 'Organization', name: 'Numbers World', url: 'https://numbersworld.org/' },
+    publisher: { '@id': 'https://numbersworld.org/#organization' },
+    mainEntityOfPage: `https://numbersworld.org/2027/personal-year-${n}/`,
+  },
+];
+---
+
+<Base
+  title={`Personal Year ${n} in 2027: ${r.title}`}
+  description={`Personal Year ${n} in 2027: ${YEAR_SHORT[n]}. Who is in it, what it tends to be about, and where it sits in the nine-year cycle. Shown with the math. Free.`}
+  path={`/2027/personal-year-${n}/`}
+  jsonLd={jsonLd}
+>
+  <article class="py">
+    <PageHeader
+      eyebrow={`2027 · Personal Year ${n}`}
+      title={`Personal Year ${n}: <b>${r.title.toLowerCase()}</b>`}
+      lede={`David Phillips calls it ${r.phillipsName}. Here is who is in one in 2027, and what it tends to be about.`}
+    />
+
+    <section class="py-section wrap">
+      <div class="py-who">
+        <span class="py-lab">Who is in a Personal Year {n} in 2027</span>
+        <p>Anyone born on a day like <b>{examples.join(', ')}</b>, whatever the birth year. The year itself does not matter, only the month and the day.</p>
+        <p class="py-math">Example, {sample}: {digits(sm)} + {digits(sd)} + 2 + 0 + 2 + 7 = {chain.join(' → ')}</p>
+        <a href="/2027/#your-year" class="py-go">Check your own birthday &rarr;</a>
+      </div>
+    </section>
+
+    <section class="py-section wrap">
+      <h2>What this year tends to be about</h2>
+      <p class="prose">{r.about}</p>
+      <p class="py-small">{YEAR_TRADITION[n]}</p>
+      {r.further && (
+        <div class="py-further">
+          <span class="py-lab">Where Phillips goes further</span>
+          <p>{r.further}</p>
+        </div>
+      )}
+    </section>
+
+    <section class="py-section wrap">
+      <h2>Where it sits in the cycle</h2>
+      <div class="py-cycle" role="img" aria-label={`Phillips's nine-year cycle. Year ${n} is a ${YEAR_LEVEL[n].word}.`}>
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => (
+          <a href={`/2027/personal-year-${k}/`} class={`py-col${k === n ? ' is-on' : ''}`} aria-label={`Personal Year ${k}`}>
+            <span class="py-bar" style={`height:${colH(YEAR_LEVEL[k].h)}px`}></span>
+            <span class="py-col-n">{k}</span>
+          </a>
+        ))}
+      </div>
+      <p class="prose">In Phillips's nine-year cycle, the 9 and the 1 are the big peak, the 6 is a smaller peak, and the 4 and the 7 are the quiet low points. A Personal Year {n} is a <b>{YEAR_LEVEL[n].word}</b>. He is clear that the low points are not bad years. They are years for steadying.</p>
+    </section>
+
+    <section class="py-section wrap">
+      <h2>Inside an 11/2 year</h2>
+      <p class="prose">2027 itself adds up to 11, a master number, which reduces to 2. Everyone's Personal Year in 2027 sits inside that wider year of partnership and patience. <a href="/2027/">Why 2027 is an 11/2 year</a></p>
+    </section>
+
+    <section class="py-section wrap">
+      <div class="py-mirror">
+        <span class="py-lab">To sit with, if it helps</span>
+        <p>{r.question}</p>
+      </div>
+      <ShareLinks />
+    </section>
+
+    <nav class="py-nav wrap" aria-label="Personal Years">
+      <a href={`/2027/personal-year-${prev}/`}>&larr; Personal Year {prev}</a>
+      <a href="/2027/" class="py-nav-hub">2027</a>
+      <a href={`/2027/personal-year-${next}/`}>Personal Year {next} &rarr;</a>
+    </nav>
+
+    <section class="py-section wrap py-end">
+      <p class="py-small">Personal Years follow David A. Phillips, <i>The Complete Book of Numerology</i>, chapter 9, where the year runs January 1 to December 31 for everyone. No numerology system is scientifically proven; this describes a pattern people use for reflection, not a forecast. <a href="/blueprint/">See your Life Path against your year</a></p>
+    </section>
+  </article>
+
+  <style>
+    .py-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .py-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .py-end { padding-bottom: 48px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .prose a, .py-small a { color: var(--accent-tx); font-weight: 500; }
+    .prose b { font-weight: 600; color: var(--accent-tx); }
+    .py-small { max-width: var(--measure); margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    .py-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+
+    .py-who { max-width: 44rem; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+    .py-who p { margin: 0; font-size: 16px; line-height: 1.6; }
+    .py-who b { font-weight: 600; }
+    .py-math { font-size: 14px !important; color: var(--text-muted); font-family: var(--font-numeric); }
+    .py-go { font-size: 15px; font-weight: 500; color: var(--accent-tx); text-decoration: none; }
+
+    .py-further { max-width: 44rem; padding: 14px 16px; border-left: 3px solid var(--border-strong); background: var(--bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .py-further p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+    .py-cycle { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: end; max-width: 30rem; height: 130px; }
+    .py-col { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; }
+    .py-bar { width: 100%; border-radius: 6px 6px 2px 2px; background: var(--border-strong); opacity: 0.55; }
+    .py-col-n { font-family: var(--font-numeric); font-size: 14px; color: var(--text-muted); }
+    .py-col.is-on .py-bar { background: var(--accent); opacity: 1; }
+    .py-col.is-on .py-col-n { color: var(--accent-tx); font-weight: 600; }
+    .py-col:hover .py-bar { opacity: 0.85; }
+
+    .py-mirror { max-width: 44rem; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .py-mirror p { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.45; }
+
+    .py-nav { display: flex; justify-content: space-between; gap: 10px; padding: 28px 20px 0; max-width: 44rem; }
+    .py-nav a { font-size: 15px; color: var(--accent-tx); text-decoration: none; font-weight: 500; }
+    .py-nav-hub { color: var(--text-muted) !important; }
+  </style>
+</Base>

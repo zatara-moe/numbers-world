@@ -8,6 +8,7 @@
  * which reads the number AS a life path; this reads the number itself.
  */
 import Base from '../../layouts/Base.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
 import { meaningFor } from '../../data/meanings';
 import { facetsFor, LENS_META, type LensKey } from '../../data/facets';
 import { PLANE_OF, PLANE_NAME, PLANE_VERB } from '../../lib/numerology/planes';
@@ -71,6 +72,7 @@ const jsonLd = [
           <h1 class="nb-title ref-title">{m.title}</h1>
           <p class="nb-keyword ref-lead">{m.keyword}</p>
           <p class="nb-plane">{PLANE_NAME[plane]} plane · {PLANE_VERB[plane]}</p>
+          <ShareLinks />
         </div>
       </div>
       <p class="nb-plain prose ref-body">{m.plain}</p>

@@ -7,6 +7,7 @@
  * in the HTML for crawlers; the lens only re-emphasizes, never hides.
  */
 import Base from '../../layouts/Base.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
 import { LIFE_PATH_CONTENT } from '../../data/life-path-content';
 import { LIFE_PATH_ESSAY } from '../../data/life-path-essay';
 import { meaningFor } from '../../data/meanings';
@@ -119,6 +120,7 @@ const jsonLd = [
         <div>
           <h1 class="lp-title ref-title">{meaning.title}</h1>
           <p class="lp-essence ref-lead">{content.essence}</p>
+          <ShareLinks />
         </div>
       </div>
       <p class="lp-opener ref-body">{essay.opener}</p>

@@ -1,0 +1,117 @@
+---
+/**
+ * /about: who makes Numbers World, why it is free, and what it keeps.
+ *
+ * Names the nonprofit behind the site, states the promises the site is built
+ * on, and says plainly what is counted (page visits, with no cookies) and what
+ * is never collected (birth dates, names, notes). No donate link yet.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const promises = [
+  { k: 'Free', v: 'Every page and tool. No paywall, no trial, no upgrade.' },
+  { k: 'No ads', v: 'Nothing is sold on this site, and nothing here is selling you.' },
+  { k: 'Your date stays with you', v: 'Birth dates and notes are kept in your own browser. We never see them.' },
+  { k: 'The math is shown', v: 'Every number comes with the steps that made it, so you can check it.' },
+  { k: 'Sources are named', v: 'Each reading says which book it comes from, and where the books disagree.' },
+  { k: 'Described, not predicted', v: 'Readings describe patterns. They do not tell you what will happen.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Numbers World',
+    url: 'https://numbersworld.org/about/',
+    description:
+      'Numbers World is a free, ad-free numerology reference made by Hope for Americans, a nonprofit in Flagstaff, Arizona.',
+    about: { '@id': 'https://numbersworld.org/#organization' },
+  },
+];
+---
+
+<Base
+  title="About Numbers World"
+  description="Who makes Numbers World, why it is free, and what it keeps. A free, ad-free numerology reference from Hope for Americans, a nonprofit in Flagstaff, Arizona."
+  path="/about/"
+  jsonLd={jsonLd}
+>
+  <article class="ab">
+    <PageHeader
+      eyebrow="About"
+      title="A numerology reference with <b>nothing to sell</b>"
+      lede="Numbers World is made by Hope for Americans, a nonprofit in Flagstaff, Arizona, that builds free tools for everyday people. This site is one of them."
+    />
+
+    <section class="ab-section wrap">
+      <ul class="ab-grid">
+        {promises.map((p) => (
+          <li class="ab-card">
+            <strong>{p.k}</strong>
+            <span>{p.v}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="why" class="ab-section wrap">
+      <h2>Why it exists</h2>
+      <p class="prose">
+        Most numerology sites hand you a reading, then ask for money to see the rest. Many never say
+        where the meanings come from. Numbers World does the opposite. It shows each step, names each
+        book, and says plainly that no numerology system is scientifically proven. Read that way, the
+        numbers are a mirror: a way to look at your own life and decide for yourself what fits.
+      </p>
+    </section>
+
+    <section id="what-we-keep" class="ab-section wrap">
+      <h2>What we keep, and what we don't</h2>
+      <div class="ab-keep">
+        <div class="ab-keep-col">
+          <span class="ab-keep-lab">Never collected</span>
+          <p>Your birth date, your name, your notes, or anything you type into a tool. They stay in your own browser, and "Forget me" clears them.</p>
+        </div>
+        <div class="ab-keep-col">
+          <span class="ab-keep-lab">Counted</span>
+          <p>Which pages get visited, using Vercel Web Analytics. It uses no cookies and does not know who you are. It helps us see which pages are useful.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="ab-section wrap">
+      <h2>Where the readings come from</h2>
+      <p class="prose">
+        The main source is David A. Phillips, <i>The Complete Book of Numerology</i>. Other books are
+        named on the pages that use them. The full list is in the <a href="/bibliography/">bibliography</a>,
+        and the approach is explained on the <a href="/methodology/">methodology page</a>.
+      </p>
+    </section>
+  </article>
+
+  <style>
+    .ab-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+    .ab-section:last-child { padding-bottom: 48px; }
+    .ab-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .prose a { color: var(--accent-tx); font-weight: 500; }
+
+    .ab-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 52rem; }
+    .ab-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    .ab-card strong { font-family: var(--font-display); font-weight: 500; font-size: 18px; color: var(--accent-tx); }
+    .ab-card span { font-size: 15px; line-height: 1.55; color: var(--text); }
+
+    .ab-keep { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 52rem; }
+    .ab-keep-col { padding: 14px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--border-strong); background: var(--surface); }
+    .ab-keep-col:first-child { border-left-color: var(--soul); background: var(--soul-bg); }
+    .ab-keep-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .ab-keep-col p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .ab-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .ab-grid, .ab-keep { grid-template-columns: 1fr; }
+    }
+  </style>
+</Base>

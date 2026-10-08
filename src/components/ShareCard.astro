@@ -1,0 +1,47 @@
+---
+/**
+ * ShareCard.astro: the square share card (option B). Used on angel number
+ * pages and the life timeline. The card is drawn in the browser (share-card.ts);
+ * until it is drawn, the whole block stays hidden, so there is no empty box.
+ * Never includes a birth date or name.
+ */
+export interface Props {
+  kind: 'number' | 'timeline';
+  big?: string;
+  line?: string;
+  path?: string;
+  /** What the alt text says the card shows. */
+  alt: string;
+  note?: string;
+}
+const { kind, big, line, path, alt, note } = Astro.props;
+---
+
+<div class="shc" data-share-card data-kind={kind} data-big={big} data-line={line} data-path={path} hidden>
+  <img class="shc-img" data-shc-img alt={alt} width="1080" height="1080" />
+  <div class="shc-row">
+    <button type="button" class="shc-pri" data-shc-share>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+      Share this card
+    </button>
+    <button type="button" class="shc-sec" data-shc-save>Save image</button>
+  </div>
+  <p class="shc-note">Square, sized for Stories and posts.{note ? ` ${note}` : ''}</p>
+  <p class="shc-note" data-shc-status aria-live="polite"></p>
+</div>
+
+<script>
+  import '../scripts/share-card.ts';
+</script>
+
+<style>
+  .shc { max-width: 26rem; display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+  .shc[hidden] { display: none; }
+  .shc-img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .shc-row { display: flex; gap: 10px; }
+  .shc-row button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .shc-pri { background: var(--accent); color: #fff; border: 0; }
+  .shc-sec { background: none; border: 1px solid var(--border-strong); color: var(--text); }
+  .shc-note { margin: 0; font-size: 13px; color: var(--text-muted); }
+  .shc-note:empty { display: none; }
+</style>
