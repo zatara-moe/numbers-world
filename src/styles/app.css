@@ -1,0 +1,168 @@
+/* app.css: the Numbers World app system (Phase 8).
+ *
+ * One page pattern for every app screen: a small label at the top, a title,
+ * one lead sentence, cards, and one button. Built from tokens.css only.
+ *
+ * Type scale (phone / desktop):
+ *   title   Source Serif 30 / 40
+ *   lead    Source Serif 20 / 24
+ *   body    Inter 16 / 17
+ *   small   Inter 14
+ *   label   Inter 12, caps
+ *   numbers DM Sans only: hero 64 / 88, tile 28 / 34
+ *
+ * Three card types: .app-card (white list card), .app-tile (soft number tile),
+ * and .app-disc (a row that opens). Two button types: .app-btn and .app-link.
+ */
+
+.app {
+  --app-title: 30px; --app-lead: 20px; --app-body: 16px; --app-small: 14px; --app-label: 12px;
+  --app-hero: 64px; --app-tile: 28px;
+  max-width: 1120px; margin: 0 auto; padding: 22px 20px 40px;
+  color: var(--text); font-family: var(--font-body);
+}
+@media (min-width: 900px) {
+  .app { --app-title: 40px; --app-lead: 24px; --app-body: 17px; --app-hero: 88px; --app-tile: 34px; padding: 40px 32px 72px; }
+}
+
+/* Layout: one column on phones; main + right rail on desktop. */
+.app-page { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.app-cols { display: grid; gap: 28px; }
+@media (min-width: 900px) {
+  .app-cols { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+  .app-rail { position: sticky; top: 96px; }
+}
+.app-rail { display: flex; flex-direction: column; gap: 16px; }
+
+/* Text */
+.app-top { display: flex; flex-direction: column; gap: 10px; }
+.app-top-row { display: flex; justify-content: space-between; align-items: center; min-height: 24px; gap: 12px; }
+.app-label { font-size: var(--app-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+.app-top .app-label { color: var(--accent-tx); }
+.app-title { font-family: var(--font-display); font-weight: 400; font-size: var(--app-title); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.app-lead { font-family: var(--font-display); font-weight: 400; font-size: var(--app-lead); line-height: 1.4; margin: 0; color: var(--text); opacity: 0.86; max-width: 40rem; }
+.app-body { font-size: var(--app-body); line-height: 1.55; margin: 0; }
+.app-small { font-size: var(--app-small); line-height: 1.5; color: var(--text-muted); margin: 0; }
+.app-num { font-family: var(--font-numeric); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Progress bar for the four story parts */
+.app-progress { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 6px; }
+.app-progress span { height: 4px; border-radius: 2px; background: var(--accent-bg); }
+.app-progress span.on { background: var(--accent); }
+
+/* Cards */
+.app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 4px 16px; display: flex; flex-direction: column; }
+.app-card--pad { padding: 16px; gap: 12px; }
+.app-card > .app-label { padding: 12px 0 2px; }
+.app-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.app-card > .app-row:first-child, .app-card > .app-label + .app-row { border-top: 0; }
+a.app-row:hover .app-row-main { color: var(--accent-tx); }
+.app-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.app-row-main { font-size: var(--app-body); font-weight: 500; }
+.app-row-sub { font-size: var(--app-small); line-height: 1.5; color: var(--text-muted); }
+.app-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--accent-tx); }
+
+.app-chip { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--accent-bg); color: var(--accent-tx); display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-weight: 500; font-size: 18px; }
+.app-chip--sm { flex-basis: 32px; height: 32px; font-size: 14px; border-radius: 50%; }
+.app-chip--on { background: var(--accent); color: #fff; }
+.app-chip svg { width: 20px; height: 20px; }
+
+.app-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.app-tiles--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app-tile { background: var(--accent-bg); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 2px; color: var(--text); text-decoration: none; }
+.app-tile .app-label { color: var(--accent-tx); }
+.app-tile-n { font-family: var(--font-numeric); font-weight: 500; font-size: var(--app-tile); line-height: 1.15; color: var(--accent-tx); }
+.app-tile-t { font-size: var(--app-small); line-height: 1.4; }
+
+.app-hero { display: flex; align-items: center; gap: 18px; }
+.app-hero-n { font-family: var(--font-numeric); font-weight: 500; font-size: var(--app-hero); line-height: 1; color: var(--accent); }
+.app-hero-t { display: flex; flex-direction: column; gap: 4px; }
+.app-hero-name { font-family: var(--font-display); font-size: calc(var(--app-lead) + 4px); line-height: 1.2; }
+
+/* A row that opens below itself (native details/summary). */
+.app-disc { border-top: 1px solid var(--border); }
+.app-card > .app-disc:first-child { border-top: 0; }
+.app-disc > summary { list-style: none; cursor: pointer; min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--app-body); font-weight: 500; }
+.app-disc > summary::-webkit-details-marker { display: none; }
+.app-disc > summary::after { content: '+'; font-family: var(--font-numeric); font-size: 20px; color: var(--accent-tx); }
+.app-disc[open] > summary::after { content: '\2212'; }
+.app-disc-body { padding: 0 0 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6; color: var(--text); opacity: 0.9; }
+.app-math { font-family: var(--font-numeric); font-size: 18px; opacity: 1; }
+
+/* Buttons */
+.app-btn { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-size: var(--app-body); font-weight: 500; text-decoration: none; cursor: pointer; }
+.app-btn:hover { background: var(--accent-hover); color: #fff; }
+@media (min-width: 900px) { .app-btn--auto { width: auto; align-self: flex-start; } }
+.app-link { font-size: var(--app-small); font-weight: 500; color: var(--accent-tx); background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.app-actions { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.app-actions .app-link { align-self: center; }
+@media (min-width: 900px) { .app-actions { flex-direction: row; align-items: center; } .app-actions .app-btn { width: auto; } }
+
+/* Date form */
+.app-date { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 8px; }
+@media (min-width: 900px) { .app-date--inline { grid-template-columns: 1.4fr 0.8fr 1fr auto; } }
+.app-date select, .app-date input { width: 100%; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); padding: 0 14px; font: inherit; font-size: 16px; }
+.app-date select:invalid { color: var(--text-muted); }
+.app-err { color: #a3433b; font-size: var(--app-small); margin: 0; }
+
+/* ---------- Timeline: years on the left, one line, chapters on the right ---------- */
+.tl { display: flex; flex-direction: column; }
+.tl-seg { display: grid; grid-template-columns: 60px 16px minmax(0, 1fr); gap: 12px; }
+.tl-when { position: relative; display: flex; flex-direction: column; align-items: flex-end; padding-right: 8px; }
+.tl-year { font-family: var(--font-numeric); font-weight: 500; font-size: 15px; line-height: 16px; }
+.tl-age { font-size: 13px; color: var(--text-muted); }
+.tl-rail { position: relative; }
+.tl-rail::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 6px; background: var(--seg); }
+.tl-seg:first-child .tl-rail::before { border-radius: 4px 4px 0 0; }
+.tl-seg:last-child .tl-rail::before { border-radius: 0 0 4px 4px; }
+.tl-rail::after { content: ''; position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--seg); box-sizing: border-box; }
+.tl-now { position: absolute; left: -2px; width: 20px; height: 20px; border-radius: 50%; background: var(--text); border: 4px solid var(--surface); box-sizing: border-box; box-shadow: 0 0 0 1px var(--text); z-index: 1; }
+.tl-now-lab { position: absolute; right: 8px; display: flex; flex-direction: column; align-items: flex-end; }
+.tl-now-lab b { font-family: var(--font-numeric); font-weight: 500; font-size: 15px; }
+.tl-body { padding-bottom: 12px; }
+.tl-card { display: block; width: 100%; box-sizing: border-box; text-align: left; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; cursor: pointer; }
+.tl-card[aria-expanded='true'] { border: 2px solid var(--accent); padding: 11px 13px; }
+.tl-seg.is-future .tl-card, .tl-seg.is-future .tl-when { opacity: 0.7; }
+.tl-card-top { display: flex; align-items: center; gap: 12px; }
+.tl-card-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tl-card-name { font-size: var(--app-body); font-weight: 500; }
+.tl-card-more { display: none; padding-top: 8px; font-size: 15px; line-height: 1.5; }
+.tl-card[aria-expanded='true'] .tl-card-more { display: block; }
+.tl-card-more .app-small { display: block; margin-top: 6px; }
+.tl-here { display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 500; width: max-content; }
+
+/* ---------- Cycle strip: nine years ---------- */
+.cy { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.cy span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cy b { width: 100%; height: 44px; border-radius: 10px; background: var(--accent-bg); color: var(--accent-tx); font-family: var(--font-numeric); font-weight: 500; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+.cy .is-future b { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+.cy .is-now b { background: var(--accent); color: #fff; }
+.cy i { font-style: normal; font-family: var(--font-numeric); font-size: 11px; color: var(--text-muted); }
+.cy .is-now i { color: var(--text); font-weight: 500; }
+.cy-wrap { padding: 4px 0 12px 54px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- Birth-date grid ---------- */
+.gr { position: relative; width: var(--gr, 264px); height: var(--gr, 264px); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 900px) { .gr { --gr: 330px; } }
+.gr span { border-radius: 14px; background: var(--accent-bg); color: var(--accent-tx); display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-weight: 500; font-size: calc(var(--gr, 264px) * 0.09); }
+.gr span.is-empty { background: transparent; border: 1.5px dashed var(--border-strong); }
+.gr svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gr line { stroke-width: 6; stroke-linecap: round; opacity: 0.55; }
+.gr line.is-open { stroke-dasharray: 2 10; opacity: 0.6; }
+.app-swatch { flex: 0 0 40px; height: 40px; border-radius: 12px; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; }
+.app-swatch i { width: 22px; height: 6px; border-radius: 3px; opacity: 0.8; }
+.app-swatch i.is-open { background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px) !important; }
+
+/* Story outline on the desktop rail */
+.app-outline .app-row[aria-current='step'] .app-row-main { color: var(--accent-tx); }
+
+/* Custom elements are inline by default. */
+nw-story { display: block; }
+/* The inline date button takes a full row on phones. */
+.app-date .app-btn { grid-column: 1 / -1; }
+@media (min-width: 900px) { .app-date--inline .app-btn { grid-column: auto; width: auto; } }
+/* The story outline is a desktop aid; phones use the progress bar and buttons. */
+@media (max-width: 899px) { .app-rail--desk { display: none; } }
+
+/* Anything marked hidden stays hidden, even with a display rule. */
+.app [hidden] { display: none !important; }

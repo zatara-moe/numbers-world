@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Utility pages stay out of the sitemap: composed readings and the 404.
-      filter: (page) => !page.includes('/angel-numbers/read/') && !page.includes('/404') && !page.includes('/offline/') && !page.includes('/me/'),
+      filter: (page) => !page.includes('/angel-numbers/read/') && !page.includes('/404') && !page.includes('/offline/') && !page.includes('/me/') && !page.includes('/story/'),
     }),
   ],
   build: { inlineStylesheets: 'auto' },

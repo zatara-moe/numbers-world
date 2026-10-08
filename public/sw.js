@@ -9,10 +9,10 @@
  *    with every build, so a cached copy is never stale.
  *  - Bump VERSION to clear old caches after a large change.
  */
-const VERSION = 'nw-v3';
+const VERSION = 'nw-v4';
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
-const CORE = ['/', '/offline/', '/calculator/', '/pinnacles/', '/today/', '/me/', '/angel-numbers/', '/numbers/', '/life-path/'];
+const CORE = ['/', '/offline/', '/story/', '/learn/', '/calculator/', '/pinnacles/', '/today/', '/me/', '/angel-numbers/', '/numbers/', '/life-path/'];
 
 // Cache a page and every built file it needs (including the shared code its
 // scripts import), so it also works offline.

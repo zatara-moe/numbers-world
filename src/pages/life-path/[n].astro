@@ -113,15 +113,15 @@ const jsonLd = [
 >
   <article class="lp">
     <header class="lp-open wrap">
-      <p class="lp-eyebrow">Life Path {n}{isMaster ? ' · Master number' : ''}</p>
+      <p class="lp-eyebrow ref-eyebrow"><a href="/life-path/">Life Paths</a> · Life Path {n}{isMaster ? ' · Master number' : ''}</p>
       <div class="lp-open-row">
-        <span class="lp-numeral num-hero" data-lp-numeral>{n}</span>
+        <span class="lp-numeral num-hero ref-numeral" data-lp-numeral>{n}</span>
         <div>
-          <h1 class="lp-title">{meaning.title}</h1>
-          <p class="lp-essence">{content.essence}</p>
+          <h1 class="lp-title ref-title">{meaning.title}</h1>
+          <p class="lp-essence ref-lead">{content.essence}</p>
         </div>
       </div>
-      <p class="lp-opener">{essay.opener}</p>
+      <p class="lp-opener ref-body">{essay.opener}</p>
     </header>
 
     <div
@@ -279,13 +279,13 @@ const jsonLd = [
       letter-spacing: -0.01em;
     }
     .lp-essence {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text-muted);
       margin-top: 6px;
     }
     .lp-opener {
       font-family: var(--font-display);
-      font-size: 22px;
+      font-size: 24px;
       line-height: 1.5;
       max-width: 32rem;
       color: var(--text);
@@ -303,7 +303,7 @@ const jsonLd = [
       flex-wrap: wrap;
     }
     .lp-lens-bar-lab {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
     }
     .lp-lens-toggle {
@@ -355,12 +355,12 @@ const jsonLd = [
     .lp-years li { padding: 12px 0; border-bottom: 1px dashed var(--border); }
     .lp-y-head { margin: 0; font-size: 16px; line-height: 1.6; }
     .lp-y-n { display: inline-block; min-width: 1.4em; font-family: var(--font-display); font-size: 20px; color: var(--accent-tx); }
-    .lp-y-more summary { cursor: pointer; font-size: 15px; color: var(--accent-tx); margin-top: 6px; min-height: 32px; display: flex; align-items: center; }
+    .lp-y-more summary { cursor: pointer; font-size: 16px; color: var(--accent-tx); margin-top: 6px; min-height: 32px; display: flex; align-items: center; }
     .lp-y-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .lp-y-more p { margin-top: 6px; font-size: 15px; color: var(--text-muted); }
+    .lp-y-more p { margin-top: 6px; font-size: 16px; color: var(--text-muted); }
     .lp-q { max-width: var(--measure); padding: 20px 24px; border-left: 3px solid var(--accent); background: var(--accent-bg); border-radius: 0 var(--radius-md) var(--radius-md) 0; display: flex; flex-direction: column; gap: 6px; }
     .lp-q-lab { font-size: 14px; color: var(--accent-tx); }
-    .lp-q-text { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.5; }
+    .lp-q-text { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.5; }
     .lp-section {
       padding: 30px 20px 0;
     }
@@ -380,7 +380,7 @@ const jsonLd = [
     }
     .lp-muted {
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 12px;
     }
     .lp-note {
@@ -445,10 +445,10 @@ const jsonLd = [
     }
     .lp-door strong {
       font-weight: 500;
-      font-size: 15px;
+      font-size: 16px;
     }
     .lp-door span {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
     }
     @media (max-width: 640px) {

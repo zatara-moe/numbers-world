@@ -37,7 +37,7 @@ function nameCounts(name: string): Counts {
 }
 
 function monthOptions(): string {
-  return MONTHS.map((mo, i) => `<option value="${i + 1}">${mo}</option>`).join('');
+  return '<option value="" selected disabled>Month</option>' + MONTHS.map((mo, i) => `<option value="${i + 1}">${mo}</option>`).join('');
 }
 
 class YourGrid extends HTMLElement {
@@ -58,8 +58,8 @@ class YourGrid extends HTMLElement {
       <form class="yg-form" novalidate>
         <div class="yg-fields">
           <label class="yg-field"><span>Month</span><select name="m" aria-label="Birth month">${monthOptions()}</select></label>
-          <label class="yg-field"><span>Day</span><input name="d" inputmode="numeric" placeholder="7" aria-label="Birth day" /></label>
-          <label class="yg-field"><span>Year</span><input name="y" inputmode="numeric" placeholder="1968" aria-label="Birth year" /></label>
+          <label class="yg-field"><span>Day</span><input name="d" inputmode="numeric" placeholder="Day" aria-label="Birth day" /></label>
+          <label class="yg-field"><span>Year</span><input name="y" inputmode="numeric" placeholder="Year" aria-label="Birth year" /></label>
           <button type="submit" class="yg-go">Build my grid</button>
         </div>
       </form>
@@ -70,7 +70,7 @@ class YourGrid extends HTMLElement {
       e.preventDefault();
       const data = new FormData(form);
       const m = Number(data.get('m')), d = Number(data.get('d')), y = Number(data.get('y'));
-      if (!d || !y || d < 1 || d > 31 || y < 1000) return;
+      if (!m || !d || !y || d < 1 || d > 31 || y < 1000) return;
       setStoredDate(m, d, y);
       this.build(m, d, y);
       this.refreshChip();
@@ -334,7 +334,7 @@ class YourGrid extends HTMLElement {
       const m = Number((result.querySelector('.yg-p-m') as HTMLSelectElement).value);
       const d = Number((result.querySelector('.yg-p-d') as HTMLInputElement).value);
       const y = Number((result.querySelector('.yg-p-y') as HTMLInputElement).value);
-      if (!d || !y || d < 1 || d > 31 || y < 1000) return;
+      if (!m || !d || !y || d < 1 || d > 31 || y < 1000) return;
       this.partner = parse(m, d, y).counts; this.partnerSet = true; this.render();
     });
   }

@@ -49,12 +49,12 @@ class MatrixReveal extends HTMLElement {
   connectedCallback() { this.renderIntro(); }
 
   /** The shared birth date as an ISO string for the native date input, or the
-   *  existing sample date if the site does not know the visitor yet. The date
+   *  an empty field if the site does not know the visitor yet. The date
    *  is the same person's birth date across systems; only interpretation is
    *  firewalled between Pythagorean and Matrix, not the input itself. */
   private initialDob(): string {
     const s = getStoredDate();
-    if (!s) return '1987-01-07';
+    if (!s) return '';
     const mm = String(s.month).padStart(2, '0');
     const dd = String(s.day).padStart(2, '0');
     return `${s.year}-${mm}-${dd}`;

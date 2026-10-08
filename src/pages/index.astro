@@ -1,45 +1,21 @@
 ---
 /**
- * Homepage (Phase 6), from the reviewed design canvas.
- *
- * One idea: the first screen answers "what can I do here?" with both ways in
- * visible at once, and shows the big picture (the four chapters) that makes
- * the birth-date path worth taking.
- *  - Phone: two tabs (birth date first), then a preview of the timeline.
- *  - Desktop: copy and the date form on the left, a sample result on the
- *    right, the number lookup as a full-width bar beneath.
- *  - Returning visitor: the hero becomes "Welcome back", with their chapter,
- *    their year, and two buttons. Their date never leaves the browser.
- * The daily strip is hidden on this page (Base.astro), so a first-time
- * visitor meets one number at a time.
+ * Homepage (Phase 8): the welcome screen of the app.
+ * One invitation: share your birth date and read your story together, one part
+ * at a time. The form always starts empty and saves nothing until the button is
+ * pressed. A labeled sample story shows what is coming; it is never saved.
+ * A returning visitor sees "Welcome back" and a way to pick up their story.
  */
 import Base from '../layouts/Base.astro';
 import NumberLookup from '../components/NumberLookup.astro';
+import '../styles/app.css';
 import { masterReveal } from '../lib/numerology/master-reveal';
-import { personalYear } from '../lib/numerology/cycles';
-import { pinnacleTimeline, chapterAt } from '../lib/numerology/pinnacles';
-import { PINNACLE_READING } from '../data/pinnacle-readings';
-import { YEAR_SHORT } from '../data/headline-clauses';
 import { meaningFor } from '../data/meanings';
+import { LP_STORY, STORY_PARTS } from '../data/story-copy';
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-// The example: someone born November 29, 1985, shown at age 40 (2026). Fixed,
-// so the example never drifts; worked out by the same engine as everything else.
-const EX = { m: 11, d: 29, y: 1985, age: 40, year: 2026 };
-const exLp = masterReveal(EX.m, EX.d, EX.y).lifePath;
-const exTl = pinnacleTimeline(EX.m, EX.d, EX.y);
-const exCh = chapterAt(exTl, EX.age);
-const exPy = personalYear(EX.m, EX.d, EX.year);
-const bandMax = exTl.chapters[3].startAge + 27;
-const exBand = exTl.chapters.map((c) => ({
-  n: c.pinnacle,
-  w: (((c.endAge ?? bandMax) - c.startAge) / bandMax) * 100,
-  now: c.n === exCh.n,
-  cls: `hp-seg-${c.n}`,
-}));
-const exTicks = exTl.chapters.slice(1).map((c) => ({ age: c.startAge, left: (c.startAge / bandMax) * 100 }));
-const exPrev = exTl.chapters[exCh.n - 2];
+// The sample: someone born November 29, 1985. Fixed, worked out by the same engine.
+const SAMPLE_LP = masterReveal(11, 29, 1985).lifePath;
+const sample = LP_STORY[SAMPLE_LP];
 
 const jsonLd = [
   {
@@ -67,383 +43,142 @@ const jsonLd = [
 ---
 
 <Base
-  title="Numbers World, read the numbers in your life, honestly"
-  description="Your Life Path with every step of the math, the chapter of life you are in, and what a number you keep seeing reflects. Free, ad-free, no sign-up. Describes, never predicts."
+  title="Numbers World: your birth date holds a story"
+  description="Share your birth date and read its story together, one part at a time: who you are, the chapters you have lived, where you are now, and what you work with. Free, no sign-up, every number shows its math."
   path="/"
   jsonLd={jsonLd}
 >
-  <div class="hp-band">
-    <section class="hp-grid wrap" data-hp data-tab="date">
+  <div class="app hp">
+    <div class="hp-cols">
+      <div class="app-page">
+        <div class="app-top"><p class="app-label">Numbers World</p></div>
 
-      <div class="hp-copy">
-        <p class="hp-eyebrow" data-hp-eyebrow>Free numerology, honestly done</p>
-        <h1 class="hp-h1" data-hp-h1>Read the numbers in <b>your life</b></h1>
-        <p class="hp-lede" data-hp-lede>
-          <span class="hp-only-sm">The date you were born, or a number you keep seeing. Every step of the math shown. Nothing predicted.</span>
-          <span class="hp-only-lg">Start with the date you were born. See your Life Path, the chapter of life you are in, and what this year is about. Every step of the math shown. Nothing predicted.</span>
-        </p>
-      </div>
+        <div data-hp-first>
+          <h1 class="app-title">Your birth date holds a story</h1>
+          <p class="app-lead hp-lead">Share it below and we will read it together, one part at a time. Each number shows how it was found, so you can see for yourself.</p>
+        </div>
 
-      <div class="hp-tabs" role="tablist" aria-label="Choose where to start">
-        <button type="button" role="tab" id="tab-date" aria-controls="panel-date" aria-selected="true" data-tab-btn="date">My birth date</button>
-        <button type="button" role="tab" id="tab-number" aria-controls="panel-number" aria-selected="false" data-tab-btn="number">A number I see</button>
-      </div>
+        <div data-hp-back hidden>
+          <h1 class="app-title">Welcome back</h1>
+          <p class="app-lead hp-lead">Your story is right where you left it.</p>
+          <div class="app-card hp-gap">
+            <a class="app-row" href="/story/"><span class="app-chip">1</span><span class="app-row-txt"><span class="app-row-main">Continue your story</span><span class="app-row-sub">Who you are, your chapters, where you are now</span></span><svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            <a class="app-row" href="/today/"><span class="app-chip" data-hp-pd></span><span class="app-row-txt"><span class="app-row-main">Your day</span><span class="app-row-sub">What today holds for you</span></span><svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+          </div>
+          <p class="app-small hp-gap">Reading for someone else? <button type="button" class="app-link" data-hp-other>Use another date</button></p>
+        </div>
 
-      <div class="hp-panel hp-date" id="panel-date" role="tabpanel" aria-labelledby="tab-date">
-        <div class="hp-back" data-hp-back hidden></div>
-        <form class="hp-form" action="/calculator/" method="get" data-hp-form>
-          <div class="hp-fields">
-            <label class="hp-f"><span>Month</span>
-              <select name="m" required>
-                <option value="" selected disabled>Select</option>
-                {MONTHS.map((mo, i) => <option value={i + 1}>{mo}</option>)}
+        <div class="app-card app-card--pad" data-hp-form>
+          <form class="app-dateform" novalidate action="/calculator/" method="get">
+            <label class="app-row-main" for="hp-m">When were you born?</label>
+            <div class="app-date app-date--inline" style="margin-top:10px">
+              <select id="hp-m" name="m" required aria-label="Birth month">
+                <option value="" selected disabled>Month</option>
+                {['January','February','March','April','May','June','July','August','September','October','November','December'].map((mo, i) => <option value={i + 1}>{mo}</option>)}
               </select>
-            </label>
-            <label class="hp-f"><span>Day</span><input id="hp-day" name="d" type="number" inputmode="numeric" min="1" max="31" placeholder="DD" required /></label>
-            <label class="hp-f"><span>Year</span><input name="y" type="number" inputmode="numeric" min="1900" max="2100" placeholder="YYYY" required /></label>
-          </div>
-          <button type="submit" class="hp-go">Show my numbers</button>
-          <div class="hp-get hp-only-sm">
-            <p class="hp-get-h">What you get</p>
-            <p><span class="hp-get-n hp-get-1">1</span>Your Life Path, with every step of the math</p>
-            <p><span class="hp-get-n hp-get-2">2</span>The chapter of life you are in, and the ones behind you</p>
-            <p><span class="hp-get-n hp-get-3">3</span>What this year is about</p>
-          </div>
-          <p class="hp-note">Your date stays in your browser. No sign-up.</p>
-        </form>
-      </div>
-
-      <div class="hp-panel hp-number" id="panel-number" role="tabpanel" aria-labelledby="tab-number">
-        <div class="hp-number-head hp-only-lg">
-          <p class="hp-number-h">Keep seeing a number?</p>
-          <p class="hp-number-t">A clock time, a receipt, a sequence. Any number works.</p>
-        </div>
-        <NumberLookup />
-        <p class="hp-note hp-only-sm">Any number works, even one with no page of its own.</p>
-      </div>
-
-      <aside class="hp-preview" aria-labelledby="hp-preview-h">
-        <div class="hp-preview-head hp-only-sm">
-          <p class="hp-kicker">The big picture</p>
-          <h2 id="hp-preview-h" class="hp-h2">Your life in four chapters</h2>
-          <p class="hp-p">Numerology splits a life into four long chapters, each with its own number. Look back at the ones you have lived, and see the one you are in.</p>
-        </div>
-        <div class="hp-card" data-hp-preview>
-          <p class="hp-card-top"><span class="hp-kicker hp-kicker-soul">What you get</span><span class="hp-pill">Example</span></p>
-          <div class="hp-tiles">
-            <div class="hp-tile hp-tile-mind"><span class="hp-tile-k">Life Path</span><span class="hp-tile-n">{exLp}</span><span class="hp-tile-t">{meaningFor(exLp).title}</span></div>
-            <div class="hp-tile hp-tile-soul"><span class="hp-tile-k">Chapter</span><span class="hp-tile-n">{exCh.pinnacle}</span><span class="hp-tile-t">{PINNACLE_READING[exCh.pinnacle].short}</span></div>
-            <div class="hp-tile hp-tile-phys"><span class="hp-tile-k">That year</span><span class="hp-tile-n">{exPy}</span><span class="hp-tile-t">{YEAR_SHORT[exPy]}</span></div>
-          </div>
-          <p class="hp-card-h hp-only-lg">Life in four chapters</p>
-          <div class="hp-bar" aria-hidden="true">
-            {exBand.map((s) => (
-              <span class:list={['hp-seg', s.cls, { 'hp-seg-now': s.now }]} style={`width:${s.w.toFixed(2)}%`}>{s.n}</span>
-            ))}
-          </div>
-          <div class="hp-ticks" aria-hidden="true">
-            <span style="left:0">Age 0</span>
-            {exTicks.map((t) => <span style={`left:${t.left.toFixed(2)}%`}>{t.age}</span>)}
-            <span class="hp-tick-now" style={`left:${((EX.age / bandMax) * 100).toFixed(2)}%`}>age {EX.age}</span>
-          </div>
-          {exPrev && (
-            <div class="hp-q">
-              <p class="hp-q-k">To look back on, from the {['first', 'second', 'third'][exPrev.n - 1]} chapter</p>
-              <p class="hp-q-t">{PINNACLE_READING[exPrev.pinnacle].lookBack.replace('in these years', 'in those years').replace('these years', 'those years')}</p>
+              <input name="d" type="number" inputmode="numeric" min="1" max="31" placeholder="Day" aria-label="Birth day" required />
+              <input name="y" type="number" inputmode="numeric" min="1900" max="2100" placeholder="Year" aria-label="Birth year" required />
+              <button type="submit" class="app-btn">Begin my story</button>
             </div>
-          )}
-          <p class="hp-cap">Someone born {MONTHS[EX.m - 1]} {EX.d}, {EX.y}, at age {EX.age}.</p>
+            <p class="app-err" data-df-err hidden style="margin-top:8px"></p>
+          </form>
+          <p class="app-small">Your date stays on this device. <a class="app-link" href="#sample">See a sample story first</a></p>
         </div>
-        <a href="#hp-day" class="hp-cta-2 hp-only-sm" data-hp-start>See your own timeline</a>
+
+        <div class="app-card app-card--pad">
+          <p class="app-row-main">Seeing the same number everywhere?</p>
+          <p class="app-small" style="margin-top:-8px">Look it up. No birth date needed.</p>
+          <NumberLookup />
+        </div>
+
+        <div class="app-card">
+          <p class="app-label">What we will read together</p>
+          {STORY_PARTS.map((p, i) => (
+            <div class="app-row"><span class="app-chip app-chip--sm">{i + 1}</span><span class="app-row-txt"><span class="app-row-main">{p.title}</span><span class="app-row-sub">{p.sub}</span></span></div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="app-card app-card--pad hp-sample" id="sample" aria-label="A sample story">
+        <p class="app-label">A sample story · born November 29, 1985</p>
+        <div class="app-hero"><span class="app-hero-n">{SAMPLE_LP}</span><span class="app-hero-t"><span class="app-label">Life Path</span><span class="app-hero-name">{meaningFor(SAMPLE_LP).title}</span></span></div>
+        <p class="app-body">{sample.lead}</p>
+        <div>
+          <div class="app-row"><span class="app-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="app-row-txt"><span class="app-row-main">Your gift</span><span class="app-row-sub">{sample.gift}</span></span></div>
+          <div class="app-row"><span class="app-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span class="app-row-txt"><span class="app-row-main">Your stretch</span><span class="app-row-sub">{sample.stretch}</span></span></div>
+          <div class="app-row"><span class="app-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span><span class="app-row-txt"><span class="app-row-main">Where it shows</span><span class="app-row-sub">{sample.shows}</span></span></div>
+        </div>
+        <p class="app-small">This is a sample. Your own story starts when you share your date.</p>
       </aside>
+    </div>
+
+    <section class="hp-more" aria-labelledby="more-h">
+      <h2 id="more-h" class="app-label">More ways to explore</h2>
+      <div class="hp-ways">
+        <a class="app-card app-card--pad hp-way" href="/today/"><span class="app-row-main">Today</span><span class="app-small">Today's number, and your own day inside it</span></a>
+        <a class="app-card app-card--pad hp-way" href="/compatibility/"><span class="app-row-main">Two people</span><span class="app-small">Two birth dates, read side by side</span></a>
+        <a class="app-card app-card--pad hp-way" href="/name-numerology/"><span class="app-row-main">Your name</span><span class="app-small">The numbers in the name you were given</span></a>
+        <a class="app-card app-card--pad hp-way" href="/learn/"><span class="app-row-main">Learn</span><span class="app-small">Short lessons, in order</span></a>
+      </div>
+      <p class="app-small">Free, with no ads and no sign-up. It describes, it never predicts. <a class="app-link" href="/history/">Where numerology comes from</a> · <a class="app-link" href="/why-it-feels-true/">Why a reading can feel true</a></p>
     </section>
   </div>
 
-  <section class="hp-sec wrap" aria-labelledby="ways-h">
-    <h2 id="ways-h" class="hp-h2">More ways in</h2>
-    <div class="hp-ways">
-      <a href="/today/" class="hp-way">
-        <span class="hp-way-i hp-i-phys" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></span>
-        <span class="hp-way-t"><b>Today</b><span>Today's number, and your own day inside it</span></span>
-      </a>
-      <a href="/compatibility/" class="hp-way">
-        <span class="hp-way-i hp-i-soul" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
-        <span class="hp-way-t"><b>Compatibility</b><span>Two birth dates, read side by side</span></span>
-      </a>
-      <a href="/name-numerology/" class="hp-way">
-        <span class="hp-way-i hp-i-mind" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
-        <span class="hp-way-t"><b>Your name's numbers</b><span>Expression, Soul Urge, and Personality</span></span>
-      </a>
-      <a href="/numbers/" class="hp-way">
-        <span class="hp-way-i hp-i-acc" aria-hidden="true">1–9</span>
-        <span class="hp-way-t"><b>What each number means</b><span>1 to 9, and the master numbers</span></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="hp-sec wrap" aria-labelledby="diff-h">
-    <h2 id="diff-h" class="hp-h2">Why this one is different</h2>
-    <div class="hp-diff">
-      <div><b>Shows the math</b><span>Every step from your date to your number.</span></div>
-      <div><b>Names its sources</b><span>You always know whose reading it is.</span></div>
-      <div><b>Never predicts</b><span>A mirror for reflection, not an oracle.</span></div>
-      <div><b>Free, no ads</b><span>No sign-up. Your date stays with you.</span></div>
-    </div>
-    <p class="hp-more"><a href="/history/">Where numerology really comes from</a> · <a href="/why-it-feels-true/">Why a reading can feel true</a></p>
-  </section>
-
-  <script>
-    import { getStoredDate } from '../scripts/presence-store';
-    import { masterReveal } from '../lib/numerology/master-reveal';
-    import { personalYear } from '../lib/numerology/cycles';
-    import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
-    import { PINNACLE_READING, CHAPTER_NAME } from '../data/pinnacle-readings';
-    import { YEAR_SHORT } from '../data/headline-clauses';
-    import { meaningFor } from '../data/meanings';
-
-    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const root = document.querySelector<HTMLElement>('[data-hp]');
-    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab-btn]');
-    const setTab = (t: string) => {
-      if (!root) return;
-      root.dataset.tab = t;
-      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tabBtn === t)));
-    };
-    tabs.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tabBtn || 'date')));
-    // Arrow keys move between the two tabs.
-    tabs.forEach((b, i) =>
-      b.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const next = tabs[(i + 1) % tabs.length];
-        setTab(next.dataset.tabBtn || 'date');
-        next.focus();
-      }),
-    );
-
-    // "See your own timeline": back to the date form, cursor in the Day box.
-    document.querySelector('[data-hp-start]')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      setTab('date');
-      const day = document.querySelector<HTMLInputElement>('#hp-day');
-      document.querySelector('#panel-date')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => day?.focus(), 350);
-    });
-
-    // Returning visitor: the hero speaks to them.
-    const stored = getStoredDate();
-    if (stored && root) {
-      const { month: m, day: d, year: y } = stored;
-      const now = new Date();
-      const age = ageOn(m, d, y, now);
-      if (age >= 0) {
-        const lp = masterReveal(m, d, y).lifePath;
-        const tl = pinnacleTimeline(m, d, y);
-        const ch = chapterAt(tl, age);
-        const yr = now.getFullYear();
-        const py = personalYear(m, d, yr);
-        const max = tl.chapters[3].startAge + 27;
-        const span = ch.endYear === null ? `since ${ch.startYear}` : `${ch.startYear} to ${ch.endYear}`;
-        const q = `?m=${m}&d=${d}&y=${y}`;
-
-        root.classList.add('is-back');
-        setTab('date');
-        (document.querySelector('[data-hp-eyebrow]') as HTMLElement).textContent = 'Welcome back';
-        (document.querySelector('[data-hp-h1]') as HTMLElement).innerHTML = `You are in your <b>${CHAPTER_NAME[ch.n - 1].toLowerCase()}</b>, a Personal Year ${py}.`;
-        (document.querySelector('[data-hp-lede]') as HTMLElement).textContent =
-          `A chapter linked with ${PINNACLE_READING[ch.pinnacle].short}, and a year linked with ${YEAR_SHORT[py]}.`;
-
-        const back = document.querySelector('[data-hp-back]') as HTMLElement;
-        back.innerHTML = `
-          <a class="hp-go hp-go-link" href="/pinnacles/${q}">Open my timeline</a>
-          <a class="hp-cta-2" href="/calculator/${q}">My full chart</a>
-          <p class="hp-note">Based on ${MONTHS[m - 1]} ${d}, ${y}. <button type="button" class="hp-linkbtn" data-hp-change>Use a different date</button></p>`;
-        back.hidden = false;
-        const form = document.querySelector('[data-hp-form]') as HTMLElement;
-        form.hidden = true;
-        back.querySelector('[data-hp-change]')?.addEventListener('click', () => {
-          back.hidden = true;
-          form.hidden = false;
-          document.querySelector<HTMLInputElement>('#hp-day')?.focus();
-        });
-
-        const band = tl.chapters
-          .map((c) => `<span class="hp-seg hp-seg-${c.n}${c.n === ch.n ? ' hp-seg-now' : ''}" style="width:${((((c.endAge ?? max) - c.startAge) / max) * 100).toFixed(2)}%">${c.pinnacle}</span>`)
-          .join('');
-        const ticks = tl.chapters
-          .slice(1)
-          .map((c) => `<span style="left:${((c.startAge / max) * 100).toFixed(2)}%">${c.startAge}</span>`)
-          .join('');
-        (document.querySelector('[data-hp-preview]') as HTMLElement).innerHTML = `
-          <p class="hp-card-top"><span class="hp-kicker hp-kicker-soul">Your numbers</span></p>
-          <div class="hp-tiles">
-            <div class="hp-tile hp-tile-mind"><span class="hp-tile-k">Life Path</span><span class="hp-tile-n">${lp}</span><span class="hp-tile-t">${meaningFor(lp).title}</span></div>
-            <div class="hp-tile hp-tile-soul"><span class="hp-tile-k">Chapter</span><span class="hp-tile-n">${ch.pinnacle}</span><span class="hp-tile-t">${span}</span></div>
-            <div class="hp-tile hp-tile-phys"><span class="hp-tile-k">This year</span><span class="hp-tile-n">${py}</span><span class="hp-tile-t">${YEAR_SHORT[py]}</span></div>
-          </div>
-          <div class="hp-bar" aria-hidden="true">${band}</div>
-          <div class="hp-ticks" aria-hidden="true"><span style="left:0">Age 0</span>${ticks}${age <= max ? `<span class="hp-tick-now" style="left:${((age / max) * 100).toFixed(2)}%">you, ${age}</span>` : ''}</div>
-          <div class="hp-q"><p class="hp-q-k">For right now, if it helps</p><p class="hp-q-t">${PINNACLE_READING[ch.pinnacle].now}</p></div>`;
-      }
-    }
-  </script>
-
   <style>
-    .hp-band { background: linear-gradient(180deg, var(--accent-bg) 0%, transparent 100%); }
-    .hp-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'copy' 'tabs' 'date' 'number' 'preview';
-      gap: 16px;
-      padding: 28px 20px 8px;
-    }
-    .hp-copy { grid-area: copy; display: flex; flex-direction: column; gap: 14px; }
-    .hp-tabs { grid-area: tabs; }
-    .hp-date { grid-area: date; }
-    .hp-number { grid-area: number; }
-    .hp-preview { grid-area: preview; display: flex; flex-direction: column; gap: 14px; padding-top: 28px; }
-
-    .hp-eyebrow, .hp-kicker { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-tx); }
-    .hp-kicker-soul { color: var(--soul-tx); }
-    .hp-h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.01em; }
-    .hp-h1 :global(b) { color: var(--accent); font-weight: 500; }
-    .hp-lede { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-muted); max-width: 34rem; }
-    .hp-h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.15; }
-    .hp-p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
-
-    .hp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--accent-bg); border-radius: 14px; }
-    .hp-tabs button { min-height: 46px; border: 0; border-radius: 11px; background: transparent; color: var(--text-muted); font: inherit; font-size: 15px; cursor: pointer; }
-    .hp-tabs button[aria-selected='true'] { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow-sm); }
-    .hp-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .hp-grid[data-tab='date'] .hp-number { display: none; }
-    .hp-grid[data-tab='number'] .hp-date { display: none; }
-
-    .hp-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-md); min-width: 0; }
-    .hp-form { display: flex; flex-direction: column; gap: 14px; }
-    .hp-form[hidden], .hp-back[hidden] { display: none; }
-    .hp-fields { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 8px; }
-    .hp-f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .hp-f span { font-size: 13px; color: var(--text-muted); }
-    .hp-f select, .hp-f input {
-      width: 100%; min-width: 0; height: 48px; padding: 0 10px; box-sizing: border-box;
-      font: inherit; font-size: 16px; color: var(--text); background: var(--bg);
-      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-    }
-    .hp-f select:focus-visible, .hp-f input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .hp-go {
-      min-height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: #fff;
-      font: inherit; font-size: 17px; font-weight: 500; cursor: pointer;
-    }
-    .hp-go:hover { background: var(--accent-hover); }
-    .hp-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .hp-back { display: flex; flex-direction: column; gap: 10px; }
-    .hp-back :global(.hp-go-link) { display: flex; align-items: center; justify-content: center; text-decoration: none; min-height: 52px; border-radius: 14px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 500; }
-    .hp-back :global(.hp-go-link:hover) { background: var(--accent-hover); }
-    .hp-back :global(.hp-note) { margin: 0; font-size: 13px; color: var(--text-muted); }
-    .hp-grid.is-back .hp-tabs { display: none; }
-    .hp-grid.is-back { grid-template-areas: 'copy' 'tabs' 'date' 'preview' 'number'; }
-    .hp-grid.is-back .hp-preview { padding-top: 0; }
-    .hp-grid.is-back .hp-preview-head { display: none !important; }
-    .hp-number-h { margin: 0; font-family: var(--font-display); font-size: 21px; }
-    .hp-number-t { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-    .hp-grid.is-back .hp-number { display: block; }
-    .hp-grid.is-back .hp-number-head { display: block; margin-bottom: 10px; }
-    .hp-grid.is-back .hp-number > .hp-note, .hp-grid.is-back [data-hp-start] { display: none !important; }
-    .hp-cta-2, .hp-back :global(.hp-cta-2) {
-      display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px;
-      border: 1px solid var(--accent); color: var(--accent-tx); text-decoration: none; font-size: 16px; font-weight: 500;
-    }
-    .hp-note { margin: 0; font-size: 13px; color: var(--text-muted); }
-    .hp-back :global(.hp-linkbtn) { font: inherit; font-size: 13px; padding: 0; border: 0; background: none; color: var(--accent-tx); text-decoration: underline; cursor: pointer; }
-    .hp-get { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
-    .hp-get p { margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; }
-    .hp-get .hp-get-h { font-size: 13px; font-weight: 500; color: var(--text-muted); }
-    .hp-get-n { flex: 0 0 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-size: 13px; }
-    .hp-get-1 { background: var(--mind-bg); color: var(--mind-tx); }
-    .hp-get-2 { background: var(--soul-bg); color: var(--soul-tx); }
-    .hp-get-3 { background: var(--phys-bg); color: var(--phys-tx); }
-
-    .hp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .hp-card :global(.hp-card-top) { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .hp-card :global(.hp-kicker) { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soul-tx); }
-    .hp-card :global(.hp-pill) { padding: 2px 10px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-tx); font-size: 12px; }
-    .hp-card :global(.hp-tiles) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .hp-card :global(.hp-tile) { padding: 10px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .hp-card :global(.hp-tile-k) { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
-    .hp-card :global(.hp-tile-n) { font-family: var(--font-numeric); font-size: 28px; line-height: 1.1; }
-    .hp-card :global(.hp-tile-t) { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
-    .hp-card :global(.hp-tile-mind) { background: var(--mind-bg); color: var(--mind-tx); }
-    .hp-card :global(.hp-tile-soul) { background: var(--soul-bg); color: var(--soul-tx); }
-    .hp-card :global(.hp-tile-phys) { background: var(--phys-bg); color: var(--phys-tx); }
-    .hp-card-h { margin: 4px 0 0; font-family: var(--font-display); font-size: 20px; }
-    .hp-card :global(.hp-bar) { display: flex; height: 34px; border-radius: 8px; overflow: hidden; }
-    .hp-card :global(.hp-seg) { display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--font-numeric); font-size: 15px; border-left: 2px solid var(--surface); }
-    .hp-card :global(.hp-seg:first-child) { border-left: 0; }
-    .hp-card :global(.hp-seg-1) { background: var(--plane-physical); }
-    .hp-card :global(.hp-seg-2) { background: var(--plane-soul); }
-    .hp-card :global(.hp-seg-3) { background: var(--plane-mind); }
-    .hp-card :global(.hp-seg-4) { background: var(--accent); opacity: 0.55; }
-    .hp-card :global(.hp-seg-now) { box-shadow: inset 0 0 0 2px var(--text); opacity: 1; }
-    .hp-card :global(.hp-ticks) { position: relative; height: 34px; font-size: 12px; color: var(--text-muted); }
-    .hp-card :global(.hp-ticks span) { position: absolute; top: 0; white-space: nowrap; }
-    .hp-card :global(.hp-ticks .hp-tick-now) { top: 17px; color: var(--text); font-weight: 500; transform: translateX(-50%); }
-    .hp-card :global(.hp-q) { background: var(--accent-bg); border-radius: 12px; padding: 12px 14px; }
-    .hp-card :global(.hp-q p) { margin: 0; }
-    .hp-card :global(.hp-q-k) { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-tx); margin-bottom: 4px !important; }
-    .hp-card :global(.hp-q-t) { font-family: var(--font-display); font-size: 17px; line-height: 1.4; }
-    .hp-cap { margin: 0; font-size: 12px; color: var(--text-muted); }
-
-    .hp-sec { padding: 48px 20px 0; display: flex; flex-direction: column; gap: 16px; }
-    .hp-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .hp-way { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text); transition: border-color 0.15s var(--ease); }
-    .hp-way:hover { border-color: var(--border-accent); }
-    .hp-way:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .hp-way-i { flex: 0 0 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--font-numeric); font-size: 14px; }
-    .hp-way-i svg { width: 20px; height: 20px; }
-    .hp-i-phys { background: var(--phys-bg); color: var(--phys-tx); }
-    .hp-i-soul { background: var(--soul-bg); color: var(--soul-tx); }
-    .hp-i-mind { background: var(--mind-bg); color: var(--mind-tx); }
-    .hp-i-acc { background: var(--accent-bg); color: var(--accent-tx); }
-    .hp-way-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .hp-way-t b { font-weight: 500; font-size: 16px; }
-    .hp-way-t span { font-size: 14px; color: var(--text-muted); line-height: 1.45; }
-    .hp-diff { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    .hp-diff div { padding: 16px; border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; gap: 4px; }
-    .hp-diff b { font-weight: 500; font-size: 15px; }
-    .hp-diff span { font-size: 14px; color: var(--text-muted); line-height: 1.45; }
-    .hp-more { margin: 0 0 40px; font-size: 15px; color: var(--text-muted); }
-
-    .hp-only-lg { display: none; }
-
-    /* Desktop: copy and form left, sample result right, number bar beneath. */
+    .hp-cols { display: grid; gap: 24px; }
+    .hp-lead { margin-top: 12px; }
+    .hp-gap { margin-top: 16px; }
+    .hp-sample { gap: 14px; }
+    .hp-more { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; }
+    .hp-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hp-way { text-decoration: none; color: var(--text); gap: 4px; }
+    .hp-way:hover .app-row-main { color: var(--accent-tx); }
     @media (min-width: 900px) {
-      .hp-grid.wrap, .hp-sec.wrap { max-width: 1200px; }
-      .hp-number :global(.lookup-lab) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .hp-only-sm { display: none !important; }
-      .hp-only-lg { display: block; }
-      .hp-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas: 'copy preview' 'date preview' 'number number';
-        column-gap: 48px; row-gap: 20px;
-        padding: 36px 32px 8px;
-        align-items: start;
-      }
-      .hp-tabs { display: none; }
-      .hp-grid.is-back { grid-template-areas: 'copy preview' 'date preview' 'number number'; }
-      .hp-grid.is-back .hp-preview { align-self: center; }
-      .hp-grid[data-tab] .hp-date, .hp-grid[data-tab] .hp-number { display: block; }
-      .hp-copy { gap: 18px; align-self: end; }
-      .hp-lede { font-size: 19px; }
-      .hp-date { max-width: 36rem; }
-      .hp-fields { grid-template-columns: 2fr 1fr 1.2fr; gap: 10px; }
-      .hp-preview { grid-area: preview; padding-top: 0; align-self: center; }
-      .hp-card { padding: 24px; gap: 14px; }
-      .hp-number {
-        display: grid !important; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 8px 28px; align-items: center;
-        box-shadow: none; border-color: var(--border-strong);
-      }
-      .hp-number-h { margin: 0; font-family: var(--font-display); font-size: 22px; }
-      .hp-number-t { margin: 4px 0 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-      .hp-sec { padding-top: 64px; }
+      .hp-cols { grid-template-columns: minmax(0, 1fr) 460px; gap: 56px; align-items: start; }
+      .hp-sample { position: sticky; top: 96px; box-shadow: 0 18px 50px rgba(60, 40, 70, 0.08); }
+      .hp-ways { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
   </style>
+
+  <script>
+    import { getStoredDate, setStoredDate } from '../scripts/presence-store';
+    import { personalDay } from '../lib/numerology/cycles';
+
+    const first = document.querySelector<HTMLElement>('[data-hp-first]')!;
+    const back = document.querySelector<HTMLElement>('[data-hp-back]')!;
+    const formCard = document.querySelector<HTMLElement>('[data-hp-form]')!;
+    const form = formCard.querySelector('form')!;
+
+    const showReturning = () => {
+      const dt = getStoredDate();
+      if (!dt) return;
+      first.hidden = true;
+      back.hidden = false;
+      formCard.hidden = true;
+      const pd = document.querySelector<HTMLElement>('[data-hp-pd]');
+      if (pd) pd.textContent = String(personalDay(dt.month, dt.day, new Date()));
+    };
+    showReturning();
+
+    document.querySelector('[data-hp-other]')?.addEventListener('click', () => {
+      formCard.hidden = false;
+      (form.querySelector('select') as HTMLSelectElement).focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const m = Number(fd.get('m'));
+      const d = Number(fd.get('d'));
+      const y = Number(fd.get('y'));
+      const err = form.querySelector<HTMLElement>('[data-df-err]')!;
+      if (!(m >= 1 && m <= 12 && d >= 1 && y >= 1900 && y <= 2100 && d <= new Date(y, m, 0).getDate())) {
+        err.textContent = 'Please choose a month, and enter a real day and a four-digit year.';
+        err.hidden = false;
+        return;
+      }
+      setStoredDate(m, d, y);
+      location.href = '/story/#1';
+    });
+  </script>
 </Base>

@@ -263,7 +263,10 @@ export function buildPlaneGrid(
       await new Promise<void>((r) => setTimeout(r, stepMs));
     }
     for (const a of arrowEls) {
-      const len = (a.el as SVGGeometryElement).getTotalLength?.() ?? 200;
+      // A grid that was replaced mid-animation is no longer rendered; skip the
+      // measurement rather than throw.
+      let len = 200;
+      try { len = (a.el as SVGGeometryElement).getTotalLength?.() ?? 200; } catch { len = 200; }
       a.el.style.strokeDasharray = String(len);
       a.el.style.strokeDashoffset = String(len);
       a.el.style.opacity = '0.8';

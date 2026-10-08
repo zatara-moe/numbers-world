@@ -1,0 +1,29 @@
+---
+/**
+ * /story/: the four-part story of a birth date (Phase 8).
+ * Who you are, the chapters so far, where you are now, what you work with.
+ * Rendered in the browser from the stored date; the date never leaves it.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/app.css';
+---
+
+<Base
+  title="Your story"
+  description="Your birth date, read as a story in four parts: who you are, the chapters you have lived, where you are now, and what you work with. Every number shows its math and its source."
+  path="/story/"
+  noindex
+>
+  <nw-story class="app">
+    <div class="app-cols">
+      <div class="app-page" data-story-main aria-live="polite">
+        <p class="app-label">Your story</p>
+        <noscript><p class="app-body">Your story needs JavaScript to read your date in this browser. You can still use the <a href="/calculator/">calculator</a>.</p></noscript>
+      </div>
+      <aside class="app-rail app-rail--desk" data-story-rail aria-label="Your story, part by part"></aside>
+    </div>
+  </nw-story>
+  <script>
+    import '../scripts/story';
+  </script>
+</Base>

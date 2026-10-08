@@ -183,9 +183,9 @@ class PlanesPage extends HTMLElement {
       <div class="pp-form-wrap">
         <form class="pp-form" novalidate>
           <div class="pp-fields">
-            <label class="pp-field pp-mo"><span>Month</span><select name="m" aria-label="Birth month">${MONTHS.map((mo, i) => `<option value="${i + 1}">${mo}</option>`).join('')}</select></label>
-            <label class="pp-field pp-dy"><span>Day</span><input name="d" inputmode="numeric" placeholder="7" aria-label="Birth day" /></label>
-            <label class="pp-field pp-yr"><span>Year</span><input name="y" inputmode="numeric" placeholder="1968" aria-label="Birth year" /></label>
+            <label class="pp-field pp-mo"><span>Month</span><select name="m" aria-label="Birth month"><option value="" selected disabled>Month</option>${MONTHS.map((mo, i) => `<option value="${i + 1}">${mo}</option>`).join('')}</select></label>
+            <label class="pp-field pp-dy"><span>Day</span><input name="d" inputmode="numeric" placeholder="Day" aria-label="Birth day" /></label>
+            <label class="pp-field pp-yr"><span>Year</span><input name="y" inputmode="numeric" placeholder="Year" aria-label="Birth year" /></label>
             <button type="submit" class="pp-go">Read my grid</button>
           </div>
         </form>
@@ -196,7 +196,7 @@ class PlanesPage extends HTMLElement {
       e.preventDefault();
       const data = new FormData(form);
       const m = Number(data.get('m')), d = Number(data.get('d')), y = Number(data.get('y'));
-      if (!d || !y || d < 1 || d > 31 || y < 1000) return;
+      if (!m || !d || !y || d < 1 || d > 31 || y < 1000) return;
       setStoredDate(m, d, y);
       this.counts = parse(m, d, y).counts;
       this.dateLabel = `${MONTHS[m - 1]} ${d}, ${y}`;

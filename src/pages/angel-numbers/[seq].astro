@@ -100,12 +100,12 @@ const jsonLd = [
 >
   <article class="an">
     <header class="an-head wrap">
-      <p class="an-eyebrow">Angel number {seq}</p>
+      <p class="an-eyebrow ref-eyebrow"><a href="/angel-numbers/">Repeating numbers</a> · Angel number {seq}</p>
       <div class="an-hero">
-        <span class="an-seq num-hero">{seq}</span>
+        <span class="an-seq num-hero ref-numeral">{seq}</span>
         <div>
-          <h1 class="an-title">{a.title}</h1>
-          <p class="an-answer">{a.answer}</p>
+          <h1 class="an-title ref-title">{a.title}</h1>
+          <p class="an-answer ref-lead">{a.answer}</p>
         </div>
       </div>
     </header>
@@ -286,7 +286,7 @@ const jsonLd = [
       color: var(--text-muted);
     }
     .an-reduce-trace {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text);
     }
     .an-mirror {
@@ -307,12 +307,12 @@ const jsonLd = [
     }
     .an-mirror-q {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 20px;
       line-height: 1.5;
       color: var(--text);
     }
     .an-honest {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text-muted);
       line-height: 1.7;
     }
@@ -351,7 +351,7 @@ const jsonLd = [
       padding: 36px 20px 0;
     }
     .an-nav-link {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--accent);
       text-decoration: none;
       font-weight: 500;
@@ -391,10 +391,10 @@ const jsonLd = [
     }
     .an-door strong {
       font-weight: 500;
-      font-size: 15px;
+      font-size: 16px;
     }
     .an-door span {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.5;
     }

@@ -47,9 +47,9 @@ const jsonLd = [
 >
   <article class="pl">
     <header class="pl-hero wrap">
-      <p class="pl-eyebrow">The Pythagorean grid</p>
-      <h1>Three planes, <b>nine cells</b></h1>
-      <p class="pl-lede">Your birth date fills some cells of a three-by-three grid and leaves others empty. Each row is a plane: Physical, Soul, or Mind. The pattern is what gets read.</p>
+      <p class="pl-eyebrow ref-eyebrow"><a href="/learn/">Learn</a> · The Pythagorean grid</p>
+      <h1 class="ref-title">Three planes, <b>nine cells</b></h1>
+      <p class="pl-lede ref-lead">Your birth date fills some cells of a three-by-three grid and leaves others empty. Each row is a plane: Physical, Soul, or Mind. The pattern is what gets read.</p>
     </header>
 
     <section class="pl-personal wrap" id="build">
@@ -100,7 +100,7 @@ const jsonLd = [
     .pl-eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 8px; }
 
     /* HERO */
-    .pl-hero { text-align: center; padding: clamp(32px, 6vh, 64px) 20px 24px; display: flex; flex-direction: column; align-items: center; }
+    .pl-hero { text-align: left; padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: flex-start; }
     .pl-lede { max-width: 44ch; color: var(--text-muted); line-height: 1.6; margin: 0; }
 
     /* PERSONAL SECTION */
@@ -119,29 +119,29 @@ const jsonLd = [
       :global(.pp-col-grid) { position: sticky; top: 24px; }
       :global(.pp-read) { margin: 0; max-width: none; }
     }
-    .pl-skip { text-align: center; margin-top: 18px; }
-    .pl-skip a { font-size: 13px; color: var(--text-muted); text-decoration: underline; }
+    .pl-skip { text-align: left; margin-top: 18px; }
+    .pl-skip a { font-size: 14px; color: var(--text-muted); text-decoration: underline; }
     .pl-skip a:hover { color: var(--accent); }
 
     /* PLANES-PAGE COMPONENT */
     :global(planes-page) { display: block; }
-    :global(.pp-form-wrap) { text-align: center; }
+    :global(.pp-form-wrap) { text-align: left; }
     :global(.pp-form) { display: inline-block; }
-    :global(.pp-fields) { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+    :global(.pp-fields) { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; justify-content: flex-start; }
     :global(.pp-field) { display: flex; flex-direction: column; gap: 5px; }
     :global(.pp-field span) { font-size: 12px; color: var(--text-muted); letter-spacing: 0.03em; }
-    :global(.pp-field select), :global(.pp-field input) { height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); font-size: 15px; color: var(--text); }
+    :global(.pp-field select), :global(.pp-field input) { height: 42px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); font-size: 16px; color: var(--text); }
     :global(.pp-mo select) { min-width: 120px; }
     :global(.pp-dy input) { width: 72px; }
     :global(.pp-yr input) { width: 90px; }
-    :global(.pp-go) { height: 42px; padding: 0 20px; border-radius: var(--radius-md); border: none; background: var(--accent); color: #fff; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .15s var(--ease); }
+    :global(.pp-go) { height: 42px; padding: 0 20px; border-radius: var(--radius-md); border: none; background: var(--accent); color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .15s var(--ease); }
     :global(.pp-go:hover) { background: var(--accent-hover); }
 
     /* BAR (post-entry) */
     :global(.pp-bar) { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; }
     :global(.pp-bar-label) { font-size: 14px; color: var(--text-muted); }
     :global(.pp-bar-label b) { color: var(--text); font-weight: 500; }
-    :global(.pp-bar-edit) { font-size: 13px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+    :global(.pp-bar-edit) { font-size: 14px; color: var(--text-muted); background: none; border: 0; cursor: pointer; text-decoration: underline; }
 
     /* CONTEXTUAL DOORS */
     :global(.pp-doors) { padding-top: 24px; border-top: 1px solid var(--border); margin-bottom: 24px; }
@@ -150,12 +150,12 @@ const jsonLd = [
     :global(.pp-door) { display: flex; flex-direction: column; gap: 3px; padding: 13px 16px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .15s var(--ease), transform .15s var(--ease); }
     :global(.pp-door:hover) { transform: translateX(3px); border-color: var(--border-strong); }
     :global(.pp-door-hl) { border-left-color: var(--accent); }
-    :global(.pp-door-text) { font-size: 15px; font-weight: 500; color: var(--text); }
-    :global(.pp-door-detail) { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    :global(.pp-door-text) { font-size: 16px; font-weight: 500; color: var(--text); }
+    :global(.pp-door-detail) { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
 
     /* FULL GRID LINK */
     :global(.pp-full-link) { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); }
-    :global(.pp-full-link a) { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
+    :global(.pp-full-link a) { font-size: 16px; color: var(--accent); font-weight: 500; text-decoration: none; }
     :global(.pp-full-link a:hover) { text-decoration: underline; }
     :global(.pp-full-link span) { display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
@@ -164,7 +164,7 @@ const jsonLd = [
     .pl-ref-fold { border-top: 1px solid var(--border); }
     .pl-ref-fold summary { cursor: pointer; list-style: none; padding: 18px 0; font-family: var(--font-display); font-size: var(--h2-size); font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 10px; }
     .pl-ref-fold summary::-webkit-details-marker { display: none; }
-    .pl-ref-fold summary::after { content: "+"; font-family: var(--font-numeric); font-size: 22px; color: var(--text-muted); margin-left: auto; }
+    .pl-ref-fold summary::after { content: "+"; font-family: var(--font-numeric); font-size: 24px; color: var(--text-muted); margin-left: auto; }
     .pl-ref-fold[open] summary::after { content: "\2212"; }
     .pl-ref-body { padding-bottom: 16px; text-align: center; }
     .pl-ref-sub { color: var(--text-muted); font-size: 14px; line-height: 1.6; max-width: 46ch; margin: 0 auto 22px; }
@@ -177,16 +177,16 @@ const jsonLd = [
     .pl-plane-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
     .pl-plane-link strong { font-size: 17px; font-weight: 600; margin-top: 4px; }
     .pl-plane-nums { font-family: var(--font-numeric); font-size: 14px; color: var(--text-muted); letter-spacing: 0.04em; }
-    .pl-plane-note { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .pl-plane-note { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
 
     .pl-secondary-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .pl-sec-link { font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; padding: 10px 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); transition: border-color .15s var(--ease); display: inline-flex; align-items: baseline; gap: 6px; }
     .pl-sec-link:hover { border-color: var(--border-strong); }
-    .pl-sec-link span { font-weight: 400; font-size: 13px; color: var(--text-muted); }
+    .pl-sec-link span { font-weight: 400; font-size: 14px; color: var(--text-muted); }
 
     :global(plane-explainer) { display: block; }
     :global(.pe-tabs) { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
-    :global(.pe-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }
+    :global(.pe-tab) { padding: 8px 18px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; color: var(--text-muted); cursor: pointer; font: inherit; transition: all .18s var(--ease); }
     :global(.pe-tab:hover) { border-color: var(--border-strong); }
     :global(.pe-tab.is-on) { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 500; }
     :global(.pe-grid) { display: inline-flex; flex-direction: column; gap: 6px; }
@@ -210,12 +210,12 @@ const jsonLd = [
     :global(.pe-toggle[aria-pressed="false"] .pe-toggle-track) { background: var(--border-strong); }
     :global(.pe-toggle-knob) { position: absolute; top: 3px; left: 20px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: left .2s var(--ease); }
     :global(.pe-toggle[aria-pressed="false"] .pe-toggle-knob) { left: 3px; }
-    :global(.pe-toggle-lab) { font-size: 13px; }
+    :global(.pe-toggle-lab) { font-size: 14px; }
 
     section.wrap { margin-bottom: 56px; }
 
     @media (max-width: 640px) {
-      :global(.pe-cell) { width: 54px; height: 54px; font-size: 21px; }
+      :global(.pe-cell) { width: 54px; height: 54px; font-size: 24px; }
       .pl-planes-row { grid-template-columns: 1fr; }
       .pl-secondary-row { flex-direction: column; }
     }
@@ -223,10 +223,10 @@ const jsonLd = [
     :global(.pp-read-lead) { font-size: 16px; line-height: 1.7; color: var(--text); margin: 0 0 24px; }
     :global(.pp-read-lead b) { font-weight: 500; }
     :global(.pp-read-sec) { margin: 0 0 28px; }
-    :global(.pp-read-h) { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--text); margin: 0 0 2px; }
-    :global(.pp-read-sub) { font-size: 13px; color: var(--text-muted); margin: 0 0 12px; }
-    :global(.pp-read-p) { font-size: 15px; line-height: 1.75; color: var(--text-secondary); margin: 0 0 12px; }
-    :global(.pp-read-cite) { font-size: 13px; line-height: 1.6; color: var(--text-muted); margin: 4px 0 0; border-left: 2px solid var(--border); padding-left: 12px; }
+    :global(.pp-read-h) { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--text); margin: 0 0 2px; }
+    :global(.pp-read-sub) { font-size: 14px; color: var(--text-muted); margin: 0 0 12px; }
+    :global(.pp-read-p) { font-size: 16px; line-height: 1.75; color: var(--text-secondary); margin: 0 0 12px; }
+    :global(.pp-read-cite) { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin: 4px 0 0; border-left: 2px solid var(--border); padding-left: 12px; }
     :global(.pp-read-cite .pp-cite-title) { font-style: italic; }
     :global(.pp-read-link) { margin: 14px 0 0; }
     :global(.pp-read-link a) { font-size: 14px; color: var(--accent); text-decoration: none; }

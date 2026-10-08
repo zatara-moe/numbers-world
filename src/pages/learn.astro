@@ -1,0 +1,55 @@
+---
+/**
+ * /learn/: the Learn tab (Phase 8). The site's explainer pages, in the order a
+ * newcomer would read them, then the reference library.
+ */
+import Base from '../layouts/Base.astro';
+import '../styles/app.css';
+
+const lessons = [
+  { href: '/methodology/', t: 'What numerology is, and is not', s: 'How this site reads numbers, and what it never claims' },
+  { href: '/why-it-feels-true/', t: 'Why a reading can feel true', s: 'The honest side of every reading' },
+  { href: '/history/', t: 'Where numerology comes from', s: 'From Pythagoras to modern books' },
+  { href: '/planes/', t: 'Your grid: rows and lines', s: 'How a birth date becomes a picture' },
+  { href: '/pinnacles/', t: 'Cycles: years and chapters', s: 'The long chapters of a life, and the years inside them' },
+  { href: '/master-numbers/', t: 'Master numbers', s: 'Why 11 and 22 are kept whole' },
+  { href: '/chaldean-vs-pythagorean/', t: 'Two traditions, side by side', s: 'Where the systems agree, and where they part' },
+];
+const library = [
+  { href: '/numbers/', t: 'Numbers 1 to 9' },
+  { href: '/life-path/', t: 'Every Life Path' },
+  { href: '/angel-numbers/', t: 'Repeating numbers' },
+  { href: '/glossary/', t: 'Glossary' },
+  { href: '/bibliography/', t: 'Books we draw on' },
+];
+const chev = '<svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+---
+
+<Base
+  title="Learn numerology, step by step"
+  description="Short lessons in order: what numerology is and is not, why a reading can feel true, where it comes from, the birth-date grid, life cycles, master numbers, and two traditions side by side."
+  path="/learn/"
+>
+  <div class="app">
+    <div class="app-cols">
+      <div class="app-page">
+        <div class="app-top"><p class="app-label">Learn</p></div>
+        <h1 class="app-title">Seven short lessons</h1>
+        <p class="app-lead">Start at the top and go in order, or jump to whatever you are curious about. Take them whenever you like.</p>
+        <div class="app-card">
+          {lessons.map((l, i) => (
+            <a class="app-row" href={l.href}><span class="app-chip app-chip--sm">{i + 1}</span><span class="app-row-txt"><span class="app-row-main">{l.t}</span><span class="app-row-sub">{l.s}</span></span><Fragment set:html={chev} /></a>
+          ))}
+        </div>
+      </div>
+      <aside class="app-rail">
+        <div class="app-card">
+          <p class="app-label">Library</p>
+          {library.map((l) => (
+            <a class="app-row" href={l.href}><span class="app-row-txt"><span class="app-row-main">{l.t}</span></span><Fragment set:html={chev} /></a>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

@@ -8,15 +8,12 @@
  * by several hours. The markup ships with hidden placeholders; the inline
  * script fills them in on load and on date storage change.
  *
- * Sections:
- *   1. Hero: today's Universal Day number + one-word theme
- *   2. Season phase: where the year is right now
- *   3. Personal panel: Personal Day and Personal Year (if birth date stored)
- *   4. What this number means: link to /numbers/[n]
- *   5. Footer doors
+ * Phase 8: built on the app page pattern (app.css). With a stored date it
+ * opens on the visitor's own day, year, and chapter; without one it shows the
+ * day everyone shares and an empty date form.
  */
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
+import '../styles/app.css';
 
 const jsonLd = [
   {
@@ -73,343 +70,28 @@ const jsonLd = [
   path="/today/"
   jsonLd={jsonLd}
 >
-  <article class="td">
-    <PageHeader
-      eyebrow="The daily reading"
-      title="<b>Today</b> in numbers"
-      lede="The Universal Day is the same for everyone. Your Personal Day and Personal Year are your own thread inside it, keyed to your birth date."
-      tight
-    />
-
-    <!-- Universal day hero -->
-    <section class="td-hero wrap" aria-label="Today's Universal Day">
-      <div class="td-hero-card">
-        <div class="td-ud-block">
-          <span class="td-label">Universal Day</span>
-          <span class="td-big-num" data-td-ud aria-live="polite">–</span>
-          <span class="td-theme" data-td-theme>a day for &hellip;</span>
-        </div>
-        <div class="td-date-block">
-          <span class="td-date" data-td-date></span>
-        </div>
+  <nw-today class="app">
+    <div class="app-cols">
+      <div class="app-page" data-td-main aria-live="polite">
+        <div class="app-top"><p class="app-label">Today</p></div>
+        <h1 class="app-title">Today in numbers</h1>
       </div>
-    </section>
-
-    <!-- Season phase -->
-    <section class="td-season wrap" aria-label="Season phase">
-      <div class="td-season-inner">
-        <span class="td-label">This season</span>
-        <div class="td-season-row">
-          <span class="td-season-name" data-td-season-name>–</span>
-          <span class="td-season-line" data-td-season-line></span>
-        </div>
+      <aside class="app-rail" data-td-rail></aside>
+    </div>
+    <div class="app-page td-faq">
+      <div class="app-card">
+        <p class="app-label">Questions people ask</p>
+        <details class="app-disc"><summary>What is the Universal Day number?</summary><div class="app-disc-body"><p class="app-body">Add every digit of today's full date and reduce to a single digit. Everyone shares the same Universal Day. It is read as a background tone for the day, not a prediction.</p></div></details>
+        <details class="app-disc"><summary>What is a Personal Day number?</summary><div class="app-disc-body"><p class="app-body">Add your birth month and birth day to today's month, day, and year, then reduce to a single digit. It is your own thread inside the Universal Day.</p></div></details>
+        <details class="app-disc"><summary>How is the Personal Year worked out?</summary><div class="app-disc-body"><p class="app-body">Add your birth month and birth day to the current year, then reduce to a single digit. Following Phillips, the Personal Year runs January 1 to December 31, not birthday to birthday.</p></div></details>
       </div>
-    </section>
-
-    <!-- Personal numbers panel -->
-    <section class="td-personal wrap" aria-label="Your personal numbers" data-td-personal>
-      <!-- Shown when no birth date is stored -->
-      <div class="td-no-date" data-td-no-date>
-        <p class="td-no-date-p">
-          Add your birth date to see your Personal Day and Personal Year.
-        </p>
-        <a href="/calculator/" class="td-cta">Open calculator &rarr;</a>
-      </div>
-
-      <!-- Shown when a birth date is stored -->
-      <div class="td-has-date" data-td-has-date hidden>
-        <div class="td-personal-grid">
-          <div class="td-personal-card td-personal-card--pd">
-            <span class="td-label">Personal Day</span>
-            <span class="td-med-num" data-td-pd>–</span>
-            <span class="td-personal-theme" data-td-pd-theme></span>
-          </div>
-          <div class="td-personal-card td-personal-card--py">
-            <span class="td-label">Personal Year</span>
-            <span class="td-med-num" data-td-py>–</span>
-            <span class="td-personal-theme" data-td-py-theme></span>
-          </div>
-        </div>
-        <p class="td-personal-note">From your birth date of <span data-td-birth-display></span>. <a href="/me/" class="td-note-link">Change &rarr;</a></p>
-      </div>
-    </section>
-
-    <!-- Meaning link: goes deeper into today's universal day number -->
-    <section class="td-meaning wrap" data-td-meaning-wrap>
-      <div class="td-meaning-inner">
-        <p class="td-meaning-prompt">Go deeper into today's number:</p>
-        <a class="td-meaning-link" data-td-meaning-link href="/numbers/">
-          <span class="td-meaning-num" data-td-meaning-num>–</span>
-          <span class="td-meaning-txt" data-td-meaning-txt>The numbers, 1–9</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Footer doors -->
-    <section class="td-next wrap">
-      <div class="td-next-grid">
-        <a href="/calendar/" class="card-door">
-          <strong>The calendar</strong>
-          <span>Universal Year, Month, and Day, explained.</span>
-        </a>
-        <a href="/calculator/" class="card-door">
-          <strong>Your chart</strong>
-          <span>Life Path, chapter, and your personal year in full.</span>
-        </a>
-        <a href="/numbers/" class="card-door">
-          <strong>The numbers, 1–9</strong>
-          <span>What each digit means in the tradition.</span>
-        </a>
-      </div>
-    </section>
-  </article>
-
-  <script is:inline>
-    /**
-     * Fill all [data-td-*] placeholders in the visitor's own local time.
-     * Plain JavaScript, no TypeScript annotations, works in all Astro versions.
-     */
-
-    function digitSum(n) {
-      var s = 0; n = Math.abs(n);
-      while (n > 0) { s += n % 10; n = Math.floor(n / 10); }
-      return s;
-    }
-    function base(n) { while (n > 9) n = digitSum(n); return n; }
-    function allDigits(arr) {
-      return base(arr.map(String).join('').split('').map(Number).reduce(function(a,b){return a+b;},0));
-    }
-    function universalDay(d) { return allDigits([d.getMonth()+1, d.getDate(), d.getFullYear()]); }
-    function personalDay(bM, bD, d) { return allDigits([bM, bD, d.getMonth()+1, d.getDate(), d.getFullYear()]); }
-    function personalYear(bM, bD, yr) { return allDigits([bM, bD, yr]); }
-
-    var DAY_WORDS = {
-      1:'starting things', 2:'cooperation', 3:'expression',
-      4:'steady work', 5:'change', 6:'tending to others',
-      7:'stepping back', 8:'getting things handled', 9:'letting go'
-    };
-    var NUM_TITLES = {
-      1:'The Pioneer', 2:'The Harmonizer', 3:'The Storyteller',
-      4:'The Builder', 5:'The Adventurer', 6:'The Nurturer',
-      7:'The Seeker', 8:'The Achiever', 9:'The Idealist'
-    };
-    var SEASONS = [
-      {name:'Rest',        line:'The quiet middle of winter. The year is pulled in.'},
-      {name:'Rest',        line:'Still winter. The year is holding, not yet moving.'},
-      {name:'Waking up',   line:'Early spring. The year is starting to stir.'},
-      {name:'Waking up',   line:'Spring proper. Things are getting going again.'},
-      {name:'Full steam',  line:'Late spring into summer. The year is running at full pace.'},
-      {name:'Full steam',  line:'Early summer. Everything is growing at once.'},
-      {name:'The lull',    line:'The middle of summer. The year is coasting.'},
-      {name:'The lull',    line:'High summer still. A slow, warm holding pattern.'},
-      {name:'Second wind', line:'Early autumn. A cooler, sharper energy returns.'},
-      {name:'Bringing in', line:'Harvest time. The year is being gathered and stored.'},
-      {name:'Bringing in', line:'Late autumn. The last of the year is brought in.'},
-      {name:'Rest',        line:'Early winter. The year settles down to rest.'}
-    ];
-    var MONTHS = ['January','February','March','April','May','June',
-                  'July','August','September','October','November','December'];
-
-    function setText(sel, val) { var el=document.querySelector(sel); if(el) el.textContent=val; }
-    function showEl(sel)  { var el=document.querySelector(sel); if(el) el.hidden=false; }
-    function hideEl(sel)  { var el=document.querySelector(sel); if(el) el.hidden=true; }
-
-    function render() {
-      var now = new Date();
-      var ud  = universalDay(now);
-      var sea = SEASONS[now.getMonth()];
-
-      setText('[data-td-ud]',   String(ud));
-      setText('[data-td-theme]','a day for '+(DAY_WORDS[ud]||''));
-      setText('[data-td-date]', MONTHS[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear());
-      setText('[data-td-season-name]', sea.name);
-      setText('[data-td-season-line]', sea.line);
-
-      var link = document.querySelector('[data-td-meaning-link]');
-      if (link) link.href = '/numbers/'+ud+'/';
-      setText('[data-td-meaning-num]', String(ud));
-      setText('[data-td-meaning-txt]', NUM_TITLES[ud]||('The '+ud));
-
-      var stored = null;
-      try {
-        var raw = localStorage.getItem('nw-birthdate');
-        if (raw) {
-          var p = JSON.parse(raw);
-          if (typeof p.month==='number' && typeof p.day==='number' && typeof p.year==='number') stored=p;
-        }
-      } catch(e) {}
-
-      if (stored) {
-        var pd = personalDay(stored.month, stored.day, now);
-        var py = personalYear(stored.month, stored.day, now.getFullYear());
-        setText('[data-td-pd]',           String(pd));
-        setText('[data-td-pd-theme]',     'a day for '+(DAY_WORDS[pd]||''));
-        setText('[data-td-py]',           String(py));
-        setText('[data-td-py-theme]',     ({1:'a year of fresh starts',2:'a year of sharing and patience',3:'a year of learning and ideas',4:'a year of steady building',5:'a year of freedom and change',6:'a year of creativity and care',7:'a year of focus and learning',8:'a year of independence and good decisions',9:'a year of wrapping up and making room'})[py] || '');
-        setText('[data-td-birth-display]',MONTHS[stored.month-1]+' '+stored.day+', '+stored.year);
-        showEl('[data-td-has-date]');
-        hideEl('[data-td-no-date]');
-      } else {
-        showEl('[data-td-no-date]');
-        hideEl('[data-td-has-date]');
-      }
-    }
-
-    render();
-    window.addEventListener('nw-presence-change', render);
-  </script>
-
+    </div>
+  </nw-today>
   <style>
-    /* --- Layout --- */
-    .td { display: flex; flex-direction: column; }
-
-    /* --- Hero --- */
-    .td-hero { padding: 12px 20px 0; }
-    .td-hero-card {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 28px 28px 24px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-    .td-ud-block { display: flex; flex-direction: column; gap: 6px; }
-    .td-big-num {
-      font-family: var(--font-numeric);
-      font-size: 88px;
-      line-height: 1;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-    .td-theme {
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-    .td-date-block { text-align: right; }
-    .td-date { font-size: 13px; color: var(--text-muted); }
-
-    /* --- Season --- */
-    .td-season { padding: 20px 20px 0; }
-    .td-season-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 18px 22px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-    .td-season-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-    .td-season-name {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--plane-mind);
-    }
-    .td-season-line { font-size: 15px; color: var(--text-muted); }
-
-    /* --- Labels --- */
-    .td-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* --- Personal panel --- */
-    .td-personal { padding: 20px 20px 0; }
-    .td-no-date {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 22px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-    }
-    .td-no-date-p { margin: 0; font-size: 15px; color: var(--text-muted); max-width: 30ch; }
-    .td-cta {
-      white-space: nowrap;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .td-cta:hover { text-decoration: underline; }
-    .td-has-date { display: flex; flex-direction: column; gap: 12px; }
-    .td-no-date[hidden], .td-has-date[hidden] { display: none; }
-    .td-personal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .td-personal-card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 18px 20px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-    .td-personal-card--pd { border-top: 3px solid var(--plane-soul); }
-    .td-personal-card--py { border-top: 3px solid var(--plane-mind); }
-    .td-med-num {
-      font-family: var(--font-numeric);
-      font-size: 48px;
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-    .td-personal-card--pd .td-med-num { color: var(--plane-soul); }
-    .td-personal-card--py .td-med-num { color: var(--plane-mind); }
-    .td-personal-theme { font-size: 13px; color: var(--text-muted); }
-    .td-personal-note { margin: 0; font-size: 13px; color: var(--text-muted); }
-    .td-note-link { color: var(--accent); text-decoration: none; font-weight: 500; }
-    .td-note-link:hover { text-decoration: underline; }
-
-    /* --- Meaning link --- */
-    .td-meaning { padding: 20px 20px 0; }
-    .td-meaning-inner { display: flex; flex-direction: column; gap: 10px; }
-    .td-meaning-prompt { margin: 0; font-size: 13px; color: var(--text-muted); }
-    .td-meaning-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
-      box-shadow: var(--shadow-sm);
-    }
-    .td-meaning-link:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
-    .td-meaning-num {
-      font-family: var(--font-numeric);
-      font-size: 36px;
-      line-height: 1;
-      color: var(--accent);
-      min-width: 2ch;
-    }
-    .td-meaning-txt { font-size: 15px; font-weight: 500; }
-
-    /* --- Footer doors --- */
-    .td-next { padding: 24px 20px 44px; }
-    .td-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-
-    /* --- Responsive --- */
-    @media (max-width: 640px) {
-      .td-big-num { font-size: 64px; }
-      .td-hero-card { flex-direction: column; align-items: flex-start; }
-      .td-date-block { text-align: left; }
-      .td-no-date { flex-direction: column; align-items: flex-start; }
-      .td-next-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .td-personal-grid { grid-template-columns: 1fr; }
-    }
+    nw-today { display: block; }
+    .td-faq { margin-top: 32px; max-width: 760px; }
   </style>
+  <script>
+    import '../scripts/today-app';
+  </script>
 </Base>

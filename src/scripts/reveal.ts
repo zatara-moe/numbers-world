@@ -162,6 +162,12 @@ class NumberReveal extends HTMLElement {
     mLab.htmlFor = 'nr-month';
     this.monthSel = el('select', 'field-in');
     this.monthSel.id = 'nr-month';
+    // Start empty: no month is chosen until the visitor chooses one.
+    const blank = el('option', undefined, 'Month');
+    blank.value = '';
+    blank.disabled = true;
+    blank.selected = true;
+    this.monthSel.appendChild(blank);
     MONTHS.forEach((m, i) => {
       const o = el('option', undefined, m);
       o.value = String(i + 1);
@@ -214,7 +220,8 @@ class NumberReveal extends HTMLElement {
         this.monthSel.value = String(m);
         this.dayInput.value = String(d);
         this.yearInput.value = String(y);
-        this.run();
+        // An example is a quick try, never the visitor's own date: do not save it.
+        this.run(false, false);
       });
       chips.appendChild(c);
     });
@@ -234,7 +241,7 @@ class NumberReveal extends HTMLElement {
     this.append(form, chips, this.stage);
   }
 
-  private async run(quiet = false) {
+  private async run(quiet = false, save = true) {
     // On a quiet auto-render (returning visitor), collapse every beat delay to
     // zero so the numbers are simply present, not performed. Active entries
     // still get the full signature reveal.
@@ -255,7 +262,7 @@ class NumberReveal extends HTMLElement {
     // Remember this date so the site carries it: the presence marker and every
     // tool read from here. Browser-only; the visitor can clear it any time.
     this.shownKey = `${m}-${d}-${y}`;
-    setStoredDate(m, d, y);
+    if (save) setStoredDate(m, d, y);
     this.stage.innerHTML = '';
 
     // BEAT 1, the date exactly as entered.

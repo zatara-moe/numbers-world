@@ -25,12 +25,12 @@ const known = JSON.stringify(ALL_SEQUENCES);
 >
   <article class="an" data-read data-known={known}>
     <header class="an-head wrap">
-      <p class="an-eyebrow" data-f="eyebrow">A number you keep seeing</p>
+      <p class="an-eyebrow ref-eyebrow" data-f="eyebrow">A number you keep seeing</p>
       <div class="an-hero">
-        <span class="an-seq num-hero" data-f="seq"></span>
+        <span class="an-seq num-hero ref-numeral" data-f="seq"></span>
         <div>
-          <h1 class="an-title" data-f="title">Read any number</h1>
-          <p class="an-answer" data-f="answer">Type the number you keep noticing, a clock time or a sequence, and its reading is composed from its digits.</p>
+          <h1 class="an-title ref-title" data-f="title">Read any number</h1>
+          <p class="an-answer ref-lead" data-f="answer">Type the number you keep noticing, a clock time or a sequence, and its reading is composed from its digits.</p>
         </div>
       </div>
     </header>
@@ -197,7 +197,7 @@ const known = JSON.stringify(ALL_SEQUENCES);
       letter-spacing: 0.05em;
       color: var(--text-muted);
     }
-    .an-reduce-trace { font-size: 15px; color: var(--text); }
+    .an-reduce-trace { font-size: 16px; color: var(--text); }
     .an-mirror {
       max-width: var(--measure);
       padding: 20px 24px;
@@ -214,8 +214,8 @@ const known = JSON.stringify(ALL_SEQUENCES);
       color: var(--accent-tx);
       margin-bottom: 8px;
     }
-    .an-mirror-q { font-family: var(--font-display); font-size: 19px; line-height: 1.5; color: var(--text); }
-    .an-honest { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+    .an-mirror-q { font-family: var(--font-display); font-size: 20px; line-height: 1.5; color: var(--text); }
+    .an-honest { font-size: 16px; color: var(--text-muted); line-height: 1.7; }
     .an-next { padding-top: 32px; }
     .an-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .an-again { padding-bottom: 48px; max-width: calc(var(--measure) + 40px); }

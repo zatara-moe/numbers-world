@@ -64,16 +64,16 @@ const jsonLd = [
 >
   <article class="nb">
     <header class="nb-head wrap">
-      <p class="nb-eyebrow">The number {n}</p>
+      <p class="nb-eyebrow ref-eyebrow"><a href="/numbers/">The numbers</a> · The number {n}</p>
       <div class="nb-hero">
-        <span class="nb-numeral num-hero" data-plane={plane}>{n}</span>
+        <span class="nb-numeral num-hero ref-numeral" data-plane={plane}>{n}</span>
         <div>
-          <h1 class="nb-title">{m.title}</h1>
-          <p class="nb-keyword">{m.keyword}</p>
+          <h1 class="nb-title ref-title">{m.title}</h1>
+          <p class="nb-keyword ref-lead">{m.keyword}</p>
           <p class="nb-plane">{PLANE_NAME[plane]} plane · {PLANE_VERB[plane]}</p>
         </div>
       </div>
-      <p class="nb-plain prose">{m.plain}</p>
+      <p class="nb-plain prose ref-body">{m.plain}</p>
     </header>
 
     <section id="essence" class="nb-section wrap">
@@ -154,7 +154,7 @@ const jsonLd = [
     .nb-numeral { font-size: 96px; line-height: 0.8; }
     .nb-title { font-family: var(--font-display); font-weight: 400; font-size: var(--page-title-size); line-height: 1.08; letter-spacing: -0.01em; }
     .nb-keyword { font-size: 16px; color: var(--text-muted); margin-top: 4px; text-transform: lowercase; }
-    .nb-plane { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .nb-plane { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
     .nb-plain { font-size: 18px; line-height: 1.65; }
     
     .nb-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size);  margin-bottom: 12px; }
@@ -174,9 +174,9 @@ const jsonLd = [
       margin-bottom: 18px;
     }
     .nb-reading-p {
-      font-family: var(--font-display);
-      font-size: 17px;
-      line-height: 1.75;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
       color: var(--text);
       margin-bottom: 16px;
     }

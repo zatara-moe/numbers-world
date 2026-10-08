@@ -35,6 +35,22 @@ export interface Props {
 }
 
 const { eyebrow, title, lede, titleColor, tight = false } = Astro.props;
+
+// Where am I? A one-line trail above every title (Phase 8), so a reader knows
+// the section before reading anything else. Derived from the URL, so every
+// page gets it without being edited.
+const SECTIONS: Record<string, { label: string; href: string }> = {
+  numbers: { label: 'The numbers', href: '/numbers/' },
+  'life-path': { label: 'Life Paths', href: '/life-path/' },
+  'angel-numbers': { label: 'Repeating numbers', href: '/angel-numbers/' },
+  matrix: { label: 'Destiny Matrix', href: '/matrix/' },
+  planes: { label: 'The grid', href: '/planes/' },
+};
+const LEARN = new Set(['methodology', 'why-it-feels-true', 'history', 'master-numbers', 'chaldean-vs-pythagorean', 'glossary', 'bibliography', 'arrows', 'other-numbers', 'peak-years']);
+const segs = Astro.url.pathname.split('/').filter(Boolean);
+let crumb: { label: string; href: string } | null = null;
+if (segs.length > 1 && SECTIONS[segs[0]]) crumb = SECTIONS[segs[0]];
+else if (segs.length === 1 && LEARN.has(segs[0])) crumb = { label: 'Learn', href: '/learn/' };
 const hasAside = Astro.slots.has('default');
 const hasLedeSlot = Astro.slots.has('lede');
 // Titles may carry a single <b>accent</b> span (plum, heavier weight, no italic).
@@ -44,14 +60,20 @@ const hasLedeSlot = Astro.slots.has('lede');
 <header class:list={['page-header', 'wrap', { 'page-header--tight': tight }]}>
   <div class="page-header-main">
     <div class="page-header-text">
-      {eyebrow && <p class="page-eyebrow">{eyebrow}</p>}
+      {(crumb || eyebrow) && (
+        <nav class="page-eyebrow" aria-label="Breadcrumb">
+          {crumb && <a href={crumb.href}>{crumb.label}</a>}
+          {crumb && eyebrow && <span class="page-crumb-sep" aria-hidden="true">·</span>}
+          {eyebrow && <span>{eyebrow}</span>}
+        </nav>
+      )}
       <h1
         class="page-title"
         style={titleColor ? `color:${titleColor}` : undefined}
         set:html={title}
       />
 
-      {lede && <p class="page-lede prose">{lede}</p>}
+      {lede && <p class:list={['page-lede', 'prose', { 'page-lede--long': lede.length > 170 }]}>{lede}</p>}
       {hasLedeSlot && <div class="page-lede prose"><slot name="lede" /></div>}
     </div>
     {hasAside && (
@@ -63,10 +85,12 @@ const hasLedeSlot = Astro.slots.has('lede');
 </header>
 
 <style>
+  /* Matches the app page pattern (app.css): label, title, lead. */
   .page-header {
-    padding-top: var(--page-top);
+    padding-top: 28px;
     padding-bottom: var(--page-head-btm);
   }
+  @media (min-width: 900px) { .page-header { padding-top: 44px; } }
   .page-header--tight {
     padding-bottom: 4px;
   }
@@ -80,43 +104,62 @@ const hasLedeSlot = Astro.slots.has('lede');
     min-width: 0;
   }
   .page-eyebrow {
-    font-size: var(--page-eyebrow-size);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--accent-tx);
     margin-bottom: 10px;
   }
+  .page-eyebrow a {
+    color: var(--accent-tx);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .page-crumb-sep { color: var(--text-muted); }
   .page-title {
     font-family: var(--font-display);
-    font-weight: 450;
-    font-size: var(--page-title-size);
-    line-height: 1.06;
-    letter-spacing: -0.012em;
-    font-variation-settings: 'opsz' 60;
-    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
-  /* The single accent word: plum, a touch heavier, never italic. */
+  /* The single accent word: plum, same weight, never italic. */
   .page-title :global(b) {
     color: var(--accent-tx);
-    font-weight: 600;
+    font-weight: 400;
     font-style: normal;
   }
   .page-lede {
-    margin-top: 14px;
-    max-width: var(--measure);
-    color: var(--text-muted);
-    font-size: 16px;
+    margin-top: 12px;
+    max-width: 40rem;
+    font-family: var(--font-display);
+    color: var(--text);
+    opacity: 0.86;
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  /* A long opening paragraph reads better as body text than as a lead. */
+  .page-lede--long {
+    font-family: var(--font-body);
+    font-size: 17px;
     line-height: 1.65;
+    opacity: 0.9;
   }
   .page-header-aside {
     flex-shrink: 0;
   }
 
+  @media (max-width: 899px) {
+    .page-title { font-size: 30px; }
+    .page-lede { font-size: 20px; }
+    .page-lede--long { font-size: 16px; }
+  }
   @media (max-width: 640px) {
-    .page-title {
-      font-size: var(--page-title-size-sm);
-    }
     .page-header-main {
       flex-direction: column;
       gap: 16px;
