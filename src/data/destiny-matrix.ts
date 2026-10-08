@@ -95,8 +95,8 @@ export const POSITIONS: PositionMeta[] = [
   { id: 'C', ring: 1, label: 'Material karma',   blurb: 'The inherited, worldly dimension: security, the physical, ancestral pattern.' },
   { id: 'B', ring: 1, label: 'Past / childhood', blurb: 'Early conditioning, or what is carried in from before, depending how literally you take the frame.' },
   { id: 'D', ring: 1, label: 'Conscious growth', blurb: 'The direction that opens through deliberate development.' },
-  { id: 'F', ring: 2, label: 'Sky-past bridge',  blurb: 'An integration point between calling and origin.' },
-  { id: 'G', ring: 2, label: 'Earth-past bridge',blurb: 'An integration point between origin and the material.' },
-  { id: 'H', ring: 2, label: 'Earth-future bridge', blurb: 'An integration point between the material and growth.' },
-  { id: 'I', ring: 2, label: 'Sky-future bridge',blurb: 'An integration point between growth and calling.' },
+  { id: 'F', ring: 2, label: 'Calling & origin',   blurb: 'An integration point between calling and origin.' },
+  { id: 'G', ring: 2, label: 'Origin & material',  blurb: 'An integration point between origin and the material.' },
+  { id: 'H', ring: 2, label: 'Material & growth',  blurb: 'An integration point between the material and growth.' },
+  { id: 'I', ring: 2, label: 'Growth & calling',   blurb: 'An integration point between growth and calling.' },
 ];

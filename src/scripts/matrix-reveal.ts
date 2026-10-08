@@ -16,6 +16,7 @@
 
 import { computeMatrix, ARCANA, POSITIONS, type Matrix } from '../data/destiny-matrix';
 import { getStoredDate } from './presence-prefill';
+import { setStoredDate } from './presence-store';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -64,9 +65,11 @@ class MatrixReveal extends HTMLElement {
     this.innerHTML = `
       <div class="mx-intro">
         <div class="mx-inline">
-          <input class="mx-dob" type="date" value="${this.initialDob()}" aria-label="Your date of birth" />
-          <button class="mx-go" type="button">Reveal the center &rarr;</button>
+          <label class="mx-dob-label" for="mx-dob-input">Your date of birth</label>
+          <input class="mx-dob" id="mx-dob-input" type="date" value="${this.initialDob()}" aria-label="Your date of birth" />
+          <button class="mx-go" type="button">Show my matrix &rarr;</button>
         </div>
+        <p class="mx-err" hidden aria-live="polite">Please enter your date of birth to continue.</p>
         <p class="mx-hint">Nothing is stored or sent. Your date is read here, in your browser, and nowhere else.</p>
       </div>
       <div class="mx-stage" hidden>
@@ -79,7 +82,7 @@ class MatrixReveal extends HTMLElement {
           <p class="mx-ringlabel">Ring 1 of 3 &middot; the center</p>
         </div>
         <div class="mx-detail" role="status" aria-live="polite"></div>
-        <div class="mx-overlays">
+        <div class="mx-overlays" hidden>
           <span class="mx-ov-lab">Overlays</span>
           <button class="mx-ov" data-o="love" type="button">love line</button>
           <button class="mx-ov" data-o="money" type="button">money line</button>
@@ -96,9 +99,18 @@ class MatrixReveal extends HTMLElement {
 
     const go = this.querySelector<HTMLButtonElement>('.mx-go')!;
     const dob = this.querySelector<HTMLInputElement>('.mx-dob')!;
+    const err = this.querySelector<HTMLParagraphElement>('.mx-err')!;
     go.addEventListener('click', () => {
-      if (!dob.value) return;
+      if (!dob.value) {
+        dob.classList.add('mx-dob--err');
+        err.removeAttribute('hidden');
+        dob.focus();
+        return;
+      }
+      dob.classList.remove('mx-dob--err');
+      err.setAttribute('hidden', '');
       const [y, mo, d] = dob.value.split('-').map(Number);
+      setStoredDate(mo, d, y);
       this.m = computeMatrix(d, mo, y);
       this.ring = 0; this.sel = 'E';
       this.querySelector('.mx-intro')!.setAttribute('hidden', '');
@@ -106,6 +118,13 @@ class MatrixReveal extends HTMLElement {
       this.bindStage();
       this.render();
       this.showDetail('E');
+    });
+    // Clear error state as soon as a date is chosen
+    dob.addEventListener('change', () => {
+      if (dob.value) {
+        dob.classList.remove('mx-dob--err');
+        err.setAttribute('hidden', '');
+      }
     });
   }
 
@@ -115,7 +134,10 @@ class MatrixReveal extends HTMLElement {
       const label = this.ring === 1 ? 'Ring 2 of 3 &middot; the four directions'
                   : 'Ring 3 of 3 &middot; the integration points';
       this.querySelector('.mx-ringlabel')!.innerHTML = label;
-      if (this.ring === 2) this.querySelector<HTMLButtonElement>('.mx-expand')!.hidden = true;
+      if (this.ring === 2) {
+        this.querySelector<HTMLButtonElement>('.mx-expand')!.hidden = true;
+        this.querySelector<HTMLDivElement>('.mx-overlays')!.removeAttribute('hidden');
+      }
     });
     this.querySelectorAll<HTMLButtonElement>('.mx-ov').forEach((b) => {
       b.addEventListener('click', () => {

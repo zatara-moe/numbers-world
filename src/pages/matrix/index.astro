@@ -71,10 +71,16 @@ const jsonLd = [
 
     :global(.mx-intro) { max-width: var(--measure); }
     :global(.mx-inline) { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    :global(.mx-dob-label) {
+      font-size: 14px; font-weight: 500; color: var(--text-muted);
+      white-space: nowrap;
+    }
     :global(.mx-dob) {
       padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius-md);
       background: var(--surface); color: var(--text); font-size: 16px; font-family: inherit;
     }
+    :global(.mx-dob--err) { border-color: var(--phys); outline: 2px solid color-mix(in srgb, var(--phys) 30%, transparent); }
+    :global(.mx-err) { font-size: 13px; color: var(--phys-tx); margin-top: 6px; }
     :global(.mx-go) {
       padding: 11px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-accent);
       background: var(--accent-bg); color: var(--accent-tx); font-size: 16px; font-weight: 500;
