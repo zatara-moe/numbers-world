@@ -178,7 +178,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     <!-- Tier 1: daily strip. Hidden on the homepage, so a first-time visitor
          meets one number at a time (homepage review, Phase 6). -->
     {path !== '/' && (<div class="topstrip">
-      <div class="topstrip-in wrap">
+      <div class="topstrip-in">
         <a href="/today/" class="today-pill">
           <span class="today-num">{todayNum}</span>
           <span class="today-txt">
@@ -201,7 +201,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
 
     <!-- Tier 2: main bar -->
     <header class="nav" id="site-nav">
-      <div class="nav-inner wrap">
+      <div class="nav-inner">
 
         <!-- Brand -->
         <a href="/" class="brand" aria-label="Numbers World home">
@@ -322,7 +322,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     </nav>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
+      <div class="footer-inner">
         <p class="footer-thesis">
           A free, ad-free numerology reference. It shows the math, surfaces where
           traditions disagree, and describes patterns rather than predicting outcomes.
@@ -534,12 +534,13 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         font-size: 13px;
       }
       .topstrip-in {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 6px 32px;
         display: flex;
         align-items: center;
         gap: 14px;
         min-height: 38px;
-        padding-top: 6px;
-        padding-bottom: 6px;
       }
       .today-pill {
         display: inline-flex;
@@ -653,6 +654,9 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         z-index: 100;
       }
       .nav-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 32px;
         display: flex;
         align-items: center;
         gap: 16px;
@@ -899,6 +903,9 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         padding: 40px 0 60px;
       }
       .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 32px;
         display: flex;
         flex-direction: column;
         gap: 18px;
