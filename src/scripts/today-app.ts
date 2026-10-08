@@ -9,7 +9,7 @@ import { universalDay, personalDay, personalYear, personalYearCusp, season, DAY_
 import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
 import { PINNACLE_READING } from '../data/pinnacle-readings';
 import { YEAR_SHORT } from '../data/headline-clauses';
-import { ORDINAL } from '../data/story-copy';
+import { ORDINAL, DAY_RICH, YEAR_RICH } from '../data/story-copy';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -42,7 +42,7 @@ class NwToday extends HTMLElement {
       if (!dt) {
         main.innerHTML = `${label}
           <h1 class="app-title">Today is ${aN(ud)}</h1>
-          <p class="app-lead">A day for ${DAY_WORDS[ud]}. Everyone shares this number today. Share your birth date to see your own day inside it.</p>
+          <p class="app-lead">${DAY_RICH[ud]} This is the number everyone shares today. Add your birth date to see your own day inside it.</p>
           <div class="app-card app-card--pad">${dateFormHTML({ button: 'Show my day' })}<p class="app-small">Your date stays on this device.</p></div>
           ${seasonCard}
           <div class="app-card">
@@ -65,20 +65,21 @@ class NwToday extends HTMLElement {
       const cusp = personalYearCusp(dt.month, dt.day, now);
       const next = ch ? tl.chapters[ch.n] : undefined;
 
+      const cuspNote = cusp ? ` Phillips says it starts to build from ${MONTHS[cusp.startMonth - 1]}.` : '';
       const coming = [
-        row(`Personal Year ${nextPy}`, `Begins January 1. A year for ${YEAR_SHORT[nextPy]}.${cusp ? ` Phillips says it starts to rise from ${MONTHS[cusp.startMonth - 1]} 1.` : ''}`, chip(nextPy)),
-        next ? row(`Your ${ORDINAL[next.n - 1]} chapter, ${aN(next.pinnacle)}`, `Begins in ${next.startYear}, the year you turn ${next.startAge}. Linked with ${PINNACLE_READING[next.pinnacle].short}.`, chip(next.pinnacle), '/story/#2') : '',
+        row(`Year ${nextPy} begins January 1`, YEAR_RICH[nextPy] + cuspNote, chip(nextPy)),
+        next ? row(`Your ${ORDINAL[next.n - 1]} chapter opens in ${next.startYear}`, `The year you turn ${next.startAge}. ${PINNACLE_READING[next.pinnacle].short.charAt(0).toUpperCase() + PINNACLE_READING[next.pinnacle].short.slice(1)}.`, chip(next.pinnacle), '/story/#2') : '',
       ].join('');
 
       main.innerHTML = `${label}
         <h1 class="app-title">${aN(pd).replace(/^a/, 'A')} day</h1>
-        <p class="app-lead">A day for ${DAY_WORDS[base(pd)]}, in a year for ${YEAR_SHORT[py]}${ch ? `, in your chapter of ${chShort}` : ''}.</p>
+        <p class="app-lead">${DAY_RICH[base(pd)]}${ch ? ` You are in your chapter of ${chShort}, in a ${py} year.` : ` You are in a ${py} year.`}</p>
         <div class="app-tiles">
           <a class="app-tile" href="#how"><span class="app-label">Day</span><span class="app-tile-n">${pd}</span><span class="app-tile-t">${DAY_WORDS[base(pd)]}</span></a>
           <a class="app-tile" href="/story/#3"><span class="app-label">Year</span><span class="app-tile-n">${py}</span><span class="app-tile-t">${YEAR_SHORT[py]}</span></a>
           ${ch ? `<a class="app-tile" href="/story/#2"><span class="app-label">Chapter</span><span class="app-tile-n">${ch.pinnacle}</span><span class="app-tile-t">${chShort}</span></a>` : ''}
         </div>
-        <p class="app-small">Everyone's day today is ${aN(ud)}, a day for ${DAY_WORDS[ud]}. Yours is your own thread inside it.</p>
+        <p class="app-small">The universal day is ${aN(ud)}: ${DAY_RICH[ud].toLowerCase()} Yours is your own thread inside it.</p>
         <div class="app-card"><p class="app-label">Coming up for you</p>${coming}</div>
         ${seasonCard}
         <div class="app-card" id="how">

@@ -14,7 +14,7 @@ import { PINNACLE_READING, CHALLENGE_SHORT } from '../data/pinnacle-readings';
 import { YEAR_SHORT } from '../data/headline-clauses';
 import { meaningFor } from '../data/meanings';
 import { LIFE_PATH_CONTENT } from '../data/life-path-content';
-import { LP_STORY, ARROW_STORY, REPEAT_STORY, STORY_PARTS, ORDINAL, COUNT_WORD } from '../data/story-copy';
+import { LP_STORY, ARROW_STORY, REPEAT_STORY, DAY_RICH, YEAR_RICH, STORY_PARTS, ORDINAL, COUNT_WORD } from '../data/story-copy';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SEG = ['var(--plane-physical)', 'var(--plane-soul)', 'var(--plane-mind)', 'var(--accent)'];
@@ -107,13 +107,13 @@ function part2(dt: StoredDate, now: Date) {
       nowMark = `<span class="tl-now" style="top:calc(${(pct * 100).toFixed(0)}% - 10px)"></span>`;
     }
     const nowLab = isCur ? `<span class="tl-now-lab" style="top:calc(${(Math.min(0.85, Math.max(0.12, (age - c.startAge) / (c.endAge === null ? 20 : len))) * 100).toFixed(0)}% - 10px)"><b>Now</b><span class="tl-age">${now.getFullYear()}</span></span>` : '';
-    const lead = isCur ? 'This is the chapter you are in now. ' : future ? 'Still ahead. ' : '';
+    const lead = isCur ? 'You are in this chapter now. ' : future ? 'This chapter is still ahead. ' : '';
     return `<div class="tl-seg${future ? ' is-future' : ''}" style="--seg:${SEG[i]};min-height:${h}px">
       <div class="tl-when"><span class="tl-year">${c.startYear}</span><span class="tl-age">age ${c.startAge}</span>${nowLab}</div>
       <div class="tl-rail">${nowMark}</div>
       <div class="tl-body"><button type="button" class="tl-card" aria-expanded="${isCur}" data-tl>
         <span class="tl-card-top"><span class="tl-card-txt"><span class="app-label">Ages ${ages}</span><span class="tl-card-name">${cap(r.short)}</span>${isCur ? '<span class="tl-here">You are here</span>' : ''}</span><span class="app-chip">${c.pinnacle}</span></span>
-        <span class="tl-card-more">${lead}${r.plain}<span class="app-small">What this chapter asks of you: ${CHALLENGE_SHORT[c.challenge]}.</span></span>
+        <span class="tl-card-more">${lead}${r.plain}<span class="app-small">The challenge that runs through it: ${CHALLENGE_SHORT[c.challenge]}.</span></span>
       </button></div>
     </div>`;
   }).join('');
@@ -124,7 +124,7 @@ function part2(dt: StoredDate, now: Date) {
   return `
     ${top(2)}
     <h1 class="app-title">The chapters so far</h1>
-    <p class="app-lead">Your life moves in four long chapters, each with its own number. Look back over the years and see what you notice.</p>
+    <p class="app-lead">Your life moves in four long chapters. Each one arrives with its own number, its own quality, its own thing to build or learn. Look back over what you have lived and notice what fits.</p>
     <div class="tl">${segs}</div>
     <div class="app-card">
       ${disc('How we found your chapters', `<p class="app-body">Your first chapter ends at 36 minus your Life Path, reduced to one digit (${tl.lifePathSingle}), so at ${tl.firstEnd}. The next two last nine years each.</p><p class="app-math">${math}</p>`)}
@@ -155,12 +155,12 @@ function part3(dt: StoredDate, now: Date) {
   if (next) {
     const pyNext = personalYear(dt.month, dt.day, next.startYear);
     const peak = tl.phillipsAges.includes(next.startAge);
-    ahead = `In ${next.startYear}, the year you turn ${next.startAge}, your ${ORDINAL[next.n - 1]} chapter begins: ${aN(next.pinnacle)}, linked with ${PINNACLE_READING[next.pinnacle].short}.`;
-    if (pyNext === 9) ahead += ' That year is also a 9, the last year of a 9-year cycle, so one cycle ends as a new chapter begins.';
+    ahead = `In ${next.startYear}, the year you turn ${next.startAge}, your ${ORDINAL[next.n - 1]} chapter opens: ${aN(next.pinnacle)}, ${PINNACLE_READING[next.pinnacle].short}.`;
+    if (pyNext === 9) ahead += ` That year is also a Personal Year 9, the last year of a cycle, so one chapter ends at the same moment another begins.`;
     if (peak) ahead += ' Phillips calls it a Peak year.';
   } else {
     const nine = start + 8;
-    ahead = `Your current 9-year cycle closes in ${nine}, with a 9 year.`;
+    ahead = `Your current 9-year cycle closes in ${nine} with a 9 year, a completion before the next cycle begins.`;
   }
   const md = `${dt.month}${dt.day}`.split('').map(Number);
   const yd = String(yr).split('').map(Number);
@@ -168,13 +168,13 @@ function part3(dt: StoredDate, now: Date) {
   return `
     ${top(3)}
     <h1 class="app-title">Where you are now</h1>
-    <p class="app-lead">You are in year ${py} of a 9-year cycle, inside your ${ORDINAL[cur.n - 1]} chapter. Picture three circles, one inside the next.</p>
+    <p class="app-lead">You are in year ${py} of a 9-year cycle, inside your ${ORDINAL[cur.n - 1]} chapter. Three circles, one inside the next: the long chapter, the nine-year cycle, and the single day.</p>
     <div class="app-card">
       <p class="app-label">Your three circles</p>
-      ${row(`Your chapter: ${cur.pinnacle}`, `${cap(r.short)}, ${range}`, `<span class="app-chip">${cur.pinnacle}</span>`)}
+      ${row(`Chapter ${cur.pinnacle}`, `${cap(r.short)}, ${range}`, `<span class="app-chip">${cur.pinnacle}</span>`)}
       <div class="cy-wrap"><p class="app-small">Your 9-year cycle runs from ${start} to ${start + 8}. This is year ${py}.</p><div class="cy">${strip}</div></div>
-      ${row(`Your year: ${py}`, `A year for ${YEAR_SHORT[py]}`, `<span class="app-chip">${py}</span>`)}
-      ${row(`Your day: ${pd}`, `A day for ${DAY_WORDS[base(pd)]}`, `<span class="app-chip">${pd}</span>`, '', '/today/')}
+      ${row(`Year ${py}`, YEAR_RICH[py], `<span class="app-chip">${py}</span>`)}
+      ${row(`Day ${pd}`, DAY_RICH[base(pd)], `<span class="app-chip">${pd}</span>`, '', '/today/')}
     </div>
     <div class="app-card">${row('Looking ahead', ahead, icon('ahead'))}</div>
     <div class="app-card">
@@ -209,22 +209,23 @@ function part4(dt: StoredDate) {
   }).join('');
   const rows: string[] = found.map((f, i) => {
     const s = ARROW_STORY[f.a.id];
-    const title = f.have ? `${f.a.filledName} · ${f.a.cells.join(' ')}` : `${f.a.filledName} line, open · ${f.a.cells.join(' ')}`;
+    const title = f.have ? f.a.filledName : f.a.emptyName;
     return row(title, f.have ? s.have : s.open, `<span class="app-swatch" aria-hidden="true" style="color:${COL[i % 4]}"><i class="${f.have ? '' : 'is-open'}" style="background:${COL[i % 4]}"></i></span>`);
   });
   for (let n = 1; n <= 9; n++) {
     if (counts[n] >= 2) {
       const k = Math.min(counts[n], 4) as 2 | 3 | 4;
-      rows.push(row(`${COUNT_WORD[counts[n]] ?? counts[n]} ${n}s`, REPEAT_STORY[n][k], `<span class="app-chip">${n}</span>`));
+      const label = `${COUNT_WORD[counts[n]] ?? counts[n]} ${n}${counts[n] === 1 ? '' : 's'}`;
+      rows.push(row(label, REPEAT_STORY[n][k], `<span class="app-chip">${n}</span>`));
     }
   }
   const empty = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => counts[n] === 0);
   return `
     ${top(4)}
     <h1 class="app-title">What you work with</h1>
-    <p class="app-lead">Here is your birth date laid out on a grid. The numbers you have, and the lines they make, show what you naturally bring.</p>
+    <p class="app-lead">Every digit of your birth date has a place on this grid. When three cells in a row, column, or diagonal are all filled or all empty, that pattern has a name and a meaning Phillips reads as a characteristic you carry.</p>
     <div class="gr" role="img" aria-label="Your birth date grid">${cells.join('')}<svg aria-hidden="true">${lines}</svg></div>
-    <div class="app-card"><p class="app-label">What your grid shows</p>${rows.length ? rows.join('') : row('Each number stands on its own', 'Your grid has no full lines and no repeats, so each number speaks for itself.')}</div>
+    <div class="app-card"><p class="app-label">What your patterns mean</p>${rows.length ? rows.join('') : row('Each number is its own quality', 'Your grid has no complete lines and no repeats. Each number present in your date stands on its own, distinct rather than amplified.')}</div>
     <div class="app-card">
       ${disc('How we made your grid', `<p class="app-body">Each digit of ${dt.month}/${dt.day}/${dt.year} goes in its own square: 3 6 9 on top, 2 5 8 in the middle, 1 4 7 on the bottom. Zeros are left out.${empty.length ? ` Your empty squares: ${empty.join(', ')}.` : ''}</p>`)}
       ${disc('Where this comes from', `<p class="app-body">David A. Phillips, <i>The Complete Book of Numerology</i>, chapter 5 (the grid) and chapter 6 (the arrows).</p><a class="app-link" href="/planes/">Explore your grid in depth</a>`)}
