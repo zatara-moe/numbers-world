@@ -46,7 +46,7 @@ function top(part: number) {
 }
 
 function actions(part: number) {
-  const next = ['Next: the chapters you have lived', 'Next: where you are now', 'Next: what you work with', 'See your whole chart'][part - 1];
+  const next = ['Next: the chapters of your life', 'Next: where you are now', 'Next: what you work with', 'See your whole chart'][part - 1];
   const href = part < 4 ? `#${part + 1}` : '/calculator/';
   const back = part > 1 ? `<a class="app-link" href="#${part - 1}">Back</a>` : '';
   return `<div class="app-actions"><a class="app-btn app-btn--auto" href="${href}" data-next>${next}</a>${back}</div>`;
@@ -89,6 +89,20 @@ function part1(dt: StoredDate) {
     ${actions(1)}`;
 }
 
+/** One plain line when the next chapter starts within two calendar years. */
+function turningLine(tl: ReturnType<typeof pinnacleTimeline>, cur: ReturnType<typeof chapterAt>, yr: number): string {
+  const next = tl.chapters[cur.n];
+  if (!next) return '';
+  const diff = next.startYear - yr;
+  if (diff < 0 || diff > 2) return '';
+  const when = diff === 0
+    ? `later this year, on your birthday, when you turn ${next.startAge}`
+    : diff === 1
+      ? `next year, in ${next.startYear}, the year you turn ${next.startAge}`
+      : `in ${next.startYear}, the year you turn ${next.startAge}`;
+  return `<p class="app-row-main">Your ${ORDINAL[next.n - 1]} chapter begins ${when}.</p><p class="app-small">${aN(next.pinnacle).replace(/^a/, 'A')}: ${PINNACLE_READING[next.pinnacle].short}.</p>`;
+}
+
 // ---------- Part 2: the chapters so far ----------
 function part2(dt: StoredDate, now: Date) {
   const tl = pinnacleTimeline(dt.month, dt.day, dt.year);
@@ -124,13 +138,23 @@ function part2(dt: StoredDate, now: Date) {
   const agree = tl.agree
     ? `Phillips's Peak years for your date fall at the same ages: ${tl.phillipsAges.join(', ')}.`
     : `Phillips places his Peak years at different ages for your date: ${tl.phillipsAges.join(', ')}.`;
+  const firstOnly = cur.n === 1;
+  const title = firstOnly ? 'The chapters of your life' : 'The chapters so far';
+  const lead = firstOnly
+    ? 'Your life moves in four long chapters. Each one arrives with its own number, its own quality, its own thing to build or learn. You are in the first one now. The others are named here so you can recognize them when you get there. It is not a forecast.'
+    : 'Your life moves in four long chapters. Each one arrives with its own number, its own quality, its own thing to build or learn. Look back over what you have lived and notice what fits.';
+  const turning = turningLine(tl, cur, now.getFullYear());
+  const masterNote = tl.chapters.slice(0, 2).some((c) => c.pinnacle === 11)
+    ? '<p class="app-small">When a chapter is an 11, it counts as 2 when the chapters are added together, as most books do. That is why a 2 can appear in the third line.</p>'
+    : '';
   return `
     ${top(2)}
-    <h1 class="app-title">The chapters so far</h1>
-    <p class="app-lead">Your life moves in four long chapters. Each one arrives with its own number, its own quality, its own thing to build or learn. Look back over what you have lived and notice what fits.</p>
+    <h1 class="app-title">${title}</h1>
+    <p class="app-lead">${lead}</p>
+    ${turning ? `<div class="app-card app-card--pad app-turning">${turning}</div>` : ''}
     <div class="tl">${segs}</div>
     <div class="app-card">
-      ${disc('How we found your chapters', `<p class="app-body">Your first chapter ends at 36 minus your Life Path, reduced to one digit (${tl.lifePathSingle}), so at ${tl.firstEnd}. The next two last nine years each.</p><p class="app-math">${math}</p>`)}
+      ${disc('How we found your chapters', `<p class="app-body">Your first chapter ends at 36 minus your Life Path, reduced to one digit (${tl.lifePathSingle}), so at ${tl.firstEnd}. The next two last nine years each.</p><p class="app-math">${math}</p>${masterNote}`)}
       ${disc('Where this comes from', `<p class="app-body">These are the Pinnacles of modern numerology books. ${agree}</p><a class="app-link" href="/pinnacles/">Open your full timeline</a>`)}
     </div>
     ${actions(2)}`;
@@ -171,9 +195,9 @@ function part3(dt: StoredDate, now: Date) {
   return `
     ${top(3)}
     <h1 class="app-title">Where you are now</h1>
-    <p class="app-lead">You are in year ${py} of a 9-year cycle, inside your ${ORDINAL[cur.n - 1]} chapter. Three circles, one inside the next: the long chapter, the nine-year cycle, and the single day.</p>
+    <p class="app-lead">You are in year ${py} of a 9-year cycle, inside your ${ORDINAL[cur.n - 1]} chapter. Three time frames sit one inside the next: your chapter, your 9-year cycle, and today.</p>
     <div class="app-card">
-      <p class="app-label">Your three circles</p>
+      <p class="app-label">Your chapter, your year, your day</p>
       ${row(`${CHAPTER_NAME[cur.n - 1]} · ${aN(cur.pinnacle)}`, `${cap(r.short)}, ${range}`, `<span class="app-chip">${cur.pinnacle}</span>`)}
       <div class="cy-wrap"><p class="app-small">Your 9-year cycle runs from ${start} to ${start + 8}. This is year ${py}.</p><div class="cy">${strip}</div></div>
       ${row(`Year ${py}`, YEAR_RICH[py], `<span class="app-chip">${py}</span>`)}

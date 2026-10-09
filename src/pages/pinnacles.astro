@@ -88,15 +88,31 @@ const jsonLd = [
 
     <section id="meanings" class="pn-section wrap">
       <h2>What each Pinnacle number is about</h2>
-      <ul class="pn-meanings">
-        {nums.map((n) => (
-          <li id={`pinnacle-${n}`}>
-            <span class="pn-num num">{n}</span>
-            <p>{PINNACLE_READING[n].summary}</p>
-          </li>
-        ))}
-      </ul>
+      <details class="pn-all" data-pn-all>
+        <summary>Show all nine chapter meanings</summary>
+        <ul class="pn-meanings">
+          {nums.map((n) => (
+            <li id={`pinnacle-${n}`}>
+              <span class="pn-num num">{n}</span>
+              <p>{PINNACLE_READING[n].summary}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
+    <script is:inline>
+      // A link to one meaning (#pinnacle-4) opens the folded list first.
+      (function () {
+        function open() {
+          if (/^#pinnacle-\d$/.test(location.hash)) {
+            var d = document.querySelector('[data-pn-all]');
+            if (d) { d.open = true; var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+          }
+        }
+        open();
+        window.addEventListener('hashchange', open);
+      })();
+    </script>
 
     <section id="two-traditions" class="pn-section wrap">
       <h2>Pinnacles and Phillips's peak years</h2>
@@ -238,9 +254,14 @@ const jsonLd = [
               <div class="pn-ch-head"><span class="pn-ch-name">${CHAPTER_NAME[c.n - 1]}</span><span class="pn-pill">${pill}</span></div>
               <p class="pn-span">${span(c)}</p>
               <p class="pn-big"><span class="num">${c.pinnacle}</span>${r.short}${c.pinnacleAlt ? ` <span class="pn-alt">(some books read it as ${c.pinnacleAlt})</span>` : ''}</p>
-              ${repeatNote}<p class="pn-plain">${r.plain[i]}</p>
+              ${(() => {
+                // Chapters still ahead fold to their name and number, so the page
+                // stays short; the description is one tap away.
+                const body = `${repeatNote}<p class="pn-plain">${r.plain[i]}</p>
               <p class="pn-chal">Challenge ${c.challenge}: ${CHALLENGE_SHORT[c.challenge]}. <a href="/other-numbers/#challenge-${c.challenge}">What Goodwin says</a></p>
-              ${q}${years}${st === 'ahead' ? '' : noteBlock(c.n)}
+              ${q}`;
+                return st === 'ahead' ? `<details class="pn-ahead-more"><summary>What this chapter is about</summary>${body}</details>` : body;
+              })()}${years}${st === 'ahead' ? '' : noteBlock(c.n)}
             </li>${turn}`;
         })
         .join('');
@@ -294,6 +315,7 @@ const jsonLd = [
           <li>Base: month ${b.month}, day ${b.day}, year ${b.year}.</li>
           ${t.chapters.map((c) => `<li>Pinnacle ${c.n}: ${c.pinnacleFrom[0]} + ${c.pinnacleFrom[1]} = ${c.pinnacleTotal}${c.pinnacleTotal !== c.pinnacle ? `, which becomes ${c.pinnacle}` : ''}. Challenge ${c.n}: ${Math.max(...c.challengeFrom)} &minus; ${Math.min(...c.challengeFrom)} = ${c.challenge}.</li>`).join('')}
           <li>Life Path reduced to one digit: ${t.lifePathSingle}. First chapter ends at 36 &minus; ${t.lifePathSingle} = ${t.firstEnd}.</li>
+          ${t.chapters.slice(0, 2).some((c) => c.pinnacle === 11) ? '<li>When a chapter is an 11, it counts as 2 when the chapters are added together, as most books do.</li>' : ''}
         </ul>`;
 
       out.hidden = false;
@@ -374,6 +396,8 @@ const jsonLd = [
     .pn-chapters :global(.pn-q span) { display: block; font-family: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-tx); margin-bottom: 4px; font-family: var(--font-body, system-ui); }
     .pn-chapters :global(.pn-ahead p.pn-ahead), .pn-chapters :global(p.pn-ahead) { font-size: 14px; color: var(--text-muted); }
     .pn-chapters :global(.pn-years summary) { cursor: pointer; font-size: 14px; color: var(--accent-tx); }
+    .pn-chapters :global(.pn-ahead-more summary) { cursor: pointer; font-size: 15px; font-weight: 500; color: var(--accent-tx); padding: 12px 0; }
+    .pn-chapters :global(.pn-ahead-more[open] summary) { margin-bottom: 6px; }
     .pn-chapters :global(.pn-years ol) { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
     .pn-chapters :global(.pn-years li) { display: grid; grid-template-columns: 3.4rem 4.2rem 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border); }
     .pn-chapters :global(.pn-y-now) { font-weight: 500; color: var(--accent-tx); }
@@ -400,6 +424,8 @@ const jsonLd = [
 
     .pn-steps { max-width: var(--measure); margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.65; }
     .pn-steps b { font-weight: 500; }
+    .pn-all > summary { cursor: pointer; font-size: 16px; font-weight: 500; color: var(--accent-tx); padding: 12px 0; }
+    .pn-all[open] > summary { margin-bottom: 8px; }
     .pn-meanings { list-style: none; margin: 0; padding: 0; max-width: var(--measure); display: flex; flex-direction: column; }
     .pn-meanings li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
     .pn-meanings p { margin: 0; font-size: 17px; line-height: 1.6; }

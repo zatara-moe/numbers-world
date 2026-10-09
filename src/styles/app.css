@@ -130,6 +130,7 @@ a.app-row:hover .app-row-main { color: var(--accent-tx); }
 .tl-card[aria-expanded='true'] .tl-card-more { display: block; }
 .tl-card-more .app-small { display: block; margin-top: 6px; }
 .tl-card-more .tl-repeat { margin: 0 0 8px; }
+.app-turning { border-color: var(--border-accent); background: linear-gradient(160deg, var(--accent-bg), transparent 80%), var(--surface); gap: 4px; }
 .tl-here { display: inline-block; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 500; width: max-content; }
 
 /* ---------- Cycle strip: nine years ---------- */

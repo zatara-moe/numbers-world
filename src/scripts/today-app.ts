@@ -64,6 +64,10 @@ class NwToday extends HTMLElement {
       const nextPy = personalYear(dt.month, dt.day, now.getFullYear() + 1);
       const cusp = personalYearCusp(dt.month, dt.day, now);
       const next = ch ? tl.chapters[ch.n] : undefined;
+      const soonDiff = next ? next.startYear - now.getFullYear() : 99;
+      const soon = next && soonDiff >= 0 && soonDiff <= 2
+        ? `Your ${ORDINAL[next.n - 1]} chapter begins ${soonDiff === 0 ? 'later this year' : soonDiff === 1 ? 'next year' : `in ${next.startYear}`}.`
+        : '';
 
       const cuspNote = cusp ? ` Phillips says it starts to build from ${MONTHS[cusp.startMonth - 1]}.` : '';
       const coming = [
@@ -73,7 +77,7 @@ class NwToday extends HTMLElement {
 
       main.innerHTML = `${label}
         <h1 class="app-title">${aN(pd).replace(/^a/, 'A')} day</h1>
-        <p class="app-lead">${DAY_RICH[base(pd)]}${ch ? ` You are in your chapter of ${chShort}, in a ${py} year.` : ` You are in a ${py} year.`}</p>
+        <p class="app-lead">${DAY_RICH[base(pd)]}${ch ? ` You are in your chapter of ${chShort}, in ${aN(py)} year.` : ` You are in ${aN(py)} year.`}${soon ? ` ${soon}` : ''}</p>
         <div class="app-tiles">
           <a class="app-tile" href="#how"><span class="app-label">Day</span><span class="app-tile-n">${pd}</span><span class="app-tile-t">${DAY_WORDS[base(pd)]}</span></a>
           <a class="app-tile" href="/story/#3"><span class="app-label">Year</span><span class="app-tile-n">${py}</span><span class="app-tile-t">${YEAR_SHORT[py]}</span></a>
