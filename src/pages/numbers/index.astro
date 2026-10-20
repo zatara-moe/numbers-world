@@ -15,7 +15,7 @@ const jsonLd = [{ '@context':'https://schema.org','@type':'CollectionPage', name
     lede="Every number carries a core energy before it ever lands in a chart. These are the nine single digits, each read on its own terms and through its plane, the row it sits in on the birth-date grid: Mind, Soul, or Physical. This is the vocabulary the rest of the site is built from."
   />
   <section class="hub-grid-wrap wrap">
-    <div class="hub-grid">
+    <div class="hub-grid wide">
       {numbers.map((n)=>{ const m=meaningFor(n); const p=PLANE_OF[n]; return (
         <HubCard
           href={`/numbers/${n}/`}
@@ -32,7 +32,7 @@ const jsonLd = [{ '@context':'https://schema.org','@type':'CollectionPage', name
 
     .hub-grid-wrap { padding: 8px 20px 24px; }
     .hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 900px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .hub-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 899px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .hub-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </Base>

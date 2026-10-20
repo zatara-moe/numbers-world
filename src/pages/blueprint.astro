@@ -50,11 +50,11 @@ const jsonLd = [
     .bp-head h1 {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: 40px;
+      font-size: 2.5rem;
       margin-bottom: 16px;
     }
     .bp-lede {
-      font-size: 18px;
+      font-size: 1.125rem;
       line-height: 1.65;
       max-width: var(--measure);
     }
@@ -68,7 +68,7 @@ const jsonLd = [
     }
     :global(.bp-label) {
       display: block;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 500;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -87,7 +87,7 @@ const jsonLd = [
       border-radius: var(--radius-md);
       background: var(--surface);
       color: var(--text);
-      font-size: 15px;
+      font-size: 0.9375rem;
       font-family: inherit;
     }
     :global(.bp-inputs select) { min-width: 140px; }
@@ -103,7 +103,7 @@ const jsonLd = [
       border-radius: var(--radius-md);
       background: var(--accent);
       color: var(--on-accent);
-      font-size: 15px;
+      font-size: 0.9375rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.15s var(--ease);
@@ -111,7 +111,7 @@ const jsonLd = [
     :global(.bp-go:hover) { background: var(--accent-hover); }
     :global(.bp-error) {
       color: var(--accent-tx);
-      font-size: 15px;
+      font-size: 0.9375rem;
       margin-top: 12px;
     }
 
@@ -137,7 +137,7 @@ const jsonLd = [
       background: var(--surface);
     }
     :global(.bp-num-lab) {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -145,17 +145,17 @@ const jsonLd = [
       margin-bottom: 6px;
     }
     :global(.bp-num) {
-      font-size: 56px;
+      font-size: 3.5rem;
       line-height: 1;
       margin-bottom: 8px;
     }
     :global(.bp-num-name) {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 1.0625rem;
       margin-bottom: 4px;
     }
     :global(.bp-num-plane) {
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
     :global(.bp-num-join) {
@@ -163,7 +163,7 @@ const jsonLd = [
       justify-content: center;
     }
     :global(.bp-join-rel) {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -192,19 +192,19 @@ const jsonLd = [
     :global(.bp-reading.bp-reinforce) { border-left-color: var(--plane-soul); }
     :global(.bp-reading.bp-stretch) { border-left-color: var(--accent); }
     :global(.bp-reading p) {
-      font-size: 17px;
+      font-size: 1.0625rem;
       line-height: 1.7;
     }
     :global(.bp-cusp) {
       max-width: var(--measure);
       margin: -4px 0 20px;
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.65;
       color: var(--text-muted);
     }
     :global(.bp-cusp-lab) {
       display: block;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -212,22 +212,22 @@ const jsonLd = [
       margin-bottom: 4px;
     }
     :global(.bp-cycle) { max-width: var(--measure); margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
-    :global(.bp-cycle-h) { font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
-    :global(.bp-cycle-sub) { font-size: 15px; color: var(--text); line-height: 1.6; }
+    :global(.bp-cycle-h) { font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+    :global(.bp-cycle-sub) { font-size: 0.9375rem; color: var(--text); line-height: 1.6; }
     :global(.bp-cycle-list) { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-    :global(.bp-cycle-list li) { display: grid; grid-template-columns: 3.4rem 1.6rem 1fr; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: 15px; }
+    :global(.bp-cycle-list li) { display: grid; grid-template-columns: 3.4rem 1.6rem 1fr; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: 0.9375rem; }
     :global(.bp-cycle-list li.past) { color: var(--text-muted); }
     :global(.bp-cycle-list li.now) { background: var(--accent-bg); }
     :global(.bp-cycle-list li.now b) { color: var(--accent-tx); }
     :global(.bp-cy-y) { font-family: var(--font-numeric); }
-    :global(.bp-cy-n) { font-family: var(--font-display); font-size: 20px; }
+    :global(.bp-cy-n) { font-family: var(--font-display); font-size: 1.25rem; }
     :global(.bp-math) {
       max-width: var(--measure);
       margin-bottom: 20px;
     }
     :global(.bp-math summary) {
       cursor: pointer;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--accent);
       font-weight: 500;
       padding: 6px 0;
@@ -236,7 +236,7 @@ const jsonLd = [
       padding: 8px 0 4px;
     }
     :global(.bp-math-body p) {
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.6;
       color: var(--text-muted);
       margin-bottom: 8px;
@@ -256,12 +256,12 @@ const jsonLd = [
       color: var(--accent);
       font-weight: 500;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
     :global(.bp-door:hover) { text-decoration: underline; }
     :global(.bp-door-quiet) { color: var(--text-muted); font-weight: 400; }
 
-    @media (max-width: 560px) {
+    @media (max-width: 639px) {
       :global(.bp-numbers) {
         grid-template-columns: 1fr;
       }

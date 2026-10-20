@@ -218,11 +218,11 @@ const jsonLd = [
       padding: 10px 14px; background: var(--surface-2, transparent); margin-bottom: 14px;
     }
     .gl-search:focus-within { border-color: var(--accent); }
-    .gl-search-ic { color: var(--text-muted); font-size: 16px; }
-    .gl-search input { border: none; background: transparent; flex: 1; font-size: 15px; outline: none; color: var(--text); font-family: inherit; }
+    .gl-search-ic { color: var(--text-muted); font-size: 1rem; }
+    .gl-search input { border: none; background: transparent; flex: 1; font-size: 0.9375rem; outline: none; color: var(--text); font-family: inherit; }
     .gl-cats { display: flex; gap: 6px; flex-wrap: wrap; }
     .gl-cat {
-      font-size: 12px; font-weight: 500; padding: 5px 13px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 500; padding: 5px 13px; border-radius: 20px;
       border: 0.5px solid var(--border); background: transparent; color: var(--text-muted);
       cursor: pointer; font-family: inherit;
     }
@@ -234,25 +234,25 @@ const jsonLd = [
       flex-shrink: 0; display: flex; flex-direction: column; gap: 1px;
       position: sticky; top: 76px; align-self: flex-start;
     }
-    .gl-rail-l { font-size: 12px; color: var(--accent); font-weight: 500; padding: 2px 7px; text-decoration: none; border-radius: var(--radius-sm); }
+    .gl-rail-l { font-size: 0.75rem; color: var(--accent); font-weight: 500; padding: 2px 7px; text-decoration: none; border-radius: var(--radius-sm); }
     .gl-rail-l:hover { background: var(--accent); color: var(--on-accent); }
 
     .gl-list { flex: 1; min-width: 0; max-width: var(--measure); }
     .gl-group { margin-bottom: 8px; }
     .gl-letter {
-      font-family: var(--font-display); font-size: 16px; font-weight: 500; color: var(--accent);
+      font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--accent);
       border-bottom: 0.5px solid var(--border); padding-bottom: 5px; margin: 22px 0 16px; scroll-margin-top: 72px;
     }
     .gl-item { margin-bottom: 22px; scroll-margin-top: 72px; }
     .gl-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px; flex-wrap: wrap; }
-    .gl-term { font-family: var(--font-display); font-size: 19px; font-weight: 500; font-style: normal; }
+    .gl-term { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 500; font-style: normal; }
     .gl-tag {
-      font-size: 11px; padding: 2px 8px; border-radius: 4px;
+      font-size: 0.6875rem; padding: 2px 8px; border-radius: 4px;
       background: var(--accent-soft, rgba(124,90,134,0.12)); color: var(--accent);
       letter-spacing: 0.02em;
     }
-    .gl-def { line-height: 1.65; color: var(--text); margin: 0 0 7px; font-size: 16px; }
-    .gl-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; align-items: baseline; }
+    .gl-def { line-height: 1.65; color: var(--text); margin: 0 0 7px; font-size: 1rem; }
+    .gl-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.8125rem; align-items: baseline; }
     .gl-out { color: var(--accent); font-weight: 500; text-decoration: none; }
     .gl-out:hover { text-decoration: underline; }
     .gl-related { color: var(--text-muted); }
@@ -261,10 +261,10 @@ const jsonLd = [
     .gl-empty { color: var(--text-muted); font-style: italic; padding: 20px 0; }
 
     .gl-foot { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 0.5px solid var(--border); }
-    .gl-foot-l { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
+    .gl-foot-l { font-size: 0.9375rem; color: var(--accent); font-weight: 500; text-decoration: none; }
     .gl-foot-l:hover { text-decoration: underline; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       .gl-rail { display: none; }
     }
   </style>

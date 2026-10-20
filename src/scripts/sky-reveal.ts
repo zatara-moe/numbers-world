@@ -1,17 +1,22 @@
 /**
  * sky-reveal.ts (island): the sky on the day you were born.
  *
- * FIREWALL: astrology only. The birth date is read from and saved to the same
- * browser key the rest of the site uses ("nw-birthdate"), directly, so this
- * file imports nothing from numerology. Nothing is sent anywhere.
+ * FIREWALL: astrology only. The birth date comes from date-store.ts, the
+ * neutral store both sides of the site share (your own date, or one you are
+ * just looking at), so this file imports nothing from numerology. Nothing is
+ * sent anywhere.
  *
  * Story order: the Sun on your birthday, two names
  * for it, why there are two, the Moon that day, then the sign pages.
  */
 import { birthSky, degInSign, timedSky, localToUtc, signIndex, type BirthSky, type SignKey, type SignOnDay, type TimedSky } from '../lib/astrology/sky';
 import { SIGN_BY_KEY, SIGNS, ELEMENT_MEANING, MODE_MEANING } from '../data/astrology/signs';
+// Neutral shared pieces (no numerology): the visitor's dates, the date bar,
+// and the site's one confirmation sheet.
+import { getStoredDate, setStoredDate, getOwnDate, setLookDate } from './date-store';
+import { mountDateBars } from './date-bar';
+import { confirmSheet } from './confirm-sheet';
 
-const KEY = 'nw-birthdate';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SHORT = ['Ari', 'Tau', 'Gem', 'Can', 'Leo', 'Vir', 'Lib', 'Sco', 'Sag', 'Cap', 'Aqu', 'Pis'];
 
@@ -22,12 +27,8 @@ function readBorn(): Born | null {
     const q = new URLSearchParams(location.search);
     const m = Number(q.get('m')), d = Number(q.get('d')), y = Number(q.get('y'));
     if (m && d && y) return { month: m, day: d, year: y };
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const p = JSON.parse(raw);
-    if (typeof p.month === 'number' && typeof p.day === 'number' && typeof p.year === 'number') return p;
   } catch {}
-  return null;
+  return getStoredDate();
 }
 
 /** Birth time and place, kept on this device only, tied to the birth date it was entered for. */
@@ -55,10 +56,7 @@ const MOON_NOTE: Partial<Record<SignKey, string>> = {
 };
 
 function saveBorn(b: Born) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(b));
-    window.dispatchEvent(new CustomEvent('nw-presence-change'));
-  } catch {}
+  setStoredDate(b.month, b.day, b.year);
 }
 
 const deg = (x: number) => `${Math.floor(x)}°`;
@@ -127,8 +125,22 @@ class SkyReveal extends HTMLElement {
   private timed: TimedSky | null = null;
 
   connectedCallback() {
+    // A shared link that carries someone else's date opens as "just looking",
+    // so the date bar can say whose sky this is and offer "Back to mine".
+    try {
+      const q = new URLSearchParams(location.search);
+      const m = Number(q.get('m')), d = Number(q.get('d')), y = Number(q.get('y'));
+      const own = getOwnDate();
+      if (own && m && d && y && !(own.month === m && own.day === d && own.year === y)) setLookDate(m, d, y);
+    } catch {}
     const b = readBorn();
     if (b) this.reveal(b); else this.renderForm();
+    window.addEventListener('nw-presence-change', () => {
+      const nb = getStoredDate();
+      if (!nb) { this.born = null; document.body.classList.remove('sk-revealed'); this.renderForm(); return; }
+      const cur = this.born;
+      if (!cur || cur.month !== nb.month || cur.day !== nb.day || cur.year !== nb.year) this.reveal(nb);
+    });
   }
 
   private renderForm() {
@@ -324,7 +336,15 @@ class SkyReveal extends HTMLElement {
         this.querySelector<HTMLElement>('#moon-rising')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
-    this.querySelector('.sk-time-forget')?.addEventListener('click', () => {
+    this.querySelector('.sk-time-forget')?.addEventListener('click', async () => {
+      const ok = await confirmSheet({
+        title: 'Forget your birth time?',
+        items: ['Your birth time and place'],
+        note: 'Your birth date stays. You can add the time again whenever you like.',
+        confirmLabel: 'Forget my birth time',
+        cancelLabel: 'Keep it',
+      });
+      if (!ok) return;
       saveTime(null);
       this.pick = { western: 'first', vedic: 'first' };
       this.setTime(null);
@@ -359,7 +379,7 @@ class SkyReveal extends HTMLElement {
     const article = /^[aeiou]/.test(phase) ? 'An' : 'A';
 
     this.innerHTML = `
-      <div class="sk-chip">Reading for ${dateLabel} <button type="button" class="sk-change">change date</button></div>
+      <div data-nw-datebar></div>
 
       <section class="sk-step">
         <span class="sk-n">1</span>
@@ -410,11 +430,7 @@ class SkyReveal extends HTMLElement {
 
     this.bindTime();
     if (location.hash !== '#why') document.body.classList.add('sk-revealed');
-    this.querySelector('.sk-change')!.addEventListener('click', () => {
-      document.body.classList.remove('sk-revealed');
-      this.renderForm();
-      (this.querySelector('#sk-date') as HTMLInputElement | null)?.focus();
-    });
+    mountDateBars(this);
     this.querySelectorAll<HTMLButtonElement>('.sk-pill').forEach((p) => {
       p.addEventListener('click', () => {
         const w = p.dataset.w as 'western' | 'vedic', which = p.dataset.p as 'first' | 'last';

@@ -17,6 +17,9 @@
 /* ── mode switch ─────────────────────────────────────────────────────────── */
 .pg-modes {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  box-sizing: border-box;
   align-self: flex-start;
   gap: 4px;
   background: var(--surface-1, var(--mind-bg));
@@ -25,7 +28,7 @@
 }
 .pg-mode {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 0.8125rem;
   padding: 6px 14px;
   border: 0;
   border-radius: 9px;
@@ -53,11 +56,11 @@
 
 .pg-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .pg-grid.pg-has-labels {
-  grid-template-columns: auto repeat(3, 1fr);
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
   align-items: center;
 }
 
@@ -69,7 +72,7 @@
 }
 .pg-rowlab span {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -82,6 +85,7 @@
 /* ── the cell (locked standard) ──────────────────────────────────────────── */
 .pg-cell {
   aspect-ratio: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,7 +101,7 @@
   color: var(--text-muted);
 }
 .pg-cell .pg-v {
-  font-size: clamp(22px, 6vw, 30px);
+  font-size: clamp(1.375rem, 6vw, 1.875rem);
   line-height: 1;
   font-weight: 400;
   transition: opacity 250ms var(--ease), font-size 250ms var(--ease);
@@ -107,18 +111,21 @@
   top: 8px;
   right: 11px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .pg-kw {
   font-family: var(--font-body);
-  font-size: clamp(10px, 2.4vw, 12px);
+  font-size: clamp(0.625rem, 2.4vw, 0.75rem);
   font-weight: 500;
   color: var(--text-secondary, var(--text-muted));
   text-align: center;
   line-height: 1.15;
   padding: 0 4px;
   max-width: 100%;
+  box-sizing: border-box;
+  hyphens: auto;
+  overflow-wrap: break-word;
   height: 0;
   overflow: hidden;
   opacity: 0;
@@ -129,7 +136,7 @@
   top: 6px;
   left: 8px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--accent);
 }
@@ -198,7 +205,7 @@
 }
 
 /* ── keyword mode: numeral shrinks slightly, keyword expands below ───────── */
-.pg-grid.show-kw .pg-cell .pg-v { font-size: clamp(18px, 4.5vw, 24px); }
+.pg-grid.show-kw .pg-cell .pg-v { font-size: clamp(1.125rem, 4.5vw, 1.5rem); }
 .pg-grid.show-kw .pg-cell .pg-kw { height: auto; opacity: 1; }
 .pg-grid.show-kw .pg-cell.pg-empty .pg-kw { opacity: 0.45; }
 
@@ -234,4 +241,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-aline.draw { animation: none; stroke-dashoffset: 0; }
   .pg-cell .pg-v { transition: none; }
+}
+
+/* Keywords on a small phone: the row names move above their rows, so each
+   cell gets the full width third and words like "Responsibility" fit whole. */
+@media (max-width: 639px) {
+  .pg-grid.pg-has-labels.show-kw { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-grid.pg-has-labels.show-kw .pg-rowlab { grid-column: 1 / -1; justify-content: flex-start; padding: 6px 0 0; }
+  .pg-grid.show-kw .pg-cell .pg-kw { font-size: min(0.75rem, 3.6vw); }
 }

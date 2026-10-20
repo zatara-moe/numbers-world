@@ -9,10 +9,10 @@
   --font-numeric: 'DM Sans', 'Inter', system-ui, sans-serif;
 
   /* Uniform body size, two weights only (400, 500). */
-  --text-size: 17px;
+  --text-size: 1.0625rem;
   --leading: 1.75; /* generous body line-height */
   --radius-sm: 10px;
-  --radius-md: 14px;
+  --radius-md: 16px; /* every card and panel */
   --radius-lg: 20px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --measure: 40rem; /* readable line length, roomy */
@@ -20,21 +20,21 @@
   /* Shared vertical rhythm. Every page uses these so the cadence never jumps
      between sections. --page-top is the gap from the nav to the first content;
      --section-gap is the standard space between blocks. */
-  --page-top: 52px;
+  --page-top: 28px; /* 44px on computers, set below */
   --page-head-btm: 12px;
   --section-gap: 56px;
   --section-gap-lg: 76px;
 
   /* Shared page-header type scale. One title size site-wide. */
-  --page-title-size: 40px;
-  --page-title-size-sm: 30px; /* mobile */
-  --page-eyebrow-size: 12px;
+  --page-title-size: 2.5rem;
+  --page-title-size-sm: 1.875rem; /* mobile */
+  --page-eyebrow-size: 0.75rem;
 
   /* Section heading scale. Replaces the 13 per-page h2 redeclarations.
      --h2-size drives .section-title; --h3-size drives sub-headings and card
      titles. --block-gap is the space inside a block (heading to prose, etc). */
-  --h2-size: 27px;
-  --h3-size: 18px;
+  --h2-size: 1.6875rem;
+  --h3-size: 1.125rem;
   --block-gap: 20px;
 
   /* Plane colors, muted, editorial hues. Identical across themes; they carry meaning.
@@ -80,6 +80,8 @@
   --accent-bg: #f0ebf2;
   --accent-tx: #5a3f63;
   --on-accent: #ffffff;  /* text on a filled accent button or chip */
+  --danger: #a3433b;     /* destructive actions and form errors */
+  --on-danger: #ffffff;
   --border-accent: #c9b3d0;
 
   /* An empty plane cell reads as "unfilled," never deficient. */
@@ -95,8 +97,23 @@
 
   /* One radius for door/link cards, one for larger feature cards. */
   --card-radius: var(--radius-md);
-  --card-radius-lg: var(--radius-lg);
+  --card-radius-lg: var(--radius-md);
+
+  /* ── One grid for every page ─────────────────────────────────────────
+     Header, top strip, page content and footer all hang from the same left
+     edge: the container's gutter. Three screen sizes only:
+       phone   up to 639px   gutter 20px
+       tablet  640 to 899px  gutter 24px
+       desktop 900px and up  gutter 32px
+     Reading text keeps a comfortable line length (--col); card grids may use
+     the full container width. */
+  --container: 1120px;
+  --gutter: 20px;
+  --col: 43.5rem;
+  --card-pad: 16px;
 }
+@media (min-width: 640px) { :root { --gutter: 24px; } }
+@media (min-width: 900px) { :root { --gutter: 32px; --card-pad: 20px; --page-top: 44px; } }
 
 /* Dark theme, first-class, not bolted-on. Muted hues lifted for legibility. */
 [data-theme='dark'] {
@@ -124,6 +141,8 @@
   --accent-bg: rgba(124, 90, 134, 0.18);
   --accent-tx: #bfa3c8;
   --on-accent: #17121b;  /* deep ink: white on the lifted dark plum fails contrast */
+  --danger: #e59a90;
+  --on-danger: #17121b;
   --border-accent: rgba(169, 139, 179, 0.4);
 
   --cell-empty: #1a1820;
@@ -158,9 +177,9 @@ body {
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   :root {
-    --text-size: 16px;
+    --text-size: 1rem;
   }
 }
 
@@ -206,10 +225,25 @@ ul {
 
 /* Shared layout helpers */
 .wrap {
-  max-width: 46rem;
+  box-sizing: border-box;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 0 20px;
+  /* !important: older page styles set their own side padding on sections;
+     the gutter is the one value every page shares. */
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
 }
+/* Text and single cards keep the reading width, aligned to the left edge.
+   :where() keeps this at zero specificity, so a page can still widen a block. */
+:where(.wrap) > * { max-width: var(--col); }
+:where(.wrap) > .wide { max-width: none; }
+
+/* Line breaks: headings, labels and buttons balance their lines so no word is
+   left alone on the last line; paragraphs avoid a one-word last line. */
+h1, h2, h3, h4, legend, summary, label, button, .app-btn, .app-link,
+[class*='title'], [class*='-head'], [class$='-h'], .app-row-main, .app-row-sub, .app-tile-t,
+.page-eyebrow, .app-label { text-wrap: balance; }
+p, li, dd, blockquote, figcaption, .app-small, .app-body { text-wrap: pretty; }
 .prose {
   max-width: var(--measure);
   line-height: var(--leading);
@@ -250,7 +284,7 @@ ul {
 /* ── Consolidated content-section + lede (Stage D) ───────────────────
    These class names each used to carry an identical rule on their own page
    (.doc-section, .me-section, .cp-section, etc. were all `padding: 30px 20px 0`;
-   the ledes were all `font-size: 18px; line-height: 1.65`). Defining them once
+   the ledes were all `font-size: 1.125rem; line-height: 1.65`). Defining them once
    here removes ~13 duplicate blocks. Used together with `.wrap`, which supplies
    the horizontal gutter. */
 .doc-section,
@@ -272,7 +306,7 @@ ul {
 .cal-lede,
 .cm-lede,
 .nm-lede {
-  font-size: 18px;
+  font-size: 1.125rem;
   line-height: 1.65;
   max-width: var(--measure);
 }
@@ -295,7 +329,7 @@ ul {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .doc-next-grid,
   .me-next-grid,
   .cp-next-grid,
@@ -351,11 +385,11 @@ ul {
 }
 .card-door strong {
   font-weight: 500;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--text);
 }
 .card-door span {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -441,18 +475,18 @@ select:focus-visible {
   border: 1px solid var(--border-accent);
   border-radius: 999px;
   background: var(--accent-bg);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.2;
   margin-bottom: 14px;
 }
-.nw-recog-icon { color: var(--plane-mind); font-size: 12px; }
+.nw-recog-icon { color: var(--plane-mind); font-size: 0.75rem; }
 .nw-recog-label { color: var(--accent-tx); font-weight: 500; }
 .nw-recog-change {
   appearance: none;
   background: var(--surface);
   color: var(--accent);
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   padding: 3px 10px;
   border-radius: 999px;
   border: 0.5px solid var(--border-accent);
@@ -467,19 +501,170 @@ select:focus-visible {
 /* ── Phase 8: reference-page heroes use the app page pattern ─────────────
    label, number, title, lead, body. Doubled class + html prefix so these win
    over each page's scoped header rules without editing every one. */
-html .ref-eyebrow.ref-eyebrow { font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-tx); margin: 0 0 10px; }
+html .ref-eyebrow.ref-eyebrow { font-family: var(--font-body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-tx); margin: 0 0 10px; }
 html .ref-eyebrow.ref-eyebrow a { color: var(--accent-tx); text-decoration: underline; text-underline-offset: 3px; }
-html .ref-numeral.ref-numeral { font-family: var(--font-numeric); font-weight: 500; font-size: 64px; line-height: 1; letter-spacing: 0; }
-html .ref-title.ref-title { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; }
+html .ref-numeral.ref-numeral { font-family: var(--font-numeric); font-weight: 500; font-size: 4rem; line-height: 1; letter-spacing: 0; }
+html .ref-title.ref-title { font-family: var(--font-display); font-weight: 400; font-size: 1.875rem; line-height: 1.15; letter-spacing: -0.01em; }
 html .ref-title.ref-title b { font-weight: 400; color: var(--accent-tx); }
-html .ref-lead.ref-lead { font-family: var(--font-display); font-weight: 400; font-style: normal; font-size: 20px; line-height: 1.4; color: var(--text); opacity: 0.86; }
-html .ref-body.ref-body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--text); }
+html .ref-lead.ref-lead { font-family: var(--font-display); font-weight: 400; font-style: normal; font-size: 1.25rem; line-height: 1.4; color: var(--text); opacity: 0.86; }
+html .ref-body.ref-body { font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--text); }
 @media (min-width: 900px) {
-  html .ref-numeral.ref-numeral { font-size: 88px; }
-  html .ref-title.ref-title { font-size: 40px; }
-  html .ref-lead.ref-lead { font-size: 24px; }
-  html .ref-body.ref-body { font-size: 17px; }
+  html .ref-numeral.ref-numeral { font-size: 5.5rem; }
+  html .ref-title.ref-title { font-size: 2.5rem; }
+  html .ref-lead.ref-lead { font-size: 1.5rem; }
+  html .ref-body.ref-body { font-size: 1.0625rem; }
 }
 
 /* Headings never inherit the airy body line-height. */
 h2, h3 { line-height: 1.2; }
+
+
+/* ── Your information, one way ────────────────────────────────────────────
+   Shared across every page (so they live here, not in app.css):
+   the date fields, the date bar, and the confirmation sheet. */
+
+/* One way to give a birth date: Month, Day, Year, everywhere. */
+.nw-datefields { display: grid; grid-template-columns: 1.4fr 0.8fr 1fr; gap: 8px; width: 100%; min-width: 0; }
+.nw-datefields select, .nw-datefields input {
+  width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border-radius: 12px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  padding: 0 12px; font: inherit; font-size: 1rem;
+}
+.nw-datefields select:invalid { color: var(--text-muted); }
+.nw-datefields select:focus-visible, .nw-datefields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nw-datefield-err { color: var(--danger); font-size: 0.875rem; margin: 6px 0 0; }
+/* Forms that fold behind the date bar once a date is known. */
+html.nw-has-date form[data-nw-dated] { display: none; }
+
+/* The date bar: "Reading for March 15, 1996 · Change". */
+.nw-datebar {
+  display: flex; flex-direction: column; gap: 12px; width: 100%; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 14px; margin: 0 0 14px; font-size: 0.9375rem;
+}
+.nw-datebar[hidden] { display: none; }
+.nw-datebar.is-looking { border-color: var(--accent); background: var(--accent-bg); }
+.nw-datebar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+.nw-datebar-who { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-muted); }
+.nw-datebar-who b { color: var(--text); font-weight: 600; }
+.nw-datebar-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--plane-physical); }
+.nw-datebar.is-looking .nw-datebar-dot { background: var(--accent); }
+.nw-datebar-act {
+  flex: 0 0 auto; appearance: none; background: none; border: 0; padding: 8px 2px; cursor: pointer;
+  font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--accent-tx);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.nw-datebar-panel { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; }
+.nw-datebar-panel[hidden] { display: none; }
+.nw-datebar-q { margin: 0; font-weight: 600; color: var(--text); }
+.nw-datebar-err { margin: 0; color: var(--danger); font-size: 0.875rem; }
+.nw-datebar-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nw-datebar-btn {
+  appearance: none; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer;
+  font: inherit; font-size: 0.9375rem; font-weight: 600; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent);
+}
+.nw-datebar-btn--ghost { background: transparent; color: var(--accent-tx); border-color: var(--border-strong); }
+.nw-datebar-cancel { appearance: none; background: none; border: 0; padding: 8px 4px; cursor: pointer; font: inherit; font-size: 0.875rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.nw-datebar-help { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
+@media (max-width: 639px) {
+  .nw-datebar-btn { flex: 1 1 100%; }
+}
+
+/* The confirmation sheet: one calm way to forget. Rises from the bottom on a
+   phone, sits in the middle on a wider screen. */
+.nw-sheet {
+  border: 0; padding: 0; background: transparent; color: var(--text);
+  width: 100%; max-width: 100%; max-height: 100%; margin: auto 0 0;
+}
+.nw-sheet::backdrop { background: rgba(12, 10, 18, 0.5); }
+.nw-sheet-in {
+  box-sizing: border-box; max-width: 480px; margin: 0 auto; background: var(--surface);
+  border-radius: 20px 20px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+}
+.nw-sheet-title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; line-height: 1.25; }
+.nw-sheet-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.nw-sheet-list li { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+.nw-sheet-list li::before { content: ''; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+.nw-sheet-note { margin: 0; font-size: 0.9375rem; color: var(--text-muted); line-height: 1.5; }
+.nw-sheet-link { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--accent-tx); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.nw-sheet-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.nw-sheet-btn { appearance: none; min-height: 52px; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.nw-sheet-btn--danger { background: var(--danger); color: var(--on-danger); border: 1px solid var(--danger); }
+.nw-sheet-btn--ghost { background: transparent; color: var(--accent-tx); border: 1px solid var(--border-strong); }
+.nw-sheet-btn:focus-visible, .nw-sheet-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 640px) {
+  .nw-sheet { margin: auto; width: auto; }
+  .nw-sheet-in { border-radius: 20px; width: min(480px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nw-sheet[open] .nw-sheet-in { animation: nw-sheet-up 0.22s var(--ease); }
+}
+@keyframes nw-sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Reading comfort: the text size chosen on Me. Every text size on the site is
+   set in rem, so these scale all text together, and a larger default font in
+   the browser's own settings works the same way. Standard sets nothing. */
+html[data-textsize='large'] { font-size: 112.5%; }
+html[data-textsize='larger'] { font-size: 125%; }
+
+/* ── Numeral heroes (a Life Path, a number, a repeating number) ─────────
+   One pattern on all three page types: the numeral sits beside the title on
+   tablets and computers, centered on the title block, 24px away. On phones
+   it sits above the title, so the title, lead and links share the page's
+   one left edge and long sequences (1111) never squeeze the title. */
+.lp-open-row, .an-hero, .nb-hero { display: flex; align-items: center !important; gap: 24px !important; }
+.lp-open-row > div, .an-hero > div, .nb-hero > div { min-width: 0; }
+@media (max-width: 639px) {
+  .lp-open-row, .an-hero, .nb-hero { flex-direction: column; align-items: flex-start !important; gap: 12px !important; }
+}
+.ref-eyebrow a { color: var(--accent-tx); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Cards: one inner padding, one corner ───────────────────────────────
+   Every card's text starts the same distance from its edge (16px on phones
+   and tablets, 20px on computers), and every card has the same 16px corner.
+   Doubled html prefix so this wins over older page-level card rules. */
+html :is(.app-card, .hubcard, .card-door, .card-feature, .reveal, .y-tile, .y-col, .ma-ring-link, .shc,
+  .sk-two-col, .sg-when-col, .py-who, .ab-card, .pl-plane-link, .an-bridge-card, .on-card, .sc, .sg-facts > div, .pl-arrow, .bib-honest) {
+  padding-left: var(--card-pad) !important;
+  padding-right: var(--card-pad) !important;
+  border-radius: var(--radius-md) !important;
+}
+html :is(.app-card--pad, .card-door, .card-feature, .reveal, .y-tile, .y-col, .ma-ring-link, .shc,
+  .sk-two-col, .sg-when-col, .py-who, .ab-card, .pl-plane-link, .an-bridge-card, .on-card, .sc, .sg-facts > div, .pl-arrow, .bib-honest) {
+  padding-top: var(--card-pad) !important;
+  padding-bottom: var(--card-pad) !important;
+}
+html .hubcard { padding-top: var(--card-pad) !important; }
+
+/* ── Section rhythm ─────────────────────────────────────────────────────
+   Every section on a reading page starts the same distance below the one
+   before it (40px on phones, 56px on computers), every section heading has
+   the same style, and the heading sits 12px above what it introduces. */
+:root { --sect: 40px; }
+@media (min-width: 900px) { :root { --sect: 56px; } }
+html main .wrap ~ .wrap { padding-top: var(--sect) !important; margin-top: 0 !important; }
+html main .wrap { margin-bottom: 0 !important; }
+html main .wrap { padding-bottom: 0 !important; }
+html main .wrap > :last-child { margin-bottom: 0 !important; }
+html main .wrap > h2, html main .wrap > .nb-reading > h2 {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  font-size: var(--h2-size) !important;
+  line-height: 1.2 !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+/* Sections laid out as a column already space their parts with a 12px gap,
+   so the heading adds nothing of its own (12px total, same as elsewhere). */
+html main :is(.pk-section, .on-section, .hi-section, .wt-section, .sg-section, .vs-section, .ab-section, .pn-section, .y-section, .py-section, .sk-sec) { gap: 12px !important; }
+html main :is(.pk-section, .on-section, .hi-section, .wt-section, .sg-section, .vs-section, .ab-section, .pn-section, .y-section, .py-section, .sk-sec) > h2 { margin-bottom: 0 !important; }
+
+/* Callouts (a quote, a question to sit with, a note): a 3px edge on the left,
+   and text that starts exactly where card text starts. */
+html :is(.lp-q, .wt-test, .bib-cite-this, .ma-pos-row, .py-further, .py-mirror, .sg-block, .sg-mirror, .pl-mirror) {
+  border-left-width: 3px !important;
+  padding: var(--card-pad) var(--card-pad) var(--card-pad) calc(var(--card-pad) - 2px) !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+}

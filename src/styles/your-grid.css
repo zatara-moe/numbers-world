@@ -4,21 +4,21 @@
 
     
     .yg-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size);  margin-bottom: 12px; }
-    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 1rem; }
 
     .yg-form { max-width: var(--measure); }
     .yg-fields { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
     .yg-field { display: flex; flex-direction: column; gap: 5px; }
-    .yg-field span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.03em; }
+    .yg-field span { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.03em; }
     .yg-field select, .yg-field input {
       height: 40px; padding: 0 12px; border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md); background: var(--surface); font-size: 15px; color: var(--text);
+      border-radius: var(--radius-md); background: var(--surface); font-size: 0.9375rem; color: var(--text);
     }
     .yg-field input { width: 90px; }
     .yg-go {
       height: 40px; padding: 0 18px; border-radius: var(--radius-md);
       border: 1px solid var(--plane-soul); background: var(--soul-bg); color: var(--soul-tx);
-      font-size: 15px; font-weight: 500; cursor: pointer;
+      font-size: 0.9375rem; font-weight: 500; cursor: pointer;
     }
     .yg-go:hover { background: var(--surface); }
 
@@ -28,12 +28,12 @@
     .yg-row { display: flex; gap: 6px; }
     .yg-cell {
       width: 58px; height: 58px; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-numeric); font-size: 21px; border-radius: 12px;
+      font-family: var(--font-numeric); font-size: 1.3125rem; border-radius: 12px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
       transition: all 0.25s var(--ease); cursor: default;
     }
     .yg-empty { border-style: dashed; opacity: 0.5; cursor: pointer; }
-    .yg-count { font-size: 11px; vertical-align: sub; margin-left: 1px; opacity: 0.7; }
+    .yg-count { font-size: 0.6875rem; vertical-align: sub; margin-left: 1px; opacity: 0.7; }
     .yg-empty:hover { opacity: 0.85; border-color: var(--border-strong); }
     .yg-on { color: var(--text); }
     .yg-on.yg-p-phys { border-color: var(--plane-physical); }
@@ -46,67 +46,67 @@
     .yg-note { padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border-strong); background: var(--surface); }
     .yg-note-iso { border-left-color: var(--accent); background: var(--surface); }
     .yg-note-ok { border-left-color: var(--plane-soul); background: var(--soul-bg); }
-    .yg-note-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+    .yg-note-lab { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
     .yg-note-iso .yg-note-lab { color: var(--accent); }
     .yg-note-ok .yg-note-lab { color: var(--soul-tx); }
-    .yg-note p { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
-    .yg-hint { font-size: 14px !important; color: var(--text-muted) !important; margin-bottom: 0 !important; }
-    .yg-reset { margin-top: 16px; height: 34px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; color: var(--text); cursor: pointer; }
-    .yg-honest { max-width: var(--measure); margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text-muted); font-style: italic; }
+    .yg-note p { font-size: 1rem; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+    .yg-hint { font-size: 0.875rem !important; color: var(--text-muted) !important; margin-bottom: 0 !important; }
+    .yg-reset { margin-top: 16px; height: 34px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.8125rem; color: var(--text); cursor: pointer; }
+    .yg-honest { max-width: var(--measure); margin-top: 16px; font-size: 0.8125rem; line-height: 1.6; color: var(--text-muted); font-style: italic; }
 
     .yg-name { max-width: var(--measure); margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
     .yg-name-field { display: flex; flex-direction: column; gap: 6px; }
-    .yg-name-field span { font-size: 13px; color: var(--text); font-weight: 500; }
+    .yg-name-field span { font-size: 0.8125rem; color: var(--text); font-weight: 500; }
     .yg-name-input {
       height: 42px; padding: 0 14px; border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md); background: var(--surface); font-size: 16px; color: var(--text);
+      border-radius: var(--radius-md); background: var(--surface); font-size: 1rem; color: var(--text);
       max-width: 340px;
     }
     .yg-name-input:focus { outline: none; border-color: var(--plane-mind); }
-    .yg-name-help { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-top: 8px; }
+    .yg-name-help { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.55; margin-top: 8px; }
     .yg-name-fill { border-style: dashed; border-color: var(--plane-mind); color: var(--plane-mind); opacity: 0.9; background: var(--mind-bg); }
-    .yg-name-badge { font-size: 10px; color: var(--plane-mind); vertical-align: super; margin-left: 1px; font-weight: 500; }
+    .yg-name-badge { font-size: 0.625rem; color: var(--plane-mind); vertical-align: super; margin-left: 1px; font-weight: 500; }
     .yg-name-read { margin-top: 18px; padding: 15px 17px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border-strong); background: var(--surface); }
     .yg-nr-reconnects { border-left-color: var(--accent); background: var(--surface); }
     .yg-nr-balance { border-left-color: var(--plane-soul); background: var(--soul-bg); }
     .yg-nr-intensify { border-left-color: var(--plane-physical); }
     .yg-nr-nothing { border-left-color: var(--border-strong); }
-    .yg-name-read p { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
-    .yg-name-mirror { font-family: var(--font-display); font-size: 16px !important; color: var(--text) !important; margin-top: 10px; margin-bottom: 0 !important; }
+    .yg-name-read p { font-size: 1rem; line-height: 1.6; color: var(--text); margin-bottom: 8px; }
+    .yg-name-mirror { font-family: var(--font-display); font-size: 1rem !important; color: var(--text) !important; margin-top: 10px; margin-bottom: 0 !important; }
 
     .yg-modes { display: flex; gap: 4px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .yg-mode { padding: 8px 14px; border: 0; background: none; font-size: 14px; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .yg-mode { padding: 8px 14px; border: 0; background: none; font-size: 0.875rem; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .yg-mode:hover { color: var(--text); }
     .yg-mode.is-on { color: var(--text); border-bottom-color: var(--plane-mind); font-weight: 500; }
     .yg-cell { position: relative; }
     .yg-cell.yg-sel { outline: 2px solid var(--plane-mind); outline-offset: 2px; }
     .yg-cell:focus-visible { outline: 2px solid var(--plane-mind); outline-offset: 2px; }
     .yg-pair-fill { border-style: dashed; border-color: var(--plane-physical); color: var(--plane-physical); opacity: 0.9; background: var(--surface); }
-    .yg-ov-badge { font-size: 10px; vertical-align: super; margin-left: 1px; font-weight: 500; }
+    .yg-ov-badge { font-size: 0.625rem; vertical-align: super; margin-left: 1px; font-weight: 500; }
     .yg-ov-name { color: var(--plane-mind); }
     .yg-ov-pair { color: var(--plane-physical); }
     .yg-note-inspect { border-left-color: var(--plane-mind); }
-    .yg-close { float: right; border: 0; background: none; font-size: 11px; color: var(--text-muted); cursor: pointer; text-transform: none; letter-spacing: 0; text-decoration: underline; }
-    .yg-insp-plane { font-size: 15px !important; }
-    .yg-insp-sub { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 10px 0 6px; }
+    .yg-close { float: right; border: 0; background: none; font-size: 0.6875rem; color: var(--text-muted); cursor: pointer; text-transform: none; letter-spacing: 0; text-decoration: underline; }
+    .yg-insp-plane { font-size: 0.9375rem !important; }
+    .yg-insp-sub { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 10px 0 6px; }
     .yg-arrows { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
-    .yg-arr { font-size: 14px; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
-    .yg-arr-k { font-size: 11px; color: var(--text-muted); }
+    .yg-arr { font-size: 0.875rem; color: var(--text); display: flex; justify-content: space-between; align-items: baseline; }
+    .yg-arr-k { font-size: 0.6875rem; color: var(--text-muted); }
     .yg-arr-present { color: var(--plane-soul); }
     .yg-arr-present .yg-arr-k { color: var(--plane-soul); }
     .yg-arr-absent { color: var(--text-muted); }
     .yg-layer { max-width: var(--measure); margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
     .yg-partner { align-items: flex-end; margin-top: 8px; }
-    .yg-p-go { height: 40px; padding: 0 16px; border-radius: var(--radius-md); border: 1px solid var(--plane-physical); background: var(--surface); color: var(--plane-physical); font-size: 14px; font-weight: 500; cursor: pointer; }
+    .yg-p-go { height: 40px; padding: 0 16px; border-radius: var(--radius-md); border: 1px solid var(--plane-physical); background: var(--surface); color: var(--plane-physical); font-size: 0.875rem; font-weight: 500; cursor: pointer; }
     .yg-pair-read { margin-top: 18px; }
-    .yg-pair-intro { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
+    .yg-pair-intro { font-size: 1rem; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
     .yg-pair-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .yg-pair-card { padding: 13px 15px; border-radius: 0 var(--radius-md) var(--radius-md) 0; border-left: 3px solid var(--border-strong); background: var(--surface); }
-    .yg-pair-card p { font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 6px; }
-    .yg-pair-dir { font-size: 16px; line-height: 1.6; color: var(--text); margin: 14px 0 0; }
-    .yg-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 9px; letter-spacing: 0.02em; text-transform: none; background: var(--bg); color: var(--text-muted); vertical-align: middle; }
-    @media (max-width: 560px) { .yg-pair-cards { grid-template-columns: 1fr; } }
+    .yg-pair-card p { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 6px; }
+    .yg-pair-dir { font-size: 1rem; line-height: 1.6; color: var(--text); margin: 14px 0 0; }
+    .yg-flag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 0.5625rem; letter-spacing: 0.02em; text-transform: none; background: var(--bg); color: var(--text-muted); vertical-align: middle; }
+    @media (max-width: 639px) { .yg-pair-cards { grid-template-columns: 1fr; } }
 
     .yg-next { padding-top: 32px; padding-bottom: 24px; }
     .yg-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 640px) { .yg-next-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 639px) { .yg-next-grid { grid-template-columns: 1fr; } }

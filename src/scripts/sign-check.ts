@@ -1,8 +1,8 @@
 /**
  * sign-check.ts (island): "Is this your sign?" on each sign page.
  *
- * FIREWALL: astrology only. Reads and writes the shared birth date key
- * directly; imports nothing from numerology.
+ * FIREWALL: astrology only. Reads and writes the date through date-store.ts,
+ * the neutral store both sides share; imports nothing from numerology.
  *
  * Most visitors reach a sign page from search, so this is their first step in:
  * with a saved date it says at once whether this page is their Sun; without
@@ -11,18 +11,13 @@
 import { birthSky, type SignKey, type SignOnDay } from '../lib/astrology/sky';
 import { SIGN_BY_KEY } from '../data/astrology/signs';
 
-const KEY = 'nw-birthdate';
+// The neutral shared store: your own date, or one you are just looking at.
+import { getStoredDate, setStoredDate } from './date-store';
+import { mountDateBars } from './date-bar';
 interface Born { month: number; day: number; year: number }
 
-const readBorn = (): Born | null => {
-  try {
-    const p = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return p && typeof p.month === 'number' && typeof p.day === 'number' && typeof p.year === 'number' ? p : null;
-  } catch { return null; }
-};
-const saveBorn = (b: Born) => {
-  try { localStorage.setItem(KEY, JSON.stringify(b)); window.dispatchEvent(new CustomEvent('nw-presence-change')); } catch {}
-};
+const readBorn = (): Born | null => getStoredDate();
+const saveBorn = (b: Born) => setStoredDate(b.month, b.day, b.year);
 
 const nm = (k: SignKey) => SIGN_BY_KEY[k].name;
 const link = (k: SignKey, hash: string) => `<a href="/astrology/${k}/#${hash}">${nm(k)}</a>`;
@@ -35,6 +30,11 @@ class SignCheck extends HTMLElement {
   connectedCallback() {
     const b = readBorn();
     if (b) this.answer(b); else this.ask();
+    // Follow the shared date bar (Change, Just look, Back to mine).
+    window.addEventListener('nw-presence-change', () => {
+      const nb = readBorn();
+      if (nb) this.answer(nb); else this.ask();
+    });
   }
 
   private ask() {
@@ -70,12 +70,10 @@ class SignCheck extends HTMLElement {
     this.innerHTML = `
       <div class="sc sc-answer${w || v ? ' sc-yes' : ''}" role="status">
         <p>${msg}</p>
-        <p class="sc-sub"><a href="/astrology/">See your whole sky &rarr;</a> <button type="button" class="sc-change">Not your birthday?</button></p>
+        <div data-nw-datebar></div>
+        <p class="sc-sub"><a href="/astrology/">See your whole sky &rarr;</a></p>
       </div>`;
-    this.querySelector('.sc-change')!.addEventListener('click', () => {
-      this.ask();
-      (this.querySelector('#sc-date') as HTMLInputElement).focus();
-    });
+    mountDateBars(this);
   }
 }
 

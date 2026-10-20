@@ -85,7 +85,7 @@ const faqItems = [
         The single-digit triples are the ones people notice most. Each reduces to
         a root number that colors its meaning.
       </p>
-      <div class="an-grid">
+      <div class="an-grid wide">
         {core.map((seq) => {
           const a = ANGEL_NUMBERS[seq];
           return (
@@ -102,7 +102,7 @@ const faqItems = [
           Mixed and longer sequences, like 1010 or 1234. These blend the meanings
           of their digits rather than amplifying a single one.
         </p>
-        <div class="an-grid">
+        <div class="an-grid wide">
           {others.map((seq) => {
             const a = ANGEL_NUMBERS[seq];
             return (
@@ -132,12 +132,12 @@ const faqItems = [
   <style>
     .an-lookup-band { padding: 4px 20px 8px; }
     .an-lookup-lab {
-      font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
     }
     .an-quicklinks { display: flex; flex-wrap: wrap; gap: 8px; }
     .an-quicklink {
-      font-family: var(--font-numeric); font-size: 16px; font-weight: 500;
+      font-family: var(--font-numeric); font-size: 1rem; font-weight: 500;
       color: var(--accent-tx); background: var(--accent-bg);
       border: 1px solid transparent; border-radius: var(--radius-sm);
       padding: 8px 14px; text-decoration: none;
@@ -151,8 +151,8 @@ const faqItems = [
     }
     .an-group-note { color: var(--text-muted); margin-bottom: 20px; }
     .an-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 900px) { .an-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .an-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 899px) { .an-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .an-grid { grid-template-columns: minmax(0, 1fr); } }
 
 
     .an-bridge { padding: 48px 20px 32px; }
@@ -161,16 +161,16 @@ const faqItems = [
       background: var(--accent-bg); box-shadow: var(--shadow-sm); padding: 28px 28px 30px;
     }
     .an-bridge-lab {
-      font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
       text-transform: uppercase; color: var(--accent-tx); margin-bottom: 10px;
     }
     .an-bridge-card h2 {
-      font-family: var(--font-display); font-weight: 400; font-size: 24px;
+      font-family: var(--font-display); font-weight: 400; font-size: 1.5rem;
       line-height: 1.15; max-width: 34rem; margin-bottom: 10px;
     }
     .an-bridge-sub { color: var(--text-muted); margin-bottom: 18px; }
     .an-bridge-cta {
-      display: inline-block; font-size: 16px; font-weight: 500; color: var(--on-accent);
+      display: inline-block; font-size: 1rem; font-weight: 500; color: var(--on-accent);
       background: var(--accent); border-radius: var(--radius-sm);
       padding: 12px 20px; text-decoration: none; transition: background 0.15s var(--ease);
     }

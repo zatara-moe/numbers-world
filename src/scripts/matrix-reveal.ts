@@ -15,7 +15,7 @@
  */
 
 import { computeMatrix, ARCANA, POSITIONS, type Matrix } from '../data/destiny-matrix';
-import { getStoredDate } from './presence-prefill';
+import { getStoredDate, mountDateBars } from './presence-prefill';
 import { setStoredDate } from './presence-store';
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -53,6 +53,11 @@ class MatrixReveal extends HTMLElement {
     } else {
       this.renderIntro();
     }
+    // Follow the shared date bar (Change, Just look, Back to mine).
+    window.addEventListener('nw-presence-change', () => {
+      const s = getStoredDate();
+      if (s) this.launchReveal(s.day, s.month, s.year); else this.renderIntro();
+    });
   }
 
   private formatDate(d: number, mo: number, y: number): string {
@@ -87,7 +92,7 @@ class MatrixReveal extends HTMLElement {
           <button class="mx-go" type="button">Show my matrix &rarr;</button>
         </div>
         <p class="mx-err" hidden aria-live="polite">Please enter your date of birth to continue.</p>
-        <p class="mx-hint">Nothing is stored or sent. Your date is read here, in your browser, and nowhere else.</p>
+        <p class="mx-hint">Your date stays on this device. It is read here, in your browser, and never sent anywhere.</p>
       </div>`;
 
     const go = this.querySelector<HTMLButtonElement>('.mx-go')!;
@@ -117,10 +122,7 @@ class MatrixReveal extends HTMLElement {
   /** Build the stage HTML. dateLabel is the formatted birth date shown in the chip. */
   private renderStage(dateLabel: string) {
     this.innerHTML = `
-      <div class="mx-datechip">
-        <span class="mx-datechip-txt">Reading for ${dateLabel}</span>
-        <button class="mx-datechip-change" type="button">change date</button>
-      </div>
+      <div data-nw-datebar></div>
       <div class="mx-cols">
         <div class="mx-col-left">
           <div class="mx-chart">
@@ -150,7 +152,7 @@ class MatrixReveal extends HTMLElement {
         <a href="/matrix/vs-numerology/">Is this the same as numerology? &rarr;</a>
       </p>`;
 
-    this.querySelector('.mx-datechip-change')!.addEventListener('click', () => this.renderIntro());
+    mountDateBars(this);
   }
 
   private bindStage() {
@@ -212,7 +214,7 @@ class MatrixReveal extends HTMLElement {
       const topPct = n.y / 420 * 100;
       html += `<button class="mx-node${visible ? '' : ' is-hidden'}${n.id === this.sel ? ' is-sel' : ''}"
         data-id="${n.id}" type="button"
-        style="left:${(n.x/420*100).toFixed(2)}%;top:${topPct.toFixed(2)}%;width:${sz}px;height:${sz}px;--h:${hue};font-size:${n.ring===0?18:15}px;">${val}</button>`;
+        style="left:${(n.x/420*100).toFixed(2)}%;top:${topPct.toFixed(2)}%;width:${sz}px;height:${sz}px;--h:${hue};font-size:${n.ring===0?1.125:0.9375}rem;">${val}</button>`;
       if (visible && n.ring <= 1) {
         const baseLy = n.ring === 0 ? n.y + 44 : (n.y < CY ? n.y - 40 : n.y + 40);
         const lyPct = baseLy / 420 * 100;

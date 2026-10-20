@@ -3,6 +3,7 @@
  * Part is chosen by the URL hash (#1 to #4). Nothing is sent anywhere.
  */
 import { getStoredDate, type StoredDate } from './presence-store';
+import { mountDateBars } from './date-bar';
 import { dateFormHTML, wireDateForm } from './date-form';
 import { masterReveal } from '../lib/numerology/master-reveal';
 import { allDigits, base, reduceLadder } from '../lib/numerology/core';
@@ -42,7 +43,8 @@ function top(part: number) {
   return `<div class="app-top">
     <div class="app-top-row"><p class="app-label">Your story · ${part} of 4</p><a class="app-link" href="/calculator/">Whole chart</a></div>
     <div class="app-progress" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<span class="${i <= part ? 'on' : ''}"></span>`).join('')}</div>
-  </div>`;
+  </div>
+  <div data-nw-datebar></div>`;
 }
 
 function actions(part: number) {
@@ -57,8 +59,10 @@ function rail(part: number, dt: StoredDate) {
     const on = i + 1 === part;
     return `<a class="app-row" href="#${i + 1}"${on ? ' aria-current="step"' : ''}><span class="app-chip app-chip--sm${on ? ' app-chip--on' : ''}">${i + 1}</span><span class="app-row-txt"><span class="app-row-main">${p.title}</span><span class="app-row-sub">${p.sub}</span></span></a>`;
   }).join('');
-  return `<div class="app-card app-outline"><p class="app-label">Your story</p>${rows}</div>
-    <div class="app-card">${row('Your date', `${MONTHS[dt.month - 1]} ${dt.day}, ${dt.year}`, '', '<a class="app-link" href="/me/">Change</a>')}</div>`;
+  // Whose story this is now lives in the shared date bar at the top of the
+  // page, so the side outline no longer repeats it.
+  void dt;
+  return `<div class="app-card app-outline"><p class="app-label">Your story</p>${rows}</div>`;
 }
 
 // ---------- Part 1: who you are ----------
@@ -283,6 +287,7 @@ class NwStory extends HTMLElement {
       const part = Math.min(4, Math.max(1, parseInt(location.hash.slice(1), 10) || 1));
       const now = new Date();
       main.innerHTML = [part1, part2, part3, part4][part - 1](dt, now);
+      mountDateBars(main);
       side.innerHTML = rail(part, dt);
       document.title = `${STORY_PARTS[part - 1].title} · Your story · Numbers World`;
       main.querySelectorAll<HTMLButtonElement>('[data-tl]').forEach((b) =>

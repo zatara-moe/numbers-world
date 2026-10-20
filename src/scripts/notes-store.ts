@@ -66,9 +66,13 @@ export function noteCount(key: string): number {
 export function makeBackup() {
   let summaryMode: string | null = null;
   let theme: string | null = null;
+  let textSize: string | null = null;
+  let birthTime: unknown = null;
   try {
     summaryMode = localStorage.getItem('nw-summary-mode');
     theme = localStorage.getItem('nw-theme');
+    textSize = localStorage.getItem('nw-textsize');
+    birthTime = JSON.parse(localStorage.getItem('nw-birthtime') || 'null');
   } catch { /* fine */ }
   return {
     kind: BACKUP_KIND,
@@ -76,7 +80,8 @@ export function makeBackup() {
     saved: new Date().toISOString(),
     birthDate: getStoredDate(),
     notes: readAll(),
-    settings: { summaryMode, theme },
+    birthTime,
+    settings: { summaryMode, theme, textSize },
   };
 }
 
@@ -97,6 +102,8 @@ export function restoreBackup(data: unknown): { ok: boolean; message: string } {
   try {
     if (b.settings?.summaryMode) localStorage.setItem('nw-summary-mode', b.settings.summaryMode);
     if (b.settings?.theme) localStorage.setItem('nw-theme', b.settings.theme);
+    if (b.settings?.textSize) localStorage.setItem('nw-textsize', b.settings.textSize);
+    if (b.birthTime && typeof b.birthTime === 'object') localStorage.setItem('nw-birthtime', JSON.stringify(b.birthTime));
   } catch { /* fine */ }
   return { ok: true, message: `Restored${bd ? ' your birth date' : ''}${count ? `${bd ? ' and' : ''} notes for ${count} date${count > 1 ? 's' : ''}` : ''}.` };
 }

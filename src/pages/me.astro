@@ -62,17 +62,36 @@ import '../styles/app.css';
           </div></details>
         </div>
 
+        <div class="app-card app-card--pad" data-me-comfort>
+          <p class="app-row-main">Reading comfort</p>
+          <p class="app-small">Make the words bigger, or pick light or dark. Every page follows your choice on this device.</p>
+          <p class="app-label" id="me-size-lab">Text size</p>
+          <div class="app-segs" role="group" aria-labelledby="me-size-lab" data-me-size>
+            <button type="button" data-v="">Standard</button>
+            <button type="button" data-v="large">Large</button>
+            <button type="button" data-v="larger">Larger</button>
+          </div>
+          <p class="app-label" id="me-look-lab">Light or dark</p>
+          <div class="app-segs" role="group" aria-labelledby="me-look-lab" data-me-look>
+            <button type="button" data-v="light">Light</button>
+            <button type="button" data-v="dark">Dark</button>
+            <button type="button" data-v="">Same as device</button>
+          </div>
+        </div>
+
         <div class="app-card app-card--pad">
           <p class="app-row-main">What is stored</p>
-          <p class="app-small">Your birth date, your notes, and two display choices. Nothing else, and none of it leaves this device.</p>
-          <button type="button" class="app-link" style="align-self:flex-start;color:#a3433b" data-me-forget>Forget everything on this device</button>
+          <p class="app-small">Your birth date, your notes, your birth time and place if you added them on Astrology, and your display choices (text size, light or dark). Nothing else, and none of it leaves this device. A date you are just looking at is kept only until you close the tab.</p>
+          <button type="button" class="app-link" style="align-self:flex-start;color:var(--danger)" data-me-forget>Forget everything on this device</button>
         </div>
       </aside>
     </div>
   </div>
 
   <script>
-    import { getStoredDate, clearStoredDate } from '../scripts/presence-store';
+    // Me is always about your own date, never one you are just looking at.
+    import { getOwnDate as getStoredDate, clearStoredDate } from '../scripts/presence-store';
+    import { askForgetEverything } from '../scripts/forget';
     import { dateFormHTML, wireDateForm } from '../scripts/date-form';
     import { getNotes, dateKey, makeBackup, restoreBackup, forgetEverything, type ChapterKey } from '../scripts/notes-store';
     import { masterReveal } from '../lib/numerology/master-reveal';
@@ -155,11 +174,11 @@ import '../styles/app.css';
         msg.textContent = 'That file could not be read. Is it a Numbers World backup?';
       }
     });
-    $('[data-me-forget]').addEventListener('click', () => {
-      if (!confirm('Remove your birth date and all your notes from this device? This cannot be undone.')) return;
-      forgetEverything();
-      clearStoredDate();
+    $('[data-me-forget]').addEventListener('click', async () => {
+      if (!(await askForgetEverything())) return;
       msg.textContent = '';
+      root.removeAttribute('data-textsize');
+      syncComfort();
       render();
     });
 
@@ -181,6 +200,36 @@ import '../styles/app.css';
       $('[data-me-install-state]').textContent = 'You are using Numbers World as an app. Pages you have visited also work without a connection.';
       $('[data-me-how]').hidden = true;
     }
+
+    // Reading comfort: text size and light or dark, saved on this device.
+    const store = (k: string, v: string) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+    const read = (k: string) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+    function mark(group: HTMLElement, v: string) {
+      group.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    }
+    const sizeGroup = $('[data-me-size]');
+    const lookGroup = $('[data-me-look]');
+    const root = document.documentElement;
+    sizeGroup.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      const v = b.dataset.v || '';
+      store('nw-textsize', v);
+      if (v) root.setAttribute('data-textsize', v); else root.removeAttribute('data-textsize');
+      mark(sizeGroup, v);
+    });
+    lookGroup.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      const v = b.dataset.v || '';
+      store('nw-theme', v);
+      root.setAttribute('data-theme', v || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      mark(lookGroup, v);
+    });
+    const syncComfort = () => { mark(sizeGroup, read('nw-textsize')); mark(lookGroup, read('nw-theme')); };
+    // The header's theme button can change the look while this page is open.
+    new MutationObserver(syncComfort).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    syncComfort();
 
     window.addEventListener('nw-presence-change', render);
     render();

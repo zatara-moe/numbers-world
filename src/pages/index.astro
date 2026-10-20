@@ -5,6 +5,10 @@
  * at a time. The form always starts empty and saves nothing until the button is
  * pressed. A labeled sample story shows what is coming; it is never saved.
  * A returning visitor sees "Welcome back" and a way to pick up their story.
+ * Once a date is saved, the sample story is replaced by the visitor's own
+ * snapshot (their Life Path, chapter, year, and day), so the homepage never
+ * shows someone else's reading as if it were theirs. The sample stays in the
+ * page for new visitors and search engines.
  */
 import Base from '../layouts/Base.astro';
 import NumberLookup from '../components/NumberLookup.astro';
@@ -60,11 +64,7 @@ const jsonLd = [
 
         <div data-hp-back hidden>
           <h1 class="app-title">Welcome back</h1>
-          <p class="app-lead hp-lead">Your story is right where you left it.</p>
-          <div class="app-card hp-gap">
-            <a class="app-row" href="/story/"><span class="app-chip">1</span><span class="app-row-txt"><span class="app-row-main">Continue your story</span><span class="app-row-sub">Who you are, your chapters, where you are now</span></span><svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a class="app-row" href="/today/"><span class="app-chip" data-hp-pd></span><span class="app-row-txt"><span class="app-row-main">Your day</span><span class="app-row-sub">What today holds for you</span></span><svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-          </div>
+          <p class="app-lead hp-lead">Here is where you are today, read from your own birth date.</p>
           <p class="app-small hp-gap">Reading for someone else? <button type="button" class="app-link" data-hp-other>Use another date</button></p>
         </div>
 
@@ -82,7 +82,7 @@ const jsonLd = [
             </div>
             <p class="app-err" data-df-err hidden style="margin-top:8px"></p>
           </form>
-          <p class="app-small">Your date stays on this device. <a class="app-link" href="#sample">See a sample story first</a></p>
+          <p class="app-small">Your date stays on this device. <a class="app-link" href="#sample" data-hp-samplelink>See a sample story first</a></p>
           <div class="hp-next">
             <p class="app-label">What we will read together</p>
             {STORY_PARTS.map((p, i) => (
@@ -99,7 +99,7 @@ const jsonLd = [
 
       </div>
 
-      <aside class="app-card app-card--pad hp-sample" id="sample" aria-label="A sample story">
+      <aside class="app-card app-card--pad hp-sample" id="sample" aria-label="A sample story" data-hp-sample>
         <p class="app-label">A sample story · born November 29, 1985</p>
         <div class="app-hero"><span class="app-hero-n">{SAMPLE_LP}</span><span class="app-hero-t"><span class="app-label">Life Path</span><span class="app-hero-name">{meaningFor(SAMPLE_LP).title}</span></span></div>
         <p class="app-body">{sample.lead}</p>
@@ -110,7 +110,24 @@ const jsonLd = [
         </div>
         <p class="app-small">This is a sample. Your own story starts when you share your date.</p>
       </aside>
+
+      <aside class="app-card app-card--pad hp-sample hp-mine" aria-label="Your story at a glance" data-hp-mine hidden></aside>
     </div>
+    <script is:inline>
+      // Before first paint: a visitor with a saved date never sees the sample
+      // or the empty form, even for a moment.
+      (function () {
+        try {
+          if (!localStorage.getItem('nw-birthdate')) return;
+          var hp = document.querySelector('.hp');
+          hp.classList.add('hp--back');
+          ['[data-hp-first]', '[data-hp-form]', '[data-hp-sample]'].forEach(function (q) {
+            var el = document.querySelector(q); if (el) el.hidden = true;
+          });
+          var back = document.querySelector('[data-hp-back]'); if (back) back.hidden = false;
+        } catch (e) {}
+      })();
+    </script>
 
     <section class="hp-more" aria-labelledby="more-h">
       <h2 id="more-h" class="app-label">More ways to explore</h2>
@@ -147,6 +164,19 @@ const jsonLd = [
     .hp-next > .app-label { padding: 12px 0 2px; }
     .hp-next > .app-label + .app-row { border-top: 0; }
     .hp-cols { display: grid; gap: 24px; }
+    /* The snapshot is written by script, so its inner parts need global rules. */
+    .hp-mine :global(.hp-mine-meta) { display: flex; flex-direction: column; }
+    .hp-mine :global(.app-btn) { margin-top: 4px; }
+    .hp-mine :global(.hp-turning) { display: flex; flex-direction: column; gap: 2px; border-radius: 12px; padding: 12px 14px; background: var(--accent-bg); }
+    /* Phones, returning visitor: their snapshot sits right under "Welcome back",
+       above the number lookup, instead of at the bottom of the page. */
+    @media (max-width: 899px) {
+      .hp--back .hp-cols { display: flex; flex-direction: column; gap: 18px; }
+      .hp--back .hp-cols > .app-page { display: contents; }
+      .hp--back .app-page > * { order: 3; }
+      .hp--back .app-page > .app-top, .hp--back .app-page > [data-hp-back] { order: 1; }
+      .hp--back .hp-mine { order: 2; }
+    }
     .hp-lead { margin-top: 12px; }
     .hp-gap { margin-top: 16px; }
     .hp-sample { gap: 14px; }
@@ -162,24 +192,90 @@ const jsonLd = [
   </style>
 
   <script>
-    import { getStoredDate, setStoredDate } from '../scripts/presence-store';
-    import { personalDay } from '../lib/numerology/cycles';
+    // The homepage snapshot is always your own date.
+    import { getOwnDate as getStoredDate, setStoredDate } from '../scripts/presence-store';
+    import { personalDay, personalYear, DAY_WORDS } from '../lib/numerology/cycles';
+    import { pinnacleTimeline, ageOn, chapterAt } from '../lib/numerology/pinnacles';
+    import { masterReveal } from '../lib/numerology/master-reveal';
+    import { planeOf } from '../lib/numerology/planes';
+    import { meaningFor } from '../data/meanings';
+    import { LP_STORY, ORDINAL } from '../data/story-copy';
+    import { PINNACLE_READING, CHAPTER_NAME } from '../data/pinnacle-readings';
+    import { YEAR_SHORT } from '../data/headline-clauses';
 
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const PLANE_VAR = { phys: 'physical', soul: 'soul', mind: 'mind' } as const;
+    const aN = (n: number) => (n === 8 || n === 11 || n === 18 ? 'an ' : 'a ') + n;
+    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+    const chev = '<svg class="app-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    const row = (href: string, chip: string | number, main: string, sub: string) =>
+      `<a class="app-row" href="${href}"><span class="app-chip">${chip}</span><span class="app-row-txt"><span class="app-row-main">${main}</span><span class="app-row-sub">${sub}</span></span>${chev}</a>`;
+
+    const hp = document.querySelector<HTMLElement>('.hp')!;
     const first = document.querySelector<HTMLElement>('[data-hp-first]')!;
     const back = document.querySelector<HTMLElement>('[data-hp-back]')!;
     const formCard = document.querySelector<HTMLElement>('[data-hp-form]')!;
     const form = formCard.querySelector('form')!;
+    const sample = document.querySelector<HTMLElement>('[data-hp-sample]')!;
+    const mine = document.querySelector<HTMLElement>('[data-hp-mine]')!;
+    const sampleLink = document.querySelector<HTMLElement>('[data-hp-samplelink]');
 
-    const showReturning = () => {
+    /** The visitor's own snapshot, built only from their saved date. */
+    function snapshot(m: number, d: number, y: number): string {
+      const now = new Date();
+      const lp = masterReveal(m, d, y).lifePath;
+      const st = LP_STORY[lp];
+      const py = personalYear(m, d, now.getFullYear());
+      const pd = personalDay(m, d, now);
+      const tl = pinnacleTimeline(m, d, y);
+      const age = ageOn(m, d, y, now);
+      const ch = age >= 0 ? chapterAt(tl, age) : null;
+      const next = ch ? tl.chapters[ch.n] : undefined;
+      const diff = next ? next.startYear - now.getFullYear() : 99;
+      const turning = next && diff >= 0 && diff <= 2
+        ? `<div class="hp-turning"><p class="app-row-main">Your ${ORDINAL[next.n - 1]} chapter begins ${diff === 0 ? 'later this year' : diff === 1 ? `next year, in ${next.startYear}` : `in ${next.startYear}`}.</p><p class="app-small">${cap(aN(next.pinnacle))}: ${PINNACLE_READING[next.pinnacle].short}.</p></div>`
+        : '';
+      const chRange = ch ? (ch.endYear === null ? `from ${ch.startYear} on` : `${ch.startYear} to ${ch.endYear}`) : '';
+      return `
+        <p class="app-label">Your story · born ${MONTHS[m - 1]} ${d}, ${y}</p>
+        <div class="app-hero"><span class="app-hero-n" style="color:var(--plane-${PLANE_VAR[planeOf(lp)]})">${lp}</span><span class="app-hero-t"><span class="app-label">Your Life Path</span><span class="app-hero-name">${meaningFor(lp).title}</span></span></div>
+        <p class="app-body">${st ? st.lead : meaningFor(lp).plain}</p>
+        ${turning}
+        <div class="hp-mine-meta">
+          ${ch ? row('/story/#2', ch.pinnacle, `Your chapter now: ${PINNACLE_READING[ch.pinnacle].short}`, `${CHAPTER_NAME[ch.n - 1]}, ${chRange}`) : ''}
+          ${row('/story/#3', py, `This year: ${YEAR_SHORT[py]}`, `Year ${py} of your 9-year cycle`)}
+          ${row('/today/', pd, `Today: ${DAY_WORDS[pd]}`, `Your day is ${aN(pd)}`)}
+        </div>
+        <a class="app-btn" href="/story/#1">Read your full story</a>
+        <p class="app-small">Only you see this. Your date stays on this device.</p>`;
+    }
+
+    function render() {
       const dt = getStoredDate();
-      if (!dt) return;
+      if (!dt) {
+        hp.classList.remove('hp--back');
+        first.hidden = false;
+        back.hidden = true;
+        formCard.hidden = false;
+        sample.hidden = false;
+        mine.hidden = true;
+        mine.innerHTML = '';
+        if (sampleLink) sampleLink.hidden = false;
+        return;
+      }
+      hp.classList.add('hp--back');
       first.hidden = true;
       back.hidden = false;
       formCard.hidden = true;
-      const pd = document.querySelector<HTMLElement>('[data-hp-pd]');
-      if (pd) pd.textContent = String(personalDay(dt.month, dt.day, new Date()));
-    };
-    showReturning();
+      sample.hidden = true;
+      if (sampleLink) sampleLink.hidden = true;
+      mine.innerHTML = snapshot(dt.month, dt.day, dt.year);
+      mine.hidden = false;
+      const pdEl = document.querySelector<HTMLElement>('[data-hp-pd]');
+      if (pdEl) pdEl.textContent = String(personalDay(dt.month, dt.day, new Date()));
+    }
+    render();
+    window.addEventListener('nw-presence-change', render);
 
     document.querySelector('[data-hp-other]')?.addEventListener('click', () => {
       formCard.hidden = false;

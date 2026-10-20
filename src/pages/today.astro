@@ -89,7 +89,9 @@ const jsonLd = [
   </nw-today>
   <style>
     nw-today { display: block; }
-    .td-faq { margin-top: 32px; max-width: 760px; }
+    /* Same width as the main column above it, so both share one right edge. */
+    .td-faq { margin-top: 32px; }
+    @media (min-width: 900px) { .td-faq { max-width: calc(100% - 340px); } }
   </style>
   <script>
     import '../scripts/today-app';

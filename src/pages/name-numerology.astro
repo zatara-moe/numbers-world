@@ -55,7 +55,7 @@ const jsonLd = [
     .nm-head h1 {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: 40px;
+      font-size: 2.5rem;
       margin-bottom: 16px;
     }
     
@@ -64,12 +64,12 @@ const jsonLd = [
     :global(.nm-form) { margin-bottom: 8px; }
     :global(.nm-label) {
       display: block;
-      font-size: 13px; font-weight: 500;
+      font-size: 0.8125rem; font-weight: 500;
       letter-spacing: 0.03em; text-transform: uppercase;
       color: var(--text-muted); margin-bottom: 6px;
     }
     :global(.nm-hint) {
-      font-size: 14px; color: var(--text-muted);
+      font-size: 0.875rem; color: var(--text-muted);
       margin-bottom: 12px; max-width: var(--measure); line-height: 1.5;
     }
     :global(.nm-inputs) { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -78,26 +78,26 @@ const jsonLd = [
       padding: 11px 14px;
       border: 1px solid var(--border); border-radius: var(--radius-md);
       background: var(--surface); color: var(--text);
-      font-size: 15px; font-family: inherit;
+      font-size: 0.9375rem; font-family: inherit;
     }
     :global(.nm-inputs input:focus) { outline: none; border-color: var(--accent); }
     :global(.nm-go) {
       padding: 11px 22px; border: none; border-radius: var(--radius-md);
       background: var(--accent); color: var(--on-accent);
-      font-size: 15px; font-weight: 500; cursor: pointer;
+      font-size: 0.9375rem; font-weight: 500; cursor: pointer;
       transition: background 0.15s var(--ease);
     }
     :global(.nm-go:hover) { background: var(--accent-hover); }
     :global(.nm-yopt) {
       display: flex; align-items: center; gap: 8px;
-      font-size: 14px; color: var(--text-muted); cursor: pointer;
+      font-size: 0.875rem; color: var(--text-muted); cursor: pointer;
     }
-    :global(.nm-error) { color: var(--accent-tx); font-size: 15px; margin-top: 12px; }
+    :global(.nm-error) { color: var(--accent-tx); font-size: 0.9375rem; margin-top: 12px; }
 
     :global(.nm-result) { margin-top: 32px; }
     :global(.nm-strip-wrap) { margin-bottom: 28px; }
     :global(.nm-strip-lab) {
-      display: block; font-size: 12px; font-weight: 500;
+      display: block; font-size: 0.75rem; font-weight: 500;
       letter-spacing: 0.03em; text-transform: uppercase;
       color: var(--text-muted); margin-bottom: 12px;
     }
@@ -112,9 +112,9 @@ const jsonLd = [
     }
     :global(.nm-vowel) { border-color: var(--plane-soul); background: var(--soul-bg); }
     :global(.nm-cons) { border-color: var(--border); }
-    :global(.nm-ch) { font-family: var(--font-display); font-size: 16px; }
-    :global(.nm-val) { font-size: 11px; color: var(--text-muted); font-family: var(--font-numeric); }
-    :global(.nm-strip-key) { font-size: 13px; color: var(--text-muted); line-height: 1.6; max-width: var(--measure); }
+    :global(.nm-ch) { font-family: var(--font-display); font-size: 1rem; }
+    :global(.nm-val) { font-size: 0.6875rem; color: var(--text-muted); font-family: var(--font-numeric); }
+    :global(.nm-strip-key) { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; max-width: var(--measure); }
     :global(.nm-key-vowel) { color: var(--soul-tx); font-weight: 500; }
     :global(.nm-key-cons) { color: var(--text); font-weight: 500; }
 
@@ -128,31 +128,31 @@ const jsonLd = [
       border-radius: var(--radius-lg); background: var(--surface);
     }
     :global(.nm-card-head) { display: flex; flex-direction: column; margin-bottom: 10px; }
-    :global(.nm-card-lab) { font-size: 14px; font-weight: 500; }
-    :global(.nm-card-alt) { font-size: 12px; color: var(--text-muted); }
-    :global(.nm-card-num) { font-size: 48px; line-height: 1; margin-bottom: 6px; }
-    :global(.nm-card-name) { font-family: var(--font-display); font-size: 17px; margin-bottom: 8px; }
-    :global(.nm-card-gloss) { font-size: 14px; line-height: 1.55; color: var(--text); margin-bottom: 8px; }
-    :global(.nm-card-from) { font-size: 12px; color: var(--text-muted); margin-top: auto; }
+    :global(.nm-card-lab) { font-size: 0.875rem; font-weight: 500; }
+    :global(.nm-card-alt) { font-size: 0.75rem; color: var(--text-muted); }
+    :global(.nm-card-num) { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+    :global(.nm-card-name) { font-family: var(--font-display); font-size: 1.0625rem; margin-bottom: 8px; }
+    :global(.nm-card-gloss) { font-size: 0.875rem; line-height: 1.55; color: var(--text); margin-bottom: 8px; }
+    :global(.nm-card-from) { font-size: 0.75rem; color: var(--text-muted); margin-top: auto; }
 
     :global(.nm-math) { max-width: var(--measure); margin-bottom: 20px; }
     :global(.nm-math summary) {
-      cursor: pointer; font-size: 14px; color: var(--accent);
+      cursor: pointer; font-size: 0.875rem; color: var(--accent);
       font-weight: 500; padding: 6px 0;
     }
     :global(.nm-math-body p) {
-      font-size: 16px; line-height: 1.6; color: var(--text-muted); margin-bottom: 8px;
+      font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 8px;
     }
     :global(.nm-math-body strong) { color: var(--text); font-weight: 500; }
     :global(.nm-math-note) {
       padding-top: 8px; border-top: 1px solid var(--border); font-style: italic;
     }
     :global(.nm-doors) { display: flex; gap: 20px; flex-wrap: wrap; }
-    :global(.nm-door) { color: var(--accent); font-weight: 500; text-decoration: none; font-size: 15px; }
+    :global(.nm-door) { color: var(--accent); font-weight: 500; text-decoration: none; font-size: 0.9375rem; }
     :global(.nm-door:hover) { text-decoration: underline; }
     :global(.nm-door-quiet) { color: var(--text-muted); font-weight: 400; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       :global(.nm-cards) { grid-template-columns: 1fr; }
     }
   </style>

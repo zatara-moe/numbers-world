@@ -65,6 +65,7 @@
 
 <script>
   import { getPresence, clearStoredDate } from '../scripts/presence-store';
+  import { askForgetEverything } from '../scripts/forget';
 
   // Short, non-predictive "what this day tends to hold" phrases, keyed by the
   // Personal Day number. Kept descriptive and calm, the almanac register.
@@ -155,9 +156,10 @@
       if (e.key === 'Escape') setOpen(false);
     });
 
-    forgetBtn.addEventListener('click', () => {
-      clearStoredDate();
+    // Same question, same scope, as "Forget everything" on Me.
+    forgetBtn.addEventListener('click', async () => {
       setOpen(false);
+      await askForgetEverything();
     });
 
     // Re-render when the date changes anywhere (another tab, another tool).
@@ -202,7 +204,7 @@
     display: grid;
     place-items: center;
     font-family: var(--font-display);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1;
     flex-shrink: 0;
   }
@@ -215,12 +217,12 @@
     min-height: 25px;
   }
   .presence-day {
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 500;
     color: var(--text);
   }
   .presence-lp {
-    font-size: 9px;
+    font-size: 0.5625rem;
     color: var(--text-muted);
   }
 
@@ -252,18 +254,18 @@
     display: grid;
     place-items: center;
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 1.625rem;
     line-height: 1;
     flex-shrink: 0;
   }
   .presence-panel-name {
     display: block;
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--text);
   }
   .presence-panel-role {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-muted);
   }
   .presence-almanac {
@@ -273,7 +275,7 @@
   }
   .presence-almanac-lab {
     display: block;
-    font-size: 9px;
+    font-size: 0.5625rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent-tx);
@@ -281,7 +283,7 @@
     margin-bottom: 4px;
   }
   .presence-almanac-line {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text);
     line-height: 1.5;
   }
@@ -291,7 +293,7 @@
     flex-wrap: wrap;
   }
   .presence-act {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-secondary);
     border: 0.5px solid var(--border);
     border-radius: var(--radius-sm);
@@ -314,7 +316,7 @@
      an unexplained number. The very narrowest screens keep the numeral only;
      the button's accessible name still says what it is. */
   .presence-short { display: none; }
-  @media (max-width: 560px) {
+  @media (max-width: 639px) {
     .presence-txt {
       display: none;
     }
@@ -324,7 +326,7 @@
     }
     .presence-short {
       display: inline;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;

@@ -148,7 +148,7 @@ const jsonLd = [
 
   <style>
     .ma-numeral {
-      font-family: var(--font-numeric); font-size: 66px; font-weight: 500;
+      font-family: var(--font-numeric); font-size: 4.125rem; font-weight: 500;
       color: var(--accent); line-height: 1; opacity: 0.9;
     }
     
@@ -161,30 +161,30 @@ const jsonLd = [
 
     .ma-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: var(--measure); }
     .ma-path { padding: 14px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--border-strong); }
-    .ma-path p { font-size: 16px; line-height: 1.6; }
+    .ma-path p { font-size: 1rem; line-height: 1.6; }
     .ma-path--conscious { border-left-color: var(--soul); background: var(--soul-bg); }
     .ma-path--conscious p { color: var(--soul-tx); }
     .ma-path--shadow { border-left-color: var(--border-strong); background: var(--bg); }
     .ma-plab {
-      display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+      display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
     }
-    .ma-note { font-size: 16px; color: var(--text-muted); font-style: italic; margin-top: 14px; }
+    .ma-note { font-size: 1rem; color: var(--text-muted); font-style: italic; margin-top: 14px; }
 
     .ma-pos { display: flex; flex-direction: column; gap: 14px; max-width: var(--measure); }
     .ma-pos-row {
       padding-left: 16px; border-left: 2px solid var(--border-strong);
     }
     .ma-pos-lab {
-      display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+      display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em;
       text-transform: uppercase; color: var(--accent-tx); margin-bottom: 5px;
     }
-    .ma-pos-row p { font-size: 16px; line-height: 1.6; }
+    .ma-pos-row p { font-size: 1rem; line-height: 1.6; }
 
     .ma-frame-sec { padding-top: 34px; }
     .ma-frame {
       max-width: var(--measure); padding: 12px 14px; background: var(--accent-bg);
-      border-radius: var(--radius-md); font-size: 14px; line-height: 1.55; color: var(--accent-tx);
+      border-radius: var(--radius-md); font-size: 0.875rem; line-height: 1.55; color: var(--accent-tx);
     }
     .ma-frame a { color: var(--accent-tx); font-weight: 500; text-decoration: underline; }
 
@@ -198,12 +198,12 @@ const jsonLd = [
       text-decoration: none; background: var(--surface); transition: border-color 0.15s var(--ease);
     }
     .ma-ring-link:hover { border-color: var(--text-muted); }
-    .ma-ring-link span { font-size: 12px; color: var(--text-muted); }
-    .ma-ring-link strong { font-weight: 500; font-size: 14px; color: var(--text); }
+    .ma-ring-link span { font-size: 0.75rem; color: var(--text-muted); }
+    .ma-ring-link strong { font-weight: 500; font-size: 0.875rem; color: var(--text); }
     .ma-ring-link--next { text-align: right; }
     .ma-ring-home { text-align: center; }
 
-    @media (max-width: 560px) {
+    @media (max-width: 639px) {
       .ma-paths { grid-template-columns: 1fr; }
       .ma-ring { grid-template-columns: 1fr; }
       .ma-ring-link--next { text-align: left; }

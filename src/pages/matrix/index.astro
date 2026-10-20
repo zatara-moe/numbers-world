@@ -71,32 +71,32 @@ const jsonLd = [
     :global(html.has-presence) matrix-reveal { display: block; min-height: 480px; }
 
     :global(.mx-intro) { max-width: var(--measure); }
-    :global(.mx-intro-lede) { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 22px; }
+    :global(.mx-intro-lede) { font-size: 0.9375rem; line-height: 1.65; color: var(--text); margin-bottom: 22px; }
     :global(.mx-inline) { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     :global(.mx-dob-label) {
-      font-size: 14px; font-weight: 500; color: var(--text-muted);
+      font-size: 0.875rem; font-weight: 500; color: var(--text-muted);
       white-space: nowrap;
     }
     :global(.mx-dob) {
       padding: 11px 14px; border: 1px solid var(--border); border-radius: var(--radius-md);
-      background: var(--surface); color: var(--text); font-size: 16px; font-family: inherit;
+      background: var(--surface); color: var(--text); font-size: 1rem; font-family: inherit;
     }
     :global(.mx-dob--err) { border-color: var(--phys); outline: 2px solid color-mix(in srgb, var(--phys) 30%, transparent); }
-    :global(.mx-err) { font-size: 13px; color: var(--phys-tx); margin-top: 6px; }
+    :global(.mx-err) { font-size: 0.8125rem; color: var(--phys-tx); margin-top: 6px; }
     :global(.mx-go) {
       padding: 11px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-accent);
-      background: var(--accent-bg); color: var(--accent-tx); font-size: 16px; font-weight: 500;
+      background: var(--accent-bg); color: var(--accent-tx); font-size: 1rem; font-weight: 500;
       cursor: pointer; font-family: inherit; transition: background 0.15s var(--ease);
     }
     :global(.mx-go:hover) { background: var(--accent); color: var(--on-accent); }
-    :global(.mx-hint) { font-size: 14px; color: var(--text-muted); font-style: italic; margin-top: 12px; }
+    :global(.mx-hint) { font-size: 0.875rem; color: var(--text-muted); font-style: italic; margin-top: 12px; }
 
     :global(.mx-datechip) {
       display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-      font-size: 13px; color: var(--text-muted);
+      font-size: 0.8125rem; color: var(--text-muted);
     }
     :global(.mx-datechip-change) {
-      border: none; background: none; color: var(--accent-tx); font-size: 13px;
+      border: none; background: none; color: var(--accent-tx); font-size: 0.8125rem;
       cursor: pointer; font-family: inherit; padding: 0;
       text-decoration: underline; text-underline-offset: 2px;
     }
@@ -118,7 +118,7 @@ const jsonLd = [
     :global(.mx-node.is-sel) { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--h); }
     :global(.mx-nlabel) {
       position: absolute; transform: translate(-50%, -50%); width: 76px; text-align: center;
-      font-size: 12px; color: var(--text-muted); pointer-events: none; line-height: 1.25;
+      font-size: 0.75rem; color: var(--text-muted); pointer-events: none; line-height: 1.25;
     }
 
     :global(.mx-tail) {
@@ -127,17 +127,17 @@ const jsonLd = [
     }
     :global(.mx-tail-chip) {
       width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center;
-      justify-content: center; font-size: 12px; font-weight: 500; font-family: var(--font-numeric);
+      justify-content: center; font-size: 0.75rem; font-weight: 500; font-family: var(--font-numeric);
       background: var(--phys-bg); color: var(--phys-tx); border: 1px solid var(--border-strong);
     }
 
     :global(.mx-ringctl) { text-align: center; margin: 4px 0 18px; }
     :global(.mx-expand) {
       padding: 6px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text); font-size: 14px; cursor: pointer; font-family: inherit;
+      background: var(--surface); color: var(--text); font-size: 0.875rem; cursor: pointer; font-family: inherit;
     }
     :global(.mx-expand:hover) { border-color: var(--text-muted); }
-    :global(.mx-ringlabel) { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+    :global(.mx-ringlabel) { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; }
 
     :global(.mx-cols) { display: flex; gap: 28px; align-items: flex-start; }
     :global(.mx-col-left) { flex: 0 0 auto; width: 100%; max-width: 420px; }
@@ -150,30 +150,30 @@ const jsonLd = [
     :global(.mx-d-head) { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     :global(.mx-d-num) {
       width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: flex;
-      align-items: center; justify-content: center; font-weight: 500; font-size: 16px;
+      align-items: center; justify-content: center; font-weight: 500; font-size: 1rem;
       font-family: var(--font-numeric); background: var(--surface); color: var(--h); border: 2px solid var(--h);
     }
     :global(.mx-d-titles) { display: flex; flex-direction: column; }
-    :global(.mx-d-name) { font-family: var(--font-display); font-size: 18px; }
-    :global(.mx-d-label) { font-size: 12px; color: var(--text-muted); }
-    :global(.mx-d-blurb) { font-size: 14px; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
+    :global(.mx-d-name) { font-family: var(--font-display); font-size: 1.125rem; }
+    :global(.mx-d-label) { font-size: 0.75rem; color: var(--text-muted); }
+    :global(.mx-d-blurb) { font-size: 0.875rem; line-height: 1.6; color: var(--text); margin-bottom: 14px; }
     :global(.mx-d-paths) { display: grid; grid-template-columns: 1fr; gap: 10px; }
     :global(.mx-d-path) { padding: 10px 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--border-strong); }
     :global(.mx-d-conscious) { border-left-color: var(--soul); background: var(--soul-bg); }
     :global(.mx-d-shadow) { border-left-color: var(--border-strong); background: var(--bg); }
     :global(.mx-d-plab) {
-      display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+      display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
     }
-    :global(.mx-d-ptxt) { font-size: 14px; line-height: 1.5; color: var(--text); }
+    :global(.mx-d-ptxt) { font-size: 0.875rem; line-height: 1.5; color: var(--text); }
     :global(.mx-d-conscious .mx-d-ptxt) { color: var(--soul-tx); }
-    :global(.mx-d-foot) { font-size: 12px; color: var(--text-muted); margin-top: 10px; font-style: italic; }
+    :global(.mx-d-foot) { font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; font-style: italic; }
 
     :global(.mx-overlays) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
-    :global(.mx-ov-lab) { font-size: 12px; color: var(--text-muted); }
+    :global(.mx-ov-lab) { font-size: 0.75rem; color: var(--text-muted); }
     :global(.mx-ov) {
       padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text-muted); font-size: 12px; cursor: pointer; font-family: inherit;
+      background: var(--surface); color: var(--text-muted); font-size: 0.75rem; cursor: pointer; font-family: inherit;
     }
     :global(.mx-ov:hover) { border-color: var(--text-muted); color: var(--text); }
     :global(.mx-ov.is-on) { border-color: var(--border-strong); color: var(--text); background: var(--bg); }
@@ -181,15 +181,15 @@ const jsonLd = [
     :global(.mx-frame) {
       margin: 18px auto 0; max-width: var(--measure); padding: 12px 14px;
       background: var(--accent-bg); border-radius: var(--radius-md);
-      font-size: 12.5px; line-height: 1.55; color: var(--accent-tx);
+      font-size: 0.78125rem; line-height: 1.55; color: var(--accent-tx);
     }
     :global(.mx-frame a) { color: var(--accent-tx); font-weight: 500; text-decoration: underline; white-space: nowrap; }
 
-    @media (max-width: 660px) {
+    @media (max-width: 639px) {
       :global(.mx-cols) { flex-direction: column; }
       :global(.mx-col-right) { width: 100%; }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 639px) {
       :global(.mx-d-paths) { grid-template-columns: 1fr; }
     }
   </style>

@@ -7,18 +7,17 @@
  * and the site carries it. Framework-free; safe to import into any island.
  *
  * Privacy: the only thing stored is the birth date. clear() removes it.
+ *
+ * The date handling itself (your own date, a "just looking" date) lives in
+ * date-store.ts so both sides of the site share it; this file adds the
+ * numerology view of the visitor (Life Path, Personal Day) on top.
  */
 import { masterReveal } from '../lib/numerology/master-reveal';
 import { personalDay, personalYear } from '../lib/numerology/cycles';
 import { meaningFor } from '../data/meanings';
 
-const KEY = 'nw-birthdate';
-
-export interface StoredDate {
-  month: number;
-  day: number;
-  year: number;
-}
+import { getOwnDate, type StoredDate } from './date-store';
+export * from './date-store';
 
 export interface Presence {
   date: StoredDate;
@@ -28,54 +27,10 @@ export interface Presence {
   personalYear: number;
 }
 
-/** Read the raw stored date, or null if none / invalid. */
-export function getStoredDate(): StoredDate | null {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as StoredDate;
-    if (
-      typeof parsed.month === 'number' &&
-      typeof parsed.day === 'number' &&
-      typeof parsed.year === 'number'
-    ) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-/** Store a birth date. Fires a 'nw-presence-change' event so the marker updates. */
-export function setStoredDate(month: number, day: number, year: number): void {
-  try {
-    // Only announce a real change. Tools re-render when the date changes and
-    // also store the date they render, so announcing an unchanged date
-    // started a render loop (the calculator drew its result 44 times).
-    const prev = getStoredDate();
-    if (prev && prev.month === month && prev.day === day && prev.year === year) return;
-    localStorage.setItem(KEY, JSON.stringify({ month, day, year }));
-    window.dispatchEvent(new CustomEvent('nw-presence-change'));
-  } catch {
-    // Storage unavailable (private mode, etc.), fail quietly; the site still works.
-  }
-}
-
-/** Forget the visitor. Clears the date and notifies listeners. */
-export function clearStoredDate(): void {
-  try {
-    localStorage.removeItem(KEY);
-    window.dispatchEvent(new CustomEvent('nw-presence-change'));
-  } catch {
-    // no-op
-  }
-}
-
 /** The full derived presence, or null if no date is stored. Computed fresh so
  *  the Personal Day is always today's. */
 export function getPresence(now = new Date()): Presence | null {
-  const date = getStoredDate();
+  const date = getOwnDate();
   if (!date) return null;
   const mr = masterReveal(date.month, date.day, date.year);
   return {

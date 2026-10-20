@@ -87,10 +87,9 @@ const hasLedeSlot = Astro.slots.has('lede');
 <style>
   /* Matches the app page pattern (app.css): label, title, lead. */
   .page-header {
-    padding-top: 28px;
+    padding-top: var(--page-top);
     padding-bottom: var(--page-head-btm);
   }
-  @media (min-width: 900px) { .page-header { padding-top: 44px; } }
   .page-header--tight {
     padding-bottom: 4px;
   }
@@ -108,7 +107,7 @@ const hasLedeSlot = Astro.slots.has('lede');
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -124,7 +123,7 @@ const hasLedeSlot = Astro.slots.has('lede');
   .page-title {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 40px;
+    font-size: 2.5rem;
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
@@ -140,13 +139,13 @@ const hasLedeSlot = Astro.slots.has('lede');
     font-family: var(--font-display);
     color: var(--text);
     opacity: 0.86;
-    font-size: 24px;
+    font-size: 1.5rem;
     line-height: 1.4;
   }
   /* A long opening paragraph reads better as body text than as a lead. */
   .page-lede--long {
     font-family: var(--font-body);
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.65;
     opacity: 0.9;
   }
@@ -155,11 +154,11 @@ const hasLedeSlot = Astro.slots.has('lede');
   }
 
   @media (max-width: 899px) {
-    .page-title { font-size: 30px; }
-    .page-lede { font-size: 20px; }
-    .page-lede--long { font-size: 16px; }
+    .page-title { font-size: 1.875rem; }
+    .page-lede { font-size: 1.25rem; }
+    .page-lede--long { font-size: 1rem; }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 639px) {
     .page-header-main {
       flex-direction: column;
       gap: 16px;

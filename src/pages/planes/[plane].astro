@@ -145,30 +145,30 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
     .pl-section h2 {
       font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin-bottom: 10px;
     }
-    .prose { max-width: var(--measure); line-height: 1.7; font-size: 16px; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 1rem; }
 
     #numbers { padding-top: 26px; }
     .pl-nums {
-      font-family: var(--font-numeric); font-size: 46px; font-weight: 500;
+      font-family: var(--font-numeric); font-size: 2.875rem; font-weight: 500;
       color: var(--pl-c); letter-spacing: 0.02em; line-height: 1; margin-bottom: 8px;
     }
     .pl-nums-key {
-      font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+      font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase;
       color: var(--text-muted); max-width: var(--measure);
     }
 
-    .pl-lead { font-size: 17px; color: var(--text); margin-bottom: 18px; }
+    .pl-lead { font-size: 1.0625rem; color: var(--text); margin-bottom: 18px; }
 
     .pl-prog { list-style: none; display: flex; flex-direction: column; gap: 16px; max-width: var(--measure); }
     .pl-step { display: flex; gap: 16px; align-items: flex-start; }
     .pl-step-num {
       flex-shrink: 0; width: 44px; height: 44px;
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-numeric); font-size: 22px; font-weight: 500;
+      font-family: var(--font-numeric); font-size: 1.375rem; font-weight: 500;
       color: var(--pl-c); background: var(--pl-bg); border-radius: 12px;
     }
     .pl-step-key {
-      display: block; font-size: 12px; font-weight: 500;
+      display: block; font-size: 0.75rem; font-weight: 500;
       letter-spacing: 0.05em; text-transform: uppercase;
       color: var(--pl-tx); margin-bottom: 4px; padding-top: 4px;
     }
@@ -178,10 +178,10 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
     .pl-arrow--full { border-left: 3px solid var(--pl-c); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
     .pl-arrow--empty { border-left: 3px solid var(--border-strong); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
     .pl-arrow-lab {
-      display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+      display: block; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em;
       text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;
     }
-    .pl-arrow .prose { font-size: 15px; line-height: 1.6; }
+    .pl-arrow .prose { font-size: 0.9375rem; line-height: 1.6; }
 
     .pl-mirror {
       max-width: var(--measure); padding: 22px 26px;
@@ -189,28 +189,28 @@ const others = planesDeepDive.planes.filter((p) => p.plane !== plane.plane);
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
     }
     .pl-mirror-lab {
-      display: block; font-size: 12px; font-weight: 500;
+      display: block; font-size: 0.75rem; font-weight: 500;
       letter-spacing: 0.05em; text-transform: uppercase;
       color: var(--pl-tx); margin-bottom: 8px;
     }
-    .pl-mirror-q { font-family: var(--font-display); font-size: 20px; line-height: 1.5; color: var(--text); }
+    .pl-mirror-q { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.5; color: var(--text); }
 
     .pl-nav {
       display: flex; align-items: baseline; justify-content: space-between;
       gap: 16px; padding: 40px 20px 0; flex-wrap: wrap;
     }
-    .pl-nav-hub { font-size: 15px; color: var(--text-muted); text-decoration: none; }
+    .pl-nav-hub { font-size: 0.9375rem; color: var(--text-muted); text-decoration: none; }
     .pl-nav-hub:hover { text-decoration: underline; }
     .pl-nav-others { display: flex; gap: 20px; flex-wrap: wrap; }
-    .pl-nav-link { font-size: 15px; color: var(--accent); font-weight: 500; text-decoration: none; }
+    .pl-nav-link { font-size: 0.9375rem; color: var(--accent); font-weight: 500; text-decoration: none; }
     .pl-nav-link:hover { text-decoration: underline; }
     .pl-next { padding-top: 34px; padding-bottom: 24px; }
     .pl-next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       .pl-arrows { grid-template-columns: 1fr; }
       .pl-next-grid { grid-template-columns: 1fr; }
-      .pl-nums { font-size: 38px; }
+      .pl-nums { font-size: 2.375rem; }
     }
   </style>
 </Base>

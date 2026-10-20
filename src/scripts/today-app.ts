@@ -3,6 +3,7 @@
  * visitor's own local time, so the day never disagrees with their clock.
  */
 import { getStoredDate } from './presence-store';
+import { mountDateBars } from './date-bar';
 import { dateFormHTML, wireDateForm } from './date-form';
 import { base, reduceLadder } from '../lib/numerology/core';
 import { universalDay, personalDay, personalYear, personalYearCusp, season, DAY_WORDS } from '../lib/numerology/cycles';
@@ -76,6 +77,7 @@ class NwToday extends HTMLElement {
       ].join('');
 
       main.innerHTML = `${label}
+        <div data-nw-datebar></div>
         <h1 class="app-title">${aN(pd).replace(/^a/, 'A')} day</h1>
         <p class="app-lead">${DAY_RICH[base(pd)]}${ch ? ` You are in your chapter of ${chShort}, in ${aN(py)} year.` : ` You are in ${aN(py)} year.`}${soon ? ` ${soon}` : ''}</p>
         <div class="app-tiles">
@@ -95,8 +97,8 @@ class NwToday extends HTMLElement {
         <div class="app-card">${row('Your story', 'Who you are, your chapters, where you are now', chip(1), '/story/')}</div>
         <div class="app-card"><p class="app-label">More to explore</p>
           ${row('The calendar', 'The year, month, and day everyone shares', '', '/calendar/')}
-          ${row(`The number ${base(pd)}`, 'What your day number means', chip(base(pd)), `/numbers/${base(pd)}/`)}
-          ${row('Your date', `${MONTHS[dt.month - 1]} ${dt.day}, ${dt.year}`, '', '/me/')}</div>`;
+          ${row(`The number ${base(pd)}`, 'What your day number means', chip(base(pd)), `/numbers/${base(pd)}/`)}</div>`;
+      mountDateBars(main);
     };
     render();
     window.addEventListener('nw-presence-change', render);

@@ -93,24 +93,24 @@ const jsonLd = [
     .ab-section { padding: 26px 20px 0; display: flex; flex-direction: column; gap: 12px; }
     .ab-section:last-child { padding-bottom: 48px; }
     .ab-section h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--h2-size); margin: 0; }
-    .prose { max-width: var(--measure); line-height: 1.7; font-size: 17px; margin: 0; }
+    .prose { max-width: var(--measure); line-height: 1.7; font-size: 1.0625rem; margin: 0; }
     .prose a { color: var(--accent-tx); font-weight: 500; }
 
     .ab-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 52rem; }
     .ab-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
-    .ab-card strong { font-family: var(--font-display); font-weight: 500; font-size: 18px; color: var(--accent-tx); }
-    .ab-card span { font-size: 15px; line-height: 1.55; color: var(--text); }
+    .ab-card strong { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; color: var(--accent-tx); }
+    .ab-card span { font-size: 0.9375rem; line-height: 1.55; color: var(--text); }
 
     .ab-keep { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 52rem; }
     .ab-keep-col { padding: 14px 16px; border-radius: var(--radius-md); border-left: 3px solid var(--border-strong); background: var(--surface); }
     .ab-keep-col:first-child { border-left-color: var(--soul); background: var(--soul-bg); }
-    .ab-keep-lab { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
-    .ab-keep-col p { margin: 0; font-size: 16px; line-height: 1.6; }
+    .ab-keep-lab { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .ab-keep-col p { margin: 0; font-size: 1rem; line-height: 1.6; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 899px) {
       .ab-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 520px) {
+    @media (max-width: 639px) {
       .ab-grid, .ab-keep { grid-template-columns: 1fr; }
     }
   </style>

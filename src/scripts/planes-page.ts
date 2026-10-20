@@ -19,7 +19,7 @@ import {
 } from '../lib/numerology/planes';
 import { planesDeepDive } from '../data/planes-deep-dive';
 import { setStoredDate } from './presence-store';
-import { getStoredDate, onPresenceChange } from './presence-prefill';
+import { getStoredDate, onPresenceChange, mountDateBars } from './presence-prefill';
 import { buildPlaneGrid, type PlaneGridController } from './plane-grid-core';
 
 const MONTHS = [
@@ -174,6 +174,9 @@ class PlanesPage extends HTMLElement {
         this.dateLabel = `${MONTHS[s.month - 1]} ${s.day}, ${s.year}`;
         this.filled = true;
         this.renderFilled();
+      } else {
+        this.filled = false;
+        this.renderEmpty();
       }
     });
   }
@@ -188,6 +191,7 @@ class PlanesPage extends HTMLElement {
             <label class="pp-field pp-yr"><span>Year</span><input name="y" inputmode="numeric" placeholder="Year" aria-label="Birth year" /></label>
             <button type="submit" class="pp-go">Read my grid</button>
           </div>
+          <p class="pp-err nw-datefield-err" hidden aria-live="polite"></p>
         </form>
       </div>`;
 
@@ -196,7 +200,11 @@ class PlanesPage extends HTMLElement {
       e.preventDefault();
       const data = new FormData(form);
       const m = Number(data.get('m')), d = Number(data.get('d')), y = Number(data.get('y'));
-      if (!m || !d || !y || d < 1 || d > 31 || y < 1000) return;
+      const err = this.querySelector('.pp-err') as HTMLElement | null;
+      if (!(m >= 1 && m <= 12 && d >= 1 && y >= 1900 && y <= 2100 && d <= new Date(y, m, 0).getDate())) {
+        if (err) { err.textContent = 'Please choose a month, and enter a real day and a four-digit year.'; err.hidden = false; }
+        return;
+      }
       setStoredDate(m, d, y);
       this.counts = parse(m, d, y).counts;
       this.dateLabel = `${MONTHS[m - 1]} ${d}, ${y}`;
@@ -207,10 +215,7 @@ class PlanesPage extends HTMLElement {
 
   private renderFilled() {
     this.innerHTML = `
-      <div class="pp-bar">
-        <span class="pp-bar-label">Reading for <b>${this.esc(this.dateLabel)}</b></span>
-        <button class="pp-bar-edit" type="button">Change date</button>
-      </div>
+      <div data-nw-datebar></div>
 
       <div class="pp-cols">
         <div class="pp-col-grid">
@@ -244,10 +249,7 @@ class PlanesPage extends HTMLElement {
   private grid: PlaneGridController | null = null;
 
   private bind() {
-    this.querySelector('.pp-bar-edit')?.addEventListener('click', () => {
-      this.filled = false;
-      this.renderEmpty();
-    });
+    mountDateBars(this);
   }
 
   private esc(s: string): string {
