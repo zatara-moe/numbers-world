@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Static output, deployed to Vercel via GitHub (existing pipeline).
+// Static output, deployed to Cloudflare via GitHub (moved from Vercel, Nov 2026).
+// wrangler.jsonc serves dist/ as plain files; keep it, or the deploy breaks.
 export default defineConfig({
   site: 'https://numbersworld.org',
   output: 'static',

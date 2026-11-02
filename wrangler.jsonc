@@ -1,0 +1,18 @@
+// Cloudflare Workers config for numbersworld.org.
+// Numbers World is a fully static site: every page is a file in dist/ and
+// there is no server code, so this Worker only serves files ("assets").
+// Having this file in the repo stops `wrangler deploy` from running its
+// auto-config, which added a server adapter and broke the build (Nov 2026).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "numbers-world",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "dist",
+    // /about -> /about/, the way Astro builds pages (about/index.html).
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses show the site's own 404 page.
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

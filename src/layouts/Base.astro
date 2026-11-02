@@ -561,15 +561,11 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       import '../scripts/date-field';
     </script>
 
-    <script>
-      // Page-visit counts (Vercel Web Analytics): no cookies, nothing personal.
-      // The query string is dropped before sending, because some tools accept a
-      // birth date in the address (?m=&d=&y=) and that must never leave the browser.
-      import { inject } from '@vercel/analytics';
-      inject({
-        beforeSend: (event) => ({ ...event, url: event.url.split('?')[0].split('#')[0] }),
-      });
-    </script>
+    <!-- Page-visit counting (Vercel Web Analytics) was removed in the move to
+         Cloudflare (Nov 2026): its script only works on Vercel. Any replacement
+         must still drop the query string, because some tools accept a birth
+         date in the address (?m=&d=&y=) and that must never leave the browser.
+         The "Counted" note on /about/ says what is counted; keep it in step. -->
 
     <!-- ─── Styles ───────────────────────────────────────────────────── -->
     <script is:inline>

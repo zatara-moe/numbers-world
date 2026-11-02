@@ -1,7 +1,7 @@
 # Numbers World, Astro rebuild (in progress)
 
 Rebuild of numbersworld.org as an Astro static site, per the build brief.
-Static output, deployable to Vercel via the existing GitHub pipeline.
+Static output, deployed to Cloudflare Workers from GitHub (`wrangler.jsonc` serves `dist/` as plain files; without that file the deploy fails).
 
 ## What's built and verified
 
