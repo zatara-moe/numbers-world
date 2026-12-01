@@ -1,6 +1,18 @@
-# Numbers World, Astro rebuild (in progress)
+# Numbers World
 
-Rebuild of numbersworld.org as an Astro static site, per the build brief.
+**What it is:** A free numerology site that works out your life path and core numbers and explains what each one means in plain words.
+
+**Who it's for:** People curious about numerology who are tired of sites that hide readings behind ads and upsells. Built as a fast static Astro site with a tested TypeScript calculation engine.
+
+**Live:** [numbersworld.org](https://numbersworld.org)
+
+Built by [David Zatara](https://davidzatara.com).
+
+---
+
+*The notes below are for maintaining the project.*
+
+numbersworld.org is built as an Astro static site.
 Static output, deployed to Cloudflare Workers from GitHub (`wrangler.jsonc` serves `dist/` as plain files; without that file the deploy fails).
 
 ## What's built and verified
