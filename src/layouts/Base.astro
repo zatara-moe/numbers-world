@@ -278,6 +278,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
 
         <!-- Brand -->
         <a href="/" class="brand" aria-label="Numbers World home">
+          <img class="brand-mark" src="/logo.svg" alt="" width="32" height="32" />
           <span class="brand-name">Numbers World</span>
         </a>
 
@@ -762,6 +763,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
       }
 
       /* ── Brand ── */
+      .brand-mark { display: block; flex: none; width: 32px; height: 32px; }
       .brand {
         display: flex;
         align-items: center;
