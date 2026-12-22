@@ -153,6 +153,7 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Numbers World" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -175,6 +176,18 @@ function groupActive(group: (typeof navGroups)[number]): boolean {
         address: { '@type': 'PostalAddress', addressLocality: 'Flagstaff', addressRegion: 'AZ', addressCountry: 'US' },
       },
     })} />
+
+    {/* The site name Google shows above results. Homepage only. */}
+    {path === '/' && <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': 'https://numbersworld.org/#website',
+      name: 'Numbers World',
+      alternateName: ['NumbersWorld', 'numbersworld.org'],
+      url: 'https://numbersworld.org/',
+      publisher: { '@id': 'https://numbersworld.org/#organization' },
+      inLanguage: 'en',
+    })} />}
 
     {jsonLd.map((obj) => (
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
